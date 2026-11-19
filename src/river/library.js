@@ -38,7 +38,5 @@ function createRecordLibrary(root,records,owners,openRecord) {
     render();
   });
   search.addEventListener('input',render);
-  root.querySelector('.rv-library-link').addEventListener('click',()=>{library.open=true;});
-  if(location.hash==='#river-library')library.open=true;
   render();
 }

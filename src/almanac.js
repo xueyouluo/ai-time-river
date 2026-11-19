@@ -53,6 +53,10 @@
   const shownOrganizations=data.groups.filter(group=>data.events.some(e=>e.lane===group.id));
   const allRows=[...data.people,...shownOrganizations];
   const showAll=$('#aa-show-all');
+  const rowFilters=[...root.querySelectorAll('[data-row-kind]')];
+  const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
+  const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
+  let rowKind='people', rowPage=0, rowsPerPage=8;
   const rowYears=new Map(allRows.map(row=>{
     const years=new Set();
     const isOrg=groupById.has(row.id);
@@ -69,7 +73,23 @@
   let gesture=null, suppressClick=false;
   let track, band, columns=[], lastStart=-1, lastNearest=-1;
   const offsetFor = value => (value-min)/(max-min)*(max-min+1-slots);
-  const rowsForWindow = first => showAll.checked?allRows:allRows.filter(row=>rowYears.get(row.id).some(y=>y>=min+first && y<min+first+slots));
+  const rowAllowed = row => rowKind==='all' || groupById.has(row.id)===(rowKind==='organizations');
+  const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>
+    rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length));
+  function rowsForWindow(first) {
+    const rows=allRows.filter(row=>rowAllowed(row) && (showAll.checked ||
+      rowYears.get(row.id).some(y=>y>=min+first && y<min+first+slots)));
+    const lastPage=Math.max(0,Math.ceil(rows.length/rowsPerPage)-1);
+    rowPage=Math.min(rowPage,lastPage);
+    const start=rowPage*rowsPerPage;
+    const end=Math.min(start+rowsPerPage,rows.length);
+    rowPages.hidden=lastPage===0;
+    rowPrev.disabled=rowPage===0;
+    rowNext.disabled=rowPage===lastPage;
+    rowCount.textContent=`${start+1}–${end} / ${rows.length}`;
+    $('#aa-no-rows').hidden=rows.length!==0;
+    return rows.slice(start,end);
+  }
   function chartLink(content,x,y,w,h,attrs,title='') {
     return `<a href="#aa-detail-anchor" ${attrs}>${title?`<title>${title}</title>`:''}<rect class="aa-hit" x="${x}" y="${y}" width="${w}" height="${h}"/>${content}</a>`;
   }
@@ -115,6 +135,7 @@
   }
   function measureChart() {
     width=Math.round(host.getBoundingClientRect().width)||736;
+    rowsPerPage=width<520?6:8;
     slots=width<370?2:width<520?4:width<740?5:8;
     labelWidth=width<430?119:width<650?137:154;
     cell=(width-labelWidth)/slots;
@@ -123,7 +144,8 @@
   function buildChart(rows) {
     chartRows=rows;
     const height=head+chartRows.length*rowHeight+tail;
-    let labels='<text class="aa-secondary" x="12" y="24">人物 / 机构</text>', lanes='', years='', affiliations='';
+    const heading=rowKind==='all'?'人物 / 机构':rowKind==='organizations'?'机构':'人物';
+    let labels=`<text class="aa-secondary" x="12" y="24">${heading}</text>`, lanes='', years='', affiliations='';
     for (const [index,row] of chartRows.entries()) {
       const y=head+index*rowHeight, mid=y+rowHeight/2, group=groupById.has(row.id);
       const color=`var(--aa-series-${row.series||2})`;
@@ -174,7 +196,7 @@
     const start=Math.floor(offset), nearest=Math.round(offset);
     if (refreshRows || nearest!==lastNearest) {
       const rows=rowsForWindow(nearest);
-      if(rows.length!==chartRows.length || rows.some((row,i)=>row!==chartRows[i])) {
+      if(refreshRows || rows.length!==chartRows.length || rows.some((row,i)=>row!==chartRows[i])) {
         buildChart(rows);
         return;
       }
@@ -203,9 +225,7 @@
     slider.setAttribute('aria-valuetext',year+' 年');
     $('#aa-prev').disabled=$('#aa-earlier').disabled=year===min;
     $('#aa-next').disabled=$('#aa-later').disabled=year===max;
-    const records=milestonesByYear.get(year)||[];
-    const industry=records.filter(e=>groupById.has(e.lane)).length;
-    $('#aa-current').textContent=`${year===max?metaYearLabel():year+' 年'}　·　${industry} 条组织事件 · ${records.length-industry} 条人物事件`;
+    $('#aa-current').textContent=`${year===max?metaYearLabel():year+' 年'}　·　${yearRecords(year).length} 条记录`;
     highlight();
     renderDetails();
   }
@@ -303,16 +323,17 @@
       title.textContent=`${name(selectedLane)} · ${year} 年`;
       html=rows.map(eventHTML).join('')+positionsHTML(rolesFor(selectedLane,year),selectedLane,year);
     } else {
-      rows=sort(milestonesByYear.get(year)||[]);
+      rows=sort(yearRecords(year));
       title.textContent=`${year} 年 · 同年对照 · ${rows.length} 条记录`;
       const changes=rows.filter(e=>e.branch);
-      const industry=rows.filter(e=>groupById.has(e.lane)), personal=rows.filter(e=>!groupById.has(e.lane)&&!e.branch);
+      const industry=rowKind==='people'?[]:rows.filter(e=>groupById.has(e.lane));
+      const personal=rows.filter(e=>!e.branch&&(rowKind==='people'||!groupById.has(e.lane)));
       if (changes.length) html+='<div class="aa-section-label">组织流动</div>'+changes.map(eventHTML).join('');
       if (industry.length) html+='<div class="aa-section-label">组织事件</div>'+industry.map(eventHTML).join('');
       if (personal.length) html+='<div class="aa-section-label">人物事件</div>'+personal.map(eventHTML).join('');
       const eventPeople=new Set(rows.flatMap(record=>[record.lane,...(record.people||[])]));
       const positions=[], continuing=[];
-      for(const person of data.people) {
+      for(const person of rowKind==='organizations'?[]:data.people) {
         const edges=spansFor(person.id).filter(span=>touchesYear(span,year));
         for(const role of rolesFor(person.id,year)) {
           const featured=eventPeople.has(person.id)||edges.some(span=>span.roles.includes(role));
@@ -321,7 +342,7 @@
       }
       html+=positionsHTML(positions,null,year);
       if (continuing.length) html+=`<details class="aa-continuing"${rows.length || positions.length?'':' open'}><summary>延续中的履历 · ${continuing.length} 项</summary>${positionsHTML(continuing,null,year,'')}</details>`;
-      if (!rows.length && !positions.length && !continuing.length) lead='这一年暂无收录记录。';
+      if (!rows.length && !positions.length && !continuing.length) lead='这一年暂无此类记录。';
     }
     $('#aa-selection').textContent=lead;
     $('#aa-records').innerHTML=html;
@@ -432,16 +453,29 @@
   $('#aa-prev').addEventListener('click',()=>stepBy(-1));
   $('#aa-next').addEventListener('click',()=>stepBy(1));
   playButton.addEventListener('click',togglePlayback);
-  showAll.addEventListener('change',()=>paint(position,true));
-  document.addEventListener('visibilitychange',()=>{
-    if (document.hidden && (frame || wheelTimer)) {
-      const target=playing || wheelTimer?Math.round(position):destination;
-      stopMotion();
-      paint(target);
-      setSelection(target,mode,selectedLane);
-      save();
-    }
+  showAll.addEventListener('change',()=>{rowPage=0;paint(position,true);});
+  for(const filter of rowFilters) filter.addEventListener('click',()=>{
+    if(rowKind===filter.dataset.rowKind) return;
+    rowKind=filter.dataset.rowKind;
+    rowPage=0;
+    $('#aa-chart-title').textContent=rowKind==='all'?'人物与机构':filter.textContent;
+    for(const option of rowFilters) option.setAttribute('aria-pressed',String(option===filter));
+    paint(position,true);
+    if(selectedLane && !rowAllowed(byId.get(selectedLane))) {setSelection(year,'year',null,true);save();}
+    else setSelection(year,mode,selectedLane,true);
   });
+  rowPrev.addEventListener('click',()=>{rowPage--;paint(position,true);});
+  rowNext.addEventListener('click',()=>{rowPage++;paint(position,true);});
+  function suspend() {
+    if(!frame && !wheelTimer) return;
+    const target=playing || wheelTimer?Math.round(position):destination;
+    stopMotion();
+    paint(target);
+    setSelection(target,mode,selectedLane);
+    save();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) suspend();});
+  archive.closest('.rv-app').addEventListener('almanac:view',()=>{if(archive.hidden) suspend();});
   $('#aa-scope').textContent=`${data.meta.scope} 资料检索日期：${data.meta.researchedOn}。`;
   $('#aa-resources').innerHTML=data.resources.map(r=>`<div class="aa-resource"><a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer">${escape(r.title)} ↗</a><div>${escape(r.kind)} · ${escape(r.note)}</div>${r.license?'<div class="text-muted">'+escape(r.license)+'</div>':''}</div>`).join('');
   $('#aa-image-credits').innerHTML='<div>事件配图为主题插画。头像已裁切。</div>'+data.people.filter(person=>credits[person.id]).map(person=>{
@@ -456,16 +490,9 @@
     label.style.left=((tick-min)/(max-min)*100)+'%';
     yearScale.append(label);
   }
-  function openArchiveFromHash() {
-    if (location.hash==='#parallel') archive.open=true;
-  }
-  openArchiveFromHash();
-  window.addEventListener('hashchange',openArchiveFromHash);
-  document.querySelector('.rv-archive-link').addEventListener('click',()=>{archive.open=true;});
-  archive.addEventListener('toggle',()=>{if(!archive.open && playing)settle(position);});
   restored();
   const initialYear=Number(location.search?.match(/(?:^\?|&)year=(\d{4})(?:&|$)/)?.[1]);
-  if (location.hash==='#parallel' && initialYear>=min && initialYear<=max) {year=initialYear; mode='year'; selectedLane=null;}
+  if (!archive.hidden && initialYear>=min && initialYear<=max) {year=initialYear; mode='year'; selectedLane=null;}
   position=destination=year;
   measureChart();
   setSelection(year,mode,selectedLane,true);

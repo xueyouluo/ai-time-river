@@ -1,6 +1,14 @@
 <div id="ai-almanac" lang="zh-CN">
   <style>__ALMANAC_STYLES__</style>
   <div class="rv-shell aa-shell">
+    <header class="aa-heading">
+      <div><h1 id="parallel-title">并行年表</h1><p id="aa-coverage">__ALMANAC_RANGE__</p></div>
+      <div class="aa-row-kind" role="group" aria-label="筛选年表行">
+        <button type="button" data-row-kind="people" aria-pressed="true">人物</button>
+        <button type="button" data-row-kind="organizations" aria-pressed="false">机构</button>
+        <button type="button" data-row-kind="all" aria-pressed="false">全部</button>
+      </div>
+    </header>
     <section id="aa-explore" aria-label="按年对照人物与机构">
       <div class="aa-scrubber">
         <div class="aa-year-read"><label for="aa-year">年份导航</label><output id="aa-year-output" for="aa-year"></output></div>
@@ -9,12 +17,20 @@
       </div>
       <div class="aa-workspace">
         <section class="aa-matrix">
-          <header class="aa-panel-head"><h2>人物与机构</h2>
+          <header class="aa-panel-head"><h2 id="aa-chart-title">人物</h2>
             <div class="aa-chart-nav"><button type="button" id="aa-earlier" aria-label="查看更早的一段时间">‹</button><span id="aa-range-label"></span><button type="button" id="aa-later" aria-label="查看更近的一段时间">›</button></div>
           </header>
           <div class="aa-chart-guide"><span>左右拖动 · 点节点或履历线看当年详情</span><label class="aa-row-filter"><input type="checkbox" id="aa-show-all" aria-controls="aa-chart-host">显示无资料行</label><a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a></div>
           <div id="aa-chart-host"></div>
-          <div class="aa-chart-guide">彩色线表示连续履历，起止或有事件时标注。琥珀色分叉表示组织变化。</div>
+          <p id="aa-no-rows" hidden>这段时间暂无此类记录。</p>
+          <div class="aa-chart-footer">
+            <span>蓝线 · 连续履历　<span class="aa-fork-key">琥珀 · 机构变化</span></span>
+            <div class="aa-pages" hidden aria-label="年表行分页">
+              <button type="button" id="aa-row-prev" aria-label="上一组">‹</button>
+              <output id="aa-row-count" aria-live="polite"></output>
+              <button type="button" id="aa-row-next" aria-label="下一组">›</button>
+            </div>
+          </div>
         </section>
         <aside id="aa-detail-anchor" class="aa-inspector">
           <div class="aa-inspector-head"><h2 id="aa-note-heading">年度切片</h2><div id="aa-current" aria-live="polite"></div></div>

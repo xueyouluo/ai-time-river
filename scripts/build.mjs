@@ -77,12 +77,13 @@ const viewData={
 };
 const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
 assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
-const [styles,almanacApp,sharedVisuals]=await Promise.all(['almanac.css','almanac.js','visuals.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
+const [styles,almanacApp,sharedVisuals,navigation]=await Promise.all(['almanac.css','almanac.js','visuals.js','navigation.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
-const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData));
+const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
+  .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
 const riverDir=resolve(project,'src/river');
-const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverApp]=await Promise.all(
-  ['river.html','river.css','routes.js','library.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
+const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverPicker,riverApp]=await Promise.all(
+  ['river.html','river.css','routes.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
 const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
 const files=[
@@ -97,16 +98,17 @@ const images=Object.fromEntries(await Promise.all(files.map(async ([id,file])=>{
 for(const [id,credit] of Object.entries(portraitCredits)){
   assert(personIds.has(id) && credit.url,`Invalid portrait credit: ${id}`);
 }
-const river=riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles);
-const fragment=`${river}
-<details class="rv-archive" id="parallel"><summary class="rv-shell"><span class="aa-archive-heading">并行年表 <small>${firstYear}–${meta.asOf.slice(0,7)}</small></span><span class="aa-archive-toggle" aria-hidden="true"></span></summary>${almanac}</details>
+const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__PARALLEL_VIEW__',()=>
+  `<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON(portraitCredits)};
 ${sharedVisuals}
+${navigation}
 ${almanacApp}
 ${riverRoutes}
 ${riverLibrary}
+${riverPicker}
 ${riverApp}
 }</script>`;
 assert(Buffer.byteLength(fragment)<1_000_000);

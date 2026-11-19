@@ -1,22 +1,24 @@
-function createCareerRiver({root,people,records,orgs,branches,spansFor,asOf,onSelect,onJump,onRecord}) {
+function createCareerRiver({root,people,records,orgs,branches,spansFor,asOf,onJump,onRecord}) {
+  const section=root.querySelector('.rv-route');
   const map=root.querySelector('.rv-route-map');
   const drawing=root.querySelector('.rv-route-drawing');
   const overlay=root.querySelector('.rv-route-overlay');
   const cursor=root.querySelector('.rv-route-now');
   const beacon=root.querySelector('.rv-route-beacon');
-  const selector=root.querySelector('#river-route-person');
+  const title=root.querySelector('#river-route-title');
   const summary=root.querySelector('.rv-route-changes');
   const history=summary.closest('details');
   const avatar=root.querySelector('.rv-route-person img');
-  for(const person of people) selector.append(new Option(person.name.split(' · ')[0],person.id));
   const peopleById=new Map(people.map(person=>[person.id,person]));
   let personId='',spans=[],movements=[],milestones=[],bounds,cursorDate,geometry,mapWidth=0;
 
   function setPerson(id) {
-    if(!peopleById.has(id)||id===personId) return;
+    const person=peopleById.get(id);
+    section.hidden=!person;
+    if(!person||id===personId) return;
     personId=id;
-    selector.value=id;
-    avatar.src=portraitURL(peopleById.get(id));
+    title.textContent=person.name.split(' · ')[0];
+    avatar.src=portraitURL(person);
     spans=[...spansFor(id)].sort((a,b)=>careerDate(a.start)-careerDate(b.start));
     movements=[...branches.values()].filter(change=>change.person===id).sort((a,b)=>a.date.localeCompare(b.date));
     const authored=records.filter(record=>(record.paper||record.model)&&record.people?.includes(id));
@@ -80,7 +82,7 @@ function createCareerRiver({root,people,records,orgs,branches,spansFor,asOf,onSe
   }
 
   function render() {
-    if(!bounds) return;
+    if(!bounds||section.hidden||root.hidden) return;
     const width=Math.round(map.getBoundingClientRect().width)||800;
     mapWidth=width;
     const left=width<540?90:146,right=width-(width<540?16:29);
@@ -194,10 +196,6 @@ function createCareerRiver({root,people,records,orgs,branches,spansFor,asOf,onSe
     if(current)beacon.style.transform=`translate(${x}px,${geometry.yFor(current.org,x)}px)`;
   }
 
-  selector.addEventListener('change',()=>{
-    setPerson(selector.value);
-    onSelect(selector.value);
-  });
   new ResizeObserver(render).observe(map);
   return {setPerson,syncCursor};
 }
