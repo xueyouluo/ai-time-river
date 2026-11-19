@@ -172,7 +172,7 @@
   .aa-inspector .aa-mobile-notes {margin:10px 16px 0}
 }
 @media(max-width:540px) {
-  .aa-heading {padding:17px 0 15px;gap:8px}.aa-heading h1 {font-size:clamp(28px,8vw,37px)}
+  .aa-heading {flex-wrap:wrap;padding:17px 0 15px;gap:8px}.aa-heading h1 {font-size:clamp(28px,8vw,37px)}
   #ai-almanac #aa-coverage {font-size:11px;margin-top:6px}
   #ai-almanac .aa-row-kind button {min-width:39px;padding-inline:6px;font-size:12px}
   .aa-scrubber {grid-template-columns:minmax(0,1fr) auto;gap:7px 9px;padding:10px 12px}
