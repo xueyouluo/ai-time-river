@@ -117,6 +117,7 @@ assert(!/<(?:html|body|head)(?:\s|>)/i.test(fragment));
 const standalone=process.argv[2]==='--page';
 const outputPath=process.argv[standalone?3:2];
 const target=outputPath?resolve(outputPath):resolve(project,standalone?'output/index.html':'output/ai-almanac.html');
+const favicon=standalone?(await readFile(resolve(project,'src/favicon.svg'))).toString('base64'):'';
 const document=standalone?`<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -124,6 +125,7 @@ const document=standalone?`<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030813">
 <title>同一时代 · AI 人物年鉴</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,${favicon}">
 <style>html,body{margin:0;background:#030813;color-scheme:dark}</style>
 </head>
 <body>${fragment}</body>
