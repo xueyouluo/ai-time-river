@@ -1,4 +1,4 @@
-function createRiverPicker(select,{searchLabel}={}) {
+function createRiverPicker(select,{searchLabel,moreLabels}={}) {
   const picker=document.createElement('div');
   picker.className='rv-picker';
   const trigger=document.createElement('button');
@@ -38,12 +38,20 @@ function createRiverPicker(select,{searchLabel}={}) {
     menu.append(search);
   } else list.tabIndex=0;
   menu.append(list);
+  let moreButton;
+  if(moreLabels) {
+    moreButton=document.createElement('button');
+    moreButton.type='button';
+    moreButton.className='rv-picker-more';
+    moreButton.setAttribute('aria-controls',list.id);
+    menu.append(moreButton);
+  }
   picker.append(trigger,menu);
   select.after(picker);
   select.hidden=true;
 
   const focusTarget=search||list;
-  let choices=[],active=-1;
+  let choices=[],active=-1,expanded=false;
   function highlight(index) {
     if(active>=0) choices[active]?.removeAttribute('data-active');
     active=choices.length ? Math.max(0,Math.min(choices.length-1,index)) : -1;
@@ -61,8 +69,14 @@ function createRiverPicker(select,{searchLabel}={}) {
 
   function renderOptions() {
     const terms=search?.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean)||[];
+    if(moreButton) {
+      moreButton.hidden=terms.length>0;
+      moreButton.textContent=expanded?moreLabels.less:moreLabels.more;
+      moreButton.setAttribute('aria-expanded',String(expanded));
+    }
     const optionGroups=new Map();
     for(const option of select.querySelectorAll('option')) {
+      if(!expanded && !terms.length && option.parentElement.hasAttribute('data-extra') && option.value!==select.value) continue;
       const group=option.parentElement.getAttribute('label')||'';
       const text=[option.textContent,option.value,group].join(' ').toLocaleLowerCase();
       if(!terms.every(term=>text.includes(term))) continue;
@@ -85,6 +99,7 @@ function createRiverPicker(select,{searchLabel}={}) {
         row.id=list.id+'-'+choices.length;
         row.className='rv-picker-option';
         row.dataset.value=option.value;
+        if(option.parentElement.hasAttribute('data-extra')) row.dataset.extra='';
         row.setAttribute('role','option');
         row.setAttribute('aria-selected',String(option.value===select.value));
         row.textContent=option.textContent;
@@ -118,6 +133,7 @@ function createRiverPicker(select,{searchLabel}={}) {
 
   function open() {
     if(search) search.value='';
+    expanded=false;
     menu.hidden=false;
     trigger.setAttribute('aria-expanded','true');
     search?.setAttribute('aria-expanded','true');
@@ -139,7 +155,14 @@ function createRiverPicker(select,{searchLabel}={}) {
     open();
   });
   search?.addEventListener('input',renderOptions);
+  moreButton?.addEventListener('click',()=>{
+    expanded=!expanded;
+    renderOptions();
+    if(expanded) highlight(choices.findIndex(option=>option.hasAttribute('data-extra')));
+    focusTarget.focus({preventScroll:true});
+  });
   menu.addEventListener('keydown',event=>{
+    if(event.target===moreButton && event.key!=='Escape') return;
     const offsets={ArrowDown:1,ArrowUp:-1};
     if(event.key in offsets) highlight(active+offsets[event.key]);
     else if(event.key==='Enter') choose(choices[active]);

@@ -51,18 +51,19 @@
   }
   const recordsWithPerson=(lane,records)=>records.filter(event=>event.lane===lane||(event.paper||event.model)&&event.people?.includes(lane));
   const recordsFor = (lane,y) => recordsWithPerson(lane,milestonesByYear.get(y)||[]);
-  const shownOrganizations=directoryInstitutions(data).filter(group=>data.events.some(e=>e.lane===group.id));
-  const allRows=[...data.people,...shownOrganizations];
+  const institutions=directoryInstitutions(data);
+  const primaryIds=primaryInstitutionIds(data.events,institutions,spansFor);
+  const allRows=[...data.people,...institutions];
   const showAll=$('#aa-show-all');
+  const moreInstitutions=$('#aa-more-institutions');
   const rowFilters=[...root.querySelectorAll('[data-row-kind]')];
   const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
   const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
   let rowKind='people', rowPage=0, rowsPerPage=8;
   const rowYears=new Map(allRows.map(row=>{
     const years=new Set();
-    const isOrg=groupById.has(row.id);
     for(let y=min;y<=max;y++) {
-      const hasRole=isOrg?spansFor(row.id).some(span=>touchesYear(span,y)):rolesFor(row.id,y).length;
+      const hasRole=rolesFor(row.id,y).length;
       if(hasRole || recordsFor(row.id,y).length) years.add(y);
     }
     return [row.id,[...years]];
@@ -75,7 +76,9 @@
   let track, band, activeColumn, columns=[], lastStart=-1, lastNearest=-1, lastFirstTick, lastEndTick;
   // Center the playhead inside the year columns and stop scrolling at the data edges.
   const offsetFor = value => Math.max(0,Math.min(max-min+1-slots,value-min-(slots-1)/2));
-  const rowAllowed = row => rowKind==='all' || groupById.has(row.id)===(rowKind==='organizations');
+  const rowAllowed = row => groupById.has(row.id)
+    ? rowKind!=='people' && (moreInstitutions.checked || primaryIds.has(row.id))
+    : rowKind!=='organizations';
   const isPublication = record => byId.get(record.lane).kind==='publication';
   const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>{
     if(isPublication(record)) return rowKind==='all' || (rowKind==='people' && record.people?.length);
@@ -515,15 +518,20 @@
   $('#aa-next').addEventListener('click',()=>stepBy(1));
   playButton.addEventListener('click',togglePlayback);
   showAll.addEventListener('change',()=>{rowPage=0;paint(position,true);});
-  for(const filter of rowFilters) filter.addEventListener('click',()=>{
-    if(rowKind===filter.dataset.rowKind) return;
-    rowKind=filter.dataset.rowKind;
+  function updateRows() {
     rowPage=0;
-    $('#aa-chart-title').textContent=rowKind==='all'?'人物与机构':filter.textContent;
-    for(const option of rowFilters) option.setAttribute('aria-pressed',String(option===filter));
     paint(position,true);
     if(selectedLane && !rowAllowed(byId.get(selectedLane))) {setSelection(year,'year',null,true);save();}
     else setSelection(year,mode,selectedLane,true);
+  }
+  moreInstitutions.addEventListener('change',updateRows);
+  for(const filter of rowFilters) filter.addEventListener('click',()=>{
+    if(rowKind===filter.dataset.rowKind) return;
+    rowKind=filter.dataset.rowKind;
+    $('#aa-institution-filter').hidden=rowKind==='people';
+    $('#aa-chart-title').textContent=rowKind==='all'?'人物与机构':filter.textContent;
+    for(const option of rowFilters) option.setAttribute('aria-pressed',String(option===filter));
+    updateRows();
   });
   rowPrev.addEventListener('click',()=>{rowPage--;paint(position,true);});
   rowNext.addEventListener('click',()=>{rowPage++;paint(position,true);});

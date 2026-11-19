@@ -9,11 +9,8 @@
   const collator=new Intl.Collator('zh-CN',{sensitivity:'base'});
   const sortNames=(a,b)=>collator.compare(a.name,b.name);
   const entries={people:[...data.people].sort(sortNames),institutions:institutions.sort(sortNames)};
-  const primaryInstitutions=institutions.filter(institution=>{
-    const milestones=data.events.filter(record=>record.lane===institution.id).length;
-    const people=new Set(spansFor(institution.id).map(span=>span.person)).size;
-    return milestones>=3 || people>=3;
-  });
+  const primaryIds=primaryInstitutionIds(data.events,institutions,spansFor);
+  const primaryInstitutions=institutions.filter(institution=>primaryIds.has(institution.id));
   const index=find('.ad-index'), profile=find('.ad-profile'), search=find('#directory-search');
   const buttons=[...root.querySelectorAll('[data-directory-kind]')];
   const title=find('#directory-profile-title');

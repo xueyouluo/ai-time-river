@@ -118,6 +118,7 @@
 .rv-picker-option[aria-selected=true] {color:#a5e5ff}
 .rv-picker-option[aria-selected=true]::after {content:"✓";color:var(--rv-ice)}
 .rv-picker-empty {padding:12px 8px;color:var(--rv-muted);font-size:13px}
+#time-river .rv-picker-more {display:block;width:100%;margin-top:5px;padding:6px 8px;border:1px solid #749bc950;border-radius:6px;background:#142943;color:var(--rv-ice);font-size:12px;text-align:left}
 .rv-controls .rv-picker-menu {left:auto;right:0;min-width:88px}
 #time-river #river-speed-button {font:13px var(--rv-mono)}
 .rv-stage {height:calc(var(--lane-count,2) * clamp(160px,22vh,205px))}

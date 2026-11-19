@@ -85,6 +85,15 @@ function directoryInstitutions({groups,positions,events,careerChanges}) {
   return groups.filter(group=>group.kind!=='publication' && recorded.has(group.id));
 }
 
+function primaryInstitutionIds(events,institutions,spansFor) {
+  const milestones=new Map();
+  for(const event of events) milestones.set(event.lane,(milestones.get(event.lane)||0)+1);
+  return new Set(institutions.filter(institution=>{
+    const people=new Set(spansFor(institution.id).map(span=>span.person));
+    return milestones.get(institution.id)>=3 || people.size>=3;
+  }).map(institution=>institution.id));
+}
+
 function branchGlyph(kind) {
   const path=kind==='parallel'?'M1 15H31 M10 15C18 15 18 5 31 5':'M1 15H10C18 15 18 5 31 5';
   return `<svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="${path}"/><circle cx="10" cy="15" r="2"/><circle cx="31" cy="5" r="2.1"/></svg>`;

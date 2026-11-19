@@ -7,6 +7,7 @@
   const isOrg=id=>orgs.has(id);
   const owners=new Map([...people,...groups].map(owner=>[owner.id,owner]));
   const institutions=directoryInstitutions(data);
+  const primaryIds=primaryInstitutionIds(events,institutions,spansFor);
   const selectable=new Set([...people,...institutions].map(owner=>owner.id));
   const paperLane={id:'research-papers',name:'研究论文',label:'论文',series:3};
   const stage=find('.rv-stage'), canvas=find('canvas'), ctx=canvas.getContext('2d');
@@ -85,10 +86,13 @@
     const group=document.createElement('optgroup'); group.label=label;
     for(const owner of items)group.append(new Option(ownerName(owner),owner.id));
     select.append(group);
+    return group;
   }
   subject.append(new Option('全部人物与机构','all'));
-  populate(subject,'人物',people);populate(subject,'机构与学校',institutions);
-  const subjectPicker=createRiverPicker(subject,{searchLabel:'搜索人物或机构'});
+  populate(subject,'人物',people);
+  populate(subject,'主要机构',institutions.filter(owner=>primaryIds.has(owner.id)));
+  populate(subject,'其他机构',institutions.filter(owner=>!primaryIds.has(owner.id))).dataset.extra='';
+  const subjectPicker=createRiverPicker(subject,{searchLabel:'搜索人物或机构',moreLabels:{more:'显示更多机构',less:'只看主要机构'}});
   const periodPicker=createRiverPicker(period,{searchLabel:'搜索年份或月份'});
   const speedPicker=createRiverPicker(speedSelect);
   function filter(id,preferred) {
