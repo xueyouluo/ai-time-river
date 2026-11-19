@@ -162,7 +162,7 @@
     }
     const focus=host.contains(document.activeElement)?document.activeElement.dataset:null;
     host.innerHTML=`<svg class="aa-chart" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-labelledby="aa-svg-title">
-      <title id="aa-svg-title">AI 发展时间线，可左右拖动或通过年份导航浏览</title>
+      <title id="aa-svg-title">AI 年表，可左右拖动或通过年份导航浏览</title>
       <defs>
         <clipPath id="aa-viewport"><rect x="${labelWidth}" width="${width-labelWidth}" height="${height}"/></clipPath>
         <clipPath id="aa-avatar-clip"><circle cx="13" cy="13" r="13"/></clipPath>
