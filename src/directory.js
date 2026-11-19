@@ -59,8 +59,10 @@
   function eventEntry(record) {
     const change=branches.get(record.branch);
     const path=change?branchDiagram(change,orgs):'';
+    const confluence=confluencePeople(record,peopleById).length?
+      `<a class="ad-confluence-link" href="#river-event/${record.id}" data-almanac-link>在时间之河看交汇 ↗</a>`:'';
     return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
-      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${sourceList(record.sourceIds)}</li>`;
+      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${confluence}${sourceList(record.sourceIds)}</li>`;
   }
 
   function renderProfile(subject) {

@@ -56,6 +56,7 @@ __DIRECTORY_VIEW__
     </details>
     <header class="rv-scene-head" id="river-events">
       <h2 class="rv-scene-heading">当期事件</h2><span class="rv-focus-count"></span>
+      <button id="river-show-confluence" type="button" aria-controls="river-confluence" hidden>查看人物交汇 ↓</button>
       <button id="river-show-events" type="button" aria-expanded="false" aria-controls="river-event-list" hidden>查看全部事件</button>
     </header>
     <ul id="river-event-list" class="rv-event-list" hidden></ul>
@@ -70,6 +71,23 @@ __DIRECTORY_VIEW__
         <div class="rv-ticks" aria-hidden="true"></div>
       </div>
     </div>
+    <section id="river-confluence" class="rv-confluence" aria-labelledby="river-confluence-title" hidden>
+      <header class="rv-confluence-head">
+        <h2 id="river-confluence-title" tabindex="-1">人物交汇</h2>
+        <div class="rv-confluence-nav" hidden>
+          <button type="button" aria-label="上一条交汇">‹</button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="下一条交汇">›</button>
+        </div>
+      </header>
+      <div class="rv-confluence-map">
+        <ul class="rv-confluence-people"></ul>
+        <div class="rv-confluence-traces" aria-hidden="true">
+          <svg class="rv-confluence-paths" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+        </div>
+        <button class="rv-confluence-event" type="button"><time></time><b></b><span></span></button>
+      </div>
+    </section>
     <section class="rv-careers" hidden aria-labelledby="rv-careers-title">
       <h2 id="rv-careers-title">这一年的履历节点</h2>
       <div class="rv-career-list"></div>

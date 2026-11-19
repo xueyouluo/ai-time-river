@@ -19,6 +19,16 @@
   const ruler=find('.rv-ruler'), careers=find('.rv-careers'), careerList=find('.rv-career-list');
   const sceneHead=find('.rv-scene-head'), laneHost=find('.rv-lanes');
   const showEvents=find('#river-show-events'), eventList=find('#river-event-list');
+  const confluence=find('.rv-confluence'), confluencePeopleList=find('.rv-confluence-people');
+  const showConfluence=find('#river-show-confluence');
+  const confluenceEvent=find('.rv-confluence-event'), confluencePaths=find('.rv-confluence-paths');
+  const confluenceNav=find('.rv-confluence-nav');
+  const [previousConfluence,nextConfluence]=confluenceNav.querySelectorAll('button');
+  const sharedEvents=new Map(events.flatMap(record=>{
+    const members=confluencePeople(record,peopleById);
+    return members.length?[[record.id,{record,members}]]:[];
+  }));
+  let visibleConfluences=[], activeConfluence=null;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const precisionText={year:'精确到年',month:'精确到月',day:'精确到日'};
@@ -36,6 +46,45 @@
   }
   const shortDate=record=>record.precision==='day'?record.date.slice(5).replace('-','.'):record.date.replace('-','.');
   const labelPeriod=p=>p.key.slice(0,4)+' 年'+(p.key.length>4?' '+Number(p.key.slice(5))+' 月':' · 年度节点');
+  function selectConfluence(item) {
+    const index=visibleConfluences.indexOf(item);
+    confluence.hidden=showConfluence.hidden=!item;
+    if(!item){activeConfluence=null;return;}
+    confluenceNav.hidden=visibleConfluences.length<2;
+    previousConfluence.disabled=index===0;
+    nextConfluence.disabled=index===visibleConfluences.length-1;
+    confluenceNav.querySelector('span').textContent=`${index+1} / ${visibleConfluences.length}`;
+    if(activeConfluence===item) return;
+    activeConfluence=item;
+    const {record,members}=item;
+    const featured=members.slice(0,3);
+    confluence.dataset.event=record.id;
+    confluencePeopleList.innerHTML=featured.map(({name,person,role})=>
+      `<li><a href="#directory/${person}" data-almanac-link><img alt="" src="${portraitURL(peopleById.get(person))}"><span>${safeText(name)}</span></a>${role?`<small>${safeText(role)}</small>`:''}</li>`).join('');
+    confluencePaths.innerHTML=featured.map((_,row)=>{
+      const y=(row+.5)*100/featured.length;
+      return `<path d="M 0 ${y} C 48 ${y}, 56 50, 100 50"></path>`;
+    }).join('');
+    const time=confluenceEvent.querySelector('time');
+    time.dateTime=time.textContent=record.date;
+    confluenceEvent.querySelector('b').textContent=eventDisplayTitle(record,peopleById);
+    const total=displayParticipants(record,peopleById).length;
+    confluenceEvent.querySelector('span').textContent=`${total} 位相关人物 · 查看事件 ↗`;
+  }
+  function syncConfluence(day,recordId) {
+    visibleConfluences=scene.records.map(record=>sharedEvents.get(record.id)).filter(item=>
+      item && (item.record.precision!=='day'||Number(item.record.date.slice(-2))===day));
+    selectConfluence(visibleConfluences.find(item=>item.record.id===recordId)||
+      visibleConfluences.find(item=>item===activeConfluence)||visibleConfluences[0]);
+  }
+  previousConfluence.addEventListener('click',()=>selectConfluence(visibleConfluences[visibleConfluences.indexOf(activeConfluence)-1]));
+  nextConfluence.addEventListener('click',()=>selectConfluence(visibleConfluences[visibleConfluences.indexOf(activeConfluence)+1]));
+  confluenceEvent.addEventListener('click',()=>showDetail(activeConfluence.record));
+  showConfluence.addEventListener('click',()=>{
+    setPlaying(false);
+    confluence.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
+    find('#river-confluence-title').focus({preventScroll:true});
+  });
   const grouped=(items,key)=>{
     const map=new Map();
     for(const item of items){const k=key(item);if(!map.has(k))map.set(k,[]);map.get(k).push(item);}
@@ -256,6 +305,10 @@
     const time=card.querySelector('time');
     const precisionHint=precise?'':record.precision==='year'?' · 年度记录':' · 月内记录';
     time.textContent=shortDate(record)+precisionHint;time.dateTime=record.date;
+    if(sharedEvents.has(record.id)){
+      const badge=document.createElement('span');badge.className='rv-confluence-badge';badge.textContent='交汇';
+      time.after(badge);
+    }
     if(organization){
       const source=document.createElement('span');source.className='rv-cover-source';
       source.textContent=sources[record.sourceIds[0]].publisher;
@@ -451,7 +504,7 @@
     const day=Math.floor(position+1e-7);
     const dated=scene.stops.length>0;
     const nearestStop=scene.stops.findLast(stop=>stop<=day)??null;
-    if(nearestStop!==focusDay){focusDay=nearestStop;renderFocus(focusDay);}
+    if(nearestStop!==focusDay){focusDay=nearestStop;renderFocus(focusDay);syncConfluence(focusDay);}
     const [year,month]=scene.key.split('-').map(Number);
     route.syncCursor(dated?Date.UTC(year,month-1,1)+(position-1)*86400000:careerDate(scene.key));
     const x=dated && motion.matches && playing?day:position;
@@ -511,6 +564,15 @@
     if(!playing)play.querySelector('span').textContent=atEnd()?'重播':'播放';
   }
   function navigate(next){setPlaying(false);openScene(next);}
+  function jumpToConfluence(recordId) {
+    const item=sharedEvents.get(recordId);
+    if(!item) return false;
+    const {record}=item;
+    filter('all',record.date.slice(0,7));
+    if(record.precision==='day') seek(Number(record.date.slice(-2)));
+    syncConfluence(focusDay,recordId);
+    return true;
+  }
   subject.addEventListener('change',()=>filter(subject.value,scene.key));
   period.addEventListener('change',()=>navigate(periods.findIndex(p=>p.key===period.value)));
   find('#river-prev').addEventListener('click',()=>navigate(index-1));
@@ -555,9 +617,11 @@
       for(const picker of [subjectPicker,periodPicker,speedPicker]) picker.close();
       suspend();
     } else {
-      const {id,anchor}=event.detail;
-      if(selectable.has(id) && id!==subject.value) filter(id,String(meta.coverageStart));
-      else if(!id && !anchor && linkedSubject) filter('all',meta.asOf.slice(0,7));
+      const {id,anchor,recordId}=event.detail;
+      if(!jumpToConfluence(recordId)){
+        if(selectable.has(id) && id!==subject.value) filter(id,String(meta.coverageStart));
+        else if(!id && !anchor && linkedSubject) filter('all',meta.asOf.slice(0,7));
+      }
       if(!anchor) linkedSubject=selectable.has(id)?id:undefined;
       if(!renderFocus(focusDay)) layout();
       schedule();
@@ -572,5 +636,9 @@
   });
   const initialRoute=almanacRoute();
   linkedSubject=initialRoute.page==='time-river' && selectable.has(initialRoute.id)?initialRoute.id:undefined;
-  filter(linkedSubject||'all',linkedSubject?String(meta.coverageStart):meta.asOf.slice(0,7));
+  if(jumpToConfluence(initialRoute.recordId)){
+    window.addEventListener('load',()=>setTimeout(()=>{
+      if(almanacRoute().recordId===initialRoute.recordId) confluence.scrollIntoView({block:'start'});
+    }),{once:true});
+  }else filter(linkedSubject||'all',linkedSubject?String(meta.coverageStart):meta.asOf.slice(0,7));
 })();

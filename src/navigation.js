@@ -1,6 +1,7 @@
 function almanacRoute(hash=location.hash) {
   const [view,id]=hash.slice(1).split('/');
   if(view==='directory' || view==='time-river') return {page:view,id};
+  if(view==='river-event') return {page:'time-river',recordId:id};
   if(view==='river-library' || view==='river-events') return {page:'time-river',anchor:view};
   return {page:'parallel'};
 }
@@ -24,7 +25,11 @@ function almanacRoute(hash=location.hash) {
       else tab.removeAttribute('aria-current');
     }
     app.dispatchEvent(new window.CustomEvent('almanac:view',{detail:{...route,focus:scroll}}));
-    if(scroll) (route.anchor==='river-library'?library:app).scrollIntoView({block:'start'});
+    if(scroll) {
+      const junction=route.recordId && river.querySelector('.rv-confluence:not([hidden])');
+      (junction || (route.anchor==='river-library'?library:app)).scrollIntoView({block:'start'});
+      if(junction) junction.querySelector('h2').focus({preventScroll:true});
+    }
   }
 
   app.addEventListener('click',event=>{

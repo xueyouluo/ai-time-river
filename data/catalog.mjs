@@ -2,6 +2,7 @@ import {organizations,positions as careerPositions,careerChanges as originalChan
 import {researchOrganizations,researchPeople,researcherSources,researchPositions,researchChanges,researchBioEvents} from './researchers.mjs';
 import {paperLandmarks} from './papers.mjs';
 import {existingModelNodes,modelSources,modelReleases} from './models.mjs';
+import {industryOrganizations,industryPeople,industrySources,industryPositions,industryChanges,industryEvents} from './ai-industry.mjs';
 import {eventParticipants} from './participants.mjs';
 
 // Public milestone records. Dates retain source precision; no synthetic day/month.
@@ -21,10 +22,10 @@ export const resources = [
 ];
 
 const publicationVenues=new Set(['nature','science','mitpress']);
-export const groups = [...organizations,...researchOrganizations].map(group=>
+export const groups = [...organizations,...researchOrganizations,...industryOrganizations].map(group=>
   publicationVenues.has(group.id)?{...group,kind:'publication'}:group);
-export const positions = [...careerPositions,...researchPositions];
-export const careerChanges = [...originalChanges,...researchChanges];
+export const positions = [...careerPositions,...researchPositions,...industryPositions];
+export const careerChanges = [...originalChanges,...researchChanges,...industryChanges];
 
 export const people = [
   {id:'hinton', name:'Geoffrey Hinton', label:'Hinton', description:'反向传播、深度学习、AlexNet；2024 年诺贝尔物理学奖得主。'},
@@ -45,12 +46,14 @@ export const people = [
   {id:'liang', name:'梁文锋 · Wenfeng Liang', label:'梁文锋', description:'浙江大学校友；DeepSeek 创办者。'},
   {id:'yang', name:'杨植麟 · Zhilin Yang', label:'杨植麟', description:'清华、CMU，XLNet、GLM 与月之暗面 / Kimi。'},
   ...researchPeople,
+  ...industryPeople,
 ];
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
 export const sources = {
   ...careerSources,
   ...researcherSources,
+  ...industrySources,
   ...modelSources,
   backprop:{title:'Learning representations by back-propagating errors',url:'https://www.nature.com/articles/323533a0',publisher:'Nature',access:'index'},
   alexnet:{title:'ImageNet Classification with Deep Convolutional Neural Networks',url:'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html',publisher:'NeurIPS',access:'paper'},
@@ -173,7 +176,7 @@ const milestones = [
   event('feifei-imagenet','2009','feifei','research','ImageNet','共同发表 ImageNet 数据库论文','团队贡献记录为共同论文，不归为单人完成。',['imagenet']),
   event('karpathy-master','2009','karpathy','education','UBC 硕士','开始不列颠哥伦比亚大学硕士阶段','其个人时间轴列出 2009–2011 年硕士经历。',['karpathy']),
   event('demis-phd','2009','demis','education','UCL 博士','获伦敦大学学院认知神经科学博士学位','神经科学与后来的通用智能研究相衔接。',['demisCV'],{place:'英国 · 伦敦（机构地点）'}),
-  event('deepmind-start','2010','deepmind','founding','创办','DeepMind 成立','由 Demis Hassabis、Shane Legg 与 Mustafa Suleyman 共同创办。',['deepmind'],{people:['demis'],place:'英国 · 伦敦（机构地点）'}),
+  event('deepmind-start','2010','deepmind','founding','创办','DeepMind 成立','由 Demis Hassabis、Shane Legg 与 Mustafa Suleyman 共同创办。',['deepmind'],{people:['demis','shane','mustafa'],place:'英国 · 伦敦（机构地点）'}),
   event('demis-start','2010','demis','founding','DeepMind','联合创办 DeepMind','与 Shane Legg、Mustafa Suleyman 共同创业。',['deepmind']),
   event('liang-master','2010','liang','education','浙大硕士','浙江大学信息与通信工程硕士毕业','只记录学位节点，不推断其后连续任职。',['liangEdu'],{place:'中国 · 杭州（机构地点）'}),
   event('dario-phd','2011','dario','education','普林斯顿','普林斯顿大学博士毕业','研究方向涉及物理学与生物物理。',['darioPhd'],{place:'美国 · 普林斯顿（机构地点）'}),
@@ -196,7 +199,7 @@ const milestones = [
   event('jia-caffe','2014','jia','research','Caffe','Caffe 论文公开','Caffe 作者之一；本节点是论文年份，不是框架最早开源日期。',['caffe']),
   event('tang-sensetime','2014-10','tangxiaoou','founding','商汤','联合创办商汤科技','香港中文大学回顾文章记载汤晓鸥等人于 2014 年 10 月共同创办。',['sensetime']),
   event('andrew-speech','2014-12-17','andrew','research','语音识别','共同发表 Deep Speech 论文','百度团队的端到端深度语音识别研究。',['deepspeech']),
-  event('openai-start','2015-12-11','openai','founding','创办','OpenAI 对外宣布成立','OpenAI 以非营利人工智能研究机构起步。以下职务和团队名单以成立公告为准。',['openai'],{people:['altman','ilya','karpathy']}),
+  event('openai-start','2015-12-11','openai','founding','创办','OpenAI 对外宣布成立','OpenAI 以非营利人工智能研究机构起步。以下职务和团队名单以成立公告为准。',['openai'],{people:['altman','elon','ilya','greg','karpathy','schulman']}),
   event('altman-openai','2015-12-11','altman','founding','OpenAI','联合创办 OpenAI，担任共同主席','角色按当年公告保留。',['openai']),
   event('ilya-openai','2015-12-11','ilya','founding','OpenAI','作为创始团队成员担任研究负责人','2015 年公告使用 research director。',['openai']),
   event('karpathy-openai','2015','karpathy','work','OpenAI','成为 OpenAI 创始成员与研究科学家','其个人时间轴列为 2015–2017 年。',['karpathy','openai']),
@@ -221,16 +224,16 @@ const milestones = [
   event('ilya-gpt3','2020-05-28','ilya','research','GPT-3','GPT-3 论文共同作者','作者包括 Tom Brown、Ilya Sutskever、Dario Amodei 等。',['gpt3']),
   event('dario-gpt3','2020-05-28','dario','research','GPT-3','GPT-3 论文共同作者','将此时的研究与后来的 Anthropic 创业节点并列。',['gpt3']),
   event('alphafold','2020-11-30','deepmind','research','AlphaFold','AlphaFold 在 CASP14 取得突破','官方公告讨论蛋白质结构预测的进展。',['alphafold']),
-  event('anthropic-start','2021','anthropic','founding','创办','Anthropic 成立','由包括 Dario、Daniela 在内的七位联合创办者创立。',['anthropicHistory','anthropic'],{people:['dario','daniela']}),
+  event('anthropic-start','2021','anthropic','founding','创办','Anthropic 成立','由包括 Dario、Daniela 在内的七位联合创办者创立。',['anthropicHistory','anthropic'],{people:['dario','daniela','jared']}),
   event('dario-anthropic','2021','dario','founding','Anthrop.','联合创办 Anthropic','2021 年公司公告列为 CEO；成立年份由斯坦福采访确认。',['anthropicHistory','anthropic']),
   event('daniela-anthropic','2021','daniela','founding','Anthrop.','联合创办 Anthropic','2021 年公司公告列为 President；首版未补写未核对的早年履历。',['anthropicHistory','anthropic']),
   event('glm','2021-03-18','tsinghua','research','GLM','GLM 论文首次公开','首次预印本在 2021 年，后发表于 ACL 2022；两种时间不要混用。',['glm'],{people:['tangjie','yang']}),
   event('tangjie-glm','2021-03-18','tangjie','research','GLM','GLM 论文共同作者','与杜郑霄、杨植麟等团队作者合作。',['glm']),
   event('yang-glm','2021-03-18','yang','research','GLM','GLM 论文共同作者','后发表于 ACL 2022。',['glm']),
-  event('chatgpt','2022-11-30','openai','product','ChatGPT','ChatGPT 研究预览上线','对公众开放对话式模型，成为生成式 AI 普及的重要节点。',['chatgpt']),
+  event('chatgpt','2022-11-30','openai','product','ChatGPT','ChatGPT 研究预览上线','对公众开放对话式模型。John Schulman 与 Mira Murati 等人参与早期研发与发布。',['chatgpt','schulmanBio','muratiDartmouth'],{people:['schulman','mira']}),
   event('karpathy-tesla-end','2022','karpathy','work','离开 Tesla','结束 Tesla AI 总监阶段','个人履历给出年份，不捏造具体日期。',['karpathy']),
   event('gpt4','2023-03-14','openai','product','GPT-4','GPT-4 发布','OpenAI 发布新一代模型。',['gpt4']),
-  event('altman-return','2023-11-29','altman','work','回任 CEO','宣布回任 OpenAI CEO','按 OpenAI 官方回任公告日期记录。',['return']),
+  event('altman-return','2023-11-29','altman','work','回任 CEO','Sam Altman 回任 OpenAI CEO','OpenAI 的公告也确认 Greg Brockman 回任总裁，Mira Murati 担任首席技术官。',['return'],{people:['greg','mira'],participants:[{name:'Sam Altman',role:'回任 CEO',person:'altman'},{name:'Greg Brockman',role:'回任总裁',person:'greg'},{name:'Mira Murati',role:'担任首席技术官',person:'mira'}]}),
   event('karpathy-return','2023','karpathy','work','OpenAI','回到 OpenAI','其个人时间轴列为 2023–2024 年，工作涉及 midtraining 与合成数据。',['karpathy']),
   event('google-deepmind','2023-04-20','deepmind','work','合并','Google Brain 与 DeepMind 合并','新团队命名为 Google DeepMind。',['deepmind'],{people:['demis']}),
   event('demis-gdm','2023-04-20','demis','work','合并团队','领导合并后的 Google DeepMind','角色来自本人当时发给团队的官方公告。',['deepmind']),
@@ -260,6 +263,7 @@ const milestones = [
   event('lawzero','2025-06-03','lawzero','founding','LawZero','Yoshua Bengio 创办 LawZero','新机构聚焦安全设计的人工智能研究。',['lawzero'],{people:['bengio']}),
   ...recentEvents.map(args=>event(...args)),
   ...researchBioEvents.map(args=>event(...args)),
+  ...industryEvents.map(args=>event(...args)),
 ];
 
 const byEventId = new Map(milestones.map(item=>[item.id,item]));

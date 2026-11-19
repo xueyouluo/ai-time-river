@@ -97,6 +97,12 @@ function displayParticipants(record,people) {
   return [...participants.values()];
 }
 
+function confluencePeople(record,people) {
+  if(record.branch) return [];
+  const members=displayParticipants(record,people).filter(member=>member.person);
+  return members.length>=2?members:[];
+}
+
 function eventParticipantsHTML(record,people) {
   const participants=displayParticipants(record,people);
   if(!participants.length) return '';

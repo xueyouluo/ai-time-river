@@ -734,6 +734,132 @@
       "name": "蔚来",
       "series": 2,
       "label": "蔚来"
+    },
+    {
+      "id": "queens",
+      "name": "女王大学（加拿大）",
+      "label": "女王大学",
+      "series": 3
+    },
+    {
+      "id": "upenn",
+      "name": "宾夕法尼亚大学",
+      "label": "宾大",
+      "series": 1
+    },
+    {
+      "id": "zip2",
+      "name": "Zip2",
+      "label": "Zip2",
+      "series": 2
+    },
+    {
+      "id": "paypal",
+      "name": "X.com／PayPal",
+      "label": "PayPal",
+      "series": 3
+    },
+    {
+      "id": "spacex",
+      "name": "SpaceX",
+      "label": "SpaceX",
+      "series": 4
+    },
+    {
+      "id": "twitter",
+      "name": "Twitter／X",
+      "label": "Twitter／X",
+      "series": 2
+    },
+    {
+      "id": "osu",
+      "name": "俄勒冈州立大学",
+      "label": "俄勒冈州立",
+      "series": 1
+    },
+    {
+      "id": "lsi",
+      "name": "LSI Logic",
+      "label": "LSI Logic",
+      "series": 4
+    },
+    {
+      "id": "thinkingmachines",
+      "name": "Thinking Machines Lab",
+      "label": "Thinking Machines",
+      "series": 2
+    },
+    {
+      "id": "dartmouth",
+      "name": "达特茅斯学院",
+      "label": "达特茅斯",
+      "series": 1
+    },
+    {
+      "id": "leapmotion",
+      "name": "Leap Motion",
+      "label": "Leap Motion",
+      "series": 3
+    },
+    {
+      "id": "reos",
+      "name": "Reos Partners",
+      "label": "Reos Partners",
+      "series": 2
+    },
+    {
+      "id": "auckland",
+      "name": "奥克兰大学",
+      "label": "奥克兰",
+      "series": 3
+    },
+    {
+      "id": "idsia",
+      "name": "IDSIA 人工智能研究所",
+      "label": "IDSIA",
+      "series": 3
+    },
+    {
+      "id": "ti",
+      "name": "德州仪器",
+      "label": "德州仪器",
+      "series": 2
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "label": "IBM",
+      "series": 1
+    },
+    {
+      "id": "freescale",
+      "name": "Freescale Semiconductor",
+      "label": "Freescale",
+      "series": 4
+    },
+    {
+      "id": "polytechnique",
+      "name": "巴黎综合理工学院",
+      "label": "巴黎综合理工",
+      "series": 1
+    },
+    {
+      "id": "inria",
+      "name": "法国国家信息与自动化研究所",
+      "label": "Inria",
+      "series": 2
+    },
+    {
+      "id": "slac",
+      "name": "SLAC 国家加速器实验室",
+      "label": "SLAC",
+      "series": 3
+    },
+    {
+      "id": "jhu",
+      "name": "约翰斯·霍普金斯大学",
+      "label": "约翰斯·霍普金斯",
+      "series": 1
     }
   ],
   "people": [
@@ -940,6 +1066,66 @@
       "name": "Jacob Devlin",
       "label": "Jacob Devlin",
       "description": "BERT 第一作者，研究预训练与语言理解。"
+    },
+    {
+      "id": "greg",
+      "name": "Greg Brockman",
+      "label": "Brockman",
+      "description": "曾任 Stripe 技术负责人，联合创办 OpenAI，后任总裁。"
+    },
+    {
+      "id": "elon",
+      "name": "Elon Musk",
+      "label": "Musk",
+      "description": "联合创办 OpenAI，后创办 xAI，也长期负责 Tesla 和 SpaceX。"
+    },
+    {
+      "id": "schulman",
+      "name": "John Schulman",
+      "label": "Schulman",
+      "description": "强化学习研究者。参与创办 OpenAI、领导 ChatGPT 初期研发，后转至 Anthropic 和 Thinking Machines Lab。"
+    },
+    {
+      "id": "jensen",
+      "name": "黄仁勋 · Jensen Huang",
+      "label": "黄仁勋",
+      "description": "联合创办 NVIDIA，任首席执行官至 2026 年 11 月。"
+    },
+    {
+      "id": "mira",
+      "name": "Mira Murati",
+      "label": "Murati",
+      "description": "曾任 OpenAI 首席技术官，后创办 Thinking Machines Lab。"
+    },
+    {
+      "id": "mustafa",
+      "name": "Mustafa Suleyman",
+      "label": "Suleyman",
+      "description": "曾就读牛津大学，联合创办 DeepMind 和 Inflection AI，后加入微软领导 Microsoft AI。"
+    },
+    {
+      "id": "shane",
+      "name": "Shane Legg",
+      "label": "Legg",
+      "description": "研究通用人工智能，联合创办 DeepMind，后任首席通用人工智能科学家。"
+    },
+    {
+      "id": "lisa",
+      "name": "苏姿丰 · Lisa Su",
+      "label": "苏姿丰",
+      "description": "半导体工程师，曾在 IBM 和 Freescale 任职，后任 AMD 董事长兼首席执行官。"
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur Mensch",
+      "label": "Mensch",
+      "description": "曾在 Inria 研究机器学习，在 DeepMind 研究语言模型，后联合创办 Mistral AI。"
+    },
+    {
+      "id": "jared",
+      "name": "Jared Kaplan",
+      "label": "Kaplan",
+      "description": "曾研究理论物理，参与大语言模型缩放定律研究，后联合创办 Anthropic。"
     }
   ],
   "sources": {
@@ -2227,6 +2413,276 @@
       "publisher": "Google Research",
       "access": "paper"
     },
+    "gregMIT": {
+      "title": "Greg Brockman’s MIT homepage",
+      "url": "https://web.mit.edu/gdb/",
+      "publisher": "Greg Brockman",
+      "access": "page"
+    },
+    "gregPath": {
+      "title": "My path to OpenAI",
+      "url": "https://blog.gregbrockman.com/my-path-to-openai",
+      "publisher": "Greg Brockman",
+      "access": "page"
+    },
+    "gregInterview": {
+      "title": "Interview with Greg Brockman, September 2026",
+      "url": "https://stratechery.com/2026/an-interview-with-openai-president-greg-brockman-about-astra-and-alignment/",
+      "publisher": "Stratechery · Greg Brockman",
+      "access": "page"
+    },
+    "gregStripe": {
+      "title": "Changing Software Culture to Deliver",
+      "url": "https://www.infoq.com/interviews/greg-brockman-software-culture-delivery/",
+      "publisher": "InfoQ · Greg Brockman",
+      "access": "page"
+    },
+    "openAILeadership2022": {
+      "title": "Leadership team update",
+      "url": "https://openai.com/index/leadership-team-update/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "queenMusk": {
+      "title": "Elon Musk, Com’94",
+      "url": "https://www.queensu.ca/alumnireview/articles/2013-02-01/elon-musk",
+      "publisher": "Queen’s University",
+      "access": "page"
+    },
+    "whartonMusk": {
+      "title": "Elon Musk on his education and entrepreneurship",
+      "url": "https://knowledge.wharton.upenn.edu/article/harnessing-the-sun-and-outer-space-elon-musks-sky-high-vision/",
+      "publisher": "Wharton",
+      "access": "page"
+    },
+    "teslaMusk": {
+      "title": "Elon Musk — executive biography",
+      "url": "https://ir.tesla.com/corporate/elon-musk",
+      "publisher": "Tesla Investor Relations",
+      "access": "page"
+    },
+    "openAIMusk": {
+      "title": "OpenAI supporters",
+      "url": "https://openai.com/index/openai-supporters/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "xAIHistory": {
+      "title": "Company history and launch",
+      "url": "https://x.ai/company",
+      "publisher": "xAI",
+      "access": "page"
+    },
+    "spaceXAcquisition": {
+      "title": "xAI joins SpaceX",
+      "url": "https://x.ai/news/xai-joins-spacex",
+      "publisher": "xAI",
+      "access": "page"
+    },
+    "schulmanBio": {
+      "title": "John Schulman — biography and research",
+      "url": "https://joschu.net/",
+      "publisher": "John Schulman",
+      "access": "page"
+    },
+    "schulmanBerkeley": {
+      "title": "ChatGPT architect and Berkeley alum John Schulman on his journey with AI",
+      "url": "https://news.berkeley.edu/2023/04/20/chatgpt-architect-berkeley-alum-john-schulman-on-his-journey-with-ai/",
+      "publisher": "UC Berkeley",
+      "access": "page"
+    },
+    "schulmanTranscript": {
+      "title": "Berkeley Talks transcript: ChatGPT developer John Schulman",
+      "url": "https://news.berkeley.edu/2023/04/24/berkeley-talks-transcript-chatgpt-developer-john-schulman/",
+      "publisher": "UC Berkeley",
+      "access": "page"
+    },
+    "schulmanMove": {
+      "title": "Departure from OpenAI to join Anthropic",
+      "url": "https://x.com/johnschulman2/status/1820610863499509855",
+      "publisher": "John Schulman",
+      "access": "page"
+    },
+    "tmlNews": {
+      "title": "Thinking Machines Lab announcements",
+      "url": "https://thinkingmachines.ai/news/",
+      "publisher": "Thinking Machines Lab",
+      "access": "page"
+    },
+    "tmlLaunch": {
+      "title": "Announcing Thinking Machines Lab",
+      "url": "https://x.com/miramurati/status/1891918876029616494",
+      "publisher": "Mira Murati",
+      "access": "page"
+    },
+    "nvidiaHuang": {
+      "title": "Jensen Huang — board biography",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/board-of-directors/jensen-huang/",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "osuHuang": {
+      "title": "Oregon State University graduate Jensen Huang",
+      "url": "https://news.oregonstate.edu/all-stories/osu-alum-named-fortune-businessperson-year",
+      "publisher": "Oregon State University",
+      "access": "page"
+    },
+    "stanfordHuang": {
+      "title": "Jensen Huang — Stanford Engineering Hero",
+      "url": "https://engineering.stanford.edu/about/history/heroes/2018-heroes/jensen-huang",
+      "publisher": "Stanford Engineering",
+      "access": "page"
+    },
+    "huangDeparture": {
+      "title": "NVIDIA Form 8-K, CEO transition, November 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "publisher": "NVIDIA · SEC",
+      "access": "page"
+    },
+    "huangRelease": {
+      "title": "NVIDIA Announces CEO Transition",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/",
+      "publisher": "NVIDIA Investor Relations",
+      "access": "page"
+    },
+    "muratiDartmouth": {
+      "title": "Mira Murati, Thayer ’12",
+      "url": "https://ai.dartmouth.edu/people/mira-murati-thayer-12",
+      "publisher": "Dartmouth",
+      "access": "page"
+    },
+    "muratiExit": {
+      "title": "Mira Murati’s announcement of her departure",
+      "url": "https://x.com/miramurati/status/1839025700009030027",
+      "publisher": "Mira Murati",
+      "access": "page"
+    },
+    "mustafaBelfer": {
+      "title": "Mustafa Suleyman — biography",
+      "url": "https://www.belfercenter.org/person/mustafa-suleyman",
+      "publisher": "Harvard Belfer Center",
+      "access": "page"
+    },
+    "mustafaEU": {
+      "title": "Global Tech Panel member biographies",
+      "url": "https://www.eeas.europa.eu/sites/default/files/global-tech-panel-members-biographies.pdf",
+      "publisher": "European External Action Service",
+      "access": "page"
+    },
+    "mustafaGreylock": {
+      "title": "Mustafa Suleyman — career biography",
+      "url": "https://greylock.com/team/mustafa-suleyman/",
+      "publisher": "Greylock",
+      "access": "page"
+    },
+    "deepmindTen": {
+      "title": "Entering our tenth year at DeepMind",
+      "url": "https://deepmind.google/blog/from-unlikely-start-up-to-major-scientific-organisation-entering-our-tenth-year-at-deepmind/",
+      "publisher": "Google DeepMind",
+      "access": "page"
+    },
+    "shaneBio": {
+      "title": "About me",
+      "url": "https://www.vetta.org/about-me/",
+      "publisher": "Shane Legg",
+      "access": "page"
+    },
+    "shanePubs": {
+      "title": "Publications and theses",
+      "url": "https://www.vetta.org/publications/",
+      "publisher": "Shane Legg",
+      "access": "page"
+    },
+    "lisaAMD": {
+      "title": "Dr. Lisa Su — executive biography",
+      "url": "https://www.amd.com/en/corporate/leadership/lisa-su.html",
+      "publisher": "AMD",
+      "access": "page"
+    },
+    "lisaMIT": {
+      "title": "Lisa Su to deliver MIT’s 2026 Commencement address",
+      "url": "https://news.mit.edu/2025/lisa-su-mit-2026-commencement-address-1211",
+      "publisher": "MIT",
+      "access": "page"
+    },
+    "lisaSpeech": {
+      "title": "MIT Commencement address by Lisa Su",
+      "url": "https://news.mit.edu/2026/commencement-address-lisa-su-0528",
+      "publisher": "MIT",
+      "access": "page"
+    },
+    "lisaFiling": {
+      "title": "AMD 2021 proxy statement",
+      "url": "https://ir.amd.com/financial-information/sec-filings/content/0001193125-21-102463/0001193125-21-102463.pdf",
+      "publisher": "AMD · SEC",
+      "access": "page"
+    },
+    "arthurSchool": {
+      "title": "Arthur Mensch and Mistral AI",
+      "url": "https://www.polytechnique.edu/en/news/mistral-ai-french-ai-nugget-co-founded-two-x-alumni-raised-eu500-mlns-2023",
+      "publisher": "École Polytechnique",
+      "access": "page"
+    },
+    "arthurInria": {
+      "title": "Three questions for Arthur Mensch, Mistral AI cofounder",
+      "url": "https://www.inria-alumni.fr/en/article/3-questions-a-arthur-mensch-cofondateur-de-mistral-ai/27/02/2025/143",
+      "publisher": "Inria Alumni",
+      "access": "page"
+    },
+    "arthurPulse": {
+      "title": "Arthur Mensch — speaker biography",
+      "url": "https://2023.ai-pulse.eu/speakers/arthur-mensch/",
+      "publisher": "ai-PULSE",
+      "access": "page"
+    },
+    "arthurCouncil": {
+      "title": "European Council meeting, 13 November 2026",
+      "url": "https://www.consilium.europa.eu/en/meetings/european-council/2026/11/13/",
+      "publisher": "European Council",
+      "access": "page"
+    },
+    "jaredCV": {
+      "title": "Jared Kaplan’s academic CV",
+      "url": "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf",
+      "publisher": "Jared Kaplan · Johns Hopkins",
+      "access": "page"
+    },
+    "jaredJHU": {
+      "title": "Jared Kaplan — faculty page",
+      "url": "https://physics-astronomy.jhu.edu/directory/jared-kaplan/",
+      "publisher": "Johns Hopkins University",
+      "access": "page"
+    },
+    "jaredAnthropic": {
+      "title": "Jared Kaplan — Anthropic leadership",
+      "url": "https://www.anthropic.com/company/leadership",
+      "publisher": "Anthropic",
+      "access": "page"
+    },
+    "nvidiaDGX": {
+      "title": "NVIDIA and OpenAI infrastructure announcement and DGX-1 history",
+      "url": "https://blogs.nvidia.com/blog/openai-nvidia/",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "nvidiaDGXSpark": {
+      "title": "NVIDIA DGX Spark deliveries to SpaceX and OpenAI",
+      "url": "https://blogs.nvidia.com/blog/live-dgx-spark-delivery/",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "ilsvrc2012": {
+      "title": "ILSVRC 2012 workshop and results",
+      "url": "https://www.image-net.org/challenges/LSVRC/2012/",
+      "publisher": "ImageNet",
+      "access": "page"
+    },
+    "ilsvrcResults": {
+      "title": "ILSVRC 2012 classification results",
+      "url": "https://www.image-net.org/challenges/LSVRC/2012/results.html",
+      "publisher": "ImageNet",
+      "access": "page"
+    },
     "deepseekReleaseHistory": {
       "title": "DeepSeek API Changelog — 2025-01-20",
       "url": "https://api-docs.deepseek.com/updates/",
@@ -2767,6 +3223,12 @@
       "publisher": "Google / 原始论文",
       "access": "paper"
     },
+    "paper-ppo": {
+      "title": "Proximal Policy Optimization Algorithms",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "publisher": "OpenAI / 原始论文",
+      "access": "paper"
+    },
     "paper-capsule-networks": {
       "title": "Dynamic Routing Between Capsules",
       "url": "https://arxiv.org/abs/1710.09829",
@@ -2783,6 +3245,12 @@
       "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
       "url": "https://arxiv.org/abs/1910.10683",
       "publisher": "Google / 原始论文",
+      "access": "paper"
+    },
+    "paper-scaling-laws": {
+      "title": "Scaling Laws for Neural Language Models",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "publisher": "OpenAI / 原始论文",
       "access": "paper"
     },
     "paper-deberta": {
@@ -3642,7 +4110,9 @@
         "deepmindFounders"
       ],
       "people": [
-        "demis"
+        "demis",
+        "shane",
+        "mustafa"
       ],
       "place": "英国 · 伦敦（机构地点）",
       "participants": [
@@ -3653,11 +4123,13 @@
         },
         {
           "name": "Shane Legg",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "shane"
         },
         {
           "name": "Mustafa Suleyman",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "mustafa"
         }
       ]
     },
@@ -3684,11 +4156,13 @@
         },
         {
           "name": "Shane Legg",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "shane"
         },
         {
           "name": "Mustafa Suleyman",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "mustafa"
         }
       ]
     },
@@ -4132,8 +4606,11 @@
       ],
       "people": [
         "altman",
+        "elon",
         "ilya",
-        "karpathy"
+        "greg",
+        "karpathy",
+        "schulman"
       ],
       "participants": [
         {
@@ -4143,7 +4620,8 @@
         },
         {
           "name": "Elon Musk",
-          "role": "共同主席"
+          "role": "共同主席",
+          "person": "elon"
         },
         {
           "name": "Ilya Sutskever",
@@ -4152,7 +4630,8 @@
         },
         {
           "name": "Greg Brockman",
-          "role": "创始成员、CTO"
+          "role": "创始成员、CTO",
+          "person": "greg"
         },
         {
           "name": "Trevor Blackwell",
@@ -4173,7 +4652,8 @@
         },
         {
           "name": "John Schulman",
-          "role": "创始成员"
+          "role": "创始成员",
+          "person": "schulman"
         },
         {
           "name": "Pamela Vagata",
@@ -4722,6 +5202,10 @@
             "name": "Melanie Subbiah"
           },
           {
+            "name": "Jared Kaplan",
+            "person": "jared"
+          },
+          {
             "name": "Ilya Sutskever",
             "person": "ilya"
           },
@@ -4733,6 +5217,7 @@
         "selected": true
       },
       "people": [
+        "jared",
         "ilya",
         "dario"
       ]
@@ -4792,7 +5277,8 @@
       ],
       "people": [
         "dario",
-        "daniela"
+        "daniela",
+        "jared"
       ],
       "participants": [
         {
@@ -4815,7 +5301,8 @@
         },
         {
           "name": "Jared Kaplan",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "jared"
         },
         {
           "name": "Sam McCandlish",
@@ -4862,7 +5349,8 @@
         },
         {
           "name": "Jared Kaplan",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "jared"
         },
         {
           "name": "Sam McCandlish",
@@ -4909,7 +5397,8 @@
         },
         {
           "name": "Jared Kaplan",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "jared"
         },
         {
           "name": "Sam McCandlish",
@@ -5001,9 +5490,15 @@
       "type": "product",
       "short": "ChatGPT",
       "title": "ChatGPT 研究预览上线",
-      "summary": "对公众开放对话式模型，成为生成式 AI 普及的重要节点。",
+      "summary": "对公众开放对话式模型。John Schulman 与 Mira Murati 等人参与早期研发与发布。",
       "sourceIds": [
-        "chatgpt"
+        "chatgpt",
+        "schulmanBio",
+        "muratiDartmouth"
+      ],
+      "people": [
+        "schulman",
+        "mira"
       ],
       "model": {
         "name": "GPT-3.5 / ChatGPT",
@@ -5047,10 +5542,31 @@
       "lane": "altman",
       "type": "work",
       "short": "回任 CEO",
-      "title": "宣布回任 OpenAI CEO",
-      "summary": "按 OpenAI 官方回任公告日期记录。",
+      "title": "Sam Altman 回任 OpenAI CEO",
+      "summary": "OpenAI 的公告也确认 Greg Brockman 回任总裁，Mira Murati 担任首席技术官。",
       "sourceIds": [
         "return"
+      ],
+      "people": [
+        "greg",
+        "mira"
+      ],
+      "participants": [
+        {
+          "name": "Sam Altman",
+          "role": "回任 CEO",
+          "person": "altman"
+        },
+        {
+          "name": "Greg Brockman",
+          "role": "回任总裁",
+          "person": "greg"
+        },
+        {
+          "name": "Mira Murati",
+          "role": "担任首席技术官",
+          "person": "mira"
+        }
       ]
     },
     {
@@ -6578,6 +7094,412 @@
       ]
     },
     {
+      "id": "alexnet-ilsvrc-win",
+      "date": "2012-10-12",
+      "precision": "day",
+      "lane": "toronto",
+      "type": "award",
+      "short": "获 ImageNet 冠军",
+      "title": "AlexNet 赢得 ImageNet 2012 图像分类竞赛",
+      "summary": "多伦多大学团队以 SuperVision 参赛，在 ECCV 研讨会上展示成果。冠军提交的前五错误率为 15.3%，第二名为 26.2%。",
+      "sourceIds": [
+        "ilsvrcResults",
+        "ilsvrc2012",
+        "alexnet"
+      ],
+      "people": [
+        "alex",
+        "ilya",
+        "hinton"
+      ],
+      "participants": [
+        {
+          "name": "Alex Krizhevsky",
+          "role": "参赛团队、论文第一作者",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "参赛团队、论文共同作者",
+          "person": "ilya"
+        },
+        {
+          "name": "Geoffrey Hinton",
+          "role": "参赛团队、论文共同作者",
+          "person": "hinton"
+        }
+      ]
+    },
+    {
+      "id": "greg-icho",
+      "date": "2006",
+      "precision": "year",
+      "lane": "greg",
+      "type": "award",
+      "short": "获化学竞赛银牌",
+      "title": "Greg Brockman 获国际化学奥赛银牌",
+      "summary": "他在 MIT 个人主页记录了高中期间的竞赛经历。",
+      "sourceIds": [
+        "gregMIT"
+      ]
+    },
+    {
+      "id": "openai-leadership-2022",
+      "date": "2022-05-05",
+      "precision": "day",
+      "lane": "openai",
+      "type": "work",
+      "short": "公布任命",
+      "title": "OpenAI 任命 Greg Brockman 为总裁、Mira Murati 为 CTO",
+      "summary": "OpenAI 在同一份领导团队公告中公布两项任命。",
+      "sourceIds": [
+        "openAILeadership2022"
+      ],
+      "people": [
+        "greg",
+        "mira"
+      ],
+      "participants": [
+        {
+          "name": "Greg Brockman",
+          "role": "出任总裁",
+          "person": "greg"
+        },
+        {
+          "name": "Mira Murati",
+          "role": "出任首席技术官",
+          "person": "mira"
+        }
+      ]
+    },
+    {
+      "id": "elon-penn-degree",
+      "date": "1997",
+      "precision": "year",
+      "lane": "elon",
+      "type": "education",
+      "short": "获得学位",
+      "title": "Elon Musk 获宾大物理和经济学学位",
+      "summary": "学位授予年份与离开校园创业的年份不同。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-tesla-ceo",
+      "date": "2008-10",
+      "precision": "month",
+      "lane": "elon",
+      "type": "work",
+      "short": "出任 CEO",
+      "title": "Elon Musk 出任 Tesla 首席执行官",
+      "summary": "此前于 2004 年加入 Tesla 董事会。",
+      "sourceIds": [
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-openai-exit",
+      "date": "2018-02-20",
+      "precision": "day",
+      "lane": "elon",
+      "type": "work",
+      "short": "离开董事会",
+      "title": "OpenAI 宣布 Elon Musk 将离开董事会",
+      "summary": "成立公告与此后的董事会变动分别记录。",
+      "sourceIds": [
+        "openAIMusk"
+      ]
+    },
+    {
+      "id": "elon-twitter",
+      "date": "2022-10",
+      "precision": "month",
+      "lane": "elon",
+      "type": "work",
+      "short": "接手 Twitter",
+      "title": "Elon Musk 收购 Twitter 后接任首席执行官",
+      "summary": "Tesla 公开履历从 2022 年 10 月起列有这项职务。",
+      "sourceIds": [
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "xai-spacex",
+      "date": "2026-02-02",
+      "precision": "day",
+      "lane": "xai",
+      "type": "work",
+      "short": "并入 SpaceX",
+      "title": "SpaceX 收购 xAI",
+      "summary": "xAI 于当天公布被 SpaceX 收购的消息。",
+      "sourceIds": [
+        "spaceXAcquisition"
+      ],
+      "people": [
+        "elon"
+      ]
+    },
+    {
+      "id": "schulman-phd",
+      "date": "2016",
+      "precision": "year",
+      "lane": "schulman",
+      "type": "education",
+      "short": "获得博士学位",
+      "title": "John Schulman 完成伯克利计算机科学博士学位",
+      "summary": "导师是 Pieter Abbeel，研究方向包括强化学习。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "schulmanTranscript"
+      ]
+    },
+    {
+      "id": "jensen-osu",
+      "date": "1984",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "education",
+      "short": "本科毕业",
+      "title": "黄仁勋获得俄勒冈州立大学电气工程学士学位",
+      "summary": "毕业后加入 AMD，从事微处理器设计。",
+      "sourceIds": [
+        "osuHuang",
+        "stanfordHuang"
+      ]
+    },
+    {
+      "id": "jensen-stanford",
+      "date": "1992",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "education",
+      "short": "获得硕士学位",
+      "title": "黄仁勋获斯坦福大学电气工程硕士学位",
+      "summary": "该学位与在 LSI Logic 的任职阶段重叠。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ]
+    },
+    {
+      "id": "nvidia-dgx-openai",
+      "date": "2016",
+      "precision": "year",
+      "lane": "nvidia",
+      "type": "work",
+      "short": "交付 DGX-1",
+      "title": "黄仁勋向 OpenAI 交付首台 NVIDIA DGX-1",
+      "summary": "NVIDIA 将这次交付视为双方早期 AI 算力合作的起点。",
+      "sourceIds": [
+        "nvidiaDGX"
+      ],
+      "people": [
+        "jensen"
+      ]
+    },
+    {
+      "id": "dgx-spark-spacex",
+      "date": "2025-10-13",
+      "precision": "day",
+      "lane": "nvidia",
+      "type": "work",
+      "short": "交付 DGX Spark",
+      "title": "黄仁勋向 Elon Musk 交付 DGX Spark",
+      "summary": "NVIDIA 公布黄仁勋在 SpaceX 的 Starbase 基地向 Elon Musk 交付设备。",
+      "sourceIds": [
+        "nvidiaDGXSpark"
+      ],
+      "people": [
+        "jensen",
+        "elon"
+      ],
+      "participants": [
+        {
+          "name": "黄仁勋 · Jensen Huang",
+          "role": "交付设备",
+          "person": "jensen"
+        },
+        {
+          "name": "Elon Musk",
+          "role": "在 SpaceX 接收设备",
+          "person": "elon"
+        }
+      ]
+    },
+    {
+      "id": "jensen-nvidia-exit",
+      "date": "2026-11-11",
+      "precision": "day",
+      "lane": "jensen",
+      "type": "work",
+      "short": "卸任 CEO",
+      "title": "黄仁勋卸任 NVIDIA 首席执行官",
+      "summary": "SEC 文件记载其辞任于 11 月 11 日生效。NVIDIA 11 月 12 日对外公告，由 Colette Kress 暂代 CEO。",
+      "sourceIds": [
+        "huangDeparture",
+        "huangRelease"
+      ]
+    },
+    {
+      "id": "mira-dartmouth",
+      "date": "2012",
+      "precision": "year",
+      "lane": "mira",
+      "type": "education",
+      "short": "完成工程学业",
+      "title": "Mira Murati 从达特茅斯完成工程学学业",
+      "summary": "此前曾在 Colby College 学习。",
+      "sourceIds": [
+        "muratiDartmouth"
+      ]
+    },
+    {
+      "id": "mira-openai-exit",
+      "date": "2024-09-25",
+      "precision": "day",
+      "lane": "mira",
+      "type": "work",
+      "short": "离开 OpenAI",
+      "title": "Mira Murati 宣布离开 OpenAI",
+      "summary": "她在公开声明中宣布结束在 OpenAI 的任职。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "muratiExit"
+      ]
+    },
+    {
+      "id": "thinking-machines-launch",
+      "date": "2025-02-18",
+      "precision": "day",
+      "lane": "thinkingmachines",
+      "type": "founding",
+      "short": "公开亮相",
+      "title": "Thinking Machines Lab 对外亮相",
+      "summary": "Mira Murati 创办并领导公司，John Schulman 担任联合创办人兼首席科学家。",
+      "sourceIds": [
+        "tmlLaunch",
+        "muratiDartmouth",
+        "schulmanBio"
+      ],
+      "people": [
+        "mira",
+        "schulman"
+      ],
+      "participants": [
+        {
+          "name": "Mira Murati",
+          "role": "创办人兼 CEO",
+          "person": "mira"
+        },
+        {
+          "name": "John Schulman",
+          "role": "联合创办人兼首席科学家",
+          "person": "schulman"
+        }
+      ]
+    },
+    {
+      "id": "shane-msc",
+      "date": "1997",
+      "precision": "year",
+      "lane": "shane",
+      "type": "education",
+      "short": "完成硕士论文",
+      "title": "Shane Legg 完成奥克兰大学硕士论文",
+      "summary": "本人出版目录将硕士论文列于 1997 年 3 月。",
+      "sourceIds": [
+        "shanePubs"
+      ]
+    },
+    {
+      "id": "lisa-mit-phd",
+      "date": "1994",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "education",
+      "short": "取得博士学位",
+      "title": "苏姿丰获 MIT 电气工程博士学位",
+      "summary": "此前已在 MIT 获得电气工程学士和硕士学位。",
+      "sourceIds": [
+        "lisaMIT"
+      ]
+    },
+    {
+      "id": "lisa-amd-ceo",
+      "date": "2014-10",
+      "precision": "month",
+      "lane": "lisa",
+      "type": "work",
+      "short": "出任 CEO",
+      "title": "苏姿丰出任 AMD 首席执行官",
+      "summary": "2012 年加入 AMD，先负责全球业务。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "id": "lisa-mit-commencement",
+      "date": "2026-05-28",
+      "precision": "day",
+      "lane": "lisa",
+      "type": "work",
+      "short": "发表毕业演讲",
+      "title": "苏姿丰在 MIT 毕业典礼上演讲",
+      "summary": "MIT 刊出完整演讲稿。",
+      "sourceIds": [
+        "lisaSpeech"
+      ]
+    },
+    {
+      "id": "arthur-phd",
+      "date": "2018",
+      "precision": "year",
+      "lane": "arthur",
+      "type": "education",
+      "short": "完成博士",
+      "title": "Arthur Mensch 完成机器学习博士研究",
+      "summary": "在 Inria 开展功能性脑成像领域的机器学习研究。",
+      "sourceIds": [
+        "arthurInria",
+        "arthurPulse"
+      ]
+    },
+    {
+      "id": "mistral-start",
+      "date": "2023",
+      "precision": "year",
+      "lane": "mistral",
+      "type": "founding",
+      "short": "联合创办",
+      "title": "Mistral AI 成立",
+      "summary": "Arthur Mensch、Guillaume Lample 和 Timothée Lacroix 共同创办。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse"
+      ],
+      "people": [
+        "arthur"
+      ],
+      "participants": [
+        {
+          "name": "Arthur Mensch",
+          "role": "联合创办人兼 CEO",
+          "person": "arthur"
+        },
+        {
+          "name": "Guillaume Lample",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Timothée Lacroix",
+          "role": "联合创办人"
+        }
+      ]
+    },
+    {
       "id": "hinton-mrc",
       "date": "1980-10",
       "precision": "month",
@@ -7884,6 +8806,528 @@
         "karenMicrosoft"
       ],
       "branch": "karen-microsoft"
+    },
+    {
+      "id": "greg-mit",
+      "date": "2009",
+      "precision": "year",
+      "lane": "greg",
+      "type": "work",
+      "short": "从哈佛转入 MIT",
+      "title": "从哈佛转入 MIT",
+      "summary": "从数学学习转向更多计算机系统实践。",
+      "sourceIds": [
+        "gregMIT",
+        "gregPath",
+        "gregInterview"
+      ],
+      "branch": "greg-mit"
+    },
+    {
+      "id": "greg-stripe",
+      "date": "2010",
+      "precision": "year",
+      "lane": "greg",
+      "type": "work",
+      "short": "离开 MIT，加入 Stripe",
+      "title": "离开 MIT，加入 Stripe",
+      "summary": "加入早期创始团队，后来担任首席技术官。",
+      "sourceIds": [
+        "gregPath",
+        "gregStripe",
+        "gregInterview"
+      ],
+      "branch": "greg-stripe"
+    },
+    {
+      "id": "greg-openai",
+      "date": "2015-12-11",
+      "precision": "day",
+      "lane": "greg",
+      "type": "work",
+      "short": "离开 Stripe 后联合创办 OpenAI",
+      "title": "离开 Stripe 后联合创办 OpenAI",
+      "summary": "OpenAI 的成立公告列 Greg Brockman 为首席技术官。",
+      "sourceIds": [
+        "gregPath",
+        "openai"
+      ],
+      "branch": "greg-openai"
+    },
+    {
+      "id": "elon-penn",
+      "date": "1992",
+      "precision": "year",
+      "lane": "elon",
+      "type": "work",
+      "short": "从女王大学转入宾夕法尼亚大学",
+      "title": "从女王大学转入宾夕法尼亚大学",
+      "summary": "修读物理和经济学，离校后于 1997 年正式获授学位。",
+      "sourceIds": [
+        "queenMusk",
+        "whartonMusk"
+      ],
+      "branch": "elon-penn"
+    },
+    {
+      "id": "elon-zip2",
+      "date": "1995",
+      "precision": "year",
+      "lane": "elon",
+      "type": "work",
+      "short": "离开宾大校园后联合创办 Zip2",
+      "title": "离开宾大校园后联合创办 Zip2",
+      "summary": "Zip2 为报业开发在线城市指南。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ],
+      "branch": "elon-zip2"
+    },
+    {
+      "id": "elon-paypal",
+      "date": "1999",
+      "precision": "year",
+      "lane": "elon",
+      "type": "work",
+      "short": "Zip2 被收购后创办 X.com",
+      "title": "Zip2 被收购后创办 X.com",
+      "summary": "后来与 Confinity 合并，发展为 PayPal。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ],
+      "branch": "elon-paypal"
+    },
+    {
+      "id": "elon-spacex",
+      "date": "2002-05",
+      "precision": "month",
+      "lane": "elon",
+      "type": "work",
+      "short": "结束 X.com 管理工作后创办 SpaceX",
+      "title": "结束 X.com 管理工作后创办 SpaceX",
+      "summary": "离开 X.com 首席执行官职位后，转向航天创业。PayPal 在 SpaceX 成立后被收购。",
+      "sourceIds": [
+        "teslaMusk"
+      ],
+      "branch": "elon-spacex"
+    },
+    {
+      "id": "elon-tesla",
+      "date": "2004-04",
+      "precision": "month",
+      "lane": "elon",
+      "type": "work",
+      "short": "领导 SpaceX 期间加入 Tesla 董事会",
+      "title": "领导 SpaceX 期间加入 Tesla 董事会",
+      "summary": "2008 年 10 月出任 Tesla 首席执行官。",
+      "sourceIds": [
+        "teslaMusk"
+      ],
+      "branch": "elon-tesla"
+    },
+    {
+      "id": "elon-openai",
+      "date": "2015-12-11",
+      "precision": "day",
+      "lane": "elon",
+      "type": "work",
+      "short": "任 Tesla 首席执行官期间联合创办 OpenAI",
+      "title": "任 Tesla 首席执行官期间联合创办 OpenAI",
+      "summary": "在 OpenAI 担任共同主席，与 Sam Altman 同任。",
+      "sourceIds": [
+        "openai",
+        "teslaMusk"
+      ],
+      "branch": "elon-openai"
+    },
+    {
+      "id": "elon-xai",
+      "date": "2023-07-12",
+      "precision": "day",
+      "lane": "elon",
+      "type": "work",
+      "short": "任 Tesla 首席执行官期间创办 xAI",
+      "title": "任 Tesla 首席执行官期间创办 xAI",
+      "summary": "xAI 于 7 月 12 日公开亮相，之后推出 Grok。",
+      "sourceIds": [
+        "xAIHistory",
+        "teslaMusk"
+      ],
+      "branch": "elon-xai"
+    },
+    {
+      "id": "schulman-berkeley",
+      "date": "2010",
+      "precision": "year",
+      "lane": "schulman",
+      "type": "work",
+      "short": "从加州理工学院到伯克利读博",
+      "title": "从加州理工学院到伯克利读博",
+      "summary": "从物理学转向神经科学，再转向计算机科学和机器人学习。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "schulmanTranscript"
+      ],
+      "branch": "schulman-berkeley"
+    },
+    {
+      "id": "schulman-openai",
+      "date": "2015-12-11",
+      "precision": "day",
+      "lane": "schulman",
+      "type": "work",
+      "short": "在伯克利读博期间联合创办 OpenAI",
+      "title": "在伯克利读博期间联合创办 OpenAI",
+      "summary": "博士阶段末期加入 OpenAI 创始团队，随后持续研究强化学习。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "openai"
+      ],
+      "branch": "schulman-openai"
+    },
+    {
+      "id": "schulman-anthropic",
+      "date": "2024-08",
+      "precision": "month",
+      "lane": "schulman",
+      "type": "work",
+      "short": "离开 OpenAI，加入 Anthropic",
+      "title": "离开 OpenAI，加入 Anthropic",
+      "summary": "他在公开告别信中表示，希望更专注于对齐研究。",
+      "sourceIds": [
+        "schulmanBio",
+        "schulmanMove"
+      ],
+      "branch": "schulman-anthropic"
+    },
+    {
+      "id": "schulman-tml",
+      "date": "2025-02",
+      "precision": "month",
+      "lane": "schulman",
+      "type": "work",
+      "short": "离开 Anthropic，联合创办 Thinking Machines Lab",
+      "title": "离开 Anthropic，联合创办 Thinking Machines Lab",
+      "summary": "与 Mira Murati 等人合作，担任首席科学家。",
+      "sourceIds": [
+        "schulmanBio",
+        "muratiDartmouth",
+        "tmlNews"
+      ],
+      "branch": "schulman-tml"
+    },
+    {
+      "id": "jensen-amd",
+      "date": "1984",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "work",
+      "short": "从俄勒冈州立大学毕业后加入 AMD",
+      "title": "从俄勒冈州立大学毕业后加入 AMD",
+      "summary": "参与微处理器设计。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ],
+      "branch": "jensen-amd"
+    },
+    {
+      "id": "jensen-lsi",
+      "date": "1985",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "work",
+      "short": "从 AMD 转入 LSI Logic",
+      "title": "从 AMD 转入 LSI Logic",
+      "summary": "经历工程及产品管理岗位。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ],
+      "branch": "jensen-lsi"
+    },
+    {
+      "id": "jensen-nvidia",
+      "date": "1993-04",
+      "precision": "month",
+      "lane": "jensen",
+      "type": "work",
+      "short": "离开 LSI Logic，联合创办 NVIDIA",
+      "title": "离开 LSI Logic，联合创办 NVIDIA",
+      "summary": "与 Chris Malachowsky、Curtis Priem 一起创办 NVIDIA，出任首席执行官。",
+      "sourceIds": [
+        "nvidiaHuang",
+        "stanfordHuang"
+      ],
+      "branch": "jensen-nvidia"
+    },
+    {
+      "id": "mira-leap",
+      "date": "2016",
+      "precision": "year",
+      "lane": "mira",
+      "type": "work",
+      "short": "从 Tesla 加入 Leap Motion",
+      "title": "从 Tesla 加入 Leap Motion",
+      "summary": "转向人机交互和手势追踪方向，负责产品和工程。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "muratiExit"
+      ],
+      "branch": "mira-leap"
+    },
+    {
+      "id": "mira-openai",
+      "date": "2018",
+      "precision": "year",
+      "lane": "mira",
+      "type": "work",
+      "short": "从 Leap Motion 加入 OpenAI",
+      "title": "从 Leap Motion 加入 OpenAI",
+      "summary": "后来领导研究、产品与合作团队，2022 年升任首席技术官。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "openAILeadership2022"
+      ],
+      "branch": "mira-openai"
+    },
+    {
+      "id": "mira-tml",
+      "date": "2024-12",
+      "precision": "month",
+      "lane": "mira",
+      "type": "work",
+      "short": "离开 OpenAI 后创办 Thinking Machines Lab",
+      "title": "离开 OpenAI 后创办 Thinking Machines Lab",
+      "summary": "达特茅斯校友档案将创办时间记为 2024 年 12 月。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "tmlNews"
+      ],
+      "branch": "mira-tml"
+    },
+    {
+      "id": "mustafa-deepmind",
+      "date": "2010",
+      "precision": "year",
+      "lane": "mustafa",
+      "type": "work",
+      "short": "结束咨询工作后联合创办 DeepMind",
+      "title": "结束咨询工作后联合创办 DeepMind",
+      "summary": "与 Demis Hassabis、Shane Legg 一起创办。",
+      "sourceIds": [
+        "mustafaEU",
+        "deepmindTen"
+      ],
+      "branch": "mustafa-deepmind"
+    },
+    {
+      "id": "mustafa-google",
+      "date": "2019",
+      "precision": "year",
+      "lane": "mustafa",
+      "type": "work",
+      "short": "从 DeepMind 转到 Google",
+      "title": "从 DeepMind 转到 Google",
+      "summary": "转任 Google AI 产品管理与政策相关岗位。",
+      "sourceIds": [
+        "mustafaBelfer",
+        "deepmindTen"
+      ],
+      "branch": "mustafa-google"
+    },
+    {
+      "id": "mustafa-inflection",
+      "date": "2022",
+      "precision": "year",
+      "lane": "mustafa",
+      "type": "work",
+      "short": "离开 Google，联合创办 Inflection AI",
+      "title": "离开 Google，联合创办 Inflection AI",
+      "summary": "参与创建专注对话式 AI 的公司。",
+      "sourceIds": [
+        "mustafaBelfer",
+        "mustafaGreylock"
+      ],
+      "branch": "mustafa-inflection"
+    },
+    {
+      "id": "mustafa-microsoft",
+      "date": "2024-03-19",
+      "precision": "day",
+      "lane": "mustafa",
+      "type": "work",
+      "short": "从 Inflection AI 转入微软",
+      "title": "从 Inflection AI 转入微软",
+      "summary": "出任 Microsoft AI 首席执行官，负责 Copilot 等业务。",
+      "sourceIds": [
+        "karenMicrosoft"
+      ],
+      "branch": "mustafa-microsoft"
+    },
+    {
+      "id": "shane-ucl",
+      "date": "2008",
+      "precision": "year",
+      "lane": "shane",
+      "type": "work",
+      "short": "博士毕业后赴伦敦大学学院做研究",
+      "title": "博士毕业后赴伦敦大学学院做研究",
+      "summary": "在 Gatsby 中心从事博士后研究，结识 Demis Hassabis。",
+      "sourceIds": [
+        "shaneBio",
+        "shanePubs"
+      ],
+      "branch": "shane-ucl"
+    },
+    {
+      "id": "shane-deepmind",
+      "date": "2010",
+      "precision": "year",
+      "lane": "shane",
+      "type": "work",
+      "short": "结束博士后研究，联合创办 DeepMind",
+      "title": "结束博士后研究，联合创办 DeepMind",
+      "summary": "与 Demis Hassabis 和 Mustafa Suleyman 共同创办。",
+      "sourceIds": [
+        "shaneBio",
+        "deepmindTen"
+      ],
+      "branch": "shane-deepmind"
+    },
+    {
+      "id": "lisa-ti",
+      "date": "1994",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "work",
+      "short": "从 MIT 博士毕业后加入德州仪器",
+      "title": "从 MIT 博士毕业后加入德州仪器",
+      "summary": "开始从事半导体器件技术工作。",
+      "sourceIds": [
+        "lisaMIT",
+        "lisaFiling"
+      ],
+      "branch": "lisa-ti"
+    },
+    {
+      "id": "lisa-ibm",
+      "date": "1995",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "work",
+      "short": "从德州仪器加入 IBM",
+      "title": "从德州仪器加入 IBM",
+      "summary": "继续研究半导体技术，后负责研发部门。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ],
+      "branch": "lisa-ibm"
+    },
+    {
+      "id": "lisa-freescale",
+      "date": "2007",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "work",
+      "short": "从 IBM 加入 Freescale",
+      "title": "从 IBM 加入 Freescale",
+      "summary": "出任首席技术官，后来负责网络和多媒体业务。",
+      "sourceIds": [
+        "lisaAMD"
+      ],
+      "branch": "lisa-freescale"
+    },
+    {
+      "id": "lisa-amd",
+      "date": "2012-01",
+      "precision": "month",
+      "lane": "lisa",
+      "type": "work",
+      "short": "从 Freescale 转入 AMD",
+      "title": "从 Freescale 转入 AMD",
+      "summary": "加入后负责全球业务，2014 年升任首席执行官。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ],
+      "branch": "lisa-amd"
+    },
+    {
+      "id": "arthur-mistral",
+      "date": "2023",
+      "precision": "year",
+      "lane": "arthur",
+      "type": "work",
+      "short": "离开 DeepMind 后联合创办 Mistral AI",
+      "title": "离开 DeepMind 后联合创办 Mistral AI",
+      "summary": "与 Guillaume Lample、Timothée Lacroix 共同创办，出任首席执行官。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse"
+      ],
+      "branch": "arthur-mistral"
+    },
+    {
+      "id": "jared-harvard",
+      "date": "2005",
+      "precision": "year",
+      "lane": "jared",
+      "type": "work",
+      "short": "从斯坦福毕业后到哈佛读博",
+      "title": "从斯坦福毕业后到哈佛读博",
+      "summary": "在哈佛研究理论物理。",
+      "sourceIds": [
+        "jaredCV"
+      ],
+      "branch": "jared-harvard"
+    },
+    {
+      "id": "jared-slac",
+      "date": "2009",
+      "precision": "year",
+      "lane": "jared",
+      "type": "work",
+      "short": "从哈佛毕业后加入 SLAC",
+      "title": "从哈佛毕业后加入 SLAC",
+      "summary": "从事理论物理博士后研究。",
+      "sourceIds": [
+        "jaredCV"
+      ],
+      "branch": "jared-slac"
+    },
+    {
+      "id": "jared-jhu",
+      "date": "2012",
+      "precision": "year",
+      "lane": "jared",
+      "type": "work",
+      "short": "结束 SLAC 博士后阶段，赴约翰斯·霍普金斯任教",
+      "title": "结束 SLAC 博士后阶段，赴约翰斯·霍普金斯任教",
+      "summary": "在物理和天文学系从事研究。",
+      "sourceIds": [
+        "jaredCV",
+        "jaredJHU"
+      ],
+      "branch": "jared-jhu"
+    },
+    {
+      "id": "jared-anthropic",
+      "date": "2021",
+      "precision": "year",
+      "lane": "jared",
+      "type": "work",
+      "short": "从 OpenAI 的研究合作转向创办 Anthropic",
+      "title": "从 OpenAI 的研究合作转向创办 Anthropic",
+      "summary": "参与创办 Anthropic，后任首席科学官。",
+      "sourceIds": [
+        "paper-scaling-laws",
+        "jaredAnthropic"
+      ],
+      "branch": "jared-anthropic"
     },
     {
       "id": "gpt1",
@@ -9579,6 +11023,44 @@
       ]
     },
     {
+      "id": "ppo",
+      "date": "2017-07-20",
+      "precision": "day",
+      "lane": "openai",
+      "type": "research",
+      "short": "PPO",
+      "title": "PPO · Proximal Policy Optimization Algorithms",
+      "summary": "John Schulman 等人提出一类易于实现的强化学习策略优化算法。",
+      "sourceIds": [
+        "paper-ppo"
+      ],
+      "paper": {
+        "title": "Proximal Policy Optimization Algorithms",
+        "authors": [
+          {
+            "name": "John Schulman",
+            "person": "schulman"
+          },
+          {
+            "name": "Filip Wolski"
+          },
+          {
+            "name": "Prafulla Dhariwal"
+          },
+          {
+            "name": "Alec Radford"
+          },
+          {
+            "name": "Oleg Klimov"
+          }
+        ],
+        "selected": false
+      },
+      "people": [
+        "schulman"
+      ]
+    },
+    {
       "id": "capsule-networks",
       "date": "2017-10-26",
       "precision": "day",
@@ -9701,6 +11183,61 @@
       },
       "people": [
         "noam"
+      ]
+    },
+    {
+      "id": "scaling-laws",
+      "date": "2020-01-23",
+      "precision": "day",
+      "lane": "openai",
+      "type": "research",
+      "short": "语言模型缩放定律",
+      "title": "语言模型缩放定律 · Scaling Laws for Neural Language Models",
+      "summary": "考察模型规模、数据规模和训练算力与语言模型损失之间的关系。",
+      "sourceIds": [
+        "paper-scaling-laws"
+      ],
+      "paper": {
+        "title": "Scaling Laws for Neural Language Models",
+        "authors": [
+          {
+            "name": "Jared Kaplan",
+            "person": "jared"
+          },
+          {
+            "name": "Sam McCandlish"
+          },
+          {
+            "name": "Tom Henighan"
+          },
+          {
+            "name": "Tom B. Brown"
+          },
+          {
+            "name": "Benjamin Chess"
+          },
+          {
+            "name": "Rewon Child"
+          },
+          {
+            "name": "Scott Gray"
+          },
+          {
+            "name": "Alec Radford"
+          },
+          {
+            "name": "Jeffrey Wu"
+          },
+          {
+            "name": "Dario Amodei",
+            "person": "dario"
+          }
+        ],
+        "selected": false
+      },
+      "people": [
+        "jared",
+        "dario"
       ]
     },
     {
@@ -9943,7 +11480,8 @@
             "name": "Alex Ray"
           },
           {
-            "name": "John Schulman"
+            "name": "John Schulman",
+            "person": "schulman"
           },
           {
             "name": "Jacob Hilton"
@@ -9975,7 +11513,9 @@
         ],
         "selected": false
       },
-      "people": []
+      "people": [
+        "schulman"
+      ]
     },
     {
       "id": "chinchilla",
@@ -9999,7 +11539,8 @@
             "name": "Sebastian Borgeaud"
           },
           {
-            "name": "Arthur Mensch"
+            "name": "Arthur Mensch",
+            "person": "arthur"
           },
           {
             "name": "Karen Simonyan",
@@ -10013,6 +11554,7 @@
         "selected": true
       },
       "people": [
+        "arthur",
         "karen",
         "oriol"
       ]
@@ -12413,6 +13955,578 @@
         "googleNQ",
         "paper-palm-paper"
       ]
+    },
+    {
+      "person": "greg",
+      "org": "harvard",
+      "start": "2008",
+      "end": "2009",
+      "role": "学习数学，并参与学生计算机社团。",
+      "sourceIds": [
+        "gregMIT",
+        "gregPath",
+        "gregInterview"
+      ]
+    },
+    {
+      "person": "greg",
+      "org": "mit",
+      "start": "2009",
+      "end": "2010",
+      "role": "转入 MIT 学习计算机并参与校内软件项目。",
+      "sourceIds": [
+        "gregMIT",
+        "gregPath",
+        "gregInterview"
+      ]
+    },
+    {
+      "person": "greg",
+      "org": "stripe",
+      "start": "2010",
+      "end": "2015",
+      "role": "早期加入 Stripe，后任首席技术官。",
+      "sourceIds": [
+        "gregPath",
+        "gregStripe",
+        "gregInterview"
+      ]
+    },
+    {
+      "person": "greg",
+      "org": "openai",
+      "start": "2015-12-11",
+      "end": "2026-11",
+      "role": "联合创办人。先任首席技术官，2022 年起任总裁。",
+      "sourceIds": [
+        "openai",
+        "openAILeadership2022",
+        "gregInterview"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "queens",
+      "start": "1990",
+      "end": "1991",
+      "role": "在加拿大女王大学就读约两年，随后转学。校友资料对开始年份有不同记载。",
+      "sourceIds": [
+        "queenMusk",
+        "whartonMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "upenn",
+      "start": "1992",
+      "end": "1995",
+      "role": "在宾大修读物理和经济学，1997 年正式获授两个学位。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "zip2",
+      "start": "1995",
+      "end": "1999-03",
+      "role": "联合创办 Zip2，参与开发面向报业的城市指南，直至被收购。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "paypal",
+      "start": "1999",
+      "end": "2000",
+      "role": "创办在线金融公司 X.com，合并后曾任首席执行官，后来公司更名为 PayPal。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "spacex",
+      "start": "2002-05",
+      "end": "2026-11",
+      "role": "创办 SpaceX，长期负责公司经营和技术方向。",
+      "sourceIds": [
+        "teslaMusk",
+        "spaceXAcquisition"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "tesla",
+      "start": "2004-04",
+      "end": "2026-11",
+      "role": "2004 年加入董事会，2008 年 10 月起任首席执行官。",
+      "sourceIds": [
+        "teslaMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "openai",
+      "start": "2015-12-11",
+      "end": "2018-02",
+      "role": "担任联合创办人、共同主席及董事。",
+      "sourceIds": [
+        "openai",
+        "openAIMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "twitter",
+      "start": "2022-10",
+      "end": "2023",
+      "role": "收购 Twitter 后担任首席执行官，2023 年交接该职位。",
+      "sourceIds": [
+        "teslaMusk"
+      ]
+    },
+    {
+      "person": "elon",
+      "org": "xai",
+      "start": "2023-07",
+      "end": "2026-02-02",
+      "role": "创办 xAI，至 2026 年 2 月公司并入 SpaceX。",
+      "sourceIds": [
+        "xAIHistory",
+        "spaceXAcquisition"
+      ]
+    },
+    {
+      "person": "schulman",
+      "org": "caltech",
+      "start": "2010",
+      "end": "2010",
+      "role": "完成物理学本科学业。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "schulmanTranscript"
+      ]
+    },
+    {
+      "person": "schulman",
+      "org": "berkeley",
+      "start": "2010",
+      "end": "2016",
+      "role": "初入神经科学方向，后转向计算机科学，在 Pieter Abbeel 指导下攻读博士。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "schulmanTranscript"
+      ]
+    },
+    {
+      "person": "schulman",
+      "org": "openai",
+      "start": "2015-12-11",
+      "end": "2024-08",
+      "role": "联合创办人、强化学习研究者，后共同负责后训练，参与领导 ChatGPT 早期研发。",
+      "sourceIds": [
+        "openai",
+        "schulmanBio",
+        "schulmanMove"
+      ]
+    },
+    {
+      "person": "schulman",
+      "org": "anthropic",
+      "start": "2024-08",
+      "end": "2025-02",
+      "role": "在对齐团队开展研究。",
+      "sourceIds": [
+        "schulmanBio",
+        "schulmanMove",
+        "tmlNews"
+      ]
+    },
+    {
+      "person": "schulman",
+      "org": "thinkingmachines",
+      "start": "2025-02",
+      "end": "2026-11",
+      "role": "联合创办人兼首席科学家，研究强化学习和模型微调。",
+      "sourceIds": [
+        "schulmanBio",
+        "tmlNews"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "osu",
+      "start": "1984",
+      "end": "1984",
+      "role": "获得电气工程学士学位。",
+      "sourceIds": [
+        "osuHuang",
+        "stanfordHuang"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "amd",
+      "start": "1984",
+      "end": "1985",
+      "role": "担任微处理器设计工程师。",
+      "sourceIds": [
+        "nvidiaHuang"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "lsi",
+      "start": "1985",
+      "end": "1993",
+      "role": "在 LSI Logic 负责工程与管理，后负责单芯片产品相关业务。",
+      "sourceIds": [
+        "nvidiaHuang",
+        "stanfordHuang"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "stanford",
+      "start": "1992",
+      "end": "1992",
+      "role": "在职学习期间获得电气工程硕士学位。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "nvidia",
+      "start": "1993-04",
+      "end": "2026-11-11",
+      "role": "联合创办后担任总裁兼首席执行官，至 2026 年 11 月 11 日离任。",
+      "sourceIds": [
+        "nvidiaHuang",
+        "huangDeparture"
+      ]
+    },
+    {
+      "person": "mira",
+      "org": "dartmouth",
+      "start": "2012",
+      "end": "2012",
+      "role": "完成工程学本科学业。此前曾在 Colby College 学习。",
+      "sourceIds": [
+        "muratiDartmouth"
+      ]
+    },
+    {
+      "person": "mira",
+      "org": "tesla",
+      "start": "2013",
+      "end": "2016",
+      "role": "参与 Model X 产品研发，也参与早期 Autopilot 相关工作。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "muratiExit"
+      ]
+    },
+    {
+      "person": "mira",
+      "org": "leapmotion",
+      "start": "2016",
+      "end": "2018",
+      "role": "负责产品和工程相关工作。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "muratiExit"
+      ]
+    },
+    {
+      "person": "mira",
+      "org": "openai",
+      "start": "2018",
+      "end": "2024-09",
+      "role": "负责研究、产品与合作，2022 年起担任首席技术官。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "openAILeadership2022",
+        "muratiExit"
+      ]
+    },
+    {
+      "person": "mira",
+      "org": "thinkingmachines",
+      "start": "2024-12",
+      "end": "2026-11",
+      "role": "创办并领导 Thinking Machines Lab，2025 年 2 月对外介绍公司。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "tmlNews"
+      ]
+    },
+    {
+      "person": "mustafa",
+      "org": "reos",
+      "start": "2010",
+      "end": "2010",
+      "role": "创办 DeepMind 前曾在 Reos Partners 从事社会议题咨询。",
+      "sourceIds": [
+        "mustafaEU",
+        "mustafaGreylock"
+      ]
+    },
+    {
+      "person": "mustafa",
+      "org": "deepmind",
+      "start": "2010",
+      "end": "2019",
+      "role": "联合创办 DeepMind，领导应用 AI 团队。DeepMind 于 2014 年被 Google 收购。",
+      "sourceIds": [
+        "deepmindTen",
+        "mustafaBelfer"
+      ]
+    },
+    {
+      "person": "mustafa",
+      "org": "google",
+      "start": "2019",
+      "end": "2022",
+      "role": "担任 AI 产品管理及 AI 政策相关职务。",
+      "sourceIds": [
+        "mustafaBelfer",
+        "mustafaGreylock"
+      ]
+    },
+    {
+      "person": "mustafa",
+      "org": "inflection",
+      "start": "2022",
+      "end": "2024-03",
+      "role": "联合创办 Inflection AI 并担任首席执行官。",
+      "sourceIds": [
+        "mustafaGreylock",
+        "karenMicrosoft"
+      ]
+    },
+    {
+      "person": "mustafa",
+      "org": "microsoft",
+      "start": "2024-03-19",
+      "end": "2026-11",
+      "role": "担任 Microsoft AI 首席执行官，领导 Copilot 等消费级 AI 业务。",
+      "sourceIds": [
+        "karenMicrosoft"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "auckland",
+      "start": "1996",
+      "end": "1997",
+      "role": "修读计算机科学硕士，研究形式系统和人工智能。此前在怀卡托大学完成本科。",
+      "sourceIds": [
+        "shaneBio",
+        "shanePubs"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "idsia",
+      "start": "2003",
+      "end": "2008",
+      "role": "在 IDSIA 与卢加诺大学开展通用人工智能博士研究。",
+      "sourceIds": [
+        "shaneBio",
+        "shanePubs"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "ucl",
+      "start": "2008",
+      "end": "2010",
+      "role": "在 Gatsby 计算神经科学中心从事博士后研究。区间按博士毕业及创业年份记录。",
+      "sourceIds": [
+        "shaneBio",
+        "deepmindTen"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "deepmind",
+      "start": "2010",
+      "end": "2026-11",
+      "role": "联合创办 DeepMind，后担任首席通用人工智能科学家。",
+      "sourceIds": [
+        "shaneBio",
+        "deepmindTen"
+      ]
+    },
+    {
+      "person": "lisa",
+      "org": "mit",
+      "start": "1990",
+      "end": "1994",
+      "role": "分别于 1990、1991 和 1994 年获电气工程学士、硕士和博士学位。",
+      "sourceIds": [
+        "lisaMIT"
+      ]
+    },
+    {
+      "person": "lisa",
+      "org": "ti",
+      "start": "1994",
+      "end": "1995",
+      "role": "从事半导体器件技术工作。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "person": "lisa",
+      "org": "ibm",
+      "start": "1995",
+      "end": "2007",
+      "role": "研究半导体技术，后负责半导体研发部门。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "person": "lisa",
+      "org": "freescale",
+      "start": "2007",
+      "end": "2012-01",
+      "role": "先任首席技术官，后负责网络和多媒体业务。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "person": "lisa",
+      "org": "amd",
+      "start": "2012-01",
+      "end": "2026-11",
+      "role": "先负责全球业务，2014 年 10 月出任首席执行官，后任董事长。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling",
+        "lisaSpeech"
+      ]
+    },
+    {
+      "person": "arthur",
+      "org": "polytechnique",
+      "start": "2011",
+      "end": "2011",
+      "role": "进入巴黎综合理工学院 2011 级学习，后在 Télécom Paris 和巴黎萨克雷继续深造。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse"
+      ]
+    },
+    {
+      "person": "arthur",
+      "org": "inria",
+      "start": "2015",
+      "end": "2018",
+      "role": "在 Inria 的 Parietal 团队研究机器学习在功能性脑成像中的应用并完成博士论文。",
+      "sourceIds": [
+        "arthurInria",
+        "arthurPulse"
+      ]
+    },
+    {
+      "person": "arthur",
+      "org": "deepmind",
+      "start": "2020",
+      "end": "2023",
+      "role": "在 DeepMind 巴黎团队研究生成式 AI 与语言模型。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse"
+      ]
+    },
+    {
+      "person": "arthur",
+      "org": "mistral",
+      "start": "2023",
+      "end": "2026-11",
+      "role": "联合创办人兼首席执行官。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse",
+        "arthurCouncil"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "stanford",
+      "start": "2001",
+      "end": "2005",
+      "role": "攻读物理学本科。",
+      "sourceIds": [
+        "jaredCV"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "harvard",
+      "start": "2005",
+      "end": "2009",
+      "role": "攻读理论物理博士。",
+      "sourceIds": [
+        "jaredCV"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "slac",
+      "start": "2009",
+      "end": "2012",
+      "role": "从事理论物理博士后研究。",
+      "sourceIds": [
+        "jaredCV"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "jhu",
+      "start": "2012",
+      "end": "2026-11",
+      "role": "在约翰斯·霍普金斯大学任物理与天文学系教职，参与 AI 研究和创业后仍列在院系目录。",
+      "sourceIds": [
+        "jaredCV",
+        "jaredJHU",
+        "jaredAnthropic"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "openai",
+      "start": "2020",
+      "end": "2021",
+      "role": "以 Johns Hopkins 和 OpenAI 双署名参与语言模型缩放定律研究，随后联合创办 Anthropic。",
+      "sourceIds": [
+        "paper-scaling-laws",
+        "jaredAnthropic"
+      ]
+    },
+    {
+      "person": "jared",
+      "org": "anthropic",
+      "start": "2021",
+      "end": "2026-11",
+      "role": "联合创办 Anthropic，后担任首席科学官。",
+      "sourceIds": [
+        "jaredAnthropic"
+      ]
     }
   ],
   "careerChanges": [
@@ -14010,6 +16124,532 @@
       "summary": "微软宣布其担任 Microsoft AI 首席科学家。",
       "sourceIds": [
         "karenMicrosoft"
+      ]
+    },
+    {
+      "id": "greg-mit",
+      "date": "2009",
+      "person": "greg",
+      "from": "harvard",
+      "to": "mit",
+      "kind": "move",
+      "short": "从哈佛转入 MIT",
+      "title": "从哈佛转入 MIT",
+      "summary": "从数学学习转向更多计算机系统实践。",
+      "sourceIds": [
+        "gregMIT",
+        "gregPath",
+        "gregInterview"
+      ]
+    },
+    {
+      "id": "greg-stripe",
+      "date": "2010",
+      "person": "greg",
+      "from": "mit",
+      "to": "stripe",
+      "kind": "move",
+      "short": "离开 MIT，加入 Stripe",
+      "title": "离开 MIT，加入 Stripe",
+      "summary": "加入早期创始团队，后来担任首席技术官。",
+      "sourceIds": [
+        "gregPath",
+        "gregStripe",
+        "gregInterview"
+      ]
+    },
+    {
+      "id": "greg-openai",
+      "date": "2015-12-11",
+      "person": "greg",
+      "from": "stripe",
+      "to": "openai",
+      "kind": "move",
+      "short": "离开 Stripe 后联合创办 OpenAI",
+      "title": "离开 Stripe 后联合创办 OpenAI",
+      "summary": "OpenAI 的成立公告列 Greg Brockman 为首席技术官。",
+      "sourceIds": [
+        "gregPath",
+        "openai"
+      ],
+      "left": "2015"
+    },
+    {
+      "id": "elon-penn",
+      "date": "1992",
+      "person": "elon",
+      "from": "queens",
+      "to": "upenn",
+      "kind": "move",
+      "short": "从女王大学转入宾夕法尼亚大学",
+      "title": "从女王大学转入宾夕法尼亚大学",
+      "summary": "修读物理和经济学，离校后于 1997 年正式获授学位。",
+      "sourceIds": [
+        "queenMusk",
+        "whartonMusk"
+      ],
+      "left": "1991"
+    },
+    {
+      "id": "elon-zip2",
+      "date": "1995",
+      "person": "elon",
+      "from": "upenn",
+      "to": "zip2",
+      "kind": "move",
+      "short": "离开宾大校园后联合创办 Zip2",
+      "title": "离开宾大校园后联合创办 Zip2",
+      "summary": "Zip2 为报业开发在线城市指南。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-paypal",
+      "date": "1999",
+      "person": "elon",
+      "from": "zip2",
+      "to": "paypal",
+      "kind": "move",
+      "short": "Zip2 被收购后创办 X.com",
+      "title": "Zip2 被收购后创办 X.com",
+      "summary": "后来与 Confinity 合并，发展为 PayPal。",
+      "sourceIds": [
+        "whartonMusk",
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-spacex",
+      "date": "2002-05",
+      "person": "elon",
+      "from": "paypal",
+      "to": "spacex",
+      "kind": "move",
+      "short": "结束 X.com 管理工作后创办 SpaceX",
+      "title": "结束 X.com 管理工作后创办 SpaceX",
+      "summary": "离开 X.com 首席执行官职位后，转向航天创业。PayPal 在 SpaceX 成立后被收购。",
+      "sourceIds": [
+        "teslaMusk"
+      ],
+      "left": "2000"
+    },
+    {
+      "id": "elon-tesla",
+      "date": "2004-04",
+      "person": "elon",
+      "from": "spacex",
+      "to": "tesla",
+      "kind": "parallel",
+      "short": "领导 SpaceX 期间加入 Tesla 董事会",
+      "title": "领导 SpaceX 期间加入 Tesla 董事会",
+      "summary": "2008 年 10 月出任 Tesla 首席执行官。",
+      "sourceIds": [
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-openai",
+      "date": "2015-12-11",
+      "person": "elon",
+      "from": "tesla",
+      "to": "openai",
+      "kind": "parallel",
+      "short": "任 Tesla 首席执行官期间联合创办 OpenAI",
+      "title": "任 Tesla 首席执行官期间联合创办 OpenAI",
+      "summary": "在 OpenAI 担任共同主席，与 Sam Altman 同任。",
+      "sourceIds": [
+        "openai",
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "elon-xai",
+      "date": "2023-07-12",
+      "person": "elon",
+      "from": "tesla",
+      "to": "xai",
+      "kind": "parallel",
+      "short": "任 Tesla 首席执行官期间创办 xAI",
+      "title": "任 Tesla 首席执行官期间创办 xAI",
+      "summary": "xAI 于 7 月 12 日公开亮相，之后推出 Grok。",
+      "sourceIds": [
+        "xAIHistory",
+        "teslaMusk"
+      ]
+    },
+    {
+      "id": "schulman-berkeley",
+      "date": "2010",
+      "person": "schulman",
+      "from": "caltech",
+      "to": "berkeley",
+      "kind": "move",
+      "short": "从加州理工学院到伯克利读博",
+      "title": "从加州理工学院到伯克利读博",
+      "summary": "从物理学转向神经科学，再转向计算机科学和机器人学习。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "schulmanTranscript"
+      ]
+    },
+    {
+      "id": "schulman-openai",
+      "date": "2015-12-11",
+      "person": "schulman",
+      "from": "berkeley",
+      "to": "openai",
+      "kind": "parallel",
+      "short": "在伯克利读博期间联合创办 OpenAI",
+      "title": "在伯克利读博期间联合创办 OpenAI",
+      "summary": "博士阶段末期加入 OpenAI 创始团队，随后持续研究强化学习。",
+      "sourceIds": [
+        "schulmanBerkeley",
+        "openai"
+      ]
+    },
+    {
+      "id": "schulman-anthropic",
+      "date": "2024-08",
+      "person": "schulman",
+      "from": "openai",
+      "to": "anthropic",
+      "kind": "move",
+      "short": "离开 OpenAI，加入 Anthropic",
+      "title": "离开 OpenAI，加入 Anthropic",
+      "summary": "他在公开告别信中表示，希望更专注于对齐研究。",
+      "sourceIds": [
+        "schulmanBio",
+        "schulmanMove"
+      ]
+    },
+    {
+      "id": "schulman-tml",
+      "date": "2025-02",
+      "person": "schulman",
+      "from": "anthropic",
+      "to": "thinkingmachines",
+      "kind": "move",
+      "short": "离开 Anthropic，联合创办 Thinking Machines Lab",
+      "title": "离开 Anthropic，联合创办 Thinking Machines Lab",
+      "summary": "与 Mira Murati 等人合作，担任首席科学家。",
+      "sourceIds": [
+        "schulmanBio",
+        "muratiDartmouth",
+        "tmlNews"
+      ]
+    },
+    {
+      "id": "jensen-amd",
+      "date": "1984",
+      "person": "jensen",
+      "from": "osu",
+      "to": "amd",
+      "kind": "move",
+      "short": "从俄勒冈州立大学毕业后加入 AMD",
+      "title": "从俄勒冈州立大学毕业后加入 AMD",
+      "summary": "参与微处理器设计。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ]
+    },
+    {
+      "id": "jensen-lsi",
+      "date": "1985",
+      "person": "jensen",
+      "from": "amd",
+      "to": "lsi",
+      "kind": "move",
+      "short": "从 AMD 转入 LSI Logic",
+      "title": "从 AMD 转入 LSI Logic",
+      "summary": "经历工程及产品管理岗位。",
+      "sourceIds": [
+        "stanfordHuang",
+        "nvidiaHuang"
+      ]
+    },
+    {
+      "id": "jensen-nvidia",
+      "date": "1993-04",
+      "person": "jensen",
+      "from": "lsi",
+      "to": "nvidia",
+      "kind": "move",
+      "short": "离开 LSI Logic，联合创办 NVIDIA",
+      "title": "离开 LSI Logic，联合创办 NVIDIA",
+      "summary": "与 Chris Malachowsky、Curtis Priem 一起创办 NVIDIA，出任首席执行官。",
+      "sourceIds": [
+        "nvidiaHuang",
+        "stanfordHuang"
+      ]
+    },
+    {
+      "id": "mira-leap",
+      "date": "2016",
+      "person": "mira",
+      "from": "tesla",
+      "to": "leapmotion",
+      "kind": "move",
+      "short": "从 Tesla 加入 Leap Motion",
+      "title": "从 Tesla 加入 Leap Motion",
+      "summary": "转向人机交互和手势追踪方向，负责产品和工程。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "muratiExit"
+      ]
+    },
+    {
+      "id": "mira-openai",
+      "date": "2018",
+      "person": "mira",
+      "from": "leapmotion",
+      "to": "openai",
+      "kind": "move",
+      "short": "从 Leap Motion 加入 OpenAI",
+      "title": "从 Leap Motion 加入 OpenAI",
+      "summary": "后来领导研究、产品与合作团队，2022 年升任首席技术官。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "openAILeadership2022"
+      ]
+    },
+    {
+      "id": "mira-tml",
+      "date": "2024-12",
+      "person": "mira",
+      "from": "openai",
+      "to": "thinkingmachines",
+      "kind": "move",
+      "short": "离开 OpenAI 后创办 Thinking Machines Lab",
+      "title": "离开 OpenAI 后创办 Thinking Machines Lab",
+      "summary": "达特茅斯校友档案将创办时间记为 2024 年 12 月。",
+      "sourceIds": [
+        "muratiDartmouth",
+        "tmlNews"
+      ],
+      "left": "2024-09"
+    },
+    {
+      "id": "mustafa-deepmind",
+      "date": "2010",
+      "person": "mustafa",
+      "from": "reos",
+      "to": "deepmind",
+      "kind": "move",
+      "short": "结束咨询工作后联合创办 DeepMind",
+      "title": "结束咨询工作后联合创办 DeepMind",
+      "summary": "与 Demis Hassabis、Shane Legg 一起创办。",
+      "sourceIds": [
+        "mustafaEU",
+        "deepmindTen"
+      ]
+    },
+    {
+      "id": "mustafa-google",
+      "date": "2019",
+      "person": "mustafa",
+      "from": "deepmind",
+      "to": "google",
+      "kind": "move",
+      "short": "从 DeepMind 转到 Google",
+      "title": "从 DeepMind 转到 Google",
+      "summary": "转任 Google AI 产品管理与政策相关岗位。",
+      "sourceIds": [
+        "mustafaBelfer",
+        "deepmindTen"
+      ]
+    },
+    {
+      "id": "mustafa-inflection",
+      "date": "2022",
+      "person": "mustafa",
+      "from": "google",
+      "to": "inflection",
+      "kind": "move",
+      "short": "离开 Google，联合创办 Inflection AI",
+      "title": "离开 Google，联合创办 Inflection AI",
+      "summary": "参与创建专注对话式 AI 的公司。",
+      "sourceIds": [
+        "mustafaBelfer",
+        "mustafaGreylock"
+      ]
+    },
+    {
+      "id": "mustafa-microsoft",
+      "date": "2024-03-19",
+      "person": "mustafa",
+      "from": "inflection",
+      "to": "microsoft",
+      "kind": "move",
+      "short": "从 Inflection AI 转入微软",
+      "title": "从 Inflection AI 转入微软",
+      "summary": "出任 Microsoft AI 首席执行官，负责 Copilot 等业务。",
+      "sourceIds": [
+        "karenMicrosoft"
+      ]
+    },
+    {
+      "id": "shane-ucl",
+      "date": "2008",
+      "person": "shane",
+      "from": "idsia",
+      "to": "ucl",
+      "kind": "move",
+      "short": "博士毕业后赴伦敦大学学院做研究",
+      "title": "博士毕业后赴伦敦大学学院做研究",
+      "summary": "在 Gatsby 中心从事博士后研究，结识 Demis Hassabis。",
+      "sourceIds": [
+        "shaneBio",
+        "shanePubs"
+      ]
+    },
+    {
+      "id": "shane-deepmind",
+      "date": "2010",
+      "person": "shane",
+      "from": "ucl",
+      "to": "deepmind",
+      "kind": "move",
+      "short": "结束博士后研究，联合创办 DeepMind",
+      "title": "结束博士后研究，联合创办 DeepMind",
+      "summary": "与 Demis Hassabis 和 Mustafa Suleyman 共同创办。",
+      "sourceIds": [
+        "shaneBio",
+        "deepmindTen"
+      ]
+    },
+    {
+      "id": "lisa-ti",
+      "date": "1994",
+      "person": "lisa",
+      "from": "mit",
+      "to": "ti",
+      "kind": "move",
+      "short": "从 MIT 博士毕业后加入德州仪器",
+      "title": "从 MIT 博士毕业后加入德州仪器",
+      "summary": "开始从事半导体器件技术工作。",
+      "sourceIds": [
+        "lisaMIT",
+        "lisaFiling"
+      ]
+    },
+    {
+      "id": "lisa-ibm",
+      "date": "1995",
+      "person": "lisa",
+      "from": "ti",
+      "to": "ibm",
+      "kind": "move",
+      "short": "从德州仪器加入 IBM",
+      "title": "从德州仪器加入 IBM",
+      "summary": "继续研究半导体技术，后负责研发部门。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "id": "lisa-freescale",
+      "date": "2007",
+      "person": "lisa",
+      "from": "ibm",
+      "to": "freescale",
+      "kind": "move",
+      "short": "从 IBM 加入 Freescale",
+      "title": "从 IBM 加入 Freescale",
+      "summary": "出任首席技术官，后来负责网络和多媒体业务。",
+      "sourceIds": [
+        "lisaAMD"
+      ]
+    },
+    {
+      "id": "lisa-amd",
+      "date": "2012-01",
+      "person": "lisa",
+      "from": "freescale",
+      "to": "amd",
+      "kind": "move",
+      "short": "从 Freescale 转入 AMD",
+      "title": "从 Freescale 转入 AMD",
+      "summary": "加入后负责全球业务，2014 年升任首席执行官。",
+      "sourceIds": [
+        "lisaAMD",
+        "lisaFiling"
+      ]
+    },
+    {
+      "id": "arthur-mistral",
+      "date": "2023",
+      "person": "arthur",
+      "from": "deepmind",
+      "to": "mistral",
+      "kind": "move",
+      "short": "离开 DeepMind 后联合创办 Mistral AI",
+      "title": "离开 DeepMind 后联合创办 Mistral AI",
+      "summary": "与 Guillaume Lample、Timothée Lacroix 共同创办，出任首席执行官。",
+      "sourceIds": [
+        "arthurSchool",
+        "arthurPulse"
+      ]
+    },
+    {
+      "id": "jared-harvard",
+      "date": "2005",
+      "person": "jared",
+      "from": "stanford",
+      "to": "harvard",
+      "kind": "move",
+      "short": "从斯坦福毕业后到哈佛读博",
+      "title": "从斯坦福毕业后到哈佛读博",
+      "summary": "在哈佛研究理论物理。",
+      "sourceIds": [
+        "jaredCV"
+      ]
+    },
+    {
+      "id": "jared-slac",
+      "date": "2009",
+      "person": "jared",
+      "from": "harvard",
+      "to": "slac",
+      "kind": "move",
+      "short": "从哈佛毕业后加入 SLAC",
+      "title": "从哈佛毕业后加入 SLAC",
+      "summary": "从事理论物理博士后研究。",
+      "sourceIds": [
+        "jaredCV"
+      ]
+    },
+    {
+      "id": "jared-jhu",
+      "date": "2012",
+      "person": "jared",
+      "from": "slac",
+      "to": "jhu",
+      "kind": "move",
+      "short": "结束 SLAC 博士后阶段，赴约翰斯·霍普金斯任教",
+      "title": "结束 SLAC 博士后阶段，赴约翰斯·霍普金斯任教",
+      "summary": "在物理和天文学系从事研究。",
+      "sourceIds": [
+        "jaredCV",
+        "jaredJHU"
+      ]
+    },
+    {
+      "id": "jared-anthropic",
+      "date": "2021",
+      "person": "jared",
+      "from": "openai",
+      "to": "anthropic",
+      "kind": "move",
+      "short": "从 OpenAI 的研究合作转向创办 Anthropic",
+      "title": "从 OpenAI 的研究合作转向创办 Anthropic",
+      "summary": "参与创办 Anthropic，后任首席科学官。",
+      "sourceIds": [
+        "paper-scaling-laws",
+        "jaredAnthropic"
       ]
     }
   ],

@@ -3,9 +3,9 @@ const founders = names => names.map(([name,person])=>participant(name,'联合创
 const openaiSam=participant('Sam Altman','共同主席','altman');
 const openaiIlya=participant('Ilya Sutskever','创始成员、研究负责人','ilya');
 const openaiKarpathy=participant('Andrej Karpathy','创始成员','karpathy');
-const deepmind=founders([['Demis Hassabis','demis'],['Shane Legg'],['Mustafa Suleyman']]);
+const deepmind=founders([['Demis Hassabis','demis'],['Shane Legg','shane'],['Mustafa Suleyman','mustafa']]);
 const anthropic=founders([['Dario Amodei','dario'],['Daniela Amodei','daniela'],['Tom Brown'],
-  ['Jack Clark'],['Jared Kaplan'],['Sam McCandlish'],['Chris Olah']]);
+  ['Jack Clark'],['Jared Kaplan','jared'],['Sam McCandlish'],['Chris Olah']]);
 const ssi=founders([['Ilya Sutskever','ilya'],['Daniel Gross'],['Daniel Levy']]);
 const dnnsearch=founders([['Geoffrey Hinton','hinton'],['Alex Krizhevsky','alex'],['Ilya Sutskever','ilya']]);
 const physics=[participant('John J. Hopfield','共同获奖'),participant('Geoffrey Hinton','共同获奖','hinton')];
@@ -15,10 +15,15 @@ const turing=[participant('Geoffrey Hinton','共同获奖','hinton'),participant
   participant('Yoshua Bengio','共同获奖','bengio')];
 
 export const eventParticipants = {
+  'alexnet-ilsvrc-win':[
+    participant('Alex Krizhevsky','参赛团队、论文第一作者','alex'),
+    participant('Ilya Sutskever','参赛团队、论文共同作者','ilya'),
+    participant('Geoffrey Hinton','参赛团队、论文共同作者','hinton'),
+  ],
   'openai-start':[
-    openaiSam,participant('Elon Musk','共同主席'),openaiIlya,participant('Greg Brockman','创始成员、CTO'),
+    openaiSam,participant('Elon Musk','共同主席','elon'),openaiIlya,participant('Greg Brockman','创始成员、CTO','greg'),
     participant('Trevor Blackwell','创始成员'),participant('Vicki Cheung','创始成员'),openaiKarpathy,
-    participant('Durk Kingma','创始成员'),participant('John Schulman','创始成员'),
+    participant('Durk Kingma','创始成员'),participant('John Schulman','创始成员','schulman'),
     participant('Pamela Vagata','创始成员'),participant('Wojciech Zaremba','创始成员'),
     participant('Pieter Abbeel','顾问'),participant('Yoshua Bengio','顾问','bengio'),
     participant('Alan Kay','顾问'),participant('Sergey Levine','顾问'),participant('Vishal Sikka','顾问'),
