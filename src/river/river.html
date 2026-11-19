@@ -1,0 +1,71 @@
+<section id="time-river" lang="zh-CN" aria-labelledby="river-title">
+  <style>__RIVER_STYLE__</style>
+  <div class="rv-shell">
+    <header class="rv-nav"><div class="rv-brand"><span class="rv-glyph" aria-hidden="true">≋</span> 同一时代</div><span class="rv-nav-label">人物年鉴</span><span class="rv-coverage"></span><a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↓</span></a><a class="rv-archive-link" href="#parallel">并行年表 <span aria-hidden="true">↓</span></a></header>
+    <div class="rv-head">
+      <div><p class="rv-kicker">时间之河</p><h1 id="river-title">时间之河</h1></div>
+      <div class="rv-controls"><button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
+        <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
+      </div>
+    </div>
+    <nav class="rv-filters" aria-label="时间河导航">
+      <label>人物与组织<select id="river-subject"></select></label>
+      <label>时间定位<select id="river-period"></select></label>
+      <div class="rv-step"><button type="button" id="river-prev" aria-label="上一段">‹</button><button type="button" id="river-next" aria-label="下一段">›</button></div>
+    </nav>
+    <section class="rv-route" aria-labelledby="river-route-title">
+      <header class="rv-route-head">
+        <div class="rv-route-person">
+          <img class="rv-avatar" alt="">
+          <div><h2 id="river-route-title">沿河人物</h2><select id="river-route-person" aria-label="选择沿河人物"></select></div>
+        </div>
+        <div class="rv-route-key"><span>任职与求学</span><span>组织去向</span></div>
+      </header>
+      <div class="rv-route-map">
+        <svg class="rv-route-drawing" aria-hidden="true"></svg>
+        <div class="rv-route-overlay"></div>
+        <div class="rv-route-now" hidden></div>
+        <div class="rv-route-beacon" hidden></div>
+      </div>
+      <details class="rv-route-history" hidden><summary></summary><div class="rv-route-changes"></div></details>
+    </section>
+    <details id="river-library" class="rv-library">
+      <summary><strong>论文与模型</strong><span class="rv-library-count"></span></summary>
+      <div class="rv-library-filters">
+        <div role="group" aria-label="条目类型">
+          <button type="button" data-library-kind="paper" aria-pressed="true">代表论文</button>
+          <button type="button" data-library-kind="model" aria-pressed="false">模型发布</button>
+        </div>
+        <input id="river-library-search" type="search" aria-label="搜索论文、模型、作者或年份" placeholder="搜索名称、作者或年份">
+      </div>
+      <p class="rv-library-empty" hidden>没有匹配的条目。</p>
+      <ul class="rv-library-results"></ul>
+    </details>
+    <header class="rv-scene-head" id="river-events">
+      <h2 class="rv-scene-heading">当期事件</h2><span class="rv-focus-count"></span>
+      <button id="river-show-events" type="button" aria-expanded="false" aria-controls="river-event-list" hidden>查看全部事件</button>
+    </header>
+    <ul id="river-event-list" class="rv-event-list" hidden></ul>
+    <div class="rv-stage" id="river-stage" aria-label="人物与组织的公开记录">
+      <canvas aria-hidden="true"></canvas><div class="rv-cursor" aria-hidden="true"><span></span></div>
+      <div class="rv-lanes"></div>
+    </div>
+    <div class="rv-ruler">
+      <output id="river-date" for="river-scrub"></output>
+      <div class="rv-axis">
+        <input id="river-scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="时间河日期">
+        <div class="rv-ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+    <section class="rv-careers" hidden aria-labelledby="rv-careers-title">
+      <h2 id="rv-careers-title">这一年的履历节点</h2>
+      <div class="rv-career-list"></div>
+    </section>
+    <div class="rv-footer"><span id="river-status" aria-live="polite"></span><span>点配图读来源 · 点姓名看履历</span></div>
+  </div>
+  <dialog id="river-detail" aria-labelledby="river-detail-title">
+    <button type="button" class="rv-close" aria-label="关闭事件详情">×</button>
+    <img class="rv-detail-image" alt="">
+    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
+  </dialog>
+</section>

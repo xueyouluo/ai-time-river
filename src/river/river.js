@@ -1,0 +1,516 @@
+(() => {
+  const root=document.getElementById('time-river');
+  const find=selector=>root.querySelector(selector);
+  const data=JSON.parse(document.getElementById('aa-data').textContent);
+  const {events,people,groups,sources,meta}=data;
+  const {orgs,branches,rolesFor,spansFor,touchesYear}=careerIndex(data);
+  const isOrg=id=>orgs.has(id);
+  const owners=new Map([...people,...groups].map(owner=>[owner.id,owner]));
+  const stage=find('.rv-stage'), canvas=find('canvas'), ctx=canvas.getContext('2d');
+  const axis=find('.rv-axis'), scrub=find('#river-scrub'), play=find('#river-play');
+  const cursor=find('.rv-cursor'), date=find('#river-date'), status=find('#river-status');
+  const subject=find('#river-subject'), period=find('#river-period'), dialog=find('dialog');
+  const ruler=find('.rv-ruler'), careers=find('.rv-careers'), careerList=find('.rv-career-list');
+  const sceneHead=find('.rv-scene-head'), laneHost=find('.rv-lanes');
+  const showEvents=find('#river-show-events'), eventList=find('#river-event-list');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const precisionText={year:'精确到年',month:'精确到月',day:'精确到日'};
+  const hues=[218,195,260,229,204];
+  const ownerName=owner=>owner.name.split(' · ')[0];
+  const shortDate=record=>record.precision==='day'?record.date.slice(5).replace('-','.'):record.date.replace('-','.');
+  const labelPeriod=p=>p.key.slice(0,4)+' 年'+(p.key.length>4?' '+Number(p.key.slice(5))+' 月':' · 年度节点');
+  const grouped=(items,key)=>{
+    const map=new Map();
+    for(const item of items){const k=key(item);if(!map.has(k))map.set(k,[]);map.get(k).push(item);}
+    return map;
+  };
+  function scopeRoles(id,year) {
+    return id==='all'?people.flatMap(person=>rolesFor(person.id,year)):rolesFor(id,year);
+  }
+  function scopeSpans(id) {
+    return id==='all'?people.flatMap(person=>spansFor(person.id)):spansFor(id);
+  }
+  function makePeriods(records,id) {
+    // An undated annual record is a separate period. It is never given January 1 as its event date.
+    const ordered=[...records].sort((a,b)=>a.date.localeCompare(b.date));
+    const batches=grouped(ordered,e=>e.date.slice(0,7));
+    const firstYear=String(meta.coverageStart);
+    if (id==='all' && !batches.has(firstYear)) batches.set(firstYear,[]);
+    for(const span of scopeSpans(id)){
+      for(const edge of [span.start,span.end]){
+        const year=edge.slice(0,4);
+        if(!batches.has(year))batches.set(year,[]);
+      }
+    }
+    return [...batches].sort(([a],[b])=>a.localeCompare(b)).map(([key,records])=>{
+      const recordsByDay=grouped(records.filter(e=>e.precision==='day'),e=>Number(e.date.slice(-2)));
+      const stops=[...recordsByDay.keys()];
+      const monthLength=key.length===7?new Date(Date.UTC(Number(key.slice(0,4)),Number(key.slice(5)),0)).getUTCDate():0;
+      const first=stops.length?Math.max(1,stops[0]-1):0;
+      const last=stops.length?(key===meta.asOf.slice(0,7)?Number(meta.asOf.slice(-2)):Math.min(monthLength,stops.at(-1)+1)):1;
+      // Compress travel across sparse months but hold each documented day long enough to read it.
+      const travel=stops.length?Math.min(2400,6500/(last-first)):4800;
+      const hold=1450;
+      const arrival=value=>(value-first)*travel+stops.filter(s=>s<value).length*hold;
+      return {key,records,stops,recordsByDay,first,last,travel,hold,arrival,duration:arrival(last)+(stops.includes(last)?hold:0)};
+    });
+  }
+  let periods=[],scene,index=0,lanes=[],position=0,clock=0,playing=false,speed=1;
+  let focusDay, focusKey=null;
+  let width=0,height=0,left=0,span=1,frame=0,lastTime=null,lastPaint=-100,phase=0,visible=true;
+  const route=createCareerRiver({
+    root,people,records:events,orgs,branches,spansFor,asOf:meta.asOf,
+    onSelect:id=>filter(id,scene.key),
+    onJump:(id,date)=>filter(id,date.slice(0,7)),
+    onRecord:(record,personId=record.lane)=>{
+      filter(personId,record.date.slice(0,7));
+      showDetail(record);
+    },
+  });
+  route.setPerson('ilya');
+  function populate(select,label,items) {
+    const group=document.createElement('optgroup'); group.label=label;
+    for(const owner of items)group.append(new Option(ownerName(owner),owner.id));
+    select.append(group);
+  }
+  subject.append(new Option('全部人物与组织','all'));
+  populate(subject,'人物',people);populate(subject,'组织与学校',groups.filter(org=>events.some(e=>e.lane===org.id)||rolesFor(org.id).length));
+  find('.rv-coverage').textContent=meta.coverageStart+'—'+meta.asOf.slice(0,7)+'　·　'+people.length+' 位人物';
+  function filter(id,preferred) {
+    setPlaying(false);
+    subject.value=id;
+    route.setPerson(id);
+    periods=makePeriods(events.filter(record=>{
+      const change=branches.get(record.branch);
+      return id==='all'||record.lane===id||record.people?.includes(id)||change?.to===id||change?.from===id;
+    }),id);
+    period.replaceChildren();
+    for(const [year,list] of grouped(periods,p=>p.key.slice(0,4))){
+      const opt=document.createElement('optgroup');opt.label=year;
+      for(const p of list)opt.append(new Option(labelPeriod(p)+(p.records.length?' · '+p.records.length+' 个节点':''),p.key));
+      period.append(opt);
+    }
+    const at=periods.findIndex(p=>p.key===preferred);
+    const sameYear=preferred?periods.findIndex(p=>p.key===preferred.slice(0,4)):-1;
+    const nearestPast=preferred?periods.findLastIndex(p=>p.key<=preferred):-1;
+    openScene(at>=0?at:sameYear>=0?sameYear:Math.max(0,nearestPast));
+  }
+  function linkTo(text,url) {
+    const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+  }
+  function showDetail(record) {
+    setPlaying(false);
+    if(record.precision==='day')seek(Number(record.date.slice(-2)));
+    find('.rv-detail-image').src=assets[eventArtwork(record)];
+    find('.rv-detail-meta').textContent=record.date+'　/　'+ownerName(owners.get(record.lane))+' · '+precisionText[record.precision];
+    find('#river-detail-title').textContent=record.title;
+    const branch=branches.get(record.branch);
+    find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
+    find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'');
+    const creditBlock=find('.rv-record-credit');
+    creditBlock.replaceChildren();
+    creditBlock.hidden=!(record.paper||record.model);
+    if(record.model){
+      const stage=document.createElement('p');
+      stage.textContent=record.model.name+' · '+record.model.stage;
+      creditBlock.append(stage);
+    }
+    if(record.paper){
+      const original=document.createElement('p');original.textContent=record.paper.title;
+      const authors=document.createElement('div');authors.className='rv-paper-authors';
+      if(record.paper.selected){
+        const note=document.createElement('span');note.textContent='部分作者';authors.append(note);
+      }
+      for(const author of record.paper.authors){
+        const tag=document.createElement(author.person?'button':'span');
+        tag.textContent=author.name;
+        if(author.person){
+          tag.type='button';tag.dataset.person=author.person;
+          tag.title=owners.get(author.person).name;
+          tag.addEventListener('click',()=>{
+            dialog.close();
+            filter(author.person,record.date.slice(0,7));
+            find('#river-route-person').focus({preventScroll:true});
+            find('.rv-route').scrollIntoView?.({block:'start',behavior:motion.matches?'instant':'smooth'});
+          });
+        }
+        authors.append(tag);
+      }
+      creditBlock.append(original,authors);
+    }
+    const links=find('.rv-source-links');links.replaceChildren();
+    for(const id of record.sourceIds){
+      const s=sources[id];
+      links.append(linkTo(s.publisher+' · '+s.title+(s.access==='index'?'（索引核对）':'')+' ↗',s.url));
+    }
+    const credit=find('.rv-image-credit'),c=credits[record.lane];
+    credit.textContent='事件配图为主题插画。';
+    if(c){
+      credit.append(' 头像已裁切：',linkTo(c.author,c.url));
+      if(c.license)credit.append(' · ',c.licenseUrl?linkTo(c.license,c.licenseUrl):c.license);
+    }
+    dialog.showModal();
+  }
+  find('.rv-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  function renderCareers() {
+    const year=Number(scene.key.slice(0,4));
+    const activePeople=new Set(scene.records.flatMap(record=>[record.lane,...(record.people||[])]));
+    const boundarySpans=scopeSpans(subject.value).filter(span=>touchesYear(span,year));
+    const roles=scene.key.length===4?scopeRoles(subject.value,year).filter(role=>
+      activePeople.has(role.person)||boundarySpans.some(span=>span.roles.includes(role))):[];
+    careers.hidden=!roles.length;
+    careerList.replaceChildren();
+    const groups=[...grouped(roles,role=>role.person)].sort(([a],[b])=>Number(activePeople.has(b))-Number(activePeople.has(a)));
+    const cards=groups.map(([id,personRoles])=>{
+      const owner=owners.get(id);
+      const card=document.createElement('details');
+      card.className='rv-career-card';
+      const summary=document.createElement('summary');
+      const avatar=new Image();avatar.src=portraitURL(owner);avatar.alt='';avatar.className='rv-avatar';
+      const label=document.createElement('span');
+      const name=document.createElement('b');name.textContent=ownerName(owner);
+      const organizations=document.createElement('small');
+      organizations.textContent=[...new Set(personRoles.map(role=>orgs.get(role.org).label))].join(' · ');
+      label.append(name,organizations);summary.append(avatar,label);card.append(summary);
+      for(const role of personRoles){
+        const info=document.createElement('div');info.className='rv-role';
+        const roleLabel=document.createElement('p');roleLabel.textContent=orgs.get(role.org).name+' · '+role.role;
+        const range=document.createElement('small');range.textContent=careerRangeLabel(role,year);
+        const links=document.createElement('div');links.className='rv-role-sources';
+        links.append(...role.sourceIds.map(id=>linkTo(sources[id].publisher+' ↗',sources[id].url)));
+        info.append(roleLabel,range,links);card.append(info);
+      }
+      return card;
+    });
+    careerList.append(...cards.slice(0,3));
+    if (cards.length>3) {
+      const more=document.createElement('details');more.className='rv-career-more';
+      const summary=document.createElement('summary');summary.textContent=`查看其余 ${cards.length-3} 位人物`;
+      const list=document.createElement('div');list.className='rv-career-list';list.append(...cards.slice(3));
+      more.append(summary,list);careerList.append(more);
+    }
+    return cards.length;
+  }
+  function makeLane(owner,record) {
+    const el=document.createElement('div');
+    el.className='rv-lane';el.dataset.lane=owner.id;
+    const label=document.createElement('button');
+    label.type='button';label.className='rv-label';
+    label.setAttribute('aria-label','查看'+ownerName(owner)+'的全部记录');
+    label.addEventListener('click',()=>filter(owner.id,scene.key));
+    const organization=isOrg(owner.id);
+    if(!organization){
+      const img=new Image();img.src=portraitURL(owner);img.alt='';img.className='rv-avatar';label.append(img);
+    }else{
+      const mark=document.createElement('span');mark.className='rv-avatar rv-symbol';
+      mark.textContent=owner.label[0];
+      label.append(mark);
+    }
+    const name=document.createElement('span');name.className='rv-name';name.textContent=ownerName(owner);
+    const sub=document.createElement('small');sub.textContent=organization?'组织':'人物履历';name.append(sub);label.append(name);el.append(label);
+    const precise=record.precision==='day';
+    const pin=document.createElement('span');pin.className='rv-pin';pin.hidden=!precise;pin.setAttribute('aria-hidden','true');
+    const card=document.createElement('button');card.className='rv-event';card.type='button';card.dataset.event=record.id;
+    card.innerHTML='<img alt=""><span class="rv-caption"><time></time><b></b></span>';
+    card.querySelector('img').src=assets[eventArtwork(record)];
+    const time=card.querySelector('time');
+    const precisionHint=precise?'':record.precision==='year'?' · 年度记录':' · 月内记录';
+    time.textContent=shortDate(record)+precisionHint;time.dateTime=record.date;
+    if(organization){
+      const source=document.createElement('span');source.className='rv-cover-source';
+      source.textContent=sources[record.sourceIds[0]].publisher;
+      card.append(source);
+    }
+    card.querySelector('b').textContent=record.title;
+    const branch=branches.get(record.branch);
+    if(branch){
+      const path=document.createElement('span');path.className='rv-event-branch';
+      path.innerHTML=branchGlyph(branch.kind);
+      const movement=document.createElement('span');
+      movement.textContent=orgs.get(branch.from).label+' → '+orgs.get(branch.to).label;
+      path.append(movement);card.querySelector('.rv-caption').append(path);
+    }
+    card.setAttribute('aria-label',ownerName(owner)+'，'+record.date+'，'+record.title+'，查看详情');
+    card.addEventListener('click',()=>showDetail(record));el.append(pin,card);
+    const mark={record,pin,card,day:precise?Number(record.date.slice(-2)):null};
+    return {el,label,mark,hue:hues[(owner.series||2)-1]+(organization?0:10)};
+  }
+  function toggleEventList(open) {
+    eventList.hidden=!open;
+    showEvents.setAttribute('aria-expanded',String(open));
+    showEvents.textContent=open?'收起事件列表':`查看全部 ${scene.records.length} 条`;
+  }
+  showEvents.addEventListener('click',()=>toggleEventList(eventList.hidden));
+  function renderEventList() {
+    toggleEventList(false);
+    eventList.replaceChildren(...scene.records.map(record=>{
+      const item=document.createElement('li');
+      const button=document.createElement('button');
+      button.type='button';button.dataset.sceneEvent=record.id;
+      button.innerHTML=`<time datetime="${record.date}">${record.date}</time><span><b>${safeText(record.title)}</b><small>${safeText(ownerName(owners.get(record.lane)))}</small></span>`;
+      button.addEventListener('click',()=>showDetail(record));
+      item.append(button);return item;
+    }));
+  }
+  function renderFocus(day) {
+    const maxLanes=(stage.getBoundingClientRect().width || 800)<610?2:3;
+    const priority=record=>record.branch?2:record.paper||record.model?1:0;
+    const distance=record=>record.precision==='day'?Math.abs(Number(record.date.slice(-2))-day):31;
+    const ordered=[...scene.records].sort((a,b)=>(day===null?0:distance(a)-distance(b))||priority(b)-priority(a));
+    const featured=new Map();
+    for(const record of ordered) {
+      if(!featured.has(record.lane)) featured.set(record.lane,record);
+      if(featured.size===maxLanes) break;
+    }
+    const ownersInOrder=new Set(scene.records.map(record=>record.lane));
+    const records=[...ownersInOrder].map(id=>featured.get(id)).filter(Boolean);
+    const key=records.map(record=>record.id).join('|');
+    if(key===focusKey) return false;
+    focusKey=key;
+    const previous=new Map(lanes.map(lane=>[lane.mark.record.id,lane]));
+    const next=records.map(record=>previous.get(record.id)||makeLane(owners.get(record.lane),record));
+    for(const lane of lanes) if(!next.includes(lane)) lane.el.remove();
+    next.forEach((lane,i)=>{
+      const current=laneHost.children[i];
+      if(current!==lane.el) laneHost.insertBefore(lane.el,current||null);
+    });
+    lanes=next;
+    stage.style.setProperty('--lane-count',lanes.length);
+    find('.rv-focus-count').textContent=records.length<scene.records.length?`显示 ${records.length} / ${scene.records.length} 条`:'';
+    showEvents.hidden=records.length===scene.records.length && eventList.hidden;
+    layout();
+    return true;
+  }
+  function openScene(next) {
+    index=clamp(next,0,periods.length-1);scene=periods[index];period.value=scene.key;
+    position=scene.first;clock=0;
+    const [year,month]=scene.key.split('-');
+    find('#river-title').innerHTML=year+'<small>年</small>'+(month?Number(month)+'<small>月</small>':'');
+    find('.rv-kicker').textContent=subject.value==='all'?'时间之河':ownerName(owners.get(subject.value))+' · 时间之河';
+    find('#river-prev').disabled=index===0;find('#river-next').disabled=index===periods.length-1;
+    focusDay=undefined;focusKey=null;
+    sceneHead.hidden=stage.hidden=ruler.hidden=!scene.records.length;
+    scene.careerCount=renderCareers();
+    renderEventList();
+    stage.dataset.precision=scene.stops.length?'day':month?'month':'year';
+    stage.setAttribute('aria-label',labelPeriod(scene)+'，'+scene.records.length+' 条记录');
+    scrub.min=scene.first;scrub.max=scene.last;
+    const ticks=find('.rv-ticks');ticks.replaceChildren();
+    if(scene.stops.length){
+      const tickDays=[...new Set([scene.first,...scene.stops,scene.last])];
+      // Close dates are detailed on the cards; avoid colliding labels at narrow widths.
+      const labels=tickDays.filter((d,i)=>i===0||i===tickDays.length-1||
+        ((d-scene.first)/(scene.last-scene.first)>.16&&(scene.last-d)/(scene.last-scene.first)>.16));
+      labels.forEach(d=>{
+        const tick=document.createElement('span');tick.style.left=100*(d-scene.first)/(scene.last-scene.first)+'%';
+        tick.textContent=month+'.'+String(d).padStart(2,'0');ticks.append(tick);
+      });
+    }else{
+      const note=document.createElement('em');note.textContent=month?'本月记录 · 具体日期未收录':'本年记录 · 具体月日未收录';ticks.append(note);
+    }
+    updateDate(position);
+    if(!playing)play.querySelector('span').textContent='播放';
+  }
+  const xFor=value=>left+span*(value-scene.first)/(scene.last-scene.first);
+  function centerY(i,x) {
+    const u=(x-left)/Math.max(width-left,1),row=height/lanes.length;
+    return row*(i+.76)+row*(.11*Math.sin(8*u+i*1.7)+.07*Math.sin(16*u-i*1.2));
+  }
+  function layout() {
+    const box=stage.getBoundingClientRect(),ruler=axis.getBoundingClientRect();
+    if(!box.width || !scene)return;
+    width=box.width;height=box.height;left=ruler.left-box.left;span=ruler.width;
+    const ratio=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx?.setTransform(ratio,0,0,ratio,0,0);
+    const narrow=width<610,row=height/lanes.length;
+    lanes.forEach((lane,i)=>{
+      lane.label.style.top=clamp(centerY(i,left*.6),i*row+38,(i+1)*row-38)+'px';
+      const mark=lane.mark, fraction=.42+.16*(i%2);
+      const pinX=mark.day===null?left+span*fraction:xFor(mark.day),pinY=centerY(i,pinX);
+      mark.pin.style.left=pinX+'px';mark.pin.style.top=pinY+'px';
+      const cw=Math.min(narrow?166:270,width-left-14);
+      const cx=clamp(pinX+(narrow?8:20),left+2,width-cw-4);
+      const ch=Math.min(row*.53,narrow?66:105,cw/1.95);
+      const cy=Math.max(i*row+2,pinY-ch-(narrow?39:33));
+      mark.card.style.cssText=`left:${cx}px;top:${cy}px;width:${cw}px;--image-h:${ch}px`;
+      mark.anchor={pinX,pinY,cx,cy:cy+ch};
+    });
+    draw();
+  }
+  function draw() {
+    if (!ctx || !width) return;
+    ctx.clearRect(0,0,width,height);
+    // The envelope stays attached to its dated pin. Individual strands twist and drift within it.
+    lanes.forEach((lane,i)=>{
+      const start=left*.63, length=width-start, count=Math.ceil(length/7);
+      ctx.lineJoin='round';
+      const spine=new Path2D();
+      const samples=[];
+      for(let j=0;j<=count;j++){
+        const u=j/count,x=start+u*length,y=centerY(i,x);
+        const thickness=(9+9*(.5+.5*Math.sin(15*u+2*i)))*Math.min(1,width/460);
+        samples.push({u,x,y,thickness});
+        if(j) spine.lineTo(x,y);else spine.moveTo(x,y);
+      }
+      for(const [weight,alpha] of [[26,.04],[16,.08],[7,.14]]){
+        ctx.strokeStyle=`hsla(${lane.hue},100%,62%,${alpha})`;
+        ctx.lineWidth=weight;ctx.stroke(spine);
+      }
+      ctx.globalCompositeOperation='lighter';
+      // Translucent strips wrap around the centerline. Brighter edges read as fine optical fibers.
+      const edge=(sample,angle)=>sample.y+sample.thickness*(
+        .82*Math.sin(11*sample.u+angle+phase*.65)+.48*Math.sin(18*sample.u+angle*.53-phase*.37)
+      );
+      for(let strip=0;strip<12;strip++){
+        const a=strip*Math.PI/6,b=a+Math.PI/6;
+        ctx.beginPath();
+        for(let j=0;j<samples.length;j++){
+          const sample=samples[j];
+          if(j)ctx.lineTo(sample.x,edge(sample,a));else ctx.moveTo(sample.x,edge(sample,a));
+        }
+        for(let j=count;j>=0;j--){const sample=samples[j];ctx.lineTo(sample.x,edge(sample,b));}
+        ctx.closePath();
+        ctx.fillStyle=`hsla(${lane.hue+strip},100%,56%,${.08+.08*(1+Math.cos(a))})`;
+        ctx.fill();
+      }
+      for(let strand=0;strand<18;strand++){
+        const offset=strand/17, angle=offset*Math.PI*2;
+        ctx.beginPath();
+        for(let j=0;j<samples.length;j++){
+          const {u,x,y,thickness}=samples[j];
+          const dy=thickness*(.82*Math.sin(11*u+angle+phase*.65)+.48*Math.sin(18*u+angle*.53-phase*.37));
+          if(j)ctx.lineTo(x,y+dy);else ctx.moveTo(x,y+dy);
+        }
+        ctx.lineWidth=strand%6===0?1.55:.75;
+        ctx.strokeStyle=`hsla(${lane.hue+offset*12},100%,${55+offset*19}%,${strand%6===0?.82:.4})`;
+        ctx.stroke();
+      }
+      for(let k=0;k<5;k++){
+        const u=(phase*.052+k*.207+i*.21)%1,x=start+u*length,y=centerY(i,x);
+        const flare=ctx.createRadialGradient(x,y,0,x,y,8);
+        flare.addColorStop(0,'#deefff');flare.addColorStop(.18,`hsla(${lane.hue},100%,76%,.8)`);flare.addColorStop(1,'transparent');
+        ctx.fillStyle=flare;ctx.fillRect(x-8,y-8,16,16);
+      }
+      ctx.globalCompositeOperation='source-over';
+      const mark=lane.mark;
+      if(mark.day!==null && mark.anchor){
+        const {pinX,pinY,cx,cy}=mark.anchor;
+        ctx.strokeStyle='#aec5e68c';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(pinX,pinY);
+        ctx.lineTo(cx+4,cy);ctx.stroke();
+      }
+    });
+  }
+  function updateDate(value) {
+    position=clamp(value,scene.first,scene.last);
+    const day=Math.floor(position+1e-7);
+    const dated=scene.stops.length>0;
+    const nearestStop=scene.stops.findLast(stop=>stop<=day)??null;
+    if(nearestStop!==focusDay){focusDay=nearestStop;renderFocus(focusDay);}
+    const [year,month]=scene.key.split('-').map(Number);
+    route.syncCursor(dated?Date.UTC(year,month-1,1)+(position-1)*86400000:careerDate(scene.key));
+    const x=dated && motion.matches && playing?day:position;
+    cursor.style.transform=`translateX(${xFor(x)}px)`;
+    scrub.value=position;
+    const label=dated?scene.key.slice(5)+'.'+String(day).padStart(2,'0'):scene.key.replace('-','.');
+    if(date.value!==label)date.value=label;
+    const spoken=dated?labelPeriod(scene)+' '+day+' 日':labelPeriod(scene)+' · 阅读进度 '+Math.round(position*100)+'%';
+    if(scrub.getAttribute('aria-valuetext')!==spoken)scrub.setAttribute('aria-valuetext',spoken);
+    const count=position<day+.55?(scene.recordsByDay.get(day)?.length||0):0;
+    for(const {mark} of lanes){
+      const active=mark.day!==null && position>=mark.day && position<mark.day+.55;
+      if(mark.active!==active){
+        mark.active=active; mark.pin.classList.toggle('rv-lit',active);mark.card.classList.toggle('rv-lit',active);
+      }
+    }
+    const totals=[scene.records.length&&scene.records.length+' 个事件',scene.careerCount&&scene.careerCount+' 位人物有履历'].filter(Boolean);
+    const message=`第 ${index+1} / ${periods.length} 段　·　${totals.join(' · ')}`+(count?`　·　${label} 有 ${count} 条`:'');
+    if(status.textContent!==message)status.textContent=message;
+  }
+  function playbackPosition(time) {
+    let remaining=time;
+    for(const stop of scene.stops){
+      const start=scene.arrival(stop);
+      if(time<start)break;
+      if(time<=start+scene.hold)return stop;
+      remaining-=scene.hold;
+    }
+    return Math.min(scene.last,scene.first+remaining/scene.travel);
+  }
+  function schedule(){
+    if(!frame && visible && !document.hidden && (playing || !motion.matches))frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=0;
+    const elapsed=lastTime===null?0:Math.max(0,now-lastTime);lastTime=now;
+    if(playing){
+      clock+=elapsed*speed;
+      while(clock>=scene.duration && index<periods.length-1){
+        const carry=clock-scene.duration;openScene(index+1);clock=carry;
+      }
+      updateDate(playbackPosition(clock));
+      if(clock>=scene.duration){clock=scene.duration;setPlaying(false);}
+    }
+    if(!motion.matches && now-lastPaint>=32){
+      phase+=Math.min(90,now-lastPaint)*.001;lastPaint=now;draw();
+    }
+    schedule();
+  }
+  function atEnd(){return scene && index===periods.length-1 && clock>=scene.duration;}
+  function setPlaying(on){
+    playing=on;lastTime=null;play.setAttribute('aria-pressed',String(on));
+    play.querySelector('span').textContent=on?'暂停':atEnd()?'重播':'播放';schedule();
+  }
+  function seek(value){
+    position=clamp(value,scene.first,scene.last);clock=scene.arrival(position);updateDate(position);
+    if(!playing)play.querySelector('span').textContent=atEnd()?'重播':'播放';
+  }
+  function navigate(next){setPlaying(false);openScene(next);}
+  subject.addEventListener('change',()=>filter(subject.value,scene.key));
+  period.addEventListener('change',()=>navigate(periods.findIndex(p=>p.key===period.value)));
+  find('#river-prev').addEventListener('click',()=>navigate(index-1));
+  find('#river-next').addEventListener('click',()=>navigate(index+1));
+  play.addEventListener('click',()=>{
+    if(!playing && atEnd())openScene(0);
+    setPlaying(!playing);
+  });
+  find('#river-speed').addEventListener('change',e=>{speed=Number(e.target.value);lastTime=null;});
+  scrub.addEventListener('pointerdown',()=>setPlaying(false));
+  scrub.addEventListener('input',()=>{setPlaying(false);seek(Number(scrub.value));});
+  scrub.addEventListener('keydown',event=>{
+    const offsets={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1};
+    if(!(event.key in offsets) && event.key!=='Home' && event.key!=='End')return;
+    event.preventDefault();setPlaying(false);
+    const delta=scene.stops.length?1:.1;
+    seek(event.key==='Home'?scene.first:event.key==='End'?scene.last:(Math.round(position/delta)+offsets[event.key])*delta);
+  });
+  let dragging=null;
+  stage.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary || event.button!==0 || event.target.closest('button'))return;
+    dragging={id:event.pointerId,x:event.clientX,y:event.clientY,started:false};
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(!dragging || event.pointerId!==dragging.id)return;
+    if(!dragging.started){
+      const dx=Math.abs(event.clientX-dragging.x),dy=Math.abs(event.clientY-dragging.y);
+      if(Math.max(dx,dy)<5)return;
+      if(dy>dx){dragging=null;return;}
+      dragging.started=true;stage.setPointerCapture(event.pointerId);setPlaying(false);
+    }
+    const bounds=axis.getBoundingClientRect();
+    seek(scene.first+(event.clientX-bounds.left)/bounds.width*(scene.last-scene.first));
+  });
+  const endDrag=()=>{dragging=null;};
+  window.addEventListener('pointerup',endDrag);
+  stage.addEventListener('pointercancel',endDrag);
+  function suspend(){cancelAnimationFrame(frame);frame=0;setPlaying(false);}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else schedule();});
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)schedule();else suspend();}).observe(root);
+  motion.addEventListener('change',()=>{updateDate(position);schedule();});
+  new ResizeObserver(()=>{if(scene && !renderFocus(focusDay))layout();}).observe(stage);
+  createRecordLibrary(root,events,owners,record=>{
+    filter('all',record.date.slice(0,7));showDetail(record);
+  });
+  filter('all',meta.asOf.slice(0,7));
+})();

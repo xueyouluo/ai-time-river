@@ -1,0 +1,106 @@
+{
+  "gomez": {
+    "author": "Gabriel Hutchinson",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Aidan_Gomez_at_%22ALL_IN%22_2025_06.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "ian": {
+    "author": "Ian Goodfellow",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ian_Goodfellow_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "jeff": {
+    "author": "Xuthoria",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Jeff_Dean_01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "altman": {
+    "author": "首相官邸ホームページ / Office of the Prime Minister of Japan Official Website",
+    "license": "CC BY 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "andrew": {
+    "author": "TechCrunch",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "bengio": {
+    "author": "Xuthoria",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "daniela": {
+    "author": "Stanford GSB",
+    "url": "https://www.gsb.stanford.edu/insights/daniela-amodei-says-curiosity-underrated"
+  },
+  "dario": {
+    "author": "TechCrunch",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "demis": {
+    "author": "John Sears",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_7_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "feifei": {
+    "author": "ITU Pictures",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "hinton": {
+    "author": "© Nobel Prize Outreach · Clément Morin",
+    "url": "https://www.nobelprize.org/prizes/physics/2024/hinton/facts/"
+  },
+  "ilya": {
+    "author": "Eladkarmel",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ilya_Sutskever_and_Sam_Altman_in_TAU_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "jia": {
+    "author": "贾扬清个人主页",
+    "url": "https://daggerfs.com/"
+  },
+  "karpathy": {
+    "author": "Gladwin Analytics",
+    "license": "CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Andrej_Karpathy,_OpenAI.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "lecun": {
+    "author": "Jérémy Barande",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "liang": {
+    "author": "杭州英文网 · TIME / VCG/Getty Images",
+    "url": "https://www.ehangzhou.gov.cn/2025-09/02/c_294907.htm"
+  },
+  "tangjie": {
+    "author": "唐杰 · 清华大学",
+    "url": "https://keg.cs.tsinghua.edu.cn/jietang/"
+  },
+  "tangxiaoou": {
+    "author": "香港中文大学多媒体实验室",
+    "url": "https://mmlab.ie.cuhk.edu.hk/people.html"
+  },
+  "wang": {
+    "author": "清华大学",
+    "url": "https://www.tsinghua.edu.cn/info/1662/56916.htm"
+  },
+  "yang": {
+    "author": "杨植麟个人主页",
+    "url": "https://kimiyoung.github.io/"
+  }
+}

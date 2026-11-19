@@ -1,0 +1,131 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {resolve,dirname} from 'node:path';
+import assert from 'node:assert/strict';
+import {meta,people,groups,sources,events,resources,positions,careerChanges} from '../data/catalog.mjs';
+
+const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const data={meta,groups,people,sources,events,positions,careerChanges,resources};
+assert(Number.isInteger(meta.displayStart) && meta.displayStart>=meta.coverageStart && meta.displayStart<meta.coverageEnd);
+const ids=new Set(), lanes=new Set([...groups,...people].map(x=>x.id));
+const organizationIds=new Set(groups.map(org=>org.id));
+const personIds=new Set(people.map(person=>person.id));
+assert.equal(lanes.size,groups.length+people.length,'Duplicate lane');
+function checkDate(date) {
+  assert.match(date,/^\d{4}(-\d{2})?(-\d{2})?$/);
+  const full=date.length===4?date+'-01-01':date.length===7?date+'-01':date;
+  assert.equal(new Date(full+'T00:00:00Z').toISOString().slice(0,10),full);
+  assert(full>=meta.coverageStart+'-01-01' && full<=meta.asOf,`Out of range: ${date}`);
+}
+function checkSources(sourceIds) {
+  assert(sourceIds.length>0);
+  for(const id of sourceIds) assert(sources[id],`Unknown source: ${id}`);
+}
+for (const event of events) {
+  assert(!ids.has(event.id),`Duplicate event: ${event.id}`); ids.add(event.id);
+  assert(lanes.has(event.lane),`Unknown lane: ${event.lane}`);
+  checkDate(event.date);
+  const expected=event.date.length===4?'year':event.date.length===7?'month':'day';
+  assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
+  checkSources(event.sourceIds);
+  for(const id of event.people||[]) assert(personIds.has(id),`Unknown person: ${id}`);
+  if(event.paper){
+    assert(event.paper.title && event.paper.authors.length>0,`Missing paper citation: ${event.id}`);
+    for(const author of event.paper.authors)assert(author.name && (!author.person||event.people.includes(author.person)));
+  }
+  if(event.model)assert(event.model.name && event.model.stage,`Missing model release metadata: ${event.id}`);
+}
+for(const role of positions) {
+  assert(personIds.has(role.person) && organizationIds.has(role.org));
+  checkDate(role.start);
+  checkDate(role.end);
+  assert(role.start<=role.end || role.start.startsWith(role.end+'-'),`Invalid interval: ${role.person}/${role.org}`);
+  checkSources(role.sourceIds);
+}
+for(const change of careerChanges) {
+  assert(personIds.has(change.person) && organizationIds.has(change.from) && organizationIds.has(change.to));
+  assert(change.from!==change.to && ['move','parallel','resume','join'].includes(change.kind));
+  assert(events.some(event=>event.branch===change.id && event.lane===change.person),`Missing branch event: ${change.id}`);
+  if(change.left) {
+    checkDate(change.left);
+    assert(change.left<=change.date || change.left.startsWith(change.date+'-'));
+  }
+}
+for (const source of Object.values(sources)) {
+  assert.equal(new URL(source.url).protocol,'https:');
+  assert(['page','index','paper'].includes(source.access));
+}
+for (const person of people) {
+  assert(events.some(e=>e.lane===person.id||e.people?.includes(person.id)),`Empty person: ${person.id}`);
+  assert(positions.some(role=>role.person===person.id),`Missing career intervals: ${person.id}`);
+}
+const firstYear=String(meta.displayStart);
+const inView=date=>date>=firstYear;
+const visibleChanges=careerChanges.filter(change=>inView(change.date) && (!change.left || inView(change.left)));
+const visibleBranchIds=new Set(visibleChanges.map(change=>change.id));
+const viewData={
+  ...data,
+  meta:{...meta,coverageStart:meta.displayStart},
+  events:events.filter(event=>inView(event.date)).map(event=>{
+    if (!event.branch || visibleBranchIds.has(event.branch)) return event;
+    const {branch,...record}=event;
+    return record;
+  }),
+  positions:positions.filter(role=>inView(role.end)).map(role=>
+    inView(role.start)?role:{...role,start:firstYear,continuesAtStart:true}),
+  careerChanges:visibleChanges,
+};
+const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
+assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
+const [styles,almanacApp,sharedVisuals]=await Promise.all(['almanac.css','almanac.js','visuals.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
+const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData));
+const riverDir=resolve(project,'src/river');
+const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverApp]=await Promise.all(
+  ['river.html','river.css','routes.js','library.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
+);
+const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
+const files=[
+  ...people.filter(p=>portraitCredits[p.id]).map(p=>[p.id,'people/'+p.id+'.webp']),
+  ...['network','chip','library','workshop','language','vision','go','speech','servers'].map(id=>[id,'themes/'+id+'.webp']),
+  ['medal','medal.jpg'],['protein','protein.jpg'],
+];
+const images=Object.fromEntries(await Promise.all(files.map(async ([id,file])=>{
+  const bytes=await readFile(resolve(riverDir,'assets',file));
+  return [id,'data:image/'+(file.endsWith('.webp')?'webp':'jpeg')+';base64,'+bytes.toString('base64')];
+})));
+for(const [id,credit] of Object.entries(portraitCredits)){
+  assert(personIds.has(id) && credit.url,`Invalid portrait credit: ${id}`);
+}
+const river=riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles);
+const fragment=`${river}
+<details class="rv-archive" id="parallel"><summary class="rv-shell"><span class="aa-archive-heading">并行年表 <small>${firstYear}–${meta.asOf.slice(0,7)}</small></span><span class="aa-archive-toggle" aria-hidden="true"></span></summary>${almanac}</details>
+<script>{
+const assets=${scriptJSON(images)};
+const credits=${scriptJSON(portraitCredits)};
+${sharedVisuals}
+${almanacApp}
+${riverRoutes}
+${riverLibrary}
+${riverApp}
+}</script>`;
+assert(Buffer.byteLength(fragment)<1_000_000);
+assert(!/<(?:html|body|head)(?:\s|>)/i.test(fragment));
+const standalone=process.argv[2]==='--page';
+const outputPath=process.argv[standalone?3:2];
+const target=outputPath?resolve(outputPath):resolve(project,standalone?'output/index.html':'output/ai-almanac.html');
+const document=standalone?`<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030813">
+<title>同一时代 · AI 人物年鉴</title>
+<style>html,body{margin:0;background:#030813;color-scheme:dark}</style>
+</head>
+<body>${fragment}</body>
+</html>`:fragment;
+await mkdir(dirname(target),{recursive:true});
+await writeFile(target,document);
+await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
+console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));
