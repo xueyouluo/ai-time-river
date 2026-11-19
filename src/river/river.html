@@ -6,15 +6,17 @@
     <nav class="rv-views" aria-label="浏览视图">
       <a href="#parallel" data-view="parallel" aria-current="page">按年看</a>
       <a href="#time-river" data-view="time-river">时间之河</a>
+      <a href="#directory" data-view="directory">人物与机构</a>
     </nav>
     <a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↗</span></a>
   </header>
 </div>
 __PARALLEL_VIEW__
+__DIRECTORY_VIEW__
 <section id="time-river" aria-labelledby="river-title" hidden>
   <div class="rv-shell">
     <div class="rv-head">
-      <div><p class="rv-kicker">时间之河</p><h1 id="river-title">时间之河</h1></div>
+      <div><p class="rv-kicker">时间之河</p><h1 id="river-title">时间之河</h1><a id="river-subject-profile" data-almanac-link href="#directory" hidden>查看完整时间线 ↗</a></div>
       <div class="rv-controls"><button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
         <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
       </div>

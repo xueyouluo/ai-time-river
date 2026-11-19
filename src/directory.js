@@ -1,0 +1,92 @@
+(() => {
+  const root=document.getElementById('directory');
+  const find=selector=>root.querySelector(selector);
+  const data=JSON.parse(document.getElementById('aa-data').textContent);
+  const {orgs,branches,spansFor}=careerIndex(data);
+  const peopleById=new Map(data.people.map(person=>[person.id,person]));
+  const institutions=directoryInstitutions(data);
+  const subjects=new Map([...data.people,...institutions].map(item=>[item.id,item]));
+  const collator=new Intl.Collator('zh-CN',{sensitivity:'base'});
+  const sortNames=(a,b)=>collator.compare(a.name,b.name);
+  const entries={people:[...data.people].sort(sortNames),institutions:institutions.sort(sortNames)};
+  const index=find('.ad-index'), profile=find('.ad-profile'), search=find('#directory-search');
+  const buttons=[...root.querySelectorAll('[data-directory-kind]')];
+  const title=find('#directory-profile-title');
+  let kind='people', activeId;
+
+  function identity(subject) {
+    if(peopleById.has(subject.id)) return `<img class="ad-avatar" src="${portraitURL(subject)}" alt="">`;
+    return `<span class="ad-avatar ad-symbol" aria-hidden="true">${safeText(subject.label.slice(0,2))}</span>`;
+  }
+
+  function renderList() {
+    const terms=search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+    const matches=entries[kind].filter(item=>{
+      const text=[item.id,item.name,item.label,item.description].filter(Boolean).join(' ').toLocaleLowerCase();
+      return terms.every(term=>text.includes(term));
+    });
+    find('.ad-empty').hidden=matches.length>0;
+    find('.ad-list').innerHTML=matches.map(subject=>`<li><a href="#directory/${subject.id}" data-almanac-link>
+      ${identity(subject)}<b>${safeText(subject.name)}</b><span class="ad-arrow" aria-hidden="true">→</span></a></li>`).join('');
+  }
+
+  function sourceList(ids) {
+    const links=ids.map(id=>{
+      const source=data.sources[id];
+      return `<a href="${safeText(source.url)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
+    });
+    return `<div class="ad-sources">${links.join('')}</div>`;
+  }
+
+  function roleEntry(subject,span) {
+    const related=subjects.get(subject.id===span.person?span.org:span.person);
+    const date=safeText(span.start)+(span.continuesAtStart?'（展示起点）':'');
+    const range=span.start===span.end?date:`${date} <span>至</span> ${safeText(span.end)}`;
+    const sourceIds=[...new Set(span.roles.flatMap(role=>role.sourceIds))];
+    return `<li class="ad-span"><div class="ad-date">${range}</div><h2><a href="#directory/${related.id}" data-almanac-link>${safeText(related.name)} ↗</a></h2>
+      ${span.roles.map(role=>`<p>${safeText(role.role)}</p>`).join('')}${sourceList(sourceIds)}</li>`;
+  }
+
+  function eventEntry(record) {
+    const change=branches.get(record.branch);
+    const path=change?branchDiagram(change,orgs):'';
+    return `<li class="ad-event"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
+      <h2>${safeText(record.title)}</h2>${path}<p>${safeText(record.summary)}</p>${sourceList(record.sourceIds)}</li>`;
+  }
+
+  function renderProfile(subject) {
+    title.textContent=subject.name;
+    find('.ad-identity').innerHTML=identity(subject);
+    const description=find('.ad-profile-description');
+    description.textContent=subject.description||'';
+    description.hidden=!subject.description;
+    find('.ad-river-link').href='#time-river/'+subject.id;
+    const records=distinctRecords(recordsForOwner(data.events,subject.id,branches));
+    const spans=spansFor(subject.id);
+    const timeline=[...records.map(record=>({date:record.date,record})),...spans.map(span=>({date:span.start,span}))];
+    timeline.sort((a,b)=>a.date.localeCompare(b.date));
+    find('.ad-timeline').innerHTML=timeline.map(({record,span})=>record?eventEntry(record):roleEntry(subject,span)).join('');
+  }
+
+  function routeChanged({page,id,focus}) {
+    if(page!=='directory') return;
+    const subject=subjects.get(id);
+    index.hidden=!!subject;
+    profile.hidden=!subject;
+    if(subject && activeId!==id) {renderProfile(subject);activeId=id;}
+    if(focus) (subject?title:find('#directory-title')).focus({preventScroll:true});
+  }
+
+  for(const button of buttons) {
+    button.querySelector('span').textContent=entries[button.dataset.directoryKind].length;
+    button.addEventListener('click',()=>{
+      kind=button.dataset.directoryKind;
+      for(const choice of buttons) choice.setAttribute('aria-pressed',String(choice===button));
+      renderList();
+    });
+  }
+  search.addEventListener('input',renderList);
+  renderList();
+  root.closest('.rv-app').addEventListener('almanac:view',event=>routeChanged(event.detail));
+  routeChanged(almanacRoute());
+})();

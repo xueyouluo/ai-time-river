@@ -520,13 +520,15 @@
       "id": "nature",
       "name": "《Nature》",
       "series": 2,
-      "label": "Nature"
+      "label": "Nature",
+      "kind": "publication"
     },
     {
       "id": "science",
       "name": "《Science》",
       "series": 2,
-      "label": "Science"
+      "label": "Science",
+      "kind": "publication"
     },
     {
       "id": "acm",
@@ -568,7 +570,8 @@
       "id": "mitpress",
       "name": "MIT Press",
       "series": 3,
-      "label": "MIT Press"
+      "label": "MIT Press",
+      "kind": "publication"
     },
     {
       "id": "oxford",

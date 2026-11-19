@@ -14,7 +14,8 @@ function createRecordLibrary(root,records,owners,openRecord) {
     const rows=[];
     for(const record of featured) {
       if(!record[kind])continue;
-      const owner=owners.get(record.lane).name;
+      const entry=owners.get(record.lane);
+      const owner=entry.kind==='publication'?'出处 · '+entry.label:entry.name;
       const title=kind==='model'?record.model.name:record.short;
       const description=kind==='model'?record.model.stage:record.paper.title;
       const authorNames=(record.paper?.authors||[]).flatMap(author=>[author.name,owners.get(author.person)?.name||'']);

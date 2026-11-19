@@ -19,7 +19,9 @@ export const resources = [
   {title:'State of AI Report', url:'https://www.stateof.ai/', kind:'年度报告', note:'按年总结研究、产业与政策，适合后续扩充年鉴。'},
 ];
 
-export const groups = [...organizations,...researchOrganizations];
+const publicationVenues=new Set(['nature','science','mitpress']);
+export const groups = [...organizations,...researchOrganizations].map(group=>
+  publicationVenues.has(group.id)?{...group,kind:'publication'}:group);
 export const positions = [...careerPositions,...researchPositions];
 export const careerChanges = [...originalChanges,...researchChanges];
 

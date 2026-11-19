@@ -65,6 +65,26 @@ function careerIndex({groups,positions,careerChanges}) {
   return {orgs,branches,rolesFor,spansFor,touchesYear};
 }
 
+function recordsForOwner(records,id,branches) {
+  return records.filter(record=>{
+    const change=branches.get(record.branch);
+    return record.lane===id || record.people?.includes(id) || change?.to===id || change?.from===id;
+  });
+}
+
+// Matching paper and biography entries describe the same milestone in a subject's timeline.
+function distinctRecords(records) {
+  const papers=records.filter(record=>record.paper);
+  return records.filter(record=>record.paper || record.type!=='research' || !papers.some(paper=>
+    paper.date===record.date && record.sourceIds.some(source=>paper.sourceIds.includes(source))));
+}
+
+function directoryInstitutions({groups,positions,events,careerChanges}) {
+  const recorded=new Set([...events.map(record=>record.lane),...positions.map(role=>role.org),
+    ...careerChanges.flatMap(change=>[change.from,change.to])]);
+  return groups.filter(group=>group.kind!=='publication' && recorded.has(group.id));
+}
+
 function branchGlyph(kind) {
   const path=kind==='parallel'?'M1 15H31 M10 15C18 15 18 5 31 5':'M1 15H10C18 15 18 5 31 5';
   return `<svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="${path}"/><circle cx="10" cy="15" r="2"/><circle cx="31" cy="5" r="2.1"/></svg>`;
@@ -76,18 +96,43 @@ function branchDiagram(change,orgs) {
   return `<div class="career-branch" data-kind="${change.kind}"><span>${safeText(from.name)}</span>${branchGlyph(change.kind)}<b>${safeText(to.name)}</b><small>${branchLabels[change.kind]}</small>${dates}</div>`;
 }
 
-function eventArtwork(record) {
-  const text=record.id+' '+record.title;
-  if(record.sourceIds.includes('chemistry') || /AlphaFold/.test(text)) return 'protein';
-  if(record.sourceIds.includes('physics')) return 'medal';
-  if(record.sourceIds.includes('backprop'))return 'chip';
-  if(/AlphaGo/.test(text)) return 'go';
-  if(/语音|Speech/.test(text)) return 'speech';
-  if(/ImageNet|视觉|LeNet|AlexNet|ResNet|VGG|Faster R-CNN|商汤|自动驾驶/.test(text)) return 'vision';
-  if(record.type==='education' || /课程|大学教授|返校/.test(text)) return 'library';
-  if(record.type==='founding' || /合并|创办|联合创始/.test(text)) return 'workshop';
-  if(record.model || /GPT|BERT|Transformer|Seq2Seq|语言|GLM|Claude|Gemini|XLNet|Kimi|Qwen|模型/.test(text)) return 'language';
-  if(/云|Google|服务器/.test(text)) return 'servers';
-  if(record.type==='work' || /框架|Caffe/.test(text)) return 'chip';
-  return 'network';
+const studyWording=/入读|就读|读书|读初中|读高中|读本科|攻读|修读|考入|本科阶段|完成.*学业/;
+const graduationWording=/毕业(?!后)|获.*学位|取得.*学位|完成.*(博士|本科)阶段/;
+
+function roleArtwork(role) {
+  if(role.start===role.end && graduationWording.test(role.role)) return 'graduation';
+  if(studyWording.test(role.role) && !/博士后/.test(role.role)) return 'study';
+  if(/创办|创立/.test(role.role)) return 'founding';
+  if(/兼任|出任|担任|就任|转任|回任|任.*教授|任.*总监/.test(role.role)) return 'appointment';
+  return 'joining';
+}
+
+function eventArtwork(record,change,roles=[]) {
+  const title=record.title;
+  if(record.type==='life' && /出生/.test(title)) return 'birth';
+  if(/逝世|去世/.test(title)) return 'remembrance';
+  if(record.type==='award') return 'award';
+  if(record.type==='education') return graduationWording.test(title)?'graduation':'study';
+  if(record.paper || /论文|预印本|技术报告/.test(record.model?.stage||title)) return 'publication';
+  if(record.model || record.type==='product') {
+    const stage=record.model?.stage||title;
+    if(/权重|开源|代码公开/.test(stage)) return 'open-release';
+    if(/预览|私测|早期访问|研究访问/.test(stage)) return 'preview';
+    return 'release';
+  }
+  if(/合并|收购|并购/.test(title)) return 'merger';
+  if(/合作|联合培养/.test(title)) return 'collaboration';
+  if(/融资|招股|IPO|首次公开发行/.test(title)) return 'finance';
+  if(record.type==='founding' || /创办|创立|孵化|组建/.test(title)) return 'founding';
+  if(/接任|出任|担任|就任|转任|回任|^任.*顾问/.test(title)) return 'appointment';
+  if(change) {
+    if(/确认已离开/.test(title)) return 'leaving';
+    const destination=roles.find(role=>role.org===change.to && role.start.slice(0,4)===change.date.slice(0,4));
+    if(destination && roleArtwork(destination)==='study') return 'study';
+    return 'joining';
+  }
+  if(/离开|离任|卸任|结束.*阶段/.test(title)) return 'leaving';
+  if(/加入|接任|任教|CEO|副总裁|任职/.test(title)) return 'joining';
+  if(/课程|讲座/.test(title)) return 'study';
+  return record.type==='research'?'research':'appointment';
 }

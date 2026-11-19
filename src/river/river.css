@@ -28,6 +28,7 @@
 .rv-kicker {color:#9bb7e2;font-size:12px;letter-spacing:.18em;font-weight:600}
 #time-river h1 {color:#f2f7ff;font:700 clamp(45px,5.3vw,84px)/1.06 "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
 #time-river h1 small {font:500 clamp(16px,1.8vw,27px)/1 "PingFang SC",sans-serif;letter-spacing:0;color:#a8b9d2;margin:0 .45em 0 .24em}
+#river-subject-profile {display:inline-block;margin-top:5px;color:var(--rv-ice);text-decoration:none;font-size:12px}
 .rv-controls {gap:9px}
 #river-play,.rv-close {border:1px solid #50627c;border-radius:999px;background:#152037;color:#e8f1ff}
 #river-play {display:flex;align-items:center;justify-content:center;gap:9px;min-width:99px;height:41px;background:var(--rv-play);color:#24170d;border-color:#ffdbad;font-weight:650;box-shadow:0 0 22px #ffb34a17}
@@ -75,7 +76,10 @@
 .rv-detail-body a {color:#a4d6ff}.rv-close {position:absolute;right:9px;top:9px;width:34px;height:34px;font-size:20px!important}
 @media(max-width:640px) {
  #time-river {--rv-left:82px;--rv-right:22px}
- .rv-shell {padding:0 14px 16px}.rv-nav-shell {padding-bottom:0}.rv-nav {min-height:54px;gap:12px}.rv-head {padding:15px 0 9px}
+ .rv-shell {padding:0 14px 16px}.rv-nav-shell {padding-bottom:0}.rv-head {padding:15px 0 9px}
+ .rv-nav {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:6px 0 9px}
+ .rv-views {grid-column:1/-1;grid-row:2;justify-self:start}
+ .rv-library-link {grid-column:2;grid-row:1}
  .rv-brand {font-size:14px;gap:5px}.rv-glyph {font-size:26px}.rv-views a {padding:5px 8px;font-size:12px}
  .rv-stage {height:425px}.rv-label {align-items:flex-start;flex-direction:column;gap:4px;font-size:12px;width:78px}
  .rv-avatar {width:33px}.rv-label small {margin-top:2px;font-size:10px}
@@ -170,6 +174,8 @@
 .rv-career-card summary::after {content:"+";margin-left:auto;color:var(--rv-ice);font:15px var(--rv-mono)}
 .rv-career-card[open] summary::after {content:"−"}
 .rv-career-card .rv-avatar {width:32px}
+.rv-career-art {margin-left:auto;width:58px;aspect-ratio:3/2;object-fit:cover;border-radius:5px;border:1px solid #819bc25e}
+.rv-career-card summary:has(.rv-career-art)::after {margin-left:0}
 .rv-career-card b {font-size:13px;line-height:1.3}
 .rv-career-card small {display:block;color:var(--rv-muted);font-size:11px}
 .rv-role {padding:8px 10px;margin:0 6px;border-top:1px solid #879aca29}

@@ -11,6 +11,7 @@
   const escape = safeText;
   const sort = rows => [...rows].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const name = lane => byId.get(lane).name;
+  const canSelect = lane => byId.has(lane) && byId.get(lane).kind!=='publication';
   const restored = () => {
     let state=window.openai?.widgetState;
     if (!window.openai && !state) {
@@ -20,7 +21,7 @@
     if (Number.isInteger(publicState.year) && publicState.year<min) {year=min;return;}
     if (Number.isInteger(publicState.year) && publicState.year>=min && publicState.year<=max) year=publicState.year;
     if (['year','person','node'].includes(publicState.mode)) mode=publicState.mode;
-    selectedLane=byId.has(publicState.lane)?publicState.lane:null;
+    selectedLane=canSelect(publicState.lane)?publicState.lane:null;
     if (mode!=='year' && !selectedLane) mode='year';
   };
   const save = () => {
@@ -50,13 +51,7 @@
   }
   const recordsWithPerson=(lane,records)=>records.filter(event=>event.lane===lane||(event.paper||event.model)&&event.people?.includes(lane));
   const recordsFor = (lane,y) => recordsWithPerson(lane,milestonesByYear.get(y)||[]);
-  // Matching paper and biography entries describe the same milestone in a person's row.
-  function distinctRecords(records) {
-    const papers=records.filter(record=>record.paper);
-    return records.filter(record=>record.paper || record.type!=='research' || !papers.some(paper=>
-      paper.date===record.date && record.sourceIds.some(source=>paper.sourceIds.includes(source))));
-  }
-  const shownOrganizations=data.groups.filter(group=>data.events.some(e=>e.lane===group.id));
+  const shownOrganizations=directoryInstitutions(data).filter(group=>data.events.some(e=>e.lane===group.id));
   const allRows=[...data.people,...shownOrganizations];
   const showAll=$('#aa-show-all');
   const rowFilters=[...root.querySelectorAll('[data-row-kind]')];
@@ -81,8 +76,11 @@
   // Center the playhead inside the year columns and stop scrolling at the data edges.
   const offsetFor = value => Math.max(0,Math.min(max-min+1-slots,value-min-(slots-1)/2));
   const rowAllowed = row => rowKind==='all' || groupById.has(row.id)===(rowKind==='organizations');
-  const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>
-    rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length));
+  const isPublication = record => byId.get(record.lane).kind==='publication';
+  const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>{
+    if(isPublication(record)) return rowKind==='all' || (rowKind==='people' && record.people?.length);
+    return rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length);
+  });
   function rowsForWindow(first) {
     const rows=allRows.filter(row=>rowAllowed(row) && (showAll.checked ||
       rowYears.get(row.id).some(y=>y>=min+first && y<min+first+slots)));
@@ -356,7 +354,9 @@
     const change=branches.get(event.branch);
     const context=event.paper?`<p class="aa-paper-credit">${event.paper.selected?'部分作者 · ':''}${event.paper.authors.map(author=>escape(author.name)).join(' · ')}</p>`:'';
     const kind=event.model?event.model.name+' · '+event.model.stage:kinds[event.type];
-    return `<article class="aa-record"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(event.title)}</h3><div class="aa-owner">${escape(name(event.lane))}</div></div><img alt="" loading="lazy" src="${assets[eventArtwork(event)]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
+    const artwork=eventArtwork(event,change,change?rolesFor(change.person):[]);
+    const owner=isPublication(event)?'':`<div class="aa-owner">${escape(name(event.lane))}</div>`;
+    return `<article class="aa-record"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(event.title)}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
   }
   function positionsHTML(roles,owner,selectedYear,heading='求学与任职阶段') {
     if(!roles.length) return '';
@@ -375,7 +375,8 @@
       const roles=rolesFor(selectedLane);
       title.textContent=`${name(selectedLane)} · ${roles.length} 个阶段 · ${rows.length} 条事件`;
       lead=byId.get(selectedLane).description || '';
-      html=positionsHTML(roles,selectedLane)+rows.map(eventHTML).join('');
+      html=`<div class="aa-sources"><a href="#directory/${selectedLane}" data-almanac-link>查看单独时间线 ↗</a></div>`+
+        positionsHTML(roles,selectedLane)+rows.map(eventHTML).join('');
     } else if(mode==='node' && selectedLane) {
       rows=sort(distinctRecords(recordsFor(selectedLane,year)));
       title.textContent=`${name(selectedLane)} · ${year} 年`;
@@ -384,11 +385,13 @@
       rows=sort(yearRecords(year));
       title.textContent=`${year} 年 · 同年对照 · ${rows.length} 条记录`;
       const changes=rows.filter(e=>e.branch);
-      const industry=rowKind==='people'?[]:rows.filter(e=>groupById.has(e.lane));
-      const personal=rows.filter(e=>!e.branch&&(rowKind==='people'||!groupById.has(e.lane)));
+      const industry=rowKind==='people'?[]:rows.filter(e=>groupById.has(e.lane)&&!isPublication(e));
+      const personal=rows.filter(e=>!e.branch&&!isPublication(e)&&(rowKind==='people'||!groupById.has(e.lane)));
+      const publications=rows.filter(isPublication);
       if (changes.length) html+='<div class="aa-section-label">组织流动</div>'+changes.map(eventHTML).join('');
       if (industry.length) html+='<div class="aa-section-label">组织事件</div>'+industry.map(eventHTML).join('');
       if (personal.length) html+='<div class="aa-section-label">人物事件</div>'+personal.map(eventHTML).join('');
+      if (publications.length) html+='<div class="aa-section-label">研究论文</div>'+publications.map(eventHTML).join('');
       const eventPeople=new Set(rows.flatMap(record=>[record.lane,...(record.people||[])]));
       const positions=[], continuing=[];
       for(const person of rowKind==='organizations'?[]:data.people) {
@@ -536,7 +539,7 @@
   archive.closest('.rv-app').addEventListener('almanac:view',()=>{if(archive.hidden) suspend();});
   $('#aa-scope').textContent=`${data.meta.scope} 资料检索日期：${data.meta.researchedOn}。`;
   $('#aa-resources').innerHTML=data.resources.map(r=>`<div class="aa-resource"><a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer">${escape(r.title)} ↗</a><div>${escape(r.kind)} · ${escape(r.note)}</div>${r.license?'<div class="text-muted">'+escape(r.license)+'</div>':''}</div>`).join('');
-  $('#aa-image-credits').innerHTML='<div>事件配图为主题插画。头像已裁切。</div>'+data.people.filter(person=>credits[person.id]).map(person=>{
+  $('#aa-image-credits').innerHTML='<div>事件配图为按行为绘制的示意图。头像已裁切。</div>'+data.people.filter(person=>credits[person.id]).map(person=>{
     const credit=credits[person.id];
     const license=credit.licenseUrl?` · <a href="${escape(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escape(credit.license)}</a>`:credit.license?` · ${escape(credit.license)}`:'';
     return `<div class="aa-resource">${escape(person.name)} · <a href="${escape(credit.url)}" target="_blank" rel="noopener noreferrer">${escape(credit.author)} ↗</a>${license}</div>`;
@@ -565,7 +568,7 @@
       const s=state.modelContent || {};
       if(Number.isInteger(s.year) && s.year>=min && s.year<=max) {
         const validMode=['year','person','node'].includes(s.mode)?s.mode:'year';
-        const lane=byId.has(s.lane)?s.lane:null;
+        const lane=canSelect(s.lane)?s.lane:null;
         const nextMode=lane?validMode:'year';
         if (year!==s.year || mode!==nextMode || selectedLane!==lane) settle(s.year,nextMode,lane,false);
       }

@@ -81,25 +81,30 @@ const [styles,almanacApp,almanacLabels,sharedVisuals,navigation]=await Promise.a
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
   .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
+const [directoryTemplate,directoryStyles,directoryApp]=await Promise.all(
+  ['directory.html','directory.css','directory.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
+);
+const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directoryStyles);
 const riverDir=resolve(project,'src/river');
 const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverPicker,riverApp]=await Promise.all(
   ['river.html','river.css','routes.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
 const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
+const artworkThemes=['birth','study','graduation','joining','leaving','appointment','founding','collaboration',
+  'merger','finance','publication','research','release','preview','open-release','award','remembrance'];
 const files=[
   ...people.filter(p=>portraitCredits[p.id]).map(p=>[p.id,'people/'+p.id+'.webp']),
-  ...['network','chip','library','workshop','language','vision','go','speech','servers'].map(id=>[id,'themes/'+id+'.webp']),
-  ['medal','medal.jpg'],['protein','protein.jpg'],
+  ...artworkThemes.map(id=>[id,'paintings/'+id+'.webp']),
 ];
 const images=Object.fromEntries(await Promise.all(files.map(async ([id,file])=>{
   const bytes=await readFile(resolve(riverDir,'assets',file));
-  return [id,'data:image/'+(file.endsWith('.webp')?'webp':'jpeg')+';base64,'+bytes.toString('base64')];
+  return [id,'data:image/webp;base64,'+bytes.toString('base64')];
 })));
 for(const [id,credit] of Object.entries(portraitCredits)){
   assert(personIds.has(id) && credit.url,`Invalid portrait credit: ${id}`);
 }
-const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__PARALLEL_VIEW__',()=>
-  `<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
+const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
+  .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON(portraitCredits)};
@@ -107,6 +112,7 @@ ${sharedVisuals}
 ${navigation}
 ${almanacLabels}
 ${almanacApp}
+${directoryApp}
 ${riverRoutes}
 ${riverLibrary}
 ${riverPicker}
