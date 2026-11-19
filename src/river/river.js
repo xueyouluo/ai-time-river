@@ -3,6 +3,7 @@
   const find=selector=>root.querySelector(selector);
   const data=JSON.parse(document.getElementById('aa-data').textContent);
   const {events,people,groups,sources,meta}=data;
+  const peopleById=new Map(people.map(person=>[person.id,person]));
   const {orgs,branches,rolesFor,spansFor,touchesYear}=careerIndex(data);
   const isOrg=id=>orgs.has(id);
   const owners=new Map([...people,...groups].map(owner=>[owner.id,owner]));
@@ -131,13 +132,14 @@
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
     find('.rv-detail-meta').textContent=record.date+'　/　'+ownerName(sceneOwner(record))+' · '+precisionText[record.precision];
-    find('#river-detail-title').textContent=record.title;
+    find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
     const branch=branches.get(record.branch);
     find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
     find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'');
     const creditBlock=find('.rv-record-credit');
     creditBlock.replaceChildren();
-    creditBlock.hidden=!(record.paper||record.model);
+    const participants=record.paper?'':eventParticipantsHTML(record,peopleById);
+    creditBlock.hidden=!(record.paper||record.model||participants);
     if(record.model){
       const stage=document.createElement('p');
       stage.textContent=record.model.name+' · '+record.model.stage;
@@ -166,6 +168,7 @@
       }
       creditBlock.append(original,authors);
     }
+    if(participants) creditBlock.insertAdjacentHTML('beforeend',participants);
     const links=find('.rv-source-links');links.replaceChildren();
     for(const id of record.sourceIds){
       const s=sources[id];
@@ -180,7 +183,7 @@
     dialog.showModal();
   }
   find('.rv-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-almanac-link]'))dialog.close();});
   function renderCareers() {
     const year=Number(scene.key.slice(0,4));
     const activePeople=new Set(scene.records.flatMap(record=>[record.lane,...(record.people||[])]));
@@ -258,7 +261,8 @@
       source.textContent=sources[record.sourceIds[0]].publisher;
       card.append(source);
     }
-    card.querySelector('b').textContent=record.title;
+    const title=eventDisplayTitle(record,peopleById);
+    card.querySelector('b').textContent=title;
     const branch=branches.get(record.branch);
     if(branch){
       const path=document.createElement('span');path.className='rv-event-branch';
@@ -267,7 +271,7 @@
       movement.textContent=orgs.get(branch.from).label+' → '+orgs.get(branch.to).label;
       path.append(movement);card.querySelector('.rv-caption').append(path);
     }
-    card.setAttribute('aria-label',ownerName(owner)+'，'+record.date+'，'+record.title+'，查看详情');
+    card.setAttribute('aria-label',ownerName(owner)+'，'+record.date+'，'+title+'，查看详情');
     card.addEventListener('click',()=>showDetail(record));el.append(pin,card);
     const mark={record,pin,card,day:precise?Number(record.date.slice(-2)):null};
     return {el,label,mark,hue:hues[(owner.series||2)-1]+(organization?0:10)};
@@ -284,7 +288,7 @@
       const item=document.createElement('li');
       const button=document.createElement('button');
       button.type='button';button.dataset.sceneEvent=record.id;
-      button.innerHTML=`<time datetime="${record.date}">${record.date}</time><span><b>${safeText(record.title)}</b><small>${safeText(ownerName(sceneOwner(record)))}</small></span>`;
+      button.innerHTML=`<time datetime="${record.date}">${record.date}</time><span><b>${safeText(eventDisplayTitle(record,peopleById))}</b><small>${safeText(ownerName(sceneOwner(record)))}</small></span>`;
       button.addEventListener('click',()=>showDetail(record));
       item.append(button);return item;
     }));

@@ -2371,6 +2371,12 @@
       "publisher": "Google DeepMind",
       "access": "page"
     },
+    "deepmindFounders": {
+      "title": "From unlikely start-up to major scientific organisation: Entering our tenth year at DeepMind",
+      "url": "https://deepmind.google/blog/from-unlikely-start-up-to-major-scientific-organisation-entering-our-tenth-year-at-deepmind/",
+      "publisher": "Google DeepMind / Demis Hassabis",
+      "access": "page"
+    },
     "alphago": {
       "title": "AlphaGo",
       "url": "https://deepmind.google/research/alphago/",
@@ -2404,6 +2410,12 @@
     "anthropic": {
       "title": "Anthropic raises $124 million (2021)",
       "url": "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems",
+      "publisher": "Anthropic",
+      "access": "page"
+    },
+    "anthropicFounders": {
+      "title": "Anthropic founders’ letter",
+      "url": "https://ipo.anthropic.com/documents/us/founders-letter.pdf",
       "publisher": "Anthropic",
       "access": "page"
     },
@@ -2447,6 +2459,12 @@
       "title": "Courses — Andrew Ng",
       "url": "https://www.andrewng.org/courses",
       "publisher": "Andrew Ng",
+      "access": "page"
+    },
+    "courseraFounders": {
+      "title": "About Coursera — founding and mission",
+      "url": "https://about.coursera.org/About/",
+      "publisher": "Coursera",
       "access": "page"
     },
     "deepspeech": {
@@ -3620,12 +3638,28 @@
       "title": "DeepMind 成立",
       "summary": "由 Demis Hassabis、Shane Legg 与 Mustafa Suleyman 共同创办。",
       "sourceIds": [
-        "deepmind"
+        "deepmind",
+        "deepmindFounders"
       ],
       "people": [
         "demis"
       ],
-      "place": "英国 · 伦敦（机构地点）"
+      "place": "英国 · 伦敦（机构地点）",
+      "participants": [
+        {
+          "name": "Demis Hassabis",
+          "role": "联合创办人",
+          "person": "demis"
+        },
+        {
+          "name": "Shane Legg",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Mustafa Suleyman",
+          "role": "联合创办人"
+        }
+      ]
     },
     {
       "id": "demis-start",
@@ -3638,9 +3672,25 @@
       "summary": "结束与 UCL、MIT 和哈佛合作的博士后研究后，与合伙人创办 DeepMind。",
       "sourceIds": [
         "demisCareer",
-        "demisCV"
+        "demisCV",
+        "deepmindFounders"
       ],
-      "branch": "demis-start"
+      "branch": "demis-start",
+      "participants": [
+        {
+          "name": "Demis Hassabis",
+          "role": "联合创办人",
+          "person": "demis"
+        },
+        {
+          "name": "Shane Legg",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Mustafa Suleyman",
+          "role": "联合创办人"
+        }
+      ]
     },
     {
       "id": "liang-master",
@@ -3682,7 +3732,19 @@
       "sourceIds": [
         "karpathy"
       ],
-      "place": "美国 · 斯坦福（机构地点）"
+      "place": "美国 · 斯坦福（机构地点）",
+      "participants": [
+        {
+          "name": "Andrej Karpathy",
+          "role": "博士生",
+          "person": "karpathy"
+        },
+        {
+          "name": "李飞飞 · Fei-Fei Li",
+          "role": "博士导师",
+          "person": "feifei"
+        }
+      ]
     },
     {
       "id": "andrew-mooc",
@@ -3769,7 +3831,19 @@
       "title": "与 Daphne Koller 联合创办 Coursera",
       "summary": "从在线课程扩展到在线教育平台。",
       "sourceIds": [
-        "andrew"
+        "andrew",
+        "courseraFounders"
+      ],
+      "participants": [
+        {
+          "name": "吴恩达 · Andrew Ng",
+          "role": "联合创办人",
+          "person": "andrew"
+        },
+        {
+          "name": "Daphne Koller",
+          "role": "联合创办人"
+        }
       ]
     },
     {
@@ -3785,7 +3859,24 @@
         "dnn",
         "hintonCV"
       ],
-      "branch": "hinton-google"
+      "branch": "hinton-google",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "ilya-phd",
@@ -3815,7 +3906,24 @@
         "ilyaToronto",
         "dnn"
       ],
-      "branch": "ilya-google"
+      "branch": "ilya-google",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "lecun-fair",
@@ -4018,7 +4126,7 @@
       "type": "founding",
       "short": "创办",
       "title": "OpenAI 对外宣布成立",
-      "summary": "公告列出 Ilya 为研究负责人、Sam 与 Elon 为共同主席、Karpathy 为创始成员。",
+      "summary": "OpenAI 以非营利人工智能研究机构起步。以下职务和团队名单以成立公告为准。",
       "sourceIds": [
         "openai"
       ],
@@ -4026,6 +4134,76 @@
         "altman",
         "ilya",
         "karpathy"
+      ],
+      "participants": [
+        {
+          "name": "Sam Altman",
+          "role": "共同主席",
+          "person": "altman"
+        },
+        {
+          "name": "Elon Musk",
+          "role": "共同主席"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "创始成员、研究负责人",
+          "person": "ilya"
+        },
+        {
+          "name": "Greg Brockman",
+          "role": "创始成员、CTO"
+        },
+        {
+          "name": "Trevor Blackwell",
+          "role": "创始成员"
+        },
+        {
+          "name": "Vicki Cheung",
+          "role": "创始成员"
+        },
+        {
+          "name": "Andrej Karpathy",
+          "role": "创始成员",
+          "person": "karpathy"
+        },
+        {
+          "name": "Durk Kingma",
+          "role": "创始成员"
+        },
+        {
+          "name": "John Schulman",
+          "role": "创始成员"
+        },
+        {
+          "name": "Pamela Vagata",
+          "role": "创始成员"
+        },
+        {
+          "name": "Wojciech Zaremba",
+          "role": "创始成员"
+        },
+        {
+          "name": "Pieter Abbeel",
+          "role": "顾问"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "role": "顾问",
+          "person": "bengio"
+        },
+        {
+          "name": "Alan Kay",
+          "role": "顾问"
+        },
+        {
+          "name": "Sergey Levine",
+          "role": "顾问"
+        },
+        {
+          "name": "Vishal Sikka",
+          "role": "顾问"
+        }
       ]
     },
     {
@@ -4041,7 +4219,14 @@
         "yc",
         "openai"
       ],
-      "branch": "altman-openai"
+      "branch": "altman-openai",
+      "participants": [
+        {
+          "name": "Sam Altman",
+          "role": "共同主席",
+          "person": "altman"
+        }
+      ]
     },
     {
       "id": "ilya-openai",
@@ -4056,7 +4241,14 @@
         "ilyaToronto",
         "openai"
       ],
-      "branch": "ilya-openai"
+      "branch": "ilya-openai",
+      "participants": [
+        {
+          "name": "Ilya Sutskever",
+          "role": "创始成员、研究负责人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "karpathy-openai",
@@ -4070,6 +4262,13 @@
       "sourceIds": [
         "karpathy",
         "openai"
+      ],
+      "participants": [
+        {
+          "name": "Andrej Karpathy",
+          "role": "创始成员",
+          "person": "karpathy"
+        }
       ]
     },
     {
@@ -4084,7 +4283,13 @@
       "sourceIds": [
         "alphago"
       ],
-      "place": "韩国 · 首尔（比赛地点）"
+      "place": "韩国 · 首尔（比赛地点）",
+      "participants": [
+        {
+          "name": "李世石",
+          "role": "参赛棋手"
+        }
+      ]
     },
     {
       "id": "dario-safety",
@@ -4262,7 +4467,24 @@
         "lecun",
         "bengio"
       ],
-      "awardYear": 2018
+      "awardYear": 2018,
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        },
+        {
+          "name": "Yann LeCun",
+          "role": "共同获奖",
+          "person": "lecun"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "role": "共同获奖",
+          "person": "bengio"
+        }
+      ]
     },
     {
       "id": "hinton-turing",
@@ -4276,7 +4498,24 @@
       "sourceIds": [
         "turing"
       ],
-      "awardYear": 2018
+      "awardYear": 2018,
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        },
+        {
+          "name": "Yann LeCun",
+          "role": "共同获奖",
+          "person": "lecun"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "role": "共同获奖",
+          "person": "bengio"
+        }
+      ]
     },
     {
       "id": "lecun-turing",
@@ -4290,7 +4529,24 @@
       "sourceIds": [
         "turing"
       ],
-      "awardYear": 2018
+      "awardYear": 2018,
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        },
+        {
+          "name": "Yann LeCun",
+          "role": "共同获奖",
+          "person": "lecun"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "role": "共同获奖",
+          "person": "bengio"
+        }
+      ]
     },
     {
       "id": "bengio-turing",
@@ -4304,7 +4560,24 @@
       "sourceIds": [
         "turing"
       ],
-      "awardYear": 2018
+      "awardYear": 2018,
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        },
+        {
+          "name": "Yann LeCun",
+          "role": "共同获奖",
+          "person": "lecun"
+        },
+        {
+          "name": "Yoshua Bengio",
+          "role": "共同获奖",
+          "person": "bengio"
+        }
+      ]
     },
     {
       "id": "gpt2",
@@ -4387,7 +4660,22 @@
       "sourceIds": [
         "yang"
       ],
-      "place": "美国 · 匹兹堡（机构地点）"
+      "place": "美国 · 匹兹堡（机构地点）",
+      "participants": [
+        {
+          "name": "杨植麟 · Zhilin Yang",
+          "role": "博士生",
+          "person": "yang"
+        },
+        {
+          "name": "Ruslan Salakhutdinov",
+          "role": "博士导师"
+        },
+        {
+          "name": "William W. Cohen",
+          "role": "博士导师"
+        }
+      ]
     },
     {
       "id": "yang-xlnet",
@@ -4499,11 +4787,44 @@
       "summary": "由包括 Dario、Daniela 在内的七位联合创办者创立。",
       "sourceIds": [
         "anthropicHistory",
-        "anthropic"
+        "anthropic",
+        "anthropicFounders"
       ],
       "people": [
         "dario",
         "daniela"
+      ],
+      "participants": [
+        {
+          "name": "Dario Amodei",
+          "role": "联合创办人",
+          "person": "dario"
+        },
+        {
+          "name": "Daniela Amodei",
+          "role": "联合创办人",
+          "person": "daniela"
+        },
+        {
+          "name": "Tom Brown",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jack Clark",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jared Kaplan",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Sam McCandlish",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Chris Olah",
+          "role": "联合创办人"
+        }
       ]
     },
     {
@@ -4516,9 +4837,42 @@
       "title": "离开 OpenAI 后联合创办 Anthropic",
       "summary": "2020 年 12 月结束 OpenAI 任职；2021 年 1 月共同创立 Anthropic，任 CEO。",
       "sourceIds": [
-        "anthropicSEC"
+        "anthropicSEC",
+        "anthropicFounders"
       ],
-      "branch": "dario-anthropic"
+      "branch": "dario-anthropic",
+      "participants": [
+        {
+          "name": "Dario Amodei",
+          "role": "联合创办人",
+          "person": "dario"
+        },
+        {
+          "name": "Daniela Amodei",
+          "role": "联合创办人",
+          "person": "daniela"
+        },
+        {
+          "name": "Tom Brown",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jack Clark",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jared Kaplan",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Sam McCandlish",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Chris Olah",
+          "role": "联合创办人"
+        }
+      ]
     },
     {
       "id": "daniela-anthropic",
@@ -4530,9 +4884,42 @@
       "title": "离开 OpenAI 后联合创办 Anthropic",
       "summary": "2020 年 12 月结束 OpenAI 任职；2021 年 1 月共同创立 Anthropic，任总裁。",
       "sourceIds": [
-        "anthropicSEC"
+        "anthropicSEC",
+        "anthropicFounders"
       ],
-      "branch": "daniela-anthropic"
+      "branch": "daniela-anthropic",
+      "participants": [
+        {
+          "name": "Dario Amodei",
+          "role": "联合创办人",
+          "person": "dario"
+        },
+        {
+          "name": "Daniela Amodei",
+          "role": "联合创办人",
+          "person": "daniela"
+        },
+        {
+          "name": "Tom Brown",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jack Clark",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Jared Kaplan",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Sam McCandlish",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Chris Olah",
+          "role": "联合创办人"
+        }
+      ]
     },
     {
       "id": "glm",
@@ -4870,6 +5257,21 @@
       ],
       "people": [
         "ilya"
+      ],
+      "participants": [
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        },
+        {
+          "name": "Daniel Gross",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Daniel Levy",
+          "role": "联合创办人"
+        }
       ]
     },
     {
@@ -4886,7 +5288,22 @@
         "ssi",
         "ssiLaunch"
       ],
-      "branch": "ilya-ssi"
+      "branch": "ilya-ssi",
+      "participants": [
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        },
+        {
+          "name": "Daniel Gross",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Daniel Levy",
+          "role": "联合创办人"
+        }
+      ]
     },
     {
       "id": "hinton-nobel",
@@ -4899,6 +5316,17 @@
       "summary": "与 John Hopfield 共同获奖。",
       "sourceIds": [
         "physics"
+      ],
+      "participants": [
+        {
+          "name": "John J. Hopfield",
+          "role": "共同获奖"
+        },
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        }
       ]
     },
     {
@@ -4915,6 +5343,17 @@
       ],
       "people": [
         "hinton"
+      ],
+      "participants": [
+        {
+          "name": "John J. Hopfield",
+          "role": "共同获奖"
+        },
+        {
+          "name": "Geoffrey Hinton",
+          "role": "共同获奖",
+          "person": "hinton"
+        }
       ]
     },
     {
@@ -4928,6 +5367,21 @@
       "summary": "与 John Jumper 共同获得一半奖项，另一半授予 David Baker。",
       "sourceIds": [
         "chemistry"
+      ],
+      "participants": [
+        {
+          "name": "David Baker",
+          "role": "蛋白质设计"
+        },
+        {
+          "name": "Demis Hassabis",
+          "role": "蛋白质结构预测",
+          "person": "demis"
+        },
+        {
+          "name": "John Jumper",
+          "role": "蛋白质结构预测"
+        }
       ]
     },
     {
@@ -4944,6 +5398,21 @@
       ],
       "people": [
         "demis"
+      ],
+      "participants": [
+        {
+          "name": "David Baker",
+          "role": "蛋白质设计"
+        },
+        {
+          "name": "Demis Hassabis",
+          "role": "蛋白质结构预测",
+          "person": "demis"
+        },
+        {
+          "name": "John Jumper",
+          "role": "蛋白质结构预测"
+        }
       ]
     },
     {
@@ -6227,7 +6696,24 @@
         "hintonResearchCV",
         "dnn"
       ],
-      "branch": "hinton-dnnresearch"
+      "branch": "hinton-dnnresearch",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "hinton-vector",
@@ -6454,7 +6940,24 @@
         "dnn",
         "alexCHM"
       ],
-      "branch": "ilya-dnn"
+      "branch": "ilya-dnn",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "karpathy-anthropic",
@@ -6798,7 +7301,24 @@
         "alexToronto",
         "alexCHM"
       ],
-      "branch": "alex-dnn"
+      "branch": "alex-dnn",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "alex-google",
@@ -6813,7 +7333,24 @@
         "alexBio",
         "alexToronto"
       ],
-      "branch": "alex-google"
+      "branch": "alex-google",
+      "participants": [
+        {
+          "name": "Geoffrey Hinton",
+          "role": "联合创办人",
+          "person": "hinton"
+        },
+        {
+          "name": "Alex Krizhevsky",
+          "role": "联合创办人",
+          "person": "alex"
+        },
+        {
+          "name": "Ilya Sutskever",
+          "role": "联合创办人",
+          "person": "ilya"
+        }
+      ]
     },
     {
       "id": "alex-dessa",

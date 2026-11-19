@@ -29,6 +29,11 @@ for (const event of events) {
   assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
   checkSources(event.sourceIds);
   for(const id of event.people||[]) assert(personIds.has(id),`Unknown person: ${id}`);
+  for(const member of event.participants||[]) {
+    assert.equal(typeof member.name,'string',`Missing participant name: ${event.id}`);
+    assert(member.name.trim() && member.role?.trim(),`Missing participant details: ${event.id}`);
+    if(member.person) assert(personIds.has(member.person),`Unknown participant profile: ${member.person}`);
+  }
   if(event.paper){
     assert(event.paper.title && event.paper.authors.length>0,`Missing paper citation: ${event.id}`);
     for(const author of event.paper.authors)assert(author.name && (!author.person||event.people.includes(author.person)));

@@ -72,6 +72,43 @@ function recordsForOwner(records,id,branches) {
   });
 }
 
+function eventDisplayTitle(record,people) {
+  const actor=people.get(record.lane);
+  const title=record.title;
+  if(!actor) return title;
+  const names=actor.name.split(' · ');
+  const words=new Set(title.toLowerCase().match(/[a-z0-9-]+/g)||[]);
+  const hasActor=[actor.label,...names].some(name=>title.includes(name) ||
+    name.split(' ').some(part=>part.length>=3 && words.has(part.toLowerCase())));
+  return hasActor?title:`${names[0]} · ${title}`;
+}
+
+function displayParticipants(record,people) {
+  const participants=new Map();
+  function add({name,person,role}) {
+    const displayName=name||people.get(person)?.name;
+    const key=person||displayName;
+    if(displayName && !participants.has(key)) participants.set(key,{name:displayName,person,role});
+  }
+  for(const member of record.participants||[]) add(member);
+  for(const author of record.paper?.authors||[]) add(author);
+  add({person:record.lane});
+  for(const person of record.people||[]) add({person});
+  return [...participants.values()];
+}
+
+function eventParticipantsHTML(record,people) {
+  const participants=displayParticipants(record,people);
+  if(!participants.length) return '';
+  const label=record.paper?(record.paper.selected?'部分作者':'论文作者'):'相关人物';
+  const names=participants.map(member=>{
+    const name=safeText(member.name);
+    const link=member.person?`<a href="#directory/${member.person}" data-almanac-link>${name}</a>`:`<span>${name}</span>`;
+    return `<li>${link}${member.role?`<small>${safeText(member.role)}</small>`:''}</li>`;
+  });
+  return `<div class="event-people"><div>${label}</div><ul aria-label="${label}">${names.join('')}</ul></div>`;
+}
+
 // Matching paper and biography entries describe the same milestone in a subject's timeline.
 function distinctRecords(records) {
   const papers=records.filter(record=>record.paper);

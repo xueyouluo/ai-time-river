@@ -2,6 +2,7 @@
   const root = document.getElementById('ai-almanac');
   const data = JSON.parse(document.getElementById('aa-data').textContent);
   const $ = selector => root.querySelector(selector);
+  const peopleById = new Map(data.people.map(person=>[person.id,person]));
   const byId = new Map([...data.people, ...data.groups].map(item => [item.id,item]));
   const {orgs:groupById,branches,rolesFor,spansFor,touchesYear} = careerIndex(data);
   const min = data.meta.coverageStart, max = data.meta.coverageEnd;
@@ -355,11 +356,11 @@
   function eventHTML(event) {
     const precision={year:'精确到年',month:'精确到月',day:'精确到日'}[event.precision];
     const change=branches.get(event.branch);
-    const context=event.paper?`<p class="aa-paper-credit">${event.paper.selected?'部分作者 · ':''}${event.paper.authors.map(author=>escape(author.name)).join(' · ')}</p>`:'';
+    const context=eventParticipantsHTML(event,peopleById);
     const kind=event.model?event.model.name+' · '+event.model.stage:kinds[event.type];
     const artwork=eventArtwork(event,change,change?rolesFor(change.person):[]);
     const owner=isPublication(event)?'':`<div class="aa-owner">${escape(name(event.lane))}</div>`;
-    return `<article class="aa-record"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(event.title)}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
+    return `<article class="aa-record" data-event="${event.id}"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(eventDisplayTitle(event,peopleById))}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
   }
   function positionsHTML(roles,owner,selectedYear,heading='求学与任职阶段') {
     if(!roles.length) return '';

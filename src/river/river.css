@@ -24,6 +24,13 @@
 .rv-views a[aria-current=page] {color:#d7f1ff;background:#142b43;border-color:#86cdff47;box-shadow:inset 0 1px 0 #91d7ff22}
 .rv-library-link {margin-inline-start:auto;color:#c7d8f0;text-decoration:none;font-size:12px;white-space:nowrap}
 .rv-library-link span,.rv-library-link:hover,.rv-views a:hover {color:var(--rv-ice)}
+.event-people {display:grid;gap:5px;margin:9px 0;color:var(--rv-muted);font-size:11px}
+.event-people ul {display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.event-people li {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 6px;max-width:100%;padding:3px 7px;border:1px solid #7598c04d;border-radius:6px;background:#13233a;color:#dceafb;font-size:12px;overflow-wrap:anywhere}
+.rv-app .event-people a {color:var(--rv-ice);text-decoration:underline;text-underline-offset:2px}
+.event-people li small {color:var(--rv-muted);font-size:10px}
+.ad-timeline .event-people li {margin:0;padding:3px 7px;border-color:#7598c04d;border-radius:6px;background:#13233a}
+.ad-timeline .event-people li::before {content:none}
 .rv-head {justify-content:space-between;padding:22px 0 12px;gap:10px}
 .rv-kicker {color:#9bb7e2;font-size:12px;letter-spacing:.18em;font-weight:600}
 #time-river h1 {color:#f2f7ff;font:700 clamp(45px,5.3vw,84px)/1.06 "Avenir Next","Helvetica Neue",sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}

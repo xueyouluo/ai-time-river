@@ -2,6 +2,7 @@ import {organizations,positions as careerPositions,careerChanges as originalChan
 import {researchOrganizations,researchPeople,researcherSources,researchPositions,researchChanges,researchBioEvents} from './researchers.mjs';
 import {paperLandmarks} from './papers.mjs';
 import {existingModelNodes,modelSources,modelReleases} from './models.mjs';
+import {eventParticipants} from './participants.mjs';
 
 // Public milestone records. Dates retain source precision; no synthetic day/month.
 export const meta = {
@@ -74,12 +75,14 @@ export const sources = {
   karpathy:{title:'Andrej Karpathy — personal timeline',url:'https://karpathy.ai/',publisher:'Andrej Karpathy',access:'page'},
   demisCV:{title:'Demis Hassabis — Curriculum Vitae (Sep 2023)',url:'https://www.pas.va/content/dam/casinapioiv/pas/pdf-vari/cv_accademici/Demis-Hassabis-CV-2023.pdf',publisher:'Pontifical Academy of Sciences / Hassabis',access:'index'},
   deepmind:{title:'Announcing Google DeepMind',url:'https://deepmind.google/blog/announcing-google-deepmind/',publisher:'Google DeepMind',access:'page'},
+  deepmindFounders:{title:'From unlikely start-up to major scientific organisation: Entering our tenth year at DeepMind',url:'https://deepmind.google/blog/from-unlikely-start-up-to-major-scientific-organisation-entering-our-tenth-year-at-deepmind/',publisher:'Google DeepMind / Demis Hassabis',access:'page'},
   alphago:{title:'AlphaGo',url:'https://deepmind.google/research/alphago/',publisher:'Google DeepMind',access:'index'},
   alphafold:{title:'AlphaFold: a solution to a 50-year-old grand challenge',url:'https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/',publisher:'Google DeepMind',access:'page'},
   chemistry:{title:'The Nobel Prize in Chemistry 2024',url:'https://www.nobelprize.org/prizes/chemistry/2024/press-release/',publisher:'Nobel Prize',access:'index'},
   darioPhd:{title:'TIME100 AI honors six Princetonians',url:'https://www.princeton.edu/news/2023/09/12/time-magazines-time100-artificial-intelligence-list-honors-six-princetonians',publisher:'Princeton University',access:'page'},
   safety:{title:'Concrete Problems in AI Safety',url:'https://arxiv.org/abs/1606.06565',publisher:'arXiv / authors',access:'paper'},
   anthropic:{title:'Anthropic raises $124 million (2021)',url:'https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems',publisher:'Anthropic',access:'page'},
+  anthropicFounders:{title:'Anthropic founders’ letter',url:'https://ipo.anthropic.com/documents/us/founders-letter.pdf',publisher:'Anthropic',access:'page'},
   anthropicHistory:{title:'Daniela Amodei Says Curiosity Is Underrated',url:'https://www.gsb.stanford.edu/insights/daniela-amodei-says-curiosity-underrated',publisher:'Stanford GSB',access:'index'},
   claude:{title:'Introducing Claude',url:'https://www.anthropic.com/news/introducing-claude',publisher:'Anthropic',access:'page'},
   claude4:{title:'Introducing Claude 4',url:'https://www.anthropic.com/news/claude-4',publisher:'Anthropic',access:'page'},
@@ -87,6 +90,7 @@ export const sources = {
   feifeiHAI:{title:'Fei-Fei Li — Stanford HAI biography',url:'https://hai.stanford.edu/people/fei-fei-li',publisher:'Stanford HAI',access:'index'},
   imagenet:{title:'ImageNet: A large-scale hierarchical image database',url:'https://www.image-net.org/static_files/papers/imagenet_cvpr09.pdf',publisher:'CVPR / authors',access:'paper'},
   andrew:{title:'Courses — Andrew Ng',url:'https://www.andrewng.org/courses',publisher:'Andrew Ng',access:'page'},
+  courseraFounders:{title:'About Coursera — founding and mission',url:'https://about.coursera.org/About/',publisher:'Coursera',access:'page'},
   deepspeech:{title:'Deep Speech: Scaling up end-to-end speech recognition',url:'https://arxiv.org/abs/1412.5567',publisher:'arXiv / authors',access:'paper'},
   tang:{title:'Xiaoou Tang — CUHK research profile',url:'https://research.cuhk.edu.hk/en/persons/xiaoou-tang/',publisher:'CUHK',access:'index'},
   sensetime:{title:'An AI pioneer’s unbreakable bond with CUHK',url:'https://www.focus.cuhk.edu.hk/en/20240605/an-ai-pioneers-unbreakable-bond-with-cuhk/044-science-engineering-technology-en/',publisher:'CUHK',access:'index'},
@@ -192,7 +196,7 @@ const milestones = [
   event('jia-caffe','2014','jia','research','Caffe','Caffe 论文公开','Caffe 作者之一；本节点是论文年份，不是框架最早开源日期。',['caffe']),
   event('tang-sensetime','2014-10','tangxiaoou','founding','商汤','联合创办商汤科技','香港中文大学回顾文章记载汤晓鸥等人于 2014 年 10 月共同创办。',['sensetime']),
   event('andrew-speech','2014-12-17','andrew','research','语音识别','共同发表 Deep Speech 论文','百度团队的端到端深度语音识别研究。',['deepspeech']),
-  event('openai-start','2015-12-11','openai','founding','创办','OpenAI 对外宣布成立','公告列出 Ilya 为研究负责人、Sam 与 Elon 为共同主席、Karpathy 为创始成员。',['openai'],{people:['altman','ilya','karpathy']}),
+  event('openai-start','2015-12-11','openai','founding','创办','OpenAI 对外宣布成立','OpenAI 以非营利人工智能研究机构起步。以下职务和团队名单以成立公告为准。',['openai'],{people:['altman','ilya','karpathy']}),
   event('altman-openai','2015-12-11','altman','founding','OpenAI','联合创办 OpenAI，担任共同主席','角色按当年公告保留。',['openai']),
   event('ilya-openai','2015-12-11','ilya','founding','OpenAI','作为创始团队成员担任研究负责人','2015 年公告使用 research director。',['openai']),
   event('karpathy-openai','2015','karpathy','work','OpenAI','成为 OpenAI 创始成员与研究科学家','其个人时间轴列为 2015–2017 年。',['karpathy','openai']),
@@ -288,5 +292,15 @@ for(const [id,date,lane,short,title,summary,names,reference,selected=false] of p
   const paper={title,authors,selected};
   const extra=current?.model?{model:current.model,paper,people}:{paper,people};
   byEventId.set(id,event(id,date,lane,'research',short,short+' · '+title,summary,sourceIds,extra));
+}
+const participantSources={
+  'deepmind-start':'deepmindFounders','demis-start':'deepmindFounders',
+  'anthropic-start':'anthropicFounders','dario-anthropic':'anthropicFounders','daniela-anthropic':'anthropicFounders',
+  'andrew-coursera':'courseraFounders',
+};
+for(const [id,participants] of Object.entries(eventParticipants)) {
+  const current=byEventId.get(id);
+  const source=participantSources[id];
+  byEventId.set(id,{...current,participants,sourceIds:source?[...new Set([...current.sourceIds,source])]:current.sourceIds});
 }
 export const events = [...byEventId.values()];

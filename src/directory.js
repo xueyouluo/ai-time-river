@@ -59,8 +59,8 @@
   function eventEntry(record) {
     const change=branches.get(record.branch);
     const path=change?branchDiagram(change,orgs):'';
-    return `<li class="ad-event"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
-      <h2>${safeText(record.title)}</h2>${path}<p>${safeText(record.summary)}</p>${sourceList(record.sourceIds)}</li>`;
+    return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
+      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${sourceList(record.sourceIds)}</li>`;
   }
 
   function renderProfile(subject) {
