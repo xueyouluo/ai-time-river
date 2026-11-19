@@ -9,10 +9,16 @@
   const collator=new Intl.Collator('zh-CN',{sensitivity:'base'});
   const sortNames=(a,b)=>collator.compare(a.name,b.name);
   const entries={people:[...data.people].sort(sortNames),institutions:institutions.sort(sortNames)};
+  const primaryInstitutions=institutions.filter(institution=>{
+    const milestones=data.events.filter(record=>record.lane===institution.id).length;
+    const people=new Set(spansFor(institution.id).map(span=>span.person)).size;
+    return milestones>=3 || people>=3;
+  });
   const index=find('.ad-index'), profile=find('.ad-profile'), search=find('#directory-search');
   const buttons=[...root.querySelectorAll('[data-directory-kind]')];
   const title=find('#directory-profile-title');
-  let kind='people', activeId;
+  const scope=find('.ad-scope'), showAll=find('#directory-all');
+  let kind='people', activeId, allInstitutions=false;
 
   function identity(subject) {
     if(peopleById.has(subject.id)) return `<img class="ad-avatar" src="${portraitURL(subject)}" alt="">`;
@@ -21,7 +27,13 @@
 
   function renderList() {
     const terms=search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    const matches=entries[kind].filter(item=>{
+    const browsingInstitutions=kind==='institutions' && !terms.length;
+    const list=browsingInstitutions&&!allInstitutions?primaryInstitutions:entries[kind];
+    scope.hidden=!browsingInstitutions;
+    scope.querySelector('span').textContent=allInstitutions?`全部机构 · ${institutions.length} 家`:`主要机构 · ${primaryInstitutions.length} 家`;
+    showAll.textContent=allInstitutions?'收起，只看主要机构':`查看全部 ${institutions.length} 家`;
+    showAll.setAttribute('aria-expanded',String(allInstitutions));
+    const matches=list.filter(item=>{
       const text=[item.id,item.name,item.label,item.description].filter(Boolean).join(' ').toLocaleLowerCase();
       return terms.every(term=>text.includes(term));
     });
@@ -78,13 +90,15 @@
   }
 
   for(const button of buttons) {
-    button.querySelector('span').textContent=entries[button.dataset.directoryKind].length;
+    const count=button.querySelector('span');
+    if(count) count.textContent=entries[button.dataset.directoryKind].length;
     button.addEventListener('click',()=>{
       kind=button.dataset.directoryKind;
       for(const choice of buttons) choice.setAttribute('aria-pressed',String(choice===button));
       renderList();
     });
   }
+  showAll.addEventListener('click',()=>{allInstitutions=!allInstitutions;renderList();});
   search.addEventListener('input',renderList);
   renderList();
   root.closest('.rv-app').addEventListener('almanac:view',event=>routeChanged(event.detail));

@@ -9,6 +9,9 @@
 .ad-filters button {min-height:34px;padding:5px 12px;border:1px solid transparent;border-radius:7px;background:transparent;color:#b5c7e2;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .ad-filters button[aria-pressed=true] {background:#19344e;border-color:#8edcff45;color:#c6efff}
 .ad-filters span {margin-inline-start:5px;color:#9bb8d7;font:11px var(--rv-mono)}
+.ad-scope {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:var(--rv-muted);font-size:13px}
+.ad-scope button {padding:5px 9px;border:1px solid #749bc950;border-radius:7px;background:#101e31;color:var(--rv-ice);font:inherit;cursor:pointer}
+.ad-scope button:hover {border-color:var(--rv-ice)}
 #directory-search {min-width:0;width:min(100%,300px);min-height:42px;padding:8px 12px;border:1px solid #749bc950;border-radius:8px;background:#101e31;color:var(--rv-paper);font:inherit;font-size:14px}
 #directory-search::placeholder {color:var(--rv-muted)}
 .ad-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:9px;margin:0;padding:0;list-style:none}

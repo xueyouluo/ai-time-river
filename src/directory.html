@@ -6,12 +6,16 @@
       <div class="ad-toolbar">
         <div class="ad-filters" role="group" aria-label="名单分类">
           <button type="button" data-directory-kind="people" aria-pressed="true">人物 <span></span></button>
-          <button type="button" data-directory-kind="institutions" aria-pressed="false">机构 <span></span></button>
+          <button type="button" data-directory-kind="institutions" aria-pressed="false">机构</button>
         </div>
         <input type="search" id="directory-search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构">
       </div>
+      <div class="ad-scope" hidden>
+        <span aria-live="polite"></span>
+        <button type="button" id="directory-all" aria-expanded="false" aria-controls="directory-list"></button>
+      </div>
       <p class="ad-empty" hidden>没有找到匹配的条目。</p>
-      <ul class="ad-list"></ul>
+      <ul class="ad-list" id="directory-list"></ul>
     </div>
     <article class="ad-profile" aria-labelledby="directory-profile-title" hidden>
       <a class="ad-back" data-almanac-link href="#directory">← 返回名单</a>
