@@ -118,16 +118,34 @@
 .aa-year-band {fill:var(--rv-gold);opacity:.065}
 .aa-needle {stroke:#ffc87b8c;filter:drop-shadow(0 0 4px #ffa85f)}
 .aa-needle-tip {fill:var(--rv-gold);filter:drop-shadow(0 0 5px #ffa85f)}
-.aa-mark-bg {fill:#10223b;stroke:var(--aa-series);stroke-opacity:.46}
-.aa-affiliation .aa-mark-bg {fill:#10233a;stroke-opacity:.18}
-.aa-affiliation text {fill:#abc5e8}
+.aa-mark-bg {fill:#0e1a2d;stroke:var(--aa-series);stroke-opacity:.23}
+.aa-quiet-dot {fill:var(--aa-series);opacity:.72}
+.aa-chart .aa-quiet-mark text {fill:#afc2db;font-size:11px}
+.aa-affiliation .aa-mark-bg {stroke-opacity:.14}
 .aa-affiliation-line {fill:none;stroke-width:1.5;stroke-opacity:.76;pointer-events:none}
 .aa-period-glow {fill:none;stroke:transparent;stroke-width:2;pointer-events:none}
 .aa-period:is(:hover,:focus-visible) .aa-period-glow {stroke:var(--rv-ice)}
 .aa-period[aria-current=true] .aa-period-glow {stroke:var(--rv-gold)}
-.aa-change .aa-mark-bg {fill:#2a2430;stroke:var(--rv-gold);stroke-opacity:.68}
-.aa-change-track {fill:none;stroke:var(--rv-gold);stroke-opacity:.7;stroke-width:1.15;pointer-events:none}
-.aa-fork {pointer-events:none}
+.aa-change .aa-mark-bg {fill:#211e29;stroke:var(--rv-gold);stroke-opacity:.38}
+.aa-change .aa-quiet-dot {fill:var(--rv-gold)}
+.aa-change-track {fill:none;stroke:var(--rv-gold);stroke-opacity:.55;stroke-width:1.15;pointer-events:none}
+.aa-event-card {display:none;transform-box:fill-box;transform-origin:center bottom;pointer-events:none}
+.aa-arrival .aa-can-arrive .aa-quiet-mark {display:none}
+.aa-arrival .aa-event-card {display:block}
+.aa-card-bg {fill:#142943;stroke:var(--aa-series);stroke-opacity:.9;filter:drop-shadow(0 2px 5px #0007)}
+.aa-card-pin {fill:var(--aa-series);filter:drop-shadow(0 0 3px var(--aa-series))}
+.aa-chart .aa-card-verb {fill:var(--aa-series);font-size:10px;font-weight:700}
+.aa-chart .aa-card-meta {fill:#b5c7dc;font:9px var(--rv-mono)}
+.aa-chart .aa-card-subject {fill:#f1f7ff;font-size:12px;font-weight:650}
+.aa-change .aa-card-bg {fill:#2b2432;stroke:var(--rv-gold)}
+.aa-change .aa-card-pin,.aa-chart .aa-change .aa-card-verb {fill:var(--rv-gold)}
+.aa-chart a:is(:hover,:focus-visible) .aa-card-bg {stroke:#edf6ff;stroke-width:1.5}
+.aa-enter .aa-event-card {animation:aa-arrive .32s cubic-bezier(.2,.85,.3,1.16) var(--aa-enter-delay) both}
+@keyframes aa-arrive {
+  from {opacity:0;transform:translateY(7px) scale(.88)}
+  to {opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce) {.aa-enter .aa-event-card {animation:none}}
 .aa-chart a:is(:hover,:focus-visible) .aa-mark-bg {fill:#1d3457;stroke-opacity:1}
 .aa-chart a[aria-current=true] .aa-mark-bg {fill:#2a2430;stroke:var(--rv-gold);stroke-opacity:1}
 .aa-chart a[aria-current=true]>text {fill:var(--rv-gold);font-weight:700}

@@ -50,6 +50,12 @@
   }
   const recordsWithPerson=(lane,records)=>records.filter(event=>event.lane===lane||(event.paper||event.model)&&event.people?.includes(lane));
   const recordsFor = (lane,y) => recordsWithPerson(lane,milestonesByYear.get(y)||[]);
+  // Matching paper and biography entries describe the same milestone in a person's row.
+  function distinctRecords(records) {
+    const papers=records.filter(record=>record.paper);
+    return records.filter(record=>record.paper || record.type!=='research' || !papers.some(paper=>
+      paper.date===record.date && record.sourceIds.some(source=>paper.sourceIds.includes(source))));
+  }
   const shownOrganizations=data.groups.filter(group=>data.events.some(e=>e.lane===group.id));
   const allRows=[...data.people,...shownOrganizations];
   const showAll=$('#aa-show-all');
@@ -69,9 +75,9 @@
   let chartRows=[];
   const rowHeight=44, head=42, tail=30;
   let width=0, slots=8, cell=1, labelWidth=0;
-  let position=year, destination=year, frame=0, wheelTimer=0, playing=false;
+  let position=year, destination=year, arrived=year, frame=0, wheelTimer=0, playing=false;
   let gesture=null, suppressClick=false;
-  let track, band, columns=[], lastStart=-1, lastNearest=-1;
+  let track, band, activeColumn, columns=[], lastStart=-1, lastNearest=-1;
   const offsetFor = value => (value-min)/(max-min)*(max-min+1-slots);
   const rowAllowed = row => rowKind==='all' || groupById.has(row.id)===(rowKind==='organizations');
   const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>
@@ -93,34 +99,60 @@
   function chartLink(content,x,y,w,h,attrs,title='') {
     return `<a href="#aa-detail-anchor" ${attrs}>${title?`<title>${title}</title>`:''}<rect class="aa-hit" x="${x}" y="${y}" width="${w}" height="${h}"/>${content}</a>`;
   }
+  function fitLabel(text,available) {
+    const characters=[...text];
+    const widths=characters.map(char=>/[^\x00-\x7F]/.test(char)?12:7);
+    if(widths.reduce((sum,next)=>sum+next,0)<=available) return text;
+    let used=11, end=0;
+    while(end<widths.length && used+widths[end]<=available) used+=widths[end++];
+    return characters.slice(0,end).join('')+'…';
+  }
   function eventMark(row, y, index) {
     if(!rowYears.get(row.id).includes(y)) return '';
-    const rows=recordsFor(row.id,y);
+    const rows=distinctRecords(recordsFor(row.id,y));
     const edges=spansFor(row.id).filter(span=>touchesYear(span,y));
     const roles=rolesFor(row.id,y);
     const orgRow=groupById.has(row.id);
     const mid=head+(index+.5)*rowHeight;
     const descriptions=[...rows.map(e=>e.title),...roles.map(role=>orgRow?`${name(role.person)} · ${role.role}`:`${name(role.org)} · ${role.role}`)];
-    const description=escape(`${name(row.id)} · ${y}：${descriptions.join('；')}`);
-    const attrs=`data-lane="${row.id}" data-year="${y}" data-mode="node" aria-label="${description}"`;
+    const lead=`${name(row.id)} · ${y}`;
+    const attrs=`data-lane="${row.id}" data-year="${y}" data-mode="node"`;
     if (!rows.length && !edges.length) {
+      const description=escape(`${lead}：${descriptions.join('；')}`);
       return chartLink(`<path class="aa-period-glow" d="M4 ${mid+14}H${cell-4}"/>`,
-        0,mid-rowHeight/2,cell,rowHeight,`${attrs} class="aa-period"`,description);
+        0,mid-rowHeight/2,cell,rowHeight,`${attrs} aria-label="${description}" class="aa-period"`,description);
     }
-    const change=rows.map(record=>branches.get(record.branch)).find(Boolean);
-    const org=change?groupById.get(change.to):groupById.get(roles.at(-1)?.org);
+    const record=rows.find(item=>item.branch)||rows[0];
+    const change=branches.get(record?.branch);
+    const startsHere=span=>span.start.startsWith(String(y)) && !span.continuesAtStart;
+    const span=edges.find(item=>startsHere(item) && item.start!==item.end)||edges.find(startsHere)||edges.at(-1);
+    const org=groupById.get(change?.to || span?.org);
     const peopleHere=new Set(roles.map(role=>role.person)).size;
-    const short=change?org.label:rows.length?rows[0].short+(rows.length>1?` +${rows.length-1}`:''):
-      orgRow?`${peopleHere} 人`:org.label;
-    const units=[...short].reduce((n,c)=>n+(/[\u2E80-\uFFFF]/.test(c)?2:1),0);
-    const label=units*7<=cell-(change?23:12)?short:
-      change?branchLabels[change.kind]:rows.length?`${orgRow?'◆':'●'} ${rows.length}`:'履历';
+    const destinationRole=change?roles.find(role=>role.org===change.to && role.start.startsWith(String(y))):null;
+    const [verb,subject]=record?almanacRecordLabel(record,change,row,groupById,destinationRole):
+      orgRow?['关联',`${peopleHere} 人`]:almanacRoleLabel(span,y,org);
+    const separator=/^[\x00-\x7F]/.test(subject)?' ':'';
+    const action=verb+separator+subject;
+    const description=escape(`${lead} · ${action}：${descriptions.join('；')}`);
+    const canArrive=record || !orgRow && startsHere(span);
+    const date=record?.date || span?.start;
+    const stamp=date?.length===7?Number(date.slice(5))+'月':date?.length===10?date.slice(5).replace('-','.') : '';
+    const more=rows.length>1?`+${rows.length-1}`:'';
+    const caption=cell>=103?[stamp,more].filter(Boolean).join(' · '):more||stamp;
+    const meta=verb.length*11+caption.length*7+24<=cell?caption:'';
+    const currentVerb=fitLabel(verb,cell-22);
     const color=row.series||org?.series||2;
-    const fork=change?`<g class="aa-fork" transform="translate(8 ${mid-6}) scale(.45)">${branchGlyph(change.kind)}</g>`:'';
     const changeTrack=change?`<path class="aa-change-track" d="M0 ${mid+19}H${cell*.24} C${cell*.46} ${mid+19} ${cell*.45} ${mid+14} ${cell*.64} ${mid+14}H${cell}"/>`:'';
-    return chartLink(`${changeTrack}<g class="${change?'aa-change':rows.length?'aa-milestone':'aa-affiliation'}" style="--aa-series:var(--aa-series-${color})">
-      <rect class="aa-mark-bg" x="4" y="${mid-13}" width="${cell-8}" height="26" rx="7"/>${fork}<text text-anchor="middle" x="${cell/2+(change?7:0)}" y="${mid+4}">${escape(label)}</text></g>`,
-      0,mid-rowHeight/2,cell,rowHeight,`${attrs} data-tooltip="${description}"`);
+    const card=canArrive?`<g class="aa-event-card" style="--aa-enter-delay:${index*25}ms">
+      <rect class="aa-card-bg" x="4" y="${mid-18}" width="${cell-8}" height="31" rx="7"/>
+      <text class="aa-card-verb" x="11" y="${subject?mid-6:mid+2}">${escape(currentVerb)}</text>
+      ${meta?`<text class="aa-card-meta" x="${cell-10}" y="${mid-6}" text-anchor="end">${escape(meta)}</text>`:''}
+      ${subject?`<text class="aa-card-subject" x="11" y="${mid+8}">${escape(fitLabel(subject,cell-22))}</text>`:''}
+      <circle class="aa-card-pin" cx="${cell/2}" cy="${mid+15}" r="2.2"/>
+    </g>`:'';
+    return chartLink(`${changeTrack}<g class="${change?'aa-change':record?'aa-milestone':'aa-affiliation'}${canArrive?' aa-can-arrive':''}" style="--aa-series:var(--aa-series-${color})" aria-hidden="true">
+      <g class="aa-quiet-mark"><rect class="aa-mark-bg" x="4" y="${mid-10}" width="${cell-8}" height="20" rx="6"/><circle class="aa-quiet-dot" cx="11" cy="${mid}" r="2"/><text x="17" y="${mid+4}">${escape(fitLabel(action,cell-25))}</text></g>${card}</g>`,
+      0,mid-rowHeight/2,cell,rowHeight,`${attrs} aria-label="${description}" data-tooltip="${description}"`);
   }
   function affiliationBands(person,mid) {
     const visualRows=[];
@@ -141,7 +173,7 @@
     cell=(width-labelWidth)/slots;
     buildChart(rowsForWindow(Math.round(offsetFor(position))));
   }
-  function buildChart(rows) {
+  function buildChart(rows,animateArrival=false) {
     chartRows=rows;
     const height=head+chartRows.length*rowHeight+tail;
     const heading=rowKind==='all'?'人物 / 机构':rowKind==='organizations'?'机构':'人物';
@@ -177,11 +209,21 @@
     </svg>`;
     track=$('.aa-track'); band=$('.aa-playhead');
     columns=[...host.querySelectorAll('.aa-column')];
+    activeColumn=null;
+    showArrival(animateArrival);
     lastStart=-1;
     lastNearest=Math.round(offsetFor(position));
     paint(position);
     highlight();
     if (focus) [...host.querySelectorAll('a')].find(a=>a.dataset.lane===focus.lane && a.dataset.year===focus.year && a.dataset.mode===focus.mode)?.focus({preventScroll:true});
+  }
+  function showArrival(animate) {
+    const column=columns[arrived-min];
+    if(column===activeColumn) return;
+    activeColumn?.classList.remove('aa-arrival','aa-enter');
+    activeColumn=column;
+    column.classList.add('aa-arrival');
+    if(animate) column.classList.add('aa-enter');
   }
   function highlight() {
     host.querySelectorAll('[aria-current=true]').forEach(el=>el.removeAttribute('aria-current'));
@@ -190,17 +232,23 @@
     if (mode==='person') host.querySelector(`[data-mode="person"][data-lane="${selectedLane}"]`)?.setAttribute('aria-current','true');
   }
   function paint(next, refreshRows=false) {
+    const before=position;
     position=clamp(next);
+    // A card appears at the tick itself. Reversing between ticks keeps the last reached year.
+    const reached=position>before?Math.floor(position):Math.ceil(position);
+    const animateArrival=(position>before && reached>arrived) || (position<before && reached<arrived);
+    if(animateArrival) arrived=reached;
     const progress=(position-min)/(max-min);
     const offset=offsetFor(position);
     const start=Math.floor(offset), nearest=Math.round(offset);
     if (refreshRows || nearest!==lastNearest) {
       const rows=rowsForWindow(nearest);
       if(refreshRows || rows.length!==chartRows.length || rows.some((row,i)=>row!==chartRows[i])) {
-        buildChart(rows);
+        buildChart(rows,animateArrival);
         return;
       }
     }
+    showArrival(animateArrival);
     track.setAttribute('transform',`translate(${labelWidth-offset*cell} 0)`);
     band.setAttribute('transform',`translate(${labelWidth+(position-min-offset)*cell} 0)`);
     slider.value=position;
@@ -231,7 +279,7 @@
   }
   function scrub(next) {
     paint(next);
-    setSelection(position);
+    setSelection(arrived);
   }
   function stopMotion() {
     cancelAnimationFrame(frame);
@@ -313,13 +361,13 @@
     $('#aa-note-heading').textContent=mode==='person'?'履历档案':mode==='node'?'节点详情':'年度切片';
     let rows, lead='', html='';
     if(mode==='person' && selectedLane) {
-      rows=sort(recordsWithPerson(selectedLane,data.events));
+      rows=sort(distinctRecords(recordsWithPerson(selectedLane,data.events)));
       const roles=rolesFor(selectedLane);
       title.textContent=`${name(selectedLane)} · ${roles.length} 个阶段 · ${rows.length} 条事件`;
       lead=byId.get(selectedLane).description || '';
       html=positionsHTML(roles,selectedLane)+rows.map(eventHTML).join('');
     } else if(mode==='node' && selectedLane) {
-      rows=sort(recordsWithPerson(selectedLane,milestonesByYear.get(year)||[]));
+      rows=sort(distinctRecords(recordsFor(selectedLane,year)));
       title.textContent=`${name(selectedLane)} · ${year} 年`;
       html=rows.map(eventHTML).join('')+positionsHTML(rolesFor(selectedLane,year),selectedLane,year);
     } else {
@@ -493,7 +541,7 @@
   restored();
   const initialYear=Number(location.search?.match(/(?:^\?|&)year=(\d{4})(?:&|$)/)?.[1]);
   if (!archive.hidden && initialYear>=min && initialYear<=max) {year=initialYear; mode='year'; selectedLane=null;}
-  position=destination=year;
+  position=destination=arrived=year;
   measureChart();
   setSelection(year,mode,selectedLane,true);
   const observer=new ResizeObserver(()=>{

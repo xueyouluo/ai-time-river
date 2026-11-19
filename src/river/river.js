@@ -138,7 +138,7 @@
           tag.addEventListener('click',()=>{
             dialog.close();
             filter(author.person,record.date.slice(0,7));
-            find('#river-route-person').focus({preventScroll:true});
+            find('#river-subject-button').focus({preventScroll:true});
             find('.rv-route').scrollIntoView?.({block:'start',behavior:motion.matches?'instant':'smooth'});
           });
         }

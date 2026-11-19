@@ -77,7 +77,7 @@ const viewData={
 };
 const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
 assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
-const [styles,almanacApp,sharedVisuals,navigation]=await Promise.all(['almanac.css','almanac.js','visuals.js','navigation.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
+const [styles,almanacApp,almanacLabels,sharedVisuals,navigation]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
   .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
@@ -105,6 +105,7 @@ const assets=${scriptJSON(images)};
 const credits=${scriptJSON(portraitCredits)};
 ${sharedVisuals}
 ${navigation}
+${almanacLabels}
 ${almanacApp}
 ${riverRoutes}
 ${riverLibrary}
