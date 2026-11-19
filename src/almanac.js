@@ -77,8 +77,9 @@
   let width=0, slots=8, cell=1, labelWidth=0;
   let position=year, destination=year, arrived=year, frame=0, wheelTimer=0, playing=false;
   let gesture=null, suppressClick=false;
-  let track, band, activeColumn, columns=[], lastStart=-1, lastNearest=-1;
-  const offsetFor = value => (value-min)/(max-min)*(max-min+1-slots);
+  let track, band, activeColumn, columns=[], lastStart=-1, lastNearest=-1, lastFirstTick, lastEndTick;
+  // Center the playhead inside the year columns and stop scrolling at the data edges.
+  const offsetFor = value => Math.max(0,Math.min(max-min+1-slots,value-min-(slots-1)/2));
   const rowAllowed = row => rowKind==='all' || groupById.has(row.id)===(rowKind==='organizations');
   const yearRecords = value => (milestonesByYear.get(value)||[]).filter(record=>
     rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length));
@@ -254,15 +255,24 @@
     slider.value=position;
     scale.style.setProperty('--progress',progress*100+'%');
     // Keep partial columns visible and limit keyboard navigation to readable columns.
-    if (lastStart!==start || nearest!==lastNearest) {
+    const tickInset=16/cell;
+    const firstTick=Math.ceil(offset-.5+tickInset), endTick=Math.floor(offset+slots-.5-tickInset);
+    if (lastStart!==start || nearest!==lastNearest || firstTick!==lastFirstTick || endTick!==lastEndTick) {
       columns.forEach((column,i)=>{
         const visible=i>=start && i<=start+slots;
+        const showTick=i>=firstTick && i<=endTick;
         column.style.visibility=visible?'visible':'hidden';
-        for (const link of column.querySelectorAll('a')) link.setAttribute('tabindex',i>=nearest && i<nearest+slots?'0':'-1');
+        column.classList.toggle('aa-cropped-tick',!showTick);
+        for (const link of column.querySelectorAll('a')) {
+          const readable=link===column.firstElementChild?showTick:i>=nearest && i<nearest+slots;
+          link.setAttribute('tabindex',readable?'0':'-1');
+        }
       });
       $('#aa-range-label').textContent=`${min+nearest}–${min+nearest+slots-1}`;
       lastNearest=nearest;
       lastStart=start;
+      lastFirstTick=firstTick;
+      lastEndTick=endTick;
     }
   }
   function setSelection(value,nextMode='year',lane=null,force=false) {
@@ -397,7 +407,7 @@
     if(expand && !detail.open) detail.open=true;
   }
   // Convert screen pixels into years using the same scale as the moving track.
-  const yearsPerPixel=()=>(max-min)/((max-min+1-slots)*cell);
+  const yearsPerPixel=()=>1/cell;
   host.addEventListener('dragstart',event=>event.preventDefault());
   host.addEventListener('pointerdown',event=>{
     if (!event.isPrimary || event.button!==0) return;

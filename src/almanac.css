@@ -107,6 +107,7 @@
 .aa-chart a {cursor:pointer}
 .aa-chart text {fill:var(--rv-paper);font-size:12px;pointer-events:none}
 .aa-chart .aa-secondary {fill:var(--rv-muted);font:11px var(--rv-mono)}
+.aa-cropped-tick > :is(a:first-child, text) {visibility:hidden}
 .aa-chart .aa-group-label {font-weight:700}
 .aa-chart .aa-symbol-disc {fill:#142745;stroke:currentColor;stroke-opacity:.45}
 .aa-chart .aa-symbol {fill:currentColor;font:600 13px var(--rv-mono)}
