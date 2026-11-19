@@ -39,6 +39,10 @@ node scripts/build.mjs /absolute/path/to/ai-almanac.html
 
 在下方并行年表中，左右拖动或用触控板横滑可连续移动时间轴，松手后停靠到整年。拖动年份刻度可以跨年代浏览，也可以点「播放」让年份自动向前推进。点姓名可查看已收录履历，点节点可查看详细记录和原始来源。小屏幕自动减少同屏年份，保持线性时间尺度，不缩小文字。
 
+## 线上部署
+
+推送到 GitHub 的 `main` 分支后，Vercel 会运行 `node scripts/build.mjs --page output/index.html`，将 `output/` 发布到[线上体验页](https://ai-time-river.vercel.app/)。构建使用 Node.js 自带模块，无需安装依赖。
+
 ## 数据口径
 
 - 事件保留原始 `date` 与 `precision`；只知道年份就使用 `YYYY`，不补造月日。
