@@ -1,201 +1,380 @@
-function createCareerRiver({root,people,records,orgs,branches,spansFor,asOf,onJump,onRecord}) {
-  const section=root.querySelector('.rv-route');
-  const map=root.querySelector('.rv-route-map');
+const riverDay=86400000;
+const riverYear=365.25*riverDay;
+const riverColors=['#71defa','#9cafff','#48a9ff','#c3adff','#68cdd6','#a1d9ff','#82b8f6'];
+const riverClamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const riverEase=value=>value*value*(3-2*value);
+
+function riverScale(start,end,baseRate,windows) {
+  const cuts=[...new Set([start,end,...windows.flatMap(window=>[window.start,window.end])])].sort((a,b)=>a-b);
+  const intervals=[];
+  let x=44;
+  for(let i=1;i<cuts.length;i++) {
+    const from=cuts[i-1],to=cuts[i];
+    const rate=Math.max(baseRate,...windows.filter(window=>window.start<=from&&window.end>=to)
+      .map(window=>window.width/(window.end-window.start)));
+    intervals.push({from,to,x,rate});
+    x+=(to-from)*rate;
+  }
+  return {
+    width:x+44,
+    xAt:date=>{
+      const part=intervals.findLast(interval=>interval.from<=date)||intervals[0];
+      return part.x+(date-part.from)*part.rate;
+    },
+    timeAt:pixel=>{
+      const part=intervals.findLast(interval=>interval.x<=pixel)||intervals[0];
+      return riverClamp(part.from+(pixel-part.x)/part.rate,start,end);
+    },
+  };
+}
+
+function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) {
+  const team=events.find(record=>record.id==='alexnet-ilsvrc-win');
+  const members=record=>displayParticipants(record,people).map(member=>member.person).filter(person=>people.has(person));
+  const related=new Map(events.map(record=>[record.id,members(record)]));
+  const org=orgs.has(id)?id:null;
+  const follow=anchor|| (id==='alexnet-team'?team:null);
+  const subjects=follow?related.get(follow.id):people.has(id)?[id]:org?
+    [...new Set(spansFor(org).map(span=>span.person))].slice(0,3):[];
+  const ids=new Set(subjects);
+  const raw=distinctRecords(events.filter(record=>record===anchor||id==='all'||
+    record.lane===org||related.get(record.id).some(person=>ids.has(person))||
+    (org && (branches.get(record.branch)?.from===org||branches.get(record.branch)?.to===org))));
+  if(anchor&&!raw.includes(anchor)) raw.push(anchor);
+  const spans=subjects.flatMap(person=>spansFor(person));
+  const startYear=id==='alexnet-team'?Number(team.date.slice(0,4)):id==='all'?meta.coverageStart:
+    Math.min(...[...raw.map(record=>record.date),...spans.map(span=>span.start)].map(value=>Number(value.slice(0,4))));
+  const start=id==='alexnet-team'?Date.UTC(startYear,8,1):
+    Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
+  const end=careerDate(meta.asOf);
+  const seen=new Set();
+  const nodes=raw.map(record=>{
+    const persons=related.get(record.id).filter(person=>ids.has(person));
+    const time=careerDate(record.date), change=branches.get(record.branch);
+    return {record,persons,time,change};
+  }).filter(({record,time})=>time>=start&&time<=end)
+    .sort((a,b)=>a.time-b.time||Number(people.has(a.record.lane))-Number(people.has(b.record.lane)))
+    .filter(node=>{
+      const {record,time,persons,change}=node;
+      const key=!change&&persons.length>1?JSON.stringify([time,record.type,[...record.sourceIds].sort(),[...persons].sort()]):record.id;
+      if(seen.has(key) && record!==anchor) return false;
+      seen.add(key);
+      return true;
+    });
+  const tracks=subjects.map(person=>{
+    const intervals=spansFor(person).map(span=>({
+      org:span.org,start:careerDate(span.start,'start'),end:careerDate(span.end,'end'),
+    })).sort((a,b)=>a.start-b.start);
+    const moves=[...branches.values()].filter(change=>change.person===person).map(change=>{
+      const arrive=careerDate(change.date);
+      const movable=change.kind==='move'||change.kind==='resume';
+      const earlier=movable?intervals.findLast(span=>span.org===change.from&&span.end<arrive):null;
+      const sameRole=intervals.some(span=>span.org===change.from&&span.start<=arrive&&span.end>=arrive);
+      const depart=change.left?careerDate(change.left):!sameRole&&earlier?earlier.end:arrive;
+      return {...change,arrive,depart};
+    }).sort((a,b)=>a.arrive-b.arrive);
+    const primaryMoves=[...new Map(moves.filter(move=>move.kind==='move'||move.kind==='resume')
+      .map(move=>[move.arrive,move])).values()];
+    function affiliation(time) {
+      const active=intervals.filter(span=>span.start<=time&&span.end>=time);
+      const last=primaryMoves.findLast(move=>move.arrive<=time);
+      if(last && active.some(span=>span.org===last.to)) return last.to;
+      const next=primaryMoves.find(move=>move.arrive>time);
+      if(next && active.some(span=>span.org===next.from)) return next.from;
+      return active[0]?.org||null;
+    }
+    const transferAt=time=>primaryMoves.find(move=>move.depart<=time&&move.arrive>time);
+    const placement=time=>transferAt(time)?null:affiliation(time);
+    const range=[...intervals.flatMap(span=>[span.start,span.end]),...nodes.filter(node=>node.persons.includes(person)).map(node=>node.time)];
+    return {person,intervals,moves,primaryMoves,placement,transferAt,first:Math.max(start,Math.min(...range)),
+      last:Math.min(end,Math.max(...range))};
+  });
+  return {start,end,nodes,tracks,org};
+}
+
+function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
+  const viewport=root.querySelector('.rv-route-map');
+  const world=root.querySelector('.rv-route-world');
   const drawing=root.querySelector('.rv-route-drawing');
   const overlay=root.querySelector('.rv-route-overlay');
   const cursor=root.querySelector('.rv-route-now');
-  const beacon=root.querySelector('.rv-route-beacon');
-  const title=root.querySelector('#river-route-title');
-  const summary=root.querySelector('.rv-route-changes');
-  const history=summary.closest('details');
-  const avatar=root.querySelector('.rv-route-person img');
-  const peopleById=new Map(people.map(person=>[person.id,person]));
-  let personId='',spans=[],movements=[],milestones=[],bounds,cursorDate,geometry,mapWidth=0;
+  const roster=root.querySelector('.rv-route-roster');
+  const beacons=root.querySelector('.rv-route-beacons');
+  let scope,geometry,time,highlighted,width=0,drag;
 
-  function setPerson(id) {
-    const person=peopleById.get(id);
-    section.hidden=!person;
-    if(!person||id===personId) return;
-    personId=id;
-    title.textContent=person.name.split(' · ')[0];
-    avatar.src=portraitURL(person);
-    spans=[...spansFor(id)].sort((a,b)=>careerDate(a.start)-careerDate(b.start));
-    movements=[...branches.values()].filter(change=>change.person===id).sort((a,b)=>a.date.localeCompare(b.date));
-    const authored=records.filter(record=>(record.paper||record.model)&&record.people?.includes(id));
-    const linkedSources=new Set(authored.flatMap(record=>record.sourceIds));
-    milestones=[...authored,...records.filter(record=>record.lane===id&&!record.branch&&
-      !record.sourceIds.some(source=>linkedSources.has(source)))];
-    const dates=[...spans.flatMap(span=>[span.start,span.end]),...movements.flatMap(change=>[change.left||change.date,change.date]),...milestones.map(record=>record.date)];
-    const firstYear=Math.min(...dates.map(value=>Number(value.slice(0,4))));
-    const lastYear=Math.max(...dates.map(value=>Number(value.slice(0,4))));
-    bounds={firstYear,lastYear,start:Date.UTC(firstYear,0,1),end:Math.min(Date.UTC(lastYear+1,0,1),careerDate(asOf))};
-    summary.replaceChildren();
-    for(const change of movements){
-      const button=document.createElement('button');
-      button.type='button';
-      button.dataset.branch=change.id;
-      const when=change.left?`${change.left} → ${change.date}`:change.date;
-      button.innerHTML=`<time datetime="${change.date}">${when}</time><b>${safeText(orgs.get(change.from).label)} → ${safeText(orgs.get(change.to).label)}</b><small>${branchLabels[change.kind]}</small>`;
-      button.setAttribute('aria-label',change.date+'，'+change.title+'，查看事件');
-      button.addEventListener('click',()=>onRecord(records.find(record=>record.branch===change.id)));
-      summary.append(button);
-    }
-    history.open=false;
-    history.hidden=!movements.length;
-    history.querySelector('summary').textContent=`机构变化 · ${movements.length} 次`;
+  function setScope(next) {
+    scope=next;
+    width=0;
+    geometry=null;
+    time=scope.start;
+    highlighted=null;
+    roster.replaceChildren(...scope.tracks.map(({person},i)=>{
+      const profile=people.get(person);
+      const link=document.createElement('a');
+      link.href='#directory/'+person;link.dataset.almanacLink='';link.dataset.person=person;
+      link.style.setProperty('--trail-color',riverColors[i%riverColors.length]);
+      link.innerHTML=`<img alt="" src="${portraitURL(profile)}"><span><b>${safeText(profile.name.split(' · ')[0])}</b><small></small></span>`;
+      return link;
+    }));
+    roster.hidden=!scope.tracks.length;
     render();
   }
 
-  function departure(change) {
-    if(change.left) return change.left;
-    if(change.kind==='parallel'||change.kind==='join') return change.date;
-    const endDates=spans.filter(span=>span.org===change.from && careerDate(span.end)<=careerDate(change.date));
-    return endDates.map(span=>span.end).sort((a,b)=>careerDate(b)-careerDate(a))[0]||change.date;
-  }
-
-  function eventLane(record) {
-    const start=careerDate(record.date,'start'),end=careerDate(record.date,'end');
-    const active=new Set(spans.filter(span=>careerDate(span.start,'start')<=end && careerDate(span.end,'end')>=start).map(span=>span.org));
-    if(active.has(record.lane)) return record.lane;
-    return active.size===1?[...active][0]:null;
-  }
-
-  function place(element,x,y) {
-    element.style.left=x+'px';
-    element.style.top=y+'px';
-    overlay.append(element);
-  }
-
-  function marker(x,y,kind,label,action,caption='') {
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='rv-route-marker';
-    button.dataset.kind=kind;
-    button.setAttribute('aria-label',label);button.title=label;
-    button.append(document.createElement('i'));
-    if(caption){
-      const text=document.createElement('span');text.textContent=caption;button.append(text);
-      if(mapWidth-x<42)button.dataset.align='end';
+  function makeRails() {
+    const intervals=new Map();
+    const add=(id,start,end)=>{
+      if(end<scope.start||start>scope.end) return;
+      if(!intervals.has(id)) intervals.set(id,[]);
+      intervals.get(id).push({start:Math.max(scope.start,start),end:Math.min(scope.end,end)});
+    };
+    if(scope.org) add(scope.org,scope.start,scope.end);
+    for(const track of scope.tracks) {
+      for(const span of track.intervals) add(span.org,span.start,span.end);
+      for(const move of track.moves) {
+        // Keep documented transfer endpoints even when a source supplies a shorter role interval.
+        if(move.arrive<scope.start||move.arrive>scope.end) continue;
+        add(move.from,move.depart,move.depart);
+        add(move.to,move.arrive,move.arrive);
+      }
     }
-    button.addEventListener('click',action);
-    place(button,x,y);
+    const rails=[...intervals].map(([id,parts])=>{
+      const spans=[];
+      for(const part of parts.sort((a,b)=>a.start-b.start)) {
+        const last=spans.at(-1);
+        if(last&&part.start<=last.end+riverDay) last.end=Math.max(last.end,part.end);
+        else spans.push({...part});
+      }
+      return {id,spans,start:spans[0].start,end:spans.at(-1).end};
+    }).sort((a,b)=>a.start-b.start);
+    // Reuse a vertical row only when the institutions' visible ranges do not overlap.
+    const slots=[];
+    for(const rail of rails) {
+      let row=slots.findIndex(end=>end+riverYear*.35<rail.start);
+      if(row<0) row=slots.length;
+      slots[row]=rail.end;
+      rail.row=row;
+    }
+    return {rails,rows:slots.length};
   }
 
   function render() {
-    if(!bounds||section.hidden||root.hidden) return;
-    const width=Math.round(map.getBoundingClientRect().width)||800;
-    mapWidth=width;
-    const left=width<540?90:146,right=width-(width<540?16:29);
-    const plot=Math.max(1,right-left);
-    const chronological=[...spans.map(span=>({id:span.org,date:span.start})),...movements.flatMap(change=>[
-      {id:change.from,date:departure(change)},{id:change.to,date:change.date}
-    ])].sort((a,b)=>careerDate(a.date)-careerDate(b.date));
-    const rows=[...new Set(chronological.map(entry=>entry.id))];
-    const rowByOrg=new Map(rows.map((id,i)=>[id,i]));
-    const rowHeight=width<540?54:57,top=34;
-    const axisY=top+rows.length*rowHeight-10,height=axisY+38;
-    const scale=time=>left+plot*(time-bounds.start)/(bounds.end-bounds.start);
-    const xFor=value=>scale(careerDate(value));
-    const yFor=(id,x)=>{
-      const i=rowByOrg.get(id);
-      return top+i*rowHeight+3*Math.sin((x-left)/plot*Math.PI*3+i*.6);
-    };
-    const pathAlong=(id,from,to)=>{
-      const steps=Math.max(1,Math.ceil(Math.abs(to-from)/14));
-      return Array.from({length:steps+1},(_,step)=>{
-        const x=from+(to-from)*step/steps;
-        return (step?'L':'M')+x.toFixed(2)+' '+yFor(id,x).toFixed(2);
-      }).join('');
-    };
-
-    map.style.height=height+'px';
-    drawing.setAttribute('viewBox',`0 0 ${width} ${height}`);
-    overlay.replaceChildren();
-    let rails='',threads='',forks='',ticks='';
-    for(const orgId of rows){
-      const org=orgs.get(orgId);
-      const label=document.createElement('span');label.className='rv-route-label';
-      label.textContent=width<540?org.label:org.name;
-      place(label,0,yFor(orgId,left));
-      rails+=`<path class="rv-route-band" data-org="${orgId}" d="${pathAlong(orgId,left,right)}"/>`;
+    if(!scope) return;
+    const viewWidth=viewport.clientWidth;
+    if(!viewWidth||viewWidth===width) return;
+    width=viewWidth;
+    const narrow=width<600, rowHeight=narrow?39:44, inset=44;
+    const bendFor=move=>move.depart===move.arrive?move.depart-65*riverDay:move.depart;
+    const windows=scope.tracks.flatMap(track=>track.primaryMoves).filter(move=>move.date.length>4&&
+      move.arrive<=scope.end&&move.arrive>scope.start).map(move=>({
+        start:Math.max(scope.start,bendFor(move)),end:move.arrive,width:narrow?58:83,
+      }));
+    const rate=Math.max((narrow?116:170)/riverYear,(width-inset*2-2)/(scope.end-scope.start));
+    const {width:graphWidth,xAt,timeAt}=riverScale(scope.start,scope.end,rate,windows);
+    const {rails,rows}=makeRails();
+    const ownY=index=>22+index*12;
+    const railTop=scope.tracks.length?ownY(scope.tracks.length-1)+23:28;
+    const yByOrg=new Map(rails.map(rail=>[rail.id,railTop+rail.row*rowHeight]));
+    const axisY=railTop+Math.max(0,rows-1)*rowHeight+30, height=axisY+31;
+    const orgY=(id,index)=>yByOrg.has(id)?yByOrg.get(id)+(index-(scope.tracks.length-1)/2)*5:ownY(index);
+    const trailById=new Map();
+    for(const [index,track] of scope.tracks.entries()) {
+      const band=time=>orgY(track.placement(time),index);
+      const transfers=track.primaryMoves.filter(move=>yByOrg.has(move.from)&&yByOrg.has(move.to))
+        .map(move=>({...move,bend:bendFor(move)}));
+      const cuts=[...new Set(track.intervals.flatMap(span=>[span.start,span.end+1]))].sort((a,b)=>a-b);
+      const smoothCuts=cuts.filter(cut=>!transfers.some(move=>move.bend<=cut&&cut<=move.arrive+riverDay));
+      const bendDistance=24;
+      function base(time) {
+        const x=xAt(time);
+        const move=transfers.findLast(item=>item.bend<=time&&item.arrive>=time);
+        if(move){
+          const progress=(x-xAt(move.bend))/Math.max(1,xAt(move.arrive)-xAt(move.bend));
+          const from=move.depart===move.arrive?band(move.bend-1):orgY(move.from,index);
+          const to=orgY(move.to,index);
+          return from+(to-from)*riverEase(progress);
+        }
+        const next=smoothCuts.find(value=>value>time);
+        const previous=smoothCuts.findLast(value=>value<=time);
+        if(next!==undefined&&xAt(next)-x<=bendDistance&&track.placement(next)&&track.placement(next)!==track.placement(next-1)){
+          const before=Math.max(previous??scope.start,timeAt(xAt(next)-bendDistance));
+          const from=band(before),to=band(next);
+          return from+(to-from)*riverEase((x-xAt(before))/Math.max(1,xAt(next)-xAt(before)));
+        }
+        if(previous!==undefined&&x-xAt(previous)<=bendDistance&&!track.placement(previous)&&track.placement(previous-1)){
+          const until=Math.min(next===undefined?Infinity:xAt(next),xAt(previous)+bendDistance);
+          const from=band(previous-1),to=band(time);
+          return from+(to-from)*riverEase((x-xAt(previous))/Math.max(1,until-xAt(previous)));
+        }
+        return band(time);
+      }
+      trailById.set(track.person,{...track,index,base,color:riverColors[index%riverColors.length],meetings:[],transfers,cuts});
     }
 
-    const decade=bounds.lastYear-bounds.firstYear+1;
-    const density=decade/Math.max(2,Math.floor(plot/68));
-    const step=[1,2,5,10,20].find(value=>value>=density)||20;
-    let lastTick=-Infinity;
-    for(let year=bounds.firstYear;year<=bounds.lastYear;year++){
-      if(year!==bounds.firstYear&&year!==bounds.lastYear&&year%step!==0)continue;
-      const x=scale(Date.UTC(year,0,1));
-      if(x-lastTick<38)continue;
-      lastTick=x;
-      ticks+=`<path class="rv-route-grid" d="M${x} 12V${axisY}"/><text class="rv-route-year" x="${x}" y="${axisY+26}" text-anchor="middle">${year}</text>`;
+    // Events sharing participants on the same date share one physical point. Independent events can keep separate points.
+    const byTime=new Map();
+    for(const node of scope.nodes.filter(node=>!node.change&&node.persons.length>1)){
+      if(!byTime.has(node.time)) byTime.set(node.time,[]);
+      const groups=byTime.get(node.time);
+      const touching=groups.filter(group=>node.persons.some(id=>group.people.has(id)));
+      const peopleInMeeting=new Set([...node.persons,...touching.flatMap(group=>[...group.people])]);
+      groups.splice(0,groups.length,...groups.filter(group=>!touching.includes(group)),{
+        people:peopleInMeeting,nodes:[...touching.flatMap(group=>group.nodes),node],
+      });
     }
-    const branchEndpoints=new Set();
-    const journeys=[];
-    for(const change of movements) {
-      const fromDate=departure(change);
-      const x1=xFor(fromDate),x2=xFor(change.date);
-      const y1=yFor(change.from,x1),y2=yFor(change.to,x2);
-      const tangent=Math.max(7,Math.min(44,Math.abs(x2-x1)*.54));
-      const path=`M${x1} ${y1} C${x1+tangent} ${y1} ${x2-tangent} ${y2} ${x2} ${y2}`;
-      forks+=`<path class="rv-route-fork" data-branch="${change.id}" data-from="${change.from}" data-to="${change.to}" data-kind="${change.kind}" d="${path}"/><circle class="rv-route-fork-origin" cx="${x1}" cy="${y1}" r="2.3"/>`;
-      branchEndpoints.add(change.from+'/'+fromDate);
-      branchEndpoints.add(change.to+'/'+change.date);
-      if(x2>x1)journeys.push({start:careerDate(fromDate),end:careerDate(change.date),x1,x2,y1,y2,tangent});
-      marker(x2,y2,'branch',change.date+' · '+change.title,()=>onRecord(records.find(record=>record.branch===change.id)),change.date.slice(0,7));
-    }
-    const occupied=[];
-    for(const span of spans){
-      const from=xFor(span.start),to=xFor(span.end);
-      threads+=`<path class="rv-route-thread" data-org="${span.org}" data-start="${span.start}" data-end="${span.end}" d="${pathAlong(span.org,from,to)}"/>`;
-      for(const date of new Set([span.start,span.end])){
-        const x=xFor(date),y=yFor(span.org,x);
-        occupied.push({x,y});
-        if(branchEndpoints.has(span.org+'/'+date))continue;
-        const boundary=date===span.start?(span.continuesAtStart?'展示起点':'资料起点'):'资料末点';
-        marker(x,y,'boundary',date+' · '+orgs.get(span.org).name+' · '+boundary,()=>onJump(personId,date),date.slice(0,7));
+    const hubByRecord=new Map();
+    for(const [date,groups] of byTime) {
+      for(const group of groups) {
+        const trails=[...group.people].map(id=>trailById.get(id));
+        const host=group.nodes.map(node=>yByOrg.get(node.record.lane)).find(Number.isFinite);
+        const y=host??trails.reduce((sum,trail)=>sum+trail.base(date),0)/trails.length;
+        const meeting={date,x:xAt(date),y};
+        for(const trail of trails) trail.meetings.push(meeting);
+        for(const node of group.nodes) hubByRecord.set(node.record.id,meeting);
       }
     }
-    for(const event of milestones){
-      const org=eventLane(event);
-      const x=xFor(event.date),y=org?yFor(org,x):axisY;
-      const nearby=occupied.some(mark=>Math.abs(mark.x-x)<14&&Math.abs(mark.y-y)<9);
-      const caption=occupied.some(mark=>Math.abs(mark.x-x)<42&&Math.abs(mark.y-y)<14)?'':event.short;
-      const markerY=nearby?y-13:y;
-      if(nearby) threads+=`<path class="rv-route-stem" d="M${x} ${y}V${markerY}"/>`;
+    const gatherDistance=narrow?29:44;
+    for(const trail of trailById.values()){
+      trail.meetings=trail.meetings.sort((a,b)=>a.date-b.date).map((meeting,i,items)=>({
+        ...meeting,
+        lead:Math.min(gatherDistance,(meeting.x-(items[i-1]?.x??-Infinity))/2),
+        tail:Math.min(gatherDistance,((items[i+1]?.x??Infinity)-meeting.x)/2),
+      }));
+    }
+    function yAt(trail,date) {
+      const base=trail.base(date);
+      const x=xAt(date);
+      const meeting=trail.meetings.reduce((near,item)=>!near||Math.abs(item.x-x)<Math.abs(near.x-x)?item:near,null);
+      if(!meeting) return base;
+      const reach=date<meeting.date?meeting.lead:meeting.tail;
+      const u=riverClamp(Math.abs(x-meeting.x)/reach,0,1);
+      return meeting.y+(base-meeting.y)*riverEase(u);
+    }
+    const ticks=[],bands=[],paths=[],branches=[],stems=[];
+    const firstYear=new Date(scope.start).getUTCFullYear(), lastYear=new Date(scope.end).getUTCFullYear();
+    let lastLabel=-Infinity;
+    for(let year=firstYear;year<=lastYear;year++){
+      const boundary=Math.max(scope.start,Date.UTC(year,0,1));
+      const x=xAt(boundary), label=new Date(boundary).getUTCMonth()?new Date(boundary).toISOString().slice(0,7):year;
+      ticks.push(`<path class="rv-route-grid" d="M${x} 12V${axisY}"/>`);
+      if(x-lastLabel>=53){
+        ticks.push(`<text class="rv-route-year" x="${x}" y="${axisY+19}">${label}</text>`);
+        lastLabel=x;
+      }
+    }
+    if(!scope.tracks.length&&!scope.org) bands.push(`<path class="rv-route-band" d="M${inset} ${ownY(0)}H${graphWidth-inset}"/>`);
+    for(const rail of rails) {
+      const y=yByOrg.get(rail.id);
+      for(const part of rail.spans) {
+        const start=xAt(part.start), end=Math.max(start+3,xAt(part.end));
+        bands.push(`<path class="rv-route-band" data-org="${rail.id}" d="M${start} ${y}H${end}"/>`);
+        const text=safeText(orgs.get(rail.id).label);
+        for(let x=start;x<=end;x+=riverClamp(width*.45,150,320)) {
+          bands.push(`<text class="rv-route-org" x="${Math.min(x+2,graphWidth-inset)}" y="${y+18}">${text}</text>`);
+        }
+      }
+    }
+    for(const trail of trailById.values()){
+      if(trail.last<trail.first) continue;
+      const times=new Set([trail.first,trail.last,...trail.meetings.map(meeting=>meeting.date),...trail.cuts,
+        ...trail.transfers.flatMap(move=>[move.bend,move.depart,move.arrive])]);
+      const from=xAt(trail.first),to=xAt(trail.last);
+      const steps=Math.max(1,Math.ceil((to-from)/3));
+      for(let i=1;i<steps;i++) times.add(timeAt(from+(to-from)*i/steps));
+      const path=[...times].filter(t=>t>=trail.first&&t<=trail.last).sort((a,b)=>a-b).map((t,i)=>
+        (i?'L':'M')+xAt(t).toFixed(3)+' '+yAt(trail,t).toFixed(3)).join(' ');
+      paths.push(`<path class="rv-route-thread" data-person="${trail.person}" style="--trail-color:${trail.color}" d="${path}"/>
+        <path class="rv-route-current" d="${path}"/>`);
+      for(const move of trail.moves.filter(move=>move.arrive>=scope.start&&move.arrive<=scope.end&&
+        (move.kind==='parallel'||move.kind==='join')&&yByOrg.has(move.to))) {
+        const x=xAt(move.arrive), y=orgY(move.to,trail.index), from=yAt(trail,move.arrive);
+        branches.push(`<path class="rv-route-fork" data-branch="${move.id}" data-from="${move.from}" data-to="${move.to}" d="M${x-24} ${from} Q${x} ${from} ${x} ${y}"/>`);
+      }
+    }
+
+    const markerNodes=[], occupied=[];
+    for(const node of scope.nodes) {
+      const {record,time,change}=node;
+      const x=xAt(time);
+      const trail=trailById.get(change?.person||node.persons[0]);
+      const y=hubByRecord.get(record.id)?.y??(trail?(change?orgY(change.to,trail.index):yAt(trail,time)):
+        yByOrg.get(record.lane)??yByOrg.get(scope.org)??ownY(0));
+      const kind=change?'branch':hubByRecord.has(record.id)?'shared':'event';
+      const stack=occupied.filter(point=>Math.abs(point.x-x)<10&&Math.abs(point.y-y)<13).length;
+      const markerY=riverClamp(y-(stack?stack*9:0),12,axisY-10);
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='rv-route-marker';
+      button.dataset.kind=kind;button.dataset.event=record.id;
+      if(record.precision!=='day')button.dataset.approximate='';
+      button.style.cssText=`left:${x}px;top:${markerY}px`;
+      button.title=`${record.date} · ${eventDisplayTitle(record,people)}`;
+      button.setAttribute('aria-label',button.title);
+      button.append(document.createElement('i'));
+      button.addEventListener('click',()=>onSelect(node,true));
+      markerNodes.push(button);
       occupied.push({x,y:markerY});
-      marker(x,markerY,'event',event.date+' · '+event.title,()=>onRecord(event,personId),caption);
+      if(markerY!==y) stems.push(`<path class="rv-route-stem" d="M${x} ${y}V${markerY}"/>`);
     }
-    drawing.innerHTML=`${ticks}<path class="rv-route-axis" d="M${left} ${axisY}H${right}"/>${rails}${threads}${forks}`;
-    const intervals=spans.map(span=>({org:span.org,start:careerDate(span.start),end:careerDate(span.end)}));
-    geometry={scale,yFor,journeys,intervals};
-    syncCursor(cursorDate);
+    geometry={xAt,timeAt,trailById,yAt};
+    world.style.cssText=`width:${graphWidth}px;height:${height}px`;
+    drawing.setAttribute('viewBox',`0 0 ${graphWidth} ${height}`);
+    drawing.innerHTML=`${ticks.join('')}<path class="rv-route-axis" d="M${inset} ${axisY}H${graphWidth-inset}"/>${bands.join('')}${branches.join('')}${paths.join('')}${stems.join('')}`;
+    overlay.replaceChildren(...markerNodes);
+    delete overlay.dataset.active;
+    beacons.replaceChildren(...[...trailById.values()].map(trail=>{
+      const dot=document.createElement('i');
+      dot.className='rv-route-beacon';dot.style.setProperty('--trail-color',trail.color);
+      return dot;
+    }));
+    sync(time??scope.start,highlighted,true);
   }
 
-  function syncCursor(date) {
-    cursorDate=date;
-    const visible=geometry&&date>=bounds.start&&date<=bounds.end;
-    cursor.hidden=!visible;
-    if(!visible){beacon.hidden=true;return;}
-    const x=geometry.scale(date);
+  function sync(date,recordId,follow=false) {
+    time=date;highlighted=recordId;
+    if(!geometry) return;
+    const x=geometry.xAt(date);
     cursor.style.left=x+'px';
-    const branch=geometry.journeys.find(change=>date>change.start&&date<change.end);
-    if(branch){
-      const progress=(date-branch.start)/(branch.end-branch.start);
-      const remaining=1-progress;
-      const forkX=remaining**3*branch.x1+3*remaining**2*progress*(branch.x1+branch.tangent)
-        +3*remaining*progress**2*(branch.x2-branch.tangent)+progress**3*branch.x2;
-      const forkY=branch.y1+(branch.y2-branch.y1)*progress**2*(3-2*progress);
-      beacon.hidden=false;
-      beacon.style.transform=`translate(${forkX}px,${forkY}px)`;
-      return;
+    if(follow) viewport.scrollLeft=x-viewport.clientWidth*.42;
+    if(overlay.dataset.active!==recordId){
+      const old=overlay.querySelector('.rv-lit');old?.classList.remove('rv-lit');
+      const current=[...overlay.children].find(marker=>marker.dataset.event===recordId);
+      current?.classList.add('rv-lit');
+      overlay.dataset.active=recordId||'';
     }
-    const current=geometry.intervals.findLast(interval=>date>=interval.start&&date<=interval.end);
-    beacon.hidden=!current;
-    if(current)beacon.style.transform=`translate(${x}px,${geometry.yFor(current.org,x)}px)`;
+    const trails=[...geometry.trailById.values()];
+    for(const [i,trail] of trails.entries()) {
+      const dot=beacons.children[i];
+      dot.hidden=date<trail.first||date>trail.last;
+      if(!dot.hidden) dot.style.transform=`translate(${x}px,${geometry.yAt(trail,date)}px)`;
+      const active=trail.placement(date);
+      const label=roster.children[i]?.querySelector('small');
+      const description=date<trail.first||date>trail.last?'该日期无履历记录':
+        active?orgs.get(active).label:trail.transferAt(date)?'转任中':'机构未注明';
+      if(label&&label.textContent!==description) label.textContent=description;
+    }
   }
 
-  new ResizeObserver(render).observe(map);
-  return {setPerson,syncCursor};
+  const chartX=event=>event.clientX-viewport.getBoundingClientRect().left+viewport.scrollLeft;
+  viewport.addEventListener('pointerdown',event=>{
+    if(!geometry||event.button!==0||event.target.closest('button,a')) return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,started:false};
+  });
+  viewport.addEventListener('pointermove',event=>{
+    if(!drag||drag.id!==event.pointerId) return;
+    if(!drag.started){
+      const x=Math.abs(event.clientX-drag.x),y=Math.abs(event.clientY-drag.y);
+      if(Math.max(x,y)<6) return;
+      if(y>x){drag=null;return;}
+      drag.started=true;
+      viewport.setPointerCapture(event.pointerId);
+    }
+    onSeek(geometry.timeAt(chartX(event)),false);
+  });
+  const release=()=>{
+    drag=null;
+  };
+  viewport.addEventListener('pointerup',release);
+  viewport.addEventListener('pointercancel',release);
+  new ResizeObserver(render).observe(viewport);
+  return {setScope,sync,render};
 }
