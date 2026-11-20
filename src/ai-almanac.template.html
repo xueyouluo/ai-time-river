@@ -12,19 +12,29 @@
     <section id="aa-explore" aria-label="按年对照人物与机构">
       <div class="aa-scrubber">
         <div class="aa-year-read"><label for="aa-year">年份导航</label><output id="aa-year-output" for="aa-year"></output></div>
-        <div class="aa-scale"><input id="aa-year" type="range" step="0.001" aria-label="同年对照的年份"><div class="aa-ticks" aria-hidden="true"></div><div class="aa-tick-labels" aria-hidden="true"></div></div>
+        <div class="aa-scale">
+          <div class="aa-overview" aria-hidden="true"><div class="aa-activity"></div><div class="aa-window"></div></div>
+          <input id="aa-year" type="range" step="0.001" aria-label="同年对照的年份" aria-describedby="aa-scale-description">
+          <div class="aa-tick-labels" aria-hidden="true"></div>
+        </div>
         <div class="aa-arrows"><button type="button" id="aa-play" aria-pressed="false">播放</button><button type="button" id="aa-prev" aria-label="上一年">←</button><button type="button" id="aa-next" aria-label="下一年">→</button></div>
       </div>
       <div class="aa-workspace">
         <section class="aa-matrix">
           <header class="aa-panel-head"><h2 id="aa-chart-title">人物</h2>
-            <div class="aa-chart-nav"><button type="button" id="aa-earlier" aria-label="查看更早的一段时间">‹</button><span id="aa-range-label"></span><button type="button" id="aa-later" aria-label="查看更近的一段时间">›</button></div>
+            <div class="aa-chart-tools">
+              <div class="aa-view-kind" role="group" aria-label="时间轴尺度">
+                <button type="button" data-chart-scale="detail" aria-pressed="true">近看</button>
+                <button type="button" data-chart-scale="overview" aria-pressed="false">全局</button>
+              </div>
+              <div class="aa-chart-nav"><button type="button" id="aa-earlier" aria-label="查看更早的一段时间">‹</button><span id="aa-range-label"></span><button type="button" id="aa-later" aria-label="查看更近的一段时间">›</button></div>
+            </div>
           </header>
-          <div class="aa-chart-guide"><span>左右拖动 · 点节点或履历线看当年详情</span><label class="aa-row-filter" id="aa-institution-filter" hidden><input type="checkbox" id="aa-more-institutions" aria-controls="aa-chart-host">显示更多机构</label><label class="aa-row-filter"><input type="checkbox" id="aa-show-all" aria-controls="aa-chart-host">显示无资料行</label><a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a></div>
+          <div class="aa-chart-guide"><span id="aa-scale-description">蓝框 · 当前窗口　柱高 · 有记录的主体数</span><label class="aa-row-filter" id="aa-institution-filter" hidden><input type="checkbox" id="aa-more-institutions" aria-controls="aa-chart-host">显示更多机构</label><a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a></div>
           <div id="aa-chart-host"></div>
           <p id="aa-no-rows" hidden>这段时间暂无此类记录。</p>
           <div class="aa-chart-footer">
-            <span>蓝线 · 连续履历　<span class="aa-fork-key">琥珀 · 机构变化</span></span>
+            <span>蓝线 · 连续履历　<span class="aa-overview-key" hidden>圆点 · 事件　</span><span class="aa-fork-key">琥珀 · 机构变化</span></span>
             <div class="aa-pages" hidden aria-label="年表行分页">
               <button type="button" id="aa-row-prev" aria-label="上一组">‹</button>
               <output id="aa-row-count" aria-live="polite"></output>
@@ -44,7 +54,7 @@
     <summary class="cursor-interaction">资料与收录口径</summary>
     <div class="aa-method-body text-small">
       <div id="aa-scope"></div>
-      <div>每列代表一年。事件详情保留来源的年、月、日精度。履历阶段连接公开资料提供的起止年份，中间年份标记为「区间推断」。区间末尾是当前可核对的日期，也可能是最后一次有资料记录的日期。当前年份范围内没有收录资料的行默认收起。</div>
+      <div>每列代表一年。事件详情保留来源的年、月、日精度。履历阶段连接公开资料提供的起止年份，中间年份标记为「区间推断」。区间末尾是当前可核对的日期，也可能是最后一次有资料记录的日期。拖动年份时，人物和机构保留在原来的行上。</div>
       <div>分叉标记注明「转入」「并行」「回归」或「加入」。如果公开资料列出离任与开始新阶段的日期，详情会分别展示。</div>
       <div>优先使用机构公告、论文、本人及高校履历。部分网页正文无法直接访问，采用发布方搜索索引摘要并标注“索引核对”。SSI 创办日另参考其官方公告的公开镜像。</div>
       <div>相关项目和年鉴</div>

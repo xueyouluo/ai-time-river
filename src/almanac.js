@@ -7,7 +7,7 @@
   const {orgs:groupById,branches,rolesFor,spansFor,touchesYear} = careerIndex(data);
   const min = data.meta.coverageStart, max = data.meta.coverageEnd;
   const kinds = {life:'早年经历',education:'求学 / 教育',work:'机构 / 职业节点',research:'研究成果',founding:'创办机构',product:'产品 / 模型',award:'奖项'};
-  let year = max, mode = 'year', selectedLane = null;
+  let year = max, mode = 'year', selectedLane = null, chartScale = 'detail';
   const yearOf = e => Number(e.date.slice(0,4));
   const escape = safeText;
   const sort = rows => [...rows].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
@@ -19,6 +19,7 @@
       try { state=JSON.parse(localStorage.getItem('ai-almanac-selection')); } catch {}
     }
     const publicState=state?.modelContent || {};
+    if (publicState.chartScale==='overview') chartScale='overview';
     if (Number.isInteger(publicState.year) && publicState.year<min) {year=min;return;}
     if (Number.isInteger(publicState.year) && publicState.year>=min && publicState.year<=max) year=publicState.year;
     if (['year','person','node'].includes(publicState.mode)) mode=publicState.mode;
@@ -26,12 +27,13 @@
     if (mode!=='year' && !selectedLane) mode='year';
   };
   const save = () => {
+    const modelContent={year,mode,lane:selectedLane,chartScale};
     if (!window.openai) {
-      try { localStorage.setItem('ai-almanac-selection',JSON.stringify({modelContent:{year,mode,lane:selectedLane}})); } catch {}
+      try { localStorage.setItem('ai-almanac-selection',JSON.stringify({modelContent})); } catch {}
       return;
     }
     if (typeof window.openai.setWidgetState!=='function') return;
-    try { Promise.resolve(window.openai.setWidgetState({modelContent:{year,mode,lane:selectedLane},privateContent:null})).catch(()=>{}); } catch {}
+    try { Promise.resolve(window.openai.setWidgetState({modelContent,privateContent:null})).catch(()=>{}); } catch {}
   };
   const host = $('#aa-chart-host');
   const slider = $('#aa-year');
@@ -39,7 +41,9 @@
   slider.max=max;
   const output = $('#aa-year-output');
   const scale = $('.aa-scale');
-  scale.style.setProperty('--year-step',100/(max-min)+'%');
+  const activity=$('.aa-activity'), overviewWindow=$('.aa-window');
+  const scaleButtons=[...root.querySelectorAll('[data-chart-scale]')];
+  const detailScale=()=>chartScale==='detail';
   const playButton = $('#aa-play');
   const archive = root.closest('.rv-archive');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,26 +59,24 @@
   const institutions=directoryInstitutions(data);
   const primaryIds=primaryInstitutionIds(data.events,institutions,spansFor);
   const allRows=[...data.people,...institutions];
-  const showAll=$('#aa-show-all');
   const moreInstitutions=$('#aa-more-institutions');
   const rowFilters=[...root.querySelectorAll('[data-row-kind]')];
   const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
   const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
-  let rowKind='people', rowPage=0, rowsPerPage=8;
+  let rowKind='people', rowPage=0, rowsPerPage=8, rowRoster=[];
   const rowYears=new Map(allRows.map(row=>{
     const years=new Set();
     for(let y=min;y<=max;y++) {
       const hasRole=rolesFor(row.id,y).length;
       if(hasRole || recordsFor(row.id,y).length) years.add(y);
     }
-    return [row.id,[...years]];
+    return [row.id,years];
   }));
-  let chartRows=[];
   const rowHeight=44, head=42, tail=30;
   let width=0, slots=8, cell=1, labelWidth=0;
   let position=year, destination=year, arrived=year, frame=0, wheelTimer=0, playing=false;
   let gesture=null, suppressClick=false;
-  let track, band, activeColumn, columns=[], lastStart=-1, lastNearest=-1, lastFirstTick, lastEndTick;
+  let track, band, activeColumn, keyboardColumn, columns=[], lastStart=-1, lastNearest=-1, lastFirstTick, lastEndTick;
   // Center the playhead inside the year columns and stop scrolling at the data edges.
   const offsetFor = value => Math.max(0,Math.min(max-min+1-slots,value-min-(slots-1)/2));
   const rowAllowed = row => groupById.has(row.id)
@@ -85,19 +87,37 @@
     if(isPublication(record)) return rowKind==='all' || (rowKind==='people' && record.people?.length);
     return rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length);
   });
-  function rowsForWindow(first) {
-    const rows=allRows.filter(row=>rowAllowed(row) && (showAll.checked ||
-      rowYears.get(row.id).some(y=>y>=min+first && y<min+first+slots)));
-    const lastPage=Math.max(0,Math.ceil(rows.length/rowsPerPage)-1);
+  function updateRoster() {
+    const rows=allRows.filter(rowAllowed);
+    if(rowKind==='all'){
+      const organizations=rows.filter(row=>groupById.has(row.id));
+      rowRoster=[];
+      for(let i=0;i<Math.max(data.people.length,organizations.length);i++){
+        if(data.people[i]) rowRoster.push(data.people[i]);
+        if(organizations[i]) rowRoster.push(organizations[i]);
+      }
+    }else rowRoster=rows;
+    const counts=Array(max-min+1).fill(0);
+    for(const row of rowRoster) for(const y of rowYears.get(row.id)) counts[y-min]++;
+    const peak=Math.max(1,...counts);
+    activity.replaceChildren(...counts.map((count,index)=>{
+      const bar=document.createElement('span');
+      bar.dataset.year=String(min+index);
+      bar.style.setProperty('--activity',100*count/peak+'%');
+      return bar;
+    }));
+  }
+  function displayedRows() {
+    const lastPage=Math.max(0,Math.ceil(rowRoster.length/rowsPerPage)-1);
     rowPage=Math.min(rowPage,lastPage);
     const start=rowPage*rowsPerPage;
-    const end=Math.min(start+rowsPerPage,rows.length);
+    const end=Math.min(start+rowsPerPage,rowRoster.length);
     rowPages.hidden=lastPage===0;
     rowPrev.disabled=rowPage===0;
     rowNext.disabled=rowPage===lastPage;
-    rowCount.textContent=`${start+1}–${end} / ${rows.length}`;
-    $('#aa-no-rows').hidden=rows.length!==0;
-    return rows.slice(start,end);
+    rowCount.textContent=`${rowKind==='people'?'人物':rowKind==='organizations'?'机构':'主体'} ${start+1}–${end} / ${rowRoster.length}`;
+    $('#aa-no-rows').hidden=rowRoster.length!==0;
+    return rowRoster.slice(start,end);
   }
   function chartLink(content,x,y,w,h,attrs,title='') {
     return `<a href="#aa-detail-anchor" ${attrs}>${title?`<title>${title}</title>`:''}<rect class="aa-hit" x="${x}" y="${y}" width="${w}" height="${h}"/>${content}</a>`;
@@ -111,7 +131,7 @@
     return characters.slice(0,end).join('')+'…';
   }
   function eventMark(row, y, index) {
-    if(!rowYears.get(row.id).includes(y)) return '';
+    if(!rowYears.get(row.id).has(y)) return '';
     const rows=distinctRecords(recordsFor(row.id,y));
     const edges=spansFor(row.id).filter(span=>touchesYear(span,y));
     const roles=rolesFor(row.id,y);
@@ -157,46 +177,79 @@
       <g class="aa-quiet-mark"><rect class="aa-mark-bg" x="4" y="${mid-10}" width="${cell-8}" height="20" rx="6"/><circle class="aa-quiet-dot" cx="11" cy="${mid}" r="2"/><text x="17" y="${mid+4}">${escape(fitLabel(action,cell-25))}</text></g>${card}</g>`,
       0,mid-rowHeight/2,cell,rowHeight,`${attrs} aria-label="${description}" data-tooltip="${description}"`);
   }
+  function overviewMark(row,y,index) {
+    if(!rowYears.get(row.id).has(y)) return '';
+    const records=distinctRecords(recordsFor(row.id,y));
+    const mid=head+(index+.5)*rowHeight;
+    const label=escape(`${name(row.id)} · ${y} 年${records.length?` · ${records.length} 条事件`:' · 履历'}`);
+    const marker=records.length?`<circle class="aa-overview-dot${records.some(record=>record.branch)?' aa-overview-change':''}"
+      cx="${cell/2}" cy="${mid+2}" r="${Math.min(2.9,Math.max(1.2,cell*.32))}"/>`:'';
+    return chartLink(marker,0,mid-rowHeight/2,cell,rowHeight,
+      `data-lane="${row.id}" data-year="${y}" data-mode="node" class="aa-overview-node" aria-label="${label}"`,label);
+  }
+  function organizationBands(id,mid) {
+    const ranges=[];
+    const spans=[...spansFor(id)].sort((a,b)=>a.start.localeCompare(b.start));
+    for(const span of spans){
+      const start=Number(span.start.slice(0,4)),end=Number(span.end.slice(0,4));
+      const previous=ranges.at(-1);
+      if(previous && start<=previous.end+1) previous.end=Math.max(end,previous.end);
+      else ranges.push({start,end});
+    }
+    const inset=Math.min(3,cell*.12);
+    return ranges.map(({start,end})=>
+      `<path class="aa-affiliation-line" data-org="${id}" d="M${(start-min)*cell+inset} ${mid+13}H${(end-min+1)*cell-inset}" stroke="var(--aa-series-${groupById.get(id).series})"/>`).join('');
+  }
   function affiliationBands(person,mid) {
     const visualRows=[];
+    const inset=Math.min(3,cell*.12);
     return [...spansFor(person)].sort((a,b)=>a.start.localeCompare(b.start)).map(span=>{
       const start=Number(span.start.slice(0,4)),end=Number(span.end.slice(0,4));
       const free=visualRows.findIndex(occupiedUntil=>occupiedUntil<start);
       const row=free>=0?free:visualRows.length;
       visualRows[row]=end;
       const y=mid+14+Math.min(row,2)*3;
-      return `<path class="aa-affiliation-line" data-person="${person}" data-org="${span.org}" d="M${(start-min)*cell+3} ${y}H${(end-min+1)*cell-3}" stroke="var(--aa-series-${groupById.get(span.org).series})"/>`;
+      return `<path class="aa-affiliation-line" data-person="${person}" data-org="${span.org}" d="M${(start-min)*cell+inset} ${y}H${(end-min+1)*cell-inset}" stroke="var(--aa-series-${groupById.get(span.org).series})"/>`;
     }).join('');
   }
   function measureChart() {
     width=Math.round(host.getBoundingClientRect().width)||736;
+    const firstRow=rowPage*rowsPerPage;
     rowsPerPage=width<520?6:8;
-    slots=width<370?2:width<520?4:width<740?5:8;
+    rowPage=Math.floor(firstRow/rowsPerPage);
+    slots=detailScale()?(width<370?2:width<520?4:width<740?5:8):max-min+1;
     labelWidth=width<430?119:width<650?137:154;
     cell=(width-labelWidth)/slots;
-    buildChart(rowsForWindow(Math.round(offsetFor(position))));
+    buildChart(displayedRows());
   }
   function buildChart(rows,animateArrival=false) {
-    chartRows=rows;
-    const height=head+chartRows.length*rowHeight+tail;
+    const height=head+rows.length*rowHeight+tail;
     const heading=rowKind==='all'?'人物 / 机构':rowKind==='organizations'?'机构':'人物';
     let labels=`<text class="aa-secondary" x="12" y="24">${heading}</text>`, lanes='', years='', affiliations='';
-    for (const [index,row] of chartRows.entries()) {
+    for (const [index,row] of rows.entries()) {
       const y=head+index*rowHeight, mid=y+rowHeight/2, group=groupById.has(row.id);
       const color=`var(--aa-series-${row.series||2})`;
-      if(!group) affiliations+=affiliationBands(row.id,mid);
+      affiliations+=group?organizationBands(row.id,mid):affiliationBands(row.id,mid);
       const avatar=group
         ?`<circle class="aa-symbol-disc" cx="13" cy="13" r="12"/><text class="aa-symbol" x="13" y="17" text-anchor="middle">${escape(row.label[0])}</text>`
         :`<image href="${portraitURL(row)}" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#aa-avatar-clip)"/><circle class="aa-avatar-outline" cx="13" cy="13" r="12.5"/>`;
       lanes+=`<g class="aa-lane${group?' aa-group-lane':''}" style="color:${color}"><path d="M${labelWidth} ${mid}H${width}"/></g>`;
-      labels+=chartLink(`<g class="aa-label-avatar" transform="translate(12 ${mid-13})" style="color:${color}">${avatar}</g><text class="${group?'aa-group-label':'aa-name'}" x="46" y="${mid+4}">${escape(row.label)}</text>`,0,y,labelWidth-4,rowHeight,`data-lane="${row.id}" data-mode="person" aria-label="${escape(name(row.id))}：查看全部已收录节点"`);
+      labels+=chartLink(`<g class="aa-label-avatar" transform="translate(12 ${mid-13})" style="color:${color}">${avatar}</g><text class="${group?'aa-group-label':'aa-name'}" x="46" y="${mid+4}">${escape(fitLabel(row.label,labelWidth-48))}</text>`,0,y,labelWidth-4,rowHeight,`data-lane="${row.id}" data-mode="person" aria-label="${escape(name(row.id))}：查看全部已收录节点"`);
     }
     for (let y=min; y<=max; y++) {
-      const title=chartLink(`<text class="aa-secondary" text-anchor="middle" x="${cell/2}" y="24">${y}</text>`,0,0,cell,head,`data-year="${y}" aria-label="对照 ${y} 年"`);
-      years+=`<g class="aa-column" transform="translate(${(y-min)*cell} 0)">${title}<line class="aa-grid" x1="${cell/2}" x2="${cell/2}" y1="35" y2="${height-tail}"/>${chartRows.map((r,i)=>eventMark(r,y,i)).join('')}<text class="aa-secondary" text-anchor="middle" x="${cell/2}" y="${height-6}">${y}</text></g>`;
+      const first=!detailScale()&&y===min, last=!detailScale()&&y===max;
+      const tickX=first?3:last?cell-3:cell/2;
+      const align=first?'start':last?'end':'middle';
+      const hitWidth=detailScale()?cell:28;
+      const hitX=first?0:last?cell-hitWidth:(cell-hitWidth)/2;
+      const tickLabel=cy=>`<text class="aa-secondary" text-anchor="${align}" x="${tickX}" y="${cy}">${y}</text>`;
+      const title=chartLink(tickLabel(24),hitX,0,hitWidth,head,`data-year="${y}" aria-label="对照 ${y} 年"`);
+      const decade=y===min||y===max||y%10===0 && Math.min(y-min,max-y)*cell>=38;
+      const marks=detailScale()?eventMark:overviewMark;
+      years+=`<g class="aa-column${decade?' aa-decade':''}" data-year="${y}" transform="translate(${(y-min)*cell} 0)">${title}<line class="aa-grid" x1="${cell/2}" x2="${cell/2}" y1="35" y2="${height-tail}"/>${rows.map((r,i)=>marks(r,y,i)).join('')}${tickLabel(height-6)}</g>`;
     }
     const focus=host.contains(document.activeElement)?document.activeElement.dataset:null;
-    host.innerHTML=`<svg class="aa-chart" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-labelledby="aa-svg-title">
+    host.innerHTML=`<svg class="aa-chart${detailScale()?'':' aa-chart--overview'}" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-labelledby="aa-svg-title">
       <title id="aa-svg-title">AI 年表，可左右拖动或通过年份导航浏览</title>
       <defs>
         <clipPath id="aa-viewport"><rect x="${labelWidth}" width="${width-labelWidth}" height="${height}"/></clipPath>
@@ -212,7 +265,7 @@
     </svg>`;
     track=$('.aa-track'); band=$('.aa-playhead');
     columns=[...host.querySelectorAll('.aa-column')];
-    activeColumn=null;
+    activeColumn=keyboardColumn=null;
     showArrival(animateArrival);
     lastStart=-1;
     lastNearest=Math.round(offsetFor(position));
@@ -233,6 +286,11 @@
     columns[year-min].firstElementChild.setAttribute('aria-current','true');
     if (mode==='node') columns[year-min].querySelector(`[data-lane="${selectedLane}"]`)?.setAttribute('aria-current','true');
     if (mode==='person') host.querySelector(`[data-mode="person"][data-lane="${selectedLane}"]`)?.setAttribute('aria-current','true');
+    if(!detailScale() && keyboardColumn!==columns[year-min]){
+      keyboardColumn?.querySelectorAll('.aa-overview-node').forEach(link=>link.setAttribute('tabindex','-1'));
+      keyboardColumn=columns[year-min];
+      keyboardColumn.querySelectorAll('.aa-overview-node').forEach(link=>link.setAttribute('tabindex','0'));
+    }
   }
   function paint(next, refreshRows=false) {
     const before=position;
@@ -244,29 +302,28 @@
     const progress=(position-min)/(max-min);
     const offset=offsetFor(position);
     const start=Math.floor(offset), nearest=Math.round(offset);
-    if (refreshRows || nearest!==lastNearest) {
-      const rows=rowsForWindow(nearest);
-      if(refreshRows || rows.length!==chartRows.length || rows.some((row,i)=>row!==chartRows[i])) {
-        buildChart(rows,animateArrival);
-        return;
-      }
-    }
+    if (refreshRows) {buildChart(displayedRows(),animateArrival);return;}
     showArrival(animateArrival);
     track.setAttribute('transform',`translate(${labelWidth-offset*cell} 0)`);
     band.setAttribute('transform',`translate(${labelWidth+(position-min-offset)*cell} 0)`);
     slider.value=position;
     scale.style.setProperty('--progress',progress*100+'%');
+    const beginning=Math.max(0,(offset-.5)/(max-min));
+    const ending=Math.min(1,(offset+slots-.5)/(max-min));
+    overviewWindow.style.left=beginning*100+'%';
+    overviewWindow.style.width=(ending-beginning)*100+'%';
     // Keep partial columns visible and limit keyboard navigation to readable columns.
     const tickInset=16/cell;
     const firstTick=Math.ceil(offset-.5+tickInset), endTick=Math.floor(offset+slots-.5-tickInset);
     if (lastStart!==start || nearest!==lastNearest || firstTick!==lastFirstTick || endTick!==lastEndTick) {
       columns.forEach((column,i)=>{
         const visible=i>=start && i<=start+slots;
-        const showTick=i>=firstTick && i<=endTick;
+        const showTick=detailScale()?i>=firstTick&&i<=endTick:column.classList.contains('aa-decade');
         column.style.visibility=visible?'visible':'hidden';
         column.classList.toggle('aa-cropped-tick',!showTick);
         for (const link of column.querySelectorAll('a')) {
-          const readable=link===column.firstElementChild?showTick:i>=nearest && i<nearest+slots;
+          const readable=link===column.firstElementChild?showTick:
+            detailScale()?i>=nearest&&i<nearest+slots:i===year-min;
           link.setAttribute('tabindex',readable?'0':'-1');
         }
       });
@@ -415,6 +472,7 @@
   }
   // Convert screen pixels into years using the same scale as the moving track.
   const yearsPerPixel=()=>1/cell;
+  const yearAt=x=>min+(x-host.getBoundingClientRect().left-labelWidth)/cell-.5;
   host.addEventListener('dragstart',event=>event.preventDefault());
   host.addEventListener('pointerdown',event=>{
     if (!event.isPrimary || event.button!==0) return;
@@ -441,7 +499,7 @@
     const speed=(gesture.lastX-event.clientX)*yearsPerPixel()/elapsed;
     gesture.velocity=elapsed>100?0:.6*speed+.4*gesture.velocity;
     gesture.time=event.timeStamp; gesture.lastX=event.clientX;
-    scrub(gesture.from-dx*yearsPerPixel());
+    scrub(detailScale()?gesture.from-dx*yearsPerPixel():yearAt(event.clientX));
   });
   function release(event) {
     if (!gesture || gesture.id!==event.pointerId) return;
@@ -449,7 +507,7 @@
     gesture=null;
     host.classList.remove('aa-dragging');
     if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
-    const coast=dragging && event.type==='pointerup' && !reducedMotion.matches && event.timeStamp-time<90
+    const coast=detailScale() && dragging && event.type==='pointerup' && !reducedMotion.matches && event.timeStamp-time<90
       ?Math.max(-2,Math.min(2,velocity*140)):0;
     // A tap on a link is handled by its subsequent click.
     if (dragging || Math.abs(position-Math.round(position))>.001) settle(position+coast);
@@ -459,7 +517,10 @@
   host.addEventListener('click',event=>{
     if (suppressClick && event.detail!==0) {event.preventDefault();return;}
     const link=event.target.closest('a[data-year], a[data-lane]');
-    if (!link) return;
+    if (!link) {
+      if(!detailScale() && event.detail && event.clientX-host.getBoundingClientRect().left>=labelWidth) settle(yearAt(event.clientX));
+      return;
+    }
     event.preventDefault();
     const next=link.dataset.year?Number(link.dataset.year):year;
     settle(next,link.dataset.mode || 'year',link.dataset.lane || null);
@@ -518,9 +579,27 @@
   $('#aa-prev').addEventListener('click',()=>stepBy(-1));
   $('#aa-next').addEventListener('click',()=>stepBy(1));
   playButton.addEventListener('click',togglePlayback);
-  showAll.addEventListener('change',()=>{rowPage=0;paint(position,true);});
+  function updateScaleControls() {
+    for(const button of scaleButtons) button.setAttribute('aria-pressed',String(button.dataset.chartScale===chartScale));
+    $('#aa-earlier').hidden=$('#aa-later').hidden=!detailScale();
+    $('.aa-overview-key').hidden=detailScale();
+  }
+  function setScale(value) {
+    if(chartScale===value) return;
+    stopMotion();
+    chartScale=value;
+    position=destination=arrived=Math.round(position);
+    updateScaleControls();
+    measureChart();
+    setSelection(position,mode,selectedLane,true);
+  }
+  for(const button of scaleButtons) button.addEventListener('click',()=>{
+    setScale(button.dataset.chartScale);
+    save();
+  });
   function updateRows() {
     rowPage=0;
+    updateRoster();
     paint(position,true);
     if(selectedLane && !rowAllowed(byId.get(selectedLane))) {setSelection(year,'year',null,true);save();}
     else setSelection(year,mode,selectedLane,true);
@@ -561,9 +640,13 @@
     yearScale.append(label);
   }
   restored();
-  const initialYear=Number(location.search?.match(/(?:^\?|&)year=(\d{4})(?:&|$)/)?.[1]);
+  const params=new URLSearchParams(location.search);
+  const initialYear=Number(params.get('year'));
   if (!archive.hidden && initialYear>=min && initialYear<=max) {year=initialYear; mode='year'; selectedLane=null;}
+  if (['detail','overview'].includes(params.get('scale'))) chartScale=params.get('scale');
   position=destination=arrived=year;
+  updateRoster();
+  updateScaleControls();
   measureChart();
   setSelection(year,mode,selectedLane,true);
   const observer=new ResizeObserver(()=>{
@@ -575,6 +658,7 @@
     if(event.detail?.globals?.widgetState) {
       const state=event.detail.globals.widgetState;
       const s=state.modelContent || {};
+      if(['detail','overview'].includes(s.chartScale)) setScale(s.chartScale);
       if(Number.isInteger(s.year) && s.year>=min && s.year<=max) {
         const validMode=['year','person','node'].includes(s.mode)?s.mode:'year';
         const lane=canSelect(s.lane)?s.lane:null;

@@ -34,17 +34,13 @@
 .aa-year-read {display:flex;flex-direction:column;gap:2px}
 .aa-year-read label {font-size:11px;color:var(--rv-muted)}
 .aa-year-read output {color:var(--rv-gold);font:500 31px/1.05 var(--rv-mono);letter-spacing:-.06em}
-.aa-scale {position:relative;height:43px;margin-inline:6px;--progress:95%}
-.aa-ticks {
-  position:absolute;
-  inset:7px 0 auto;
-  height:12px;
-  background:repeating-linear-gradient(90deg,#6481a983 0 1px,transparent 1px var(--year-step));
-  border-bottom:1px solid #6886ad89;
-  pointer-events:none;
-}
-.aa-ticks::after {content:"";position:absolute;inset:auto 0 -1px 0;height:1px;background:linear-gradient(to right,#f7bf7399 var(--progress),transparent var(--progress))}
-.aa-tick-labels {position:absolute;inset:26px 0 auto;color:var(--rv-muted);font:11px/1 var(--rv-mono);pointer-events:none}
+.aa-scale {position:relative;height:51px;margin-inline:6px;--progress:95%}
+.aa-overview {position:absolute;inset:2px 0 auto;height:31px;border-bottom:1px solid #597ba677;pointer-events:none}
+.aa-activity {display:flex;align-items:end;gap:2px;height:100%}
+.aa-activity span {flex:1;height:var(--activity);border-radius:2px 2px 0 0;background:linear-gradient(#83bdedcc,#4b7dba44)}
+.aa-window {position:absolute;inset-block:0;border:1px solid #85ccffa6;border-radius:4px;background:#70bdff16}
+.aa-overview::after {content:"";position:absolute;left:var(--progress);inset-block:0;width:1px;background:#ffd498a6}
+.aa-tick-labels {position:absolute;inset:39px 0 auto;color:var(--rv-muted);font:11px/1 var(--rv-mono);pointer-events:none}
 .aa-tick-labels span {position:absolute;transform:translateX(-50%)}
 .aa-tick-labels span:first-child {transform:none}
 .aa-tick-labels span:last-child {transform:translateX(-100%)}
@@ -78,8 +74,12 @@
 .aa-workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(266px,30%);gap:14px;align-items:start}
 .aa-matrix,.aa-inspector {min-width:0;border:1px solid var(--aa-border);border-radius:12px;background:var(--aa-panel)}
 .aa-panel-head,.aa-inspector-head {padding:16px 16px 10px}
-.aa-panel-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.aa-panel-head {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #ai-almanac h2 {font-size:clamp(17px,1.7vw,23px);font-weight:680;line-height:1.3;letter-spacing:-.03em}
+.aa-chart-tools {display:flex;align-items:center;justify-content:flex-end;gap:6px 10px;flex-wrap:wrap;margin-inline-start:auto}
+.aa-view-kind {display:flex;gap:2px;padding:2px;border:1px solid #879aca44;border-radius:8px;background:#091323}
+#ai-almanac .aa-view-kind button {min-height:28px;padding:3px 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:#aebfd9;font-size:12px;white-space:nowrap}
+#ai-almanac .aa-view-kind button[aria-pressed=true] {border-color:#8edcff45;background:#19344e;color:#c6efff}
 .aa-chart-nav {font:11px/1 var(--rv-mono);color:var(--rv-muted);white-space:nowrap}
 .aa-chart-nav button {font-size:19px!important;width:26px;height:28px}
 .aa-chart-guide {display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 10px;padding:8px 16px;color:var(--rv-muted);font-size:12px}
@@ -124,6 +124,11 @@
 .aa-chart .aa-quiet-mark text {fill:#afc2db;font-size:11px}
 .aa-affiliation .aa-mark-bg {stroke-opacity:.14}
 .aa-affiliation-line {fill:none;stroke-width:1.5;stroke-opacity:.76;pointer-events:none}
+.aa-chart--overview .aa-column:not(.aa-decade) .aa-grid {opacity:0}
+.aa-chart--overview .aa-decade .aa-grid {stroke:#87a7d149}
+.aa-overview-dot {fill:#9edcff;filter:drop-shadow(0 0 3px #79c8fa)}
+.aa-overview-change {fill:var(--rv-gold)}
+.aa-overview-node:is(:hover,:focus-visible,[aria-current=true]) .aa-hit {fill:#80d8ff25}
 .aa-period-glow {fill:none;stroke:transparent;stroke-width:2;pointer-events:none}
 .aa-period:is(:hover,:focus-visible) .aa-period-glow {stroke:var(--rv-ice)}
 .aa-period[aria-current=true] .aa-period-glow {stroke:var(--rv-gold)}
@@ -198,6 +203,7 @@
   .aa-year-read {flex-direction:row-reverse;justify-content:flex-end;align-items:center;flex-wrap:wrap;column-gap:7px}
   .aa-year-read output {font-size:26px}
   .aa-scale {grid-column:1/-1;grid-row:2;margin:0}
+  .aa-activity {gap:1px}
   .aa-arrows {grid-column:2;grid-row:1}
   #ai-almanac #aa-play {min-width:68px;height:38px;padding-inline:9px;font-size:13px}
   .aa-panel-head,.aa-inspector-head,.aa-chart-guide,#aa-detail {padding-inline:12px}
