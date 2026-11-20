@@ -13,6 +13,49 @@ function almanacRoute(hash=location.hash) {
   const river=app.querySelector('#time-river');
   const directory=app.querySelector('#directory');
   const library=app.querySelector('#river-library');
+  const music=app.querySelector('.rv-music');
+  const musicToggle=app.querySelector('.rv-music-toggle');
+  const musicStyle=app.querySelector('.rv-music-style');
+  const musicStatus=app.querySelector('.rv-music-status');
+
+  music.volume=0.28;
+  function syncMusicToggle() {
+    musicToggle.setAttribute('aria-pressed',String(!music.paused && !music.error));
+  }
+  function showMusicError() {
+    syncMusicToggle();
+    musicStatus.textContent='背景音乐播放失败，请重试。';
+  }
+  function selectMusicTrack() {
+    music.src=musicStyle.value;
+    musicToggle.title=musicStyle.selectedOptions[0].dataset.title;
+  }
+  function playMusic() {
+    const source=music.src;
+    music.play().catch(error=>{
+      if(music.src===source && error.name!=='AbortError') showMusicError();
+    });
+  }
+  selectMusicTrack();
+  music.addEventListener('play',syncMusicToggle);
+  music.addEventListener('pause',syncMusicToggle);
+  music.addEventListener('error',showMusicError);
+  musicStyle.addEventListener('change',()=>{
+    const wasPlaying=!music.paused && !music.error;
+    music.pause();
+    musicStatus.textContent='';
+    selectMusicTrack();
+    if(wasPlaying) playMusic();
+  });
+  musicToggle.addEventListener('click',()=>{
+    musicStatus.textContent='';
+    if(music.error) music.load();
+    if(!music.paused) {
+      music.pause();
+      return;
+    }
+    playMusic();
+  });
 
   function showView(hash,scroll=false) {
     const route=almanacRoute(hash);

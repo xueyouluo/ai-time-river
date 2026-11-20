@@ -4,12 +4,14 @@ import {paperLandmarks} from './papers.mjs';
 import {existingModelNodes,modelSources,modelReleases} from './models.mjs';
 import {industryOrganizations,industryPeople,industrySources,industryPositions,industryChanges,industryEvents} from './ai-industry.mjs';
 import {eventParticipants} from './participants.mjs';
+import {chinaOrganizations,chinaPeople,chinaSources,chinaPositions,chinaEvents,chinaEventUpdates} from './china-models.mjs';
+import {notableOrganizations,notablePeople,notableSources,notablePositions,notableChanges,notableEvents,notableEventLinks} from './notable-people.mjs';
 
 // Public milestone records. Dates retain source precision; no synthetic day/month.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-19', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
-  scope: '页面展示 1980 年至 2026 年 11 月 19 日的公开记录，包含有来源的出生、求学与职业经历。',
+  researchedOn: '2026-11-20', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
+  scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
   chronologyPolicy: '事件按来源精度记录。阶段中间年份按公开履历区间展示；资料空白留空。',
 };
@@ -22,10 +24,10 @@ export const resources = [
 ];
 
 const publicationVenues=new Set(['nature','science','mitpress']);
-export const groups = [...organizations,...researchOrganizations,...industryOrganizations].map(group=>
+export const groups = [...organizations,...researchOrganizations,...industryOrganizations,...chinaOrganizations,...notableOrganizations].map(group=>
   publicationVenues.has(group.id)?{...group,kind:'publication'}:group);
-export const positions = [...careerPositions,...researchPositions,...industryPositions];
-export const careerChanges = [...originalChanges,...researchChanges,...industryChanges];
+export const positions = [...careerPositions,...researchPositions,...industryPositions,...chinaPositions,...notablePositions];
+export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges];
 
 export const people = [
   {id:'hinton', name:'Geoffrey Hinton', label:'Hinton', description:'反向传播、深度学习、AlexNet；2024 年诺贝尔物理学奖得主。'},
@@ -47,6 +49,8 @@ export const people = [
   {id:'yang', name:'杨植麟 · Zhilin Yang', label:'杨植麟', description:'清华、CMU，XLNet、GLM 与月之暗面 / Kimi。'},
   ...researchPeople,
   ...industryPeople,
+  ...chinaPeople,
+  ...notablePeople,
 ];
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
@@ -55,6 +59,8 @@ export const sources = {
   ...researcherSources,
   ...industrySources,
   ...modelSources,
+  ...chinaSources,
+  ...notableSources,
   backprop:{title:'Learning representations by back-propagating errors',url:'https://www.nature.com/articles/323533a0',publisher:'Nature',access:'index'},
   alexnet:{title:'ImageNet Classification with Deep Convolutional Neural Networks',url:'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html',publisher:'NeurIPS',access:'paper'},
   dnn:{title:'Google acquires U of T neural networks company',url:'https://www.utoronto.ca/news/google-acquires-u-t-neural-networks-company',publisher:'University of Toronto',access:'index'},
@@ -137,11 +143,15 @@ for(const [id,,lane,name,,,url] of modelReleases){
   sources['release-'+id]={title:name+' — 发布资料',url,publisher:organizationsById.get(lane).name,access:'page'};
 }
 
-const namesToPeople=new Map(people.flatMap(person=>person.name.split(' · ').map(name=>[name,person.id])));
+const namesToPeople=new Map();
+for(const person of people) for(const name of person.name.split(' · ')) {
+  namesToPeople.set(name,namesToPeople.has(name)?null:person.id);
+}
 for(const [name,id] of Object.entries({
   'Geoffrey E. Hinton':'hinton','Li Fei-Fei':'feifei','Andrew Y. Ng':'andrew',
   'Jeffrey Dean':'jeff','Ian J. Goodfellow':'ian','Quoc Le':'quoc','Aidan N. Gomez':'gomez',
   'Jie Tang':'tangjie','Wenfeng Liang':'liang',
+  'Tom B. Brown':'tombrown',
 })) namesToPeople.set(name,id);
 
 const event = (id,date,lane,type,short,title,summary,sourceIds,extra={}) => ({
@@ -264,6 +274,8 @@ const milestones = [
   ...recentEvents.map(args=>event(...args)),
   ...researchBioEvents.map(args=>event(...args)),
   ...industryEvents.map(args=>event(...args)),
+  ...chinaEvents.map(args=>event(...args)),
+  ...notableEvents.map(args=>event(...args)),
 ];
 
 const byEventId = new Map(milestones.map(item=>[item.id,item]));
@@ -306,5 +318,20 @@ for(const [id,participants] of Object.entries(eventParticipants)) {
   const current=byEventId.get(id);
   const source=participantSources[id];
   byEventId.set(id,{...current,participants,sourceIds:source?[...new Set([...current.sourceIds,source])]:current.sourceIds});
+}
+for(const [id,update] of Object.entries(chinaEventUpdates)) {
+  const current=byEventId.get(id);
+  const {sourceIds=[],date=current.date,...fields}=update;
+  byEventId.set(id,{...current,...fields,date,
+    precision:date.length===4?'year':date.length===7?'month':'day',
+    sourceIds:[...new Set([...current.sourceIds,...sourceIds])]});
+}
+for(const [id,{participants,sourceIds}] of Object.entries(notableEventLinks)) {
+  const current=byEventId.get(id);
+  const members=new Map((current.participants||[]).map(member=>[member.person||member.name,member]));
+  for(const member of participants) members.set(member.person,member);
+  byEventId.set(id,{...current,participants:[...members.values()],
+    people:[...new Set([...(current.people||[]),...participants.map(member=>member.person)])],
+    sourceIds:[...new Set([...current.sourceIds,...sourceIds])]});
 }
 export const events = [...byEventId.values()];

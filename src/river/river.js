@@ -2,7 +2,8 @@
   const root=document.getElementById('time-river');
   const find=selector=>root.querySelector(selector);
   const data=JSON.parse(document.getElementById('aa-data').textContent);
-  const {events,people,groups,sources,meta}=data;
+  const {people,groups,sources,meta}=data;
+  const events=data.events.filter(record=>!isBirthRecord(record));
   const recordsById=new Map(events.map(record=>[record.id,record]));
   const alexnet=recordsById.get('alexnet-ilsvrc-win');
   const peopleById=new Map(people.map(person=>[person.id,person]));
@@ -10,7 +11,7 @@
   const {orgs,branches,rolesFor,spansFor}=careerIndex(data);
   const institutions=directoryInstitutions(data);
   const primaryIds=primaryInstitutionIds(events,institutions,spansFor);
-  const selectable=new Set(['alexnet-team','all',...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
+  const selectable=new Set(['all',...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
   const scrub=find('#river-scrub'), play=find('#river-play'), date=find('#river-date'), status=find('#river-status');
   const subject=find('#river-subject'), period=find('#river-period'), speedSelect=find('#river-speed'), dialog=find('dialog');
   const card=find('.rv-route-card'), eventList=find('#river-event-list');
@@ -35,26 +36,33 @@
     subject.append(group);
     return group;
   }
-  const cohortOption=new Option('AlexNet 三位作者','alexnet-team');
   const eventCohortOption=new Option('','event-team');
-  subject.append(cohortOption,new Option('全部事件','all'));
+  eventCohortOption.hidden=true;
+  eventCohortOption.dataset.label='事件参与者';
+  subject.append(new Option('全部事件','all'));
   populate('人物',people);
   populate('主要机构',institutions.filter(owner=>primaryIds.has(owner.id)));
   populate('其他机构',institutions.filter(owner=>!primaryIds.has(owner.id))).dataset.extra='';
   const subjectPicker=createRiverPicker(subject,{searchLabel:'搜索人物或机构',moreLabels:{more:'显示更多机构',less:'只看主要机构'}});
   const periodPicker=createRiverPicker(period,{searchLabel:'搜索年份、月份或事件'});
   const speedPicker=createRiverPicker(speedSelect);
+  const subjectButton=find('#river-subject-button');
   const previous=find('#river-prev'), next=find('#river-next');
 
   function setScope(id,selected=null,anchor=null) {
     setPlaying(false);
     scope=buildRiverScope({id,anchor,events,people:peopleById,orgs,branches,spansFor,meta});
     if(anchor){
-      eventCohortOption.textContent=anchor.short+' · 相关人物';
+      eventCohortOption.textContent=titleFor(anchor)+' · 相关人物';
       subject.prepend(eventCohortOption);
     }else eventCohortOption.remove();
     subject.value=id;
     subjectPicker.update();
+    subjectButton.toggleAttribute('data-focus',Boolean(scope.focus));
+    const legend=find('.rv-route-key');
+    legend.hidden=!scope.tracks.length&&!scope.org;
+    legend.querySelector('[data-focus]').hidden=!scope.focus;
+    legend.querySelector('[data-key=person]').hidden=!scope.tracks.length;
     const profile=find('#river-subject-profile');
     profile.hidden=!owners.has(id);
     if(!profile.hidden) profile.href='#directory/'+id;
@@ -97,7 +105,7 @@
     }));
     active=undefined;
     route.setScope(scope);
-    const startingRecord=selected&&scope.nodes.find(node=>node.record.id===selected.id);
+    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):id==='all'?scope.nodes[0]:null;
     status.textContent=`${new Date(scope.start).getUTCFullYear()}—${new Date(scope.end).getUTCFullYear()} · ${scope.nodes.length} 个节点`;
     if(startingRecord) seek(startingRecord.time,true,startingRecord);
     else seek(scope.start,true);
@@ -211,7 +219,7 @@
           tag.addEventListener('click',()=>{
             dialog.close();
             setScope(author.person,record);
-            find('#river-subject-button').focus({preventScroll:true});
+            subjectButton.focus({preventScroll:true});
             find('.rv-route').scrollIntoView?.({block:'start',behavior:motion.matches?'instant':'smooth'});
           });
         }
@@ -250,11 +258,10 @@
     showDetail(record);
   }
   function jumpRecord(record) {
-    if(record===alexnet) setScope('alexnet-team',record);
-    else setScope('event-team',record,record);
+    setScope('event-team',record,record);
   }
 
-  subject.addEventListener('change',()=>setScope(subject.value,subject.value==='alexnet-team'?alexnet:null));
+  subject.addEventListener('change',()=>setScope(subject.value));
   find('#river-period-button').addEventListener('click',()=>{if(playing)setPlaying(false);});
   period.addEventListener('change',()=>{
     const node=scope.nodes.find(node=>node.record.id===period.value);
@@ -281,15 +288,14 @@
   card.addEventListener('click',()=>{if(active)showDetail(active.record);});
 
   function applyRoute({id,recordId}) {
-    const record=recordsById.get(recordId);
+    const record=id==='alexnet-team'?alexnet:recordsById.get(recordId);
     if(record) jumpRecord(record);
     else if(selectable.has(id) && id!==subject.value) setScope(id);
     route.render();
   }
   const firstPage=almanacRoute();
-  if(firstPage.recordId && recordsById.has(firstPage.recordId)) jumpRecord(recordsById.get(firstPage.recordId));
-  else if(firstPage.page==='time-river'&&selectable.has(firstPage.id)) setScope(firstPage.id);
-  else setScope('alexnet-team',alexnet);
+  if(firstPage.page==='time-river') applyRoute(firstPage);
+  if(!scope) setScope('all');
   root.closest('.rv-app').addEventListener('almanac:view',event=>{
     if(root.hidden) {
       for(const picker of [subjectPicker,periodPicker,speedPicker]) picker.close();

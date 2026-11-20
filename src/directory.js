@@ -1,10 +1,18 @@
 (() => {
   const root=document.getElementById('directory');
   const find=selector=>root.querySelector(selector);
-  const data=JSON.parse(document.getElementById('aa-data').textContent);
+  const visible=JSON.parse(document.getElementById('aa-data').textContent);
+  const history=JSON.parse(document.getElementById('ad-history').textContent);
+  const visibleEvents=new Set(visible.events.filter(record=>!isBirthRecord(record)).map(record=>record.id));
+  const data={...visible,
+    events:[...new Map([...visible.events,...history.events].map(record=>[record.id,record])).values()],
+    positions:[...visible.positions.filter(role=>!role.continuesAtStart),...history.positions],
+    careerChanges:[...visible.careerChanges,...history.careerChanges],
+  };
   const {orgs,branches,spansFor}=careerIndex(data);
   const peopleById=new Map(data.people.map(person=>[person.id,person]));
   const institutions=directoryInstitutions(data);
+  const riverInstitutions=new Set(directoryInstitutions(visible).map(org=>org.id));
   const subjects=new Map([...data.people,...institutions].map(item=>[item.id,item]));
   const collator=new Intl.Collator('zh-CN',{sensitivity:'base'});
   const sortNames=(a,b)=>collator.compare(a.name,b.name);
@@ -42,7 +50,7 @@
   function sourceList(ids) {
     const links=ids.map(id=>{
       const source=data.sources[id];
-      return `<a href="${safeText(source.url)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
+      return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
     });
     return `<div class="ad-sources">${links.join('')}</div>`;
   }
@@ -56,13 +64,17 @@
       ${span.roles.map(role=>`<p>${safeText(role.role)}</p>`).join('')}${sourceList(sourceIds)}</li>`;
   }
 
-  function eventEntry(record) {
+  function eventEntry(subject,record) {
     const change=branches.get(record.branch);
     const path=change?branchDiagram(change,orgs):'';
-    const confluence=confluencePeople(record,peopleById).length?
+    const confluence=visibleEvents.has(record.id)&&confluencePeople(record,peopleById).length?
       `<a class="ad-confluence-link" href="#river-event/${record.id}" data-almanac-link>在时间之河看交汇 ↗</a>`:'';
+    const related=[...new Set([record.lane,...(record.relatedOrganizations||[])])].filter(id=>
+      id!==subject.id&&orgs.has(id)&&subjects.has(id));
+    const institutions=related.length?`<div class="ad-related"><span>相关机构</span>${related.map(id=>
+      `<a href="#directory/${id}" data-almanac-link>${safeText(orgs.get(id).name)} ↗</a>`).join('')}</div>`:'';
     return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
-      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${confluence}${sourceList(record.sourceIds)}</li>`;
+      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
   }
 
   function renderProfile(subject) {
@@ -71,12 +83,15 @@
     const description=find('.ad-profile-description');
     description.textContent=subject.description||'';
     description.hidden=!subject.description;
-    find('.ad-river-link').href='#time-river/'+subject.id;
+    const riverLink=find('.ad-river-link');
+    riverLink.href='#time-river/'+subject.id;
+    riverLink.hidden=!peopleById.has(subject.id)&&!riverInstitutions.has(subject.id);
     const records=distinctRecords(recordsForOwner(data.events,subject.id,branches));
+    find('.ad-birth-status').hidden=!peopleById.has(subject.id)||records.some(record=>record.lane===subject.id&&isBirthRecord(record));
     const spans=spansFor(subject.id);
     const timeline=[...records.map(record=>({date:record.date,record})),...spans.map(span=>({date:span.start,span}))];
     timeline.sort((a,b)=>a.date.localeCompare(b.date));
-    find('.ad-timeline').innerHTML=timeline.map(({record,span})=>record?eventEntry(record):roleEntry(subject,span)).join('');
+    find('.ad-timeline').innerHTML=timeline.map(({record,span})=>record?eventEntry(subject,record):roleEntry(subject,span)).join('');
   }
 
   function routeChanged({page,id,focus}) {

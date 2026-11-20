@@ -8,8 +8,16 @@
       <a href="#time-river" data-view="time-river">时间之河</a>
       <a href="#directory" data-view="directory">人物与机构</a>
     </nav>
-    <a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↗</span></a>
+    <div class="rv-nav-actions">
+      <a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↗</span></a>
+      <div class="rv-music-controls">
+        <button class="rv-music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span>背景音乐</button>
+        <select class="rv-music-style" aria-label="背景音乐风格">__MUSIC_OPTIONS__</select>
+      </div>
+    </div>
   </header>
+  <div class="rv-music-status" role="status"></div>
+  <audio class="rv-music" preload="none" loop></audio>
 </div>
 __PARALLEL_VIEW__
 __DIRECTORY_VIEW__
@@ -29,7 +37,7 @@ __DIRECTORY_VIEW__
     <section class="rv-route" id="river-events" aria-labelledby="river-route-title">
       <header class="rv-route-head">
         <h2 id="river-route-title">人物路线</h2>
-        <div class="rv-route-key"><span>人物轨迹</span><span>机构履历</span><small>转任区间展开</small></div>
+        <div class="rv-route-key"><span data-focus hidden>当前主体</span><span data-key="person">人物轨迹</span><span data-key="org">机构履历</span></div>
       </header>
       <div class="rv-route-roster"></div>
       <div class="rv-route-map" tabindex="0" aria-label="连续时间河，可左右滚动查看路线">

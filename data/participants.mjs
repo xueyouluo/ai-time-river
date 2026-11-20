@@ -4,13 +4,13 @@ const openaiSam=participant('Sam Altman','共同主席','altman');
 const openaiIlya=participant('Ilya Sutskever','创始成员、研究负责人','ilya');
 const openaiKarpathy=participant('Andrej Karpathy','创始成员','karpathy');
 const deepmind=founders([['Demis Hassabis','demis'],['Shane Legg','shane'],['Mustafa Suleyman','mustafa']]);
-const anthropic=founders([['Dario Amodei','dario'],['Daniela Amodei','daniela'],['Tom Brown'],
+const anthropic=founders([['Dario Amodei','dario'],['Daniela Amodei','daniela'],['Tom Brown','tombrown'],
   ['Jack Clark'],['Jared Kaplan','jared'],['Sam McCandlish'],['Chris Olah']]);
 const ssi=founders([['Ilya Sutskever','ilya'],['Daniel Gross'],['Daniel Levy']]);
 const dnnsearch=founders([['Geoffrey Hinton','hinton'],['Alex Krizhevsky','alex'],['Ilya Sutskever','ilya']]);
 const physics=[participant('John J. Hopfield','共同获奖'),participant('Geoffrey Hinton','共同获奖','hinton')];
 const chemistry=[participant('David Baker','蛋白质设计'),participant('Demis Hassabis','蛋白质结构预测','demis'),
-  participant('John Jumper','蛋白质结构预测')];
+  participant('John Jumper','蛋白质结构预测','jumper')];
 const turing=[participant('Geoffrey Hinton','共同获奖','hinton'),participant('Yann LeCun','共同获奖','lecun'),
   participant('Yoshua Bengio','共同获奖','bengio')];
 

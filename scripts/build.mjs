@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {copyFile,readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import assert from 'node:assert/strict';
@@ -29,6 +29,7 @@ for (const event of events) {
   assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
   checkSources(event.sourceIds);
   for(const id of event.people||[]) assert(personIds.has(id),`Unknown person: ${id}`);
+  for(const id of event.relatedOrganizations||[]) assert(organizationIds.has(id),`Unknown related organization: ${id}`);
   for(const member of event.participants||[]) {
     assert.equal(typeof member.name,'string',`Missing participant name: ${event.id}`);
     assert(member.name.trim() && member.role?.trim(),`Missing participant details: ${event.id}`);
@@ -68,10 +69,16 @@ const firstYear=String(meta.displayStart);
 const inView=date=>date>=firstYear;
 const visibleChanges=careerChanges.filter(change=>inView(change.date) && (!change.left || inView(change.left)));
 const visibleBranchIds=new Set(visibleChanges.map(change=>change.id));
+const visibleEvent=event=>inView(event.date)&&!event.bioOnly;
+const directoryHistory={
+  events:events.filter(event=>!visibleEvent(event)||event.branch&&!visibleBranchIds.has(event.branch)),
+  positions:positions.filter(role=>!inView(role.start)),
+  careerChanges:careerChanges.filter(change=>!visibleBranchIds.has(change.id)),
+};
 const viewData={
   ...data,
   meta:{...meta,coverageStart:meta.displayStart},
-  events:events.filter(event=>inView(event.date)).map(event=>{
+  events:events.filter(visibleEvent).map(event=>{
     if (!event.branch || visibleBranchIds.has(event.branch)) return event;
     const {branch,...record}=event;
     return record;
@@ -89,7 +96,8 @@ const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMAN
 const [directoryTemplate,directoryStyles,directoryApp]=await Promise.all(
   ['directory.html','directory.css','directory.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
-const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directoryStyles);
+const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directoryStyles)
+  .replace('__DIRECTORY_HISTORY__',()=>scriptJSON(directoryHistory));
 const riverDir=resolve(project,'src/river');
 const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverPicker,riverApp]=await Promise.all(
   ['river.html','river.css','routes.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
@@ -108,7 +116,15 @@ const images=Object.fromEntries(await Promise.all(files.map(async ([id,file])=>{
 for(const [id,credit] of Object.entries(portraitCredits)){
   assert(personIds.has(id) && credit.url,`Invalid portrait credit: ${id}`);
 }
+const musicTracks=[
+  {file:'pulsing-arpeggio.mp3',style:'动感',title:'Pulsing Arpeggio'},
+  {file:'patient-cycles.mp3',style:'舒缓',title:'Patient Cycles'},
+];
+const musicOptions=musicTracks.map(({file,style,title})=>
+  `<option value="./assets/${file}" data-title="${title}">${style}</option>`
+).join('');
 const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
+  .replace('__MUSIC_OPTIONS__',()=>musicOptions)
   .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
 const assets=${scriptJSON(images)};
@@ -141,7 +157,9 @@ const document=standalone?`<!doctype html>
 </head>
 <body>${fragment}</body>
 </html>`:fragment;
-await mkdir(dirname(target),{recursive:true});
+const assetDir=resolve(dirname(target),'assets');
+await mkdir(assetDir,{recursive:true});
+await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));

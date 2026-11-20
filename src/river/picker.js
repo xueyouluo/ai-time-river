@@ -76,6 +76,7 @@ function createRiverPicker(select,{searchLabel,moreLabels}={}) {
     }
     const optionGroups=new Map();
     for(const option of select.querySelectorAll('option')) {
+      if(option.hidden) continue;
       if(!expanded && !terms.length && option.parentElement.hasAttribute('data-extra') && option.value!==select.value) continue;
       const group=option.parentElement.getAttribute('label')||'';
       const text=[option.textContent,option.value,group].join(' ').toLocaleLowerCase();

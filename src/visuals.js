@@ -68,8 +68,13 @@ function careerIndex({groups,positions,careerChanges}) {
 function recordsForOwner(records,id,branches) {
   return records.filter(record=>{
     const change=branches.get(record.branch);
-    return record.lane===id || record.people?.includes(id) || change?.to===id || change?.from===id;
+    return record.lane===id || record.people?.includes(id) || record.participants?.some(member=>member.person===id) ||
+      record.relatedOrganizations?.includes(id) || change?.to===id || change?.from===id;
   });
+}
+
+function isBirthRecord(record) {
+  return record.type==='life' && record.short==='出生';
 }
 
 function eventDisplayTitle(record,people) {
@@ -123,7 +128,7 @@ function distinctRecords(records) {
 }
 
 function directoryInstitutions({groups,positions,events,careerChanges}) {
-  const recorded=new Set([...events.map(record=>record.lane),...positions.map(role=>role.org),
+  const recorded=new Set([...events.flatMap(record=>[record.lane,...(record.relatedOrganizations||[])]),...positions.map(role=>role.org),
     ...careerChanges.flatMap(change=>[change.from,change.to])]);
   return groups.filter(group=>group.kind!=='publication' && recorded.has(group.id));
 }

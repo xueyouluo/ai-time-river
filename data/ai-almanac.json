@@ -2,12 +2,12 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-19",
+    "researchedOn": "2026-11-20",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
     "asOf": "2026-11-19",
-    "scope": "页面展示 1980 年至 2026 年 11 月 19 日的公开记录，包含有来源的出生、求学与职业经历。",
+    "scope": "主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。",
     "geographyPolicy": "地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。",
     "chronologyPolicy": "事件按来源精度记录。阶段中间年份按公开履历区间展示；资料空白留空。"
   },
@@ -860,6 +860,174 @@
       "name": "约翰斯·霍普金斯大学",
       "label": "约翰斯·霍普金斯",
       "series": 1
+    },
+    {
+      "id": "xiaomi",
+      "name": "小米集团 · Xiaomi",
+      "label": "小米",
+      "series": 3
+    },
+    {
+      "id": "pku",
+      "name": "北京大学",
+      "label": "北大",
+      "series": 2
+    },
+    {
+      "id": "whu",
+      "name": "武汉大学",
+      "label": "武大",
+      "series": 3
+    },
+    {
+      "id": "kingsoft",
+      "name": "金山软件",
+      "label": "金山",
+      "series": 4
+    },
+    {
+      "id": "columbia",
+      "name": "哥伦比亚大学",
+      "label": "哥大",
+      "series": 1
+    },
+    {
+      "id": "tencent",
+      "name": "腾讯 · Tencent",
+      "label": "腾讯",
+      "series": 1
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax · 稀宇科技",
+      "label": "MiniMax",
+      "series": 4
+    },
+    {
+      "id": "seu",
+      "name": "东南大学",
+      "label": "东南大学",
+      "series": 2
+    },
+    {
+      "id": "casia",
+      "name": "中国科学院自动化研究所",
+      "label": "中科院自动化所",
+      "series": 3
+    },
+    {
+      "id": "sjtu",
+      "name": "上海交通大学",
+      "label": "上海交大",
+      "series": 2
+    },
+    {
+      "id": "ucla",
+      "name": "加州大学洛杉矶分校",
+      "label": "UCLA",
+      "series": 1
+    },
+    {
+      "id": "nus",
+      "name": "新加坡国立大学",
+      "label": "新加坡国立",
+      "series": 4
+    },
+    {
+      "id": "hkust",
+      "name": "香港科技大学",
+      "label": "港科大",
+      "series": 3
+    },
+    {
+      "id": "boson",
+      "name": "Boson AI",
+      "label": "Boson AI",
+      "series": 4
+    },
+    {
+      "id": "olin",
+      "name": "欧林工程学院",
+      "label": "Olin",
+      "series": 1
+    },
+    {
+      "id": "indico",
+      "name": "Indico Data",
+      "label": "Indico",
+      "series": 4
+    },
+    {
+      "id": "uwarsaw",
+      "name": "华沙大学",
+      "label": "华沙大学",
+      "series": 2
+    },
+    {
+      "id": "alberta",
+      "name": "阿尔伯塔大学",
+      "label": "阿尔伯塔",
+      "series": 1
+    },
+    {
+      "id": "ineffable",
+      "name": "Ineffable Intelligence",
+      "label": "Ineffable",
+      "series": 4
+    },
+    {
+      "id": "vanderbilt",
+      "name": "范德堡大学",
+      "label": "范德堡",
+      "series": 1
+    },
+    {
+      "id": "uchicago",
+      "name": "芝加哥大学",
+      "label": "芝加哥大学",
+      "series": 2
+    },
+    {
+      "id": "deshawresearch",
+      "name": "D. E. Shaw Research",
+      "label": "D. E. Shaw Research",
+      "series": 4
+    },
+    {
+      "id": "pragmatik",
+      "name": "语用科技 · Pragmatik Labs",
+      "label": "Pragmatik Labs",
+      "series": 3
+    },
+    {
+      "id": "grouper",
+      "name": "Grouper",
+      "label": "Grouper",
+      "series": 3
+    },
+    {
+      "id": "marianas",
+      "name": "Marianas Labs",
+      "label": "Marianas Labs",
+      "series": 4
+    },
+    {
+      "id": "cistercian",
+      "name": "西多会预备学校 · Cistercian Preparatory School",
+      "label": "Cistercian",
+      "series": 2
+    },
+    {
+      "id": "bnu",
+      "name": "北京师范大学",
+      "label": "北师大",
+      "series": 2
+    },
+    {
+      "id": "royalsociety",
+      "name": "英国皇家学会",
+      "label": "皇家学会",
+      "series": 4
     }
   ],
   "people": [
@@ -1126,6 +1294,108 @@
       "name": "Jared Kaplan",
       "label": "Kaplan",
       "description": "曾研究理论物理，参与大语言模型缩放定律研究，后联合创办 Anthropic。"
+    },
+    {
+      "id": "linjunyang",
+      "name": "林俊旸 · Junyang Lin",
+      "label": "林俊旸",
+      "description": "北京大学硕士，阿里 M6 共同第一作者、前 Qwen 团队负责人，后创办语用科技 Pragmatik Labs。"
+    },
+    {
+      "id": "zhoujingren",
+      "name": "周靖人 · Jingren Zhou",
+      "label": "周靖人",
+      "description": "曾在中国科学技术大学和哥伦比亚大学求学，在微软从事研究与工程，后加入阿里巴巴。参与署名 M6 和 Qwen 技术报告。"
+    },
+    {
+      "id": "zhangpeng",
+      "name": "张鹏 · Peng Zhang",
+      "label": "张鹏",
+      "description": "智谱联合创办人；GLM-130B 论文作者。"
+    },
+    {
+      "id": "leijun",
+      "name": "雷军 · Lei Jun",
+      "label": "雷军",
+      "description": "小米集团联合创始人、董事长兼首席执行官。"
+    },
+    {
+      "id": "luofuli",
+      "name": "罗福莉 · Fuli Luo",
+      "label": "罗福莉",
+      "description": "北京大学硕士校友，曾任职阿里达摩院和幻方量化，参与 DeepSeek-V2、V3，后来负责小米 MiMo 模型。"
+    },
+    {
+      "id": "yaoshunyu-tencent",
+      "name": "姚顺雨 · Shunyu Yao",
+      "label": "姚顺雨",
+      "description": "研究大语言模型智能体。提出 ReAct、Tree of Thoughts，参与 OpenAI Operator 和 Deep Research，随后加入腾讯。"
+    },
+    {
+      "id": "yaoshunyu-deepmind",
+      "name": "姚顺宇 · Shunyu Yao",
+      "label": "姚顺宇",
+      "description": "理论物理出身。曾参与 Anthropic Claude 的强化学习训练，后加入 Google DeepMind。"
+    },
+    {
+      "id": "yanjunjie",
+      "name": "闫俊杰 · Junjie Yan",
+      "label": "闫俊杰",
+      "description": "曾任商汤副总裁和研究院副院长，后创办 MiniMax。"
+    },
+    {
+      "id": "xiesaining",
+      "name": "谢赛宁 · Saining Xie",
+      "label": "谢赛宁",
+      "description": "ResNeXt 论文署名首位、DiT 共同作者。曾任职 FAIR 和 Google DeepMind，后联合创办 AMI Labs。"
+    },
+    {
+      "id": "zhaoshengjia",
+      "name": "赵晟佳 · Shengjia Zhao",
+      "label": "赵晟佳",
+      "description": "研究生成模型与大模型推理。参与 OpenAI o1，后出任 Meta 超级智能实验室首席科学家。"
+    },
+    {
+      "id": "jasonwei",
+      "name": "Jason Wei",
+      "label": "Jason Wei",
+      "description": "在 Google Brain 研究指令微调、思维链，在 OpenAI 和 Meta 从事推理与智能体研究。"
+    },
+    {
+      "id": "limu",
+      "name": "李沐 · Mu Li",
+      "label": "李沐",
+      "description": "参与创建 Apache MXNet，合著《动手学深度学习》，联合创办 Boson AI。"
+    },
+    {
+      "id": "radford",
+      "name": "Alec Radford",
+      "label": "Radford",
+      "description": "DCGAN、早期 GPT、CLIP 和 Whisper 的主要作者，曾任职 Indico 和 OpenAI。"
+    },
+    {
+      "id": "pachocki",
+      "name": "Jakub Pachocki",
+      "label": "Pachocki",
+      "description": "从算法与复杂性研究进入 OpenAI，曾推进 OpenAI Five、GPT-4，2024 年接任首席科学家。"
+    },
+    {
+      "id": "tombrown",
+      "name": "Tom Brown",
+      "label": "Tom Brown",
+      "description": "获 MIT 计算机科学工程硕士，曾任 MoPub 工程师、Grouper 联合创办人和 CTO。参与早期人类反馈强化学习研究，领导 GPT-3 工程，联合创办 Anthropic。"
+    },
+    {
+      "id": "dsilver",
+      "name": "David Silver",
+      "label": "David Silver",
+      "description": "AlphaGo、AlphaZero 和 MuZero 研究者。曾领导 DeepMind 强化学习团队，后创办 Ineffable Intelligence。"
+    },
+    {
+      "id": "jumper",
+      "name": "John Jumper",
+      "label": "John Jumper",
+      "description": "从物理与化学研究进入 DeepMind，领导 AlphaFold2 开发，获 2024 年诺贝尔化学奖。"
     }
   ],
   "sources": {
@@ -2688,6 +2958,906 @@
       "url": "https://api-docs.deepseek.com/updates/",
       "publisher": "DeepSeek",
       "access": "page"
+    },
+    "alibabaDamoLaunch": {
+      "title": "Alibaba Launches Global Research Program for Cutting-edge Technology Development",
+      "url": "https://www.alibabagroup.com/en-US/document-1491841175609409536",
+      "publisher": "阿里巴巴",
+      "access": "page"
+    },
+    "m6Paper": {
+      "title": "M6: A Chinese Multimodal Pretrainer · 首版与署名",
+      "url": "https://arxiv.org/html/2103.00823v1",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "interbert": {
+      "title": "InterBERT: Vision-and-Language Interaction for Multi-modal Pretraining",
+      "url": "https://arxiv.org/abs/2003.13198",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "qwenReveal": {
+      "title": "Alibaba Cloud Unveils New AI Model to Support Enterprises’ Intelligence Transformation",
+      "url": "https://home.alibabagroup.com/en-US/document-1582482069362049024",
+      "publisher": "阿里巴巴",
+      "access": "page"
+    },
+    "qwenLin": {
+      "title": "Qwen: Towards a Generalist Model · Junyang Lin",
+      "url": "https://cse.hkust.edu.hk/pg/seminars/F23/lin.html",
+      "publisher": "香港科技大学",
+      "access": "page"
+    },
+    "qwenReport": {
+      "title": "Qwen Technical Report",
+      "url": "https://arxiv.org/abs/2309.16609",
+      "publisher": "原始技术报告",
+      "access": "paper"
+    },
+    "pkuLanco": {
+      "title": "语言计算与机器学习组 · 校友名单",
+      "url": "https://lancopku.github.io/team/",
+      "publisher": "北京大学研究组",
+      "access": "page"
+    },
+    "linPku2019": {
+      "title": "2019 年北京市普通高等学校优秀毕业生推荐名单",
+      "url": "https://xgb.pku.edu.cn/docs/2019-06/20190605154936649497.pdf#page=8",
+      "publisher": "北京大学",
+      "access": "page"
+    },
+    "zhouBio": {
+      "title": "Research and academic biography",
+      "url": "https://www.cs.columbia.edu/~jrzhou/",
+      "publisher": "周靖人",
+      "access": "page"
+    },
+    "zhouOSDI": {
+      "title": "Apollo: Scalable and Coordinated Scheduling for Cloud-Scale Computing",
+      "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/boutin",
+      "publisher": "USENIX / 原始论文",
+      "access": "paper"
+    },
+    "zhouAlibaba": {
+      "title": "Alibaba Partnership · rows for Jingren Zhou",
+      "url": "https://www.alibabagroup.com/en-US/ir-corporate-governance-partnership",
+      "publisher": "阿里巴巴",
+      "access": "page"
+    },
+    "zhouColumbia": {
+      "title": "Building Foundation Models at Scale · Columbia AI lecture series",
+      "url": "https://www.columbia.edu/content/events/lecture-series-ai-jingren-zhou-cto-alibaba-cloud",
+      "publisher": "哥伦比亚大学",
+      "access": "page"
+    },
+    "zhipuFiling": {
+      "title": "智谱招股书 · 历史、发展及公司架构",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=123",
+      "publisher": "智谱 / 港交所",
+      "access": "page"
+    },
+    "zhipuResearch": {
+      "title": "智谱招股书 · 研发沿革",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=122",
+      "publisher": "智谱 / 港交所",
+      "access": "page"
+    },
+    "zhipuDirectors": {
+      "title": "智谱招股书 · 董事及高级管理层履历",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=234",
+      "publisher": "智谱 / 港交所",
+      "access": "page"
+    },
+    "glm130Paper": {
+      "title": "GLM-130B: An Open Bilingual Pre-trained Model",
+      "url": "https://arxiv.org/abs/2210.02414",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "yangForumBirth": {
+      "title": "中关村论坛·嘉宾介绍：杨植麟",
+      "url": "https://www.zgcforum.com.cn/guest/t23805/962859",
+      "publisher": "中关村论坛",
+      "access": "page"
+    },
+    "kimiAssistantStart": {
+      "title": "AI 助手 Kimi 正式签约落户成都 · Kimi 产品沿革",
+      "url": "https://sc.news.cn/20241227/713f23716dc841f9a93773d07fb12a46/c.html",
+      "publisher": "成都市科学技术局",
+      "access": "page"
+    },
+    "kimiBeta": {
+      "title": "Kimi 开放平台 · kimi-latest 与版本回顾",
+      "url": "https://platform.kimi.com/blog/posts/kimi-latest",
+      "publisher": "月之暗面",
+      "access": "page"
+    },
+    "kimiK2Report": {
+      "title": "Kimi K2: Open Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2507.20534",
+      "publisher": "月之暗面 / 原始报告",
+      "access": "paper"
+    },
+    "xiaomi2023": {
+      "title": "2023 Interim Report",
+      "url": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2023/09/26/5-22-07/XIAOMI%202023%20INTERIM%20REPORT-ENG.pdf",
+      "publisher": "小米集团",
+      "access": "page"
+    },
+    "xiaomi2025": {
+      "title": "小米集团 2025 年一季度业绩公告",
+      "url": "https://ir.mi.com/static-files/ad8fe815-6b9f-4ee5-bd3c-5a83c1c76f9a",
+      "publisher": "小米集团",
+      "access": "page"
+    },
+    "mimoFlash": {
+      "title": "MiMo-V2-Flash",
+      "url": "https://mimo.xiaomi.com/mimo-v2-flash",
+      "publisher": "小米集团",
+      "access": "page"
+    },
+    "mimoFlashReport": {
+      "title": "MiMo-V2-Flash Technical Report · Authors and Contributions",
+      "url": "https://arxiv.org/html/2601.02780v2#A1",
+      "publisher": "小米集团 / 原始报告",
+      "access": "paper"
+    },
+    "mimoFlashArxiv": {
+      "title": "MiMo-V2-Flash Technical Report · submission history",
+      "url": "https://arxiv.org/abs/2601.02780",
+      "publisher": "小米集团 / 原始报告",
+      "access": "paper"
+    },
+    "leiOfficial": {
+      "title": "Lei Jun — executive biography",
+      "url": "https://ir.mi.com/board-member-management/lei-jun",
+      "publisher": "小米集团",
+      "access": "page"
+    },
+    "vecoPaper": {
+      "title": "VECO: Variable and Flexible Cross-lingual Pre-training for Language Understanding and Generation",
+      "url": "https://aclanthology.org/2021.acl-long.308/",
+      "publisher": "ACL / 原始论文",
+      "access": "paper"
+    },
+    "vecoPdf": {
+      "title": "VECO · 作者单位与共同贡献脚注",
+      "url": "https://aclanthology.org/2021.acl-long.308.pdf",
+      "publisher": "ACL / 原始论文",
+      "access": "paper"
+    },
+    "luoPku": {
+      "title": "How Luo Fuli Keeps an Earthy Touch as she Soars Through the AI World",
+      "url": "https://newsen.pku.edu.cn/news_events/news/people/15385.html",
+      "publisher": "北京大学",
+      "access": "page"
+    },
+    "luoPku2020": {
+      "title": "2020 年北京市普通高等学校优秀毕业生初评名单",
+      "url": "https://xgb.pku.edu.cn/docs/2020-06/20200608092649601426.pdf#page=11",
+      "publisher": "北京大学",
+      "access": "page"
+    },
+    "deepseekV2Luo": {
+      "title": "DeepSeek-V2 · 贡献名单",
+      "url": "https://arxiv.org/html/2405.04434",
+      "publisher": "DeepSeek / 原始论文",
+      "access": "paper"
+    },
+    "deepseekV3Luo": {
+      "title": "DeepSeek-V3 Technical Report · 贡献名单",
+      "url": "https://arxiv.org/html/2412.19437",
+      "publisher": "DeepSeek / 原始报告",
+      "access": "paper"
+    },
+    "huangBirth": {
+      "title": "Jensen Huang — Hall of Fellows biography",
+      "url": "https://computerhistory.org/profile/jensen-huang/",
+      "publisher": "计算机历史博物馆",
+      "access": "page"
+    },
+    "muskBirth": {
+      "title": "Elon Musk · Biography",
+      "url": "https://www.ebsco.com/research-starters/biography/elon-musk/",
+      "publisher": "EBSCO Research Starters",
+      "access": "page"
+    },
+    "suBirth": {
+      "title": "Conversations with Maya: Lisa Su",
+      "url": "https://www.societyforscience.org/blog/conversations-with-maya-lisa-su/",
+      "publisher": "Society for Science / 本人访谈",
+      "access": "page"
+    },
+    "yaoAgentBio": {
+      "title": "Selected work on language agents",
+      "url": "https://ysymyth.github.io/",
+      "publisher": "姚顺雨",
+      "access": "page"
+    },
+    "yaoAgentDefense": {
+      "title": "Shunyu Yao FPO: Language Agents, 2 May 2024",
+      "url": "https://www.cs.princeton.edu/events/26645",
+      "publisher": "普林斯顿大学",
+      "access": "page"
+    },
+    "yaoAgentInterview": {
+      "title": "腾讯云 AI 产业应用大会：与汤道生对谈",
+      "url": "https://developer.cloud.tencent.com/article/2684035",
+      "publisher": "腾讯云 / 姚顺雨",
+      "access": "page"
+    },
+    "yaoAgentTencent": {
+      "title": "姚顺雨出任腾讯首席 AI 科学家：腾讯确认任命",
+      "url": "https://news.sciencenet.cn/htmlnews/2025/12/557483.shtm",
+      "publisher": "科学网",
+      "access": "page"
+    },
+    "yaoAgentOpenAI": {
+      "title": "姚顺雨在 OpenAI 的加入和离任时间",
+      "url": "https://whosinai.com/p/850e8400-e29b-41d4-a716-446655440008",
+      "publisher": "WhosinAI · 履历索引",
+      "access": "index"
+    },
+    "yaoYaoClass": {
+      "title": "清华求学及两个 Shunyu Yao 的经历",
+      "url": "https://www.aitntnews.com/newDetail.html?newId=24941",
+      "publisher": "姚顺宇访谈",
+      "access": "page"
+    },
+    "reactAgent": {
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "treeThought": {
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "sweAgent": {
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "operatorOpenAI": {
+      "title": "Introducing Operator",
+      "url": "https://openai.com/index/introducing-operator/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "researcherOpenAI": {
+      "title": "Introducing deep research",
+      "url": "https://openai.com/index/introducing-deep-research/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "hy3Preview": {
+      "title": "Tencent unveils Hy3 preview",
+      "url": "https://www.tencent.com/tencent-unveils-hy3-preview-model-enhances-agent-capabilities-and-real-world-usability/",
+      "publisher": "腾讯",
+      "access": "page"
+    },
+    "hy3Release": {
+      "title": "Tencent Hunyuan officially releases Hy3",
+      "url": "https://www.tencent.com/tencent-hunyuan-officially-releases-hy3-advancing-agent-capabilities-and-deeper-product-integration/",
+      "publisher": "腾讯",
+      "access": "page"
+    },
+    "yaoPhysBio": {
+      "title": "Career trajectory and Claude contributions",
+      "url": "https://alfredyao.github.io/",
+      "publisher": "姚顺宇",
+      "access": "page"
+    },
+    "yaoPhysCV": {
+      "title": "Shunyu Yao academic and employment CV",
+      "url": "https://alfredyao.github.io/Shunyu_Yao_CV.pdf",
+      "publisher": "姚顺宇",
+      "access": "page"
+    },
+    "yaoPhysMove": {
+      "title": "姚顺宇公开宣布加入 Google DeepMind",
+      "url": "https://www.pingwest.com/w/308129",
+      "publisher": "品玩 / 本人公开声明",
+      "access": "page"
+    },
+    "yaoPhysPaper": {
+      "title": "Edge States and Topological Invariants of Non-Hermitian Systems",
+      "url": "https://arxiv.org/abs/1803.01876",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "minimaxYan": {
+      "title": "闫俊杰董事履历",
+      "url": "https://ir.minimax.io/zh-HK/corporate-information/management",
+      "publisher": "MiniMax",
+      "access": "page"
+    },
+    "minimaxIPO": {
+      "title": "MiniMax 全球发售结果公告",
+      "url": "https://www.iporesults.hkex.com.hk/listedco/listconews/sehk/2026/0108/2026010801343_c.pdf",
+      "publisher": "MiniMax / 港交所",
+      "access": "page"
+    },
+    "minimaxHistory": {
+      "title": "MiniMax 2025 年业绩与产品沿革",
+      "url": "https://www.minimax.io/news/minimax-global-announces-full-year-2025-financial-results",
+      "publisher": "MiniMax",
+      "access": "page"
+    },
+    "minimaxM1": {
+      "title": "MiniMax-M1 open-weight reasoning model",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M1",
+      "publisher": "MiniMax",
+      "access": "page"
+    },
+    "minimaxHailuo": {
+      "title": "Hailuo 02 release",
+      "url": "https://www.minimax.io/news/minimax-hailuo-02",
+      "publisher": "MiniMax",
+      "access": "page"
+    },
+    "xieCV": {
+      "title": "早期教育与研究经历",
+      "url": "https://bcmi.sjtu.edu.cn/~xiesaining/pdf/New_saining_xie.pdf",
+      "publisher": "谢赛宁 / 上海交大",
+      "access": "page"
+    },
+    "xiePhD": {
+      "title": "Deep Representation Learning with Induced Structural Priors",
+      "url": "https://escholarship.org/uc/item/4t2045b6",
+      "publisher": "加州大学圣迭戈分校",
+      "access": "page"
+    },
+    "xieHED": {
+      "title": "Holistically-Nested Edge Detection",
+      "url": "https://arxiv.org/pdf/1504.06375",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "xieCambrianS": {
+      "title": "Cambrian-S: Towards Spatial Supersensing in Video",
+      "url": "https://arxiv.org/abs/2511.04670",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "xieBio": {
+      "title": "Saining Xie — current work and prior affiliations",
+      "url": "https://www.sainingxie.com/",
+      "publisher": "谢赛宁",
+      "access": "page"
+    },
+    "xieNYU": {
+      "title": "Saining Xie faculty profile",
+      "url": "https://cds.nyu.edu/team/saining-xie/",
+      "publisher": "纽约大学",
+      "access": "page"
+    },
+    "xieCMU": {
+      "title": "Faculty seminar biography",
+      "url": "https://www.cs.cmu.edu/afs/.cs.cmu.edu/Web/Posters/VASC-SainingXie24.pdf",
+      "publisher": "卡内基梅隆大学",
+      "access": "page"
+    },
+    "xieResNeXt": {
+      "title": "Aggregated Residual Transformations for Deep Neural Networks",
+      "url": "https://arxiv.org/abs/1611.05431",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "xieDiT": {
+      "title": "Scalable Diffusion Models with Transformers",
+      "url": "https://arxiv.org/abs/2212.09748",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "xieConvNeXt": {
+      "title": "A ConvNet for the 2020s",
+      "url": "https://arxiv.org/abs/2201.03545",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "zhaoTsinghua": {
+      "title": "清华大学朱军研究组成员记录",
+      "url": "https://ml.cs.tsinghua.edu.cn/~jun/people.shtml",
+      "publisher": "清华大学",
+      "access": "page"
+    },
+    "zhaoStanford": {
+      "title": "Shengjia Zhao lab alumni",
+      "url": "https://cs.stanford.edu/~ermon/website/people.html",
+      "publisher": "斯坦福大学 Ermon 研究组",
+      "access": "page"
+    },
+    "zhaoJHU": {
+      "title": "Uncertainty and information for ML-driven decision making",
+      "url": "https://www.cs.jhu.edu/seminars/2022/spring/march3/shengjia-zhao/",
+      "publisher": "约翰斯·霍普金斯大学",
+      "access": "page"
+    },
+    "zhaoInfoVAE": {
+      "title": "InfoVAE: Information Maximizing Variational Autoencoders",
+      "url": "https://arxiv.org/abs/1706.02262",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "openaiO1Credits": {
+      "title": "OpenAI o1 contributions",
+      "url": "https://openai.com/openai-o1-contributions/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "openaiGPT4oCredits": {
+      "title": "GPT-4o contributions",
+      "url": "https://openai.com/gpt-4o-contributions/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "metaNewLab": {
+      "title": "Q2 2025 prepared remarks: Meta Superintelligence Labs",
+      "url": "https://s21.q4cdn.com/399680738/files/doc_downloads/2025/META-Q2-2025-Prepared-Remarks.pdf",
+      "publisher": "Meta",
+      "access": "page"
+    },
+    "zhaoProfile": {
+      "title": "Shengjia Zhao public career history",
+      "url": "https://www.linkedin.com/in/shengjia-zhao",
+      "publisher": "赵晟佳",
+      "access": "index"
+    },
+    "weiDartmouth": {
+      "title": "Recent alumnus lectures on advances in AI",
+      "url": "https://home.dartmouth.edu/news/2023/05/recent-alumnus-lectures-advances-ai",
+      "publisher": "达特茅斯学院",
+      "access": "page"
+    },
+    "weiCV": {
+      "title": "Jason Wei CV",
+      "url": "https://static1.squarespace.com/static/633a6c0dd119b45af0d898c2/t/661c2cb04ffa867ad774979d/1713122480360/Jason_Wei___CV.pdf",
+      "publisher": "Jason Wei",
+      "access": "page"
+    },
+    "weiBio": {
+      "title": "Research and career overview",
+      "url": "https://www.jasonwei.net/",
+      "publisher": "Jason Wei",
+      "access": "page"
+    },
+    "weiFlan": {
+      "title": "Finetuned Language Models Are Zero-Shot Learners",
+      "url": "https://arxiv.org/abs/2109.01652",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "weiCot": {
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "liEarlyCV": {
+      "title": "Early CV: SJTU, HKUST and Microsoft Research Asia",
+      "url": "https://bcmi.sjtu.edu.cn/home/limu/file/mu_cv.pdf",
+      "publisher": "李沐 / 上海交大",
+      "access": "page"
+    },
+    "liAWS": {
+      "title": "In the Research Spotlight: Mu Li",
+      "url": "https://aws.amazon.com/blogs/machine-learning/in-the-research-spotlight-mu-li/",
+      "publisher": "AWS / 李沐",
+      "access": "page"
+    },
+    "liMXNet": {
+      "title": "MXNet: A Flexible and Efficient Machine Learning Library",
+      "url": "https://arxiv.org/abs/1512.01274",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "liD2L": {
+      "title": "Dive into Deep Learning",
+      "url": "https://d2l.ai/",
+      "publisher": "教材作者",
+      "access": "page"
+    },
+    "liD2LPaper": {
+      "title": "Dive into Deep Learning · manuscript",
+      "url": "https://arxiv.org/abs/2106.11342",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "liBoson": {
+      "title": "Boson AI team",
+      "url": "https://www.boson.ai/about/team",
+      "publisher": "Boson AI",
+      "access": "page"
+    },
+    "liSmola": {
+      "title": "Alex Smola · company and founder background",
+      "url": "https://www.scai.gov.sg/2023/participants-of-scai-2023/dr-alex-smola/",
+      "publisher": "新加坡 AI 会议",
+      "access": "page"
+    },
+    "radfordOlin": {
+      "title": "Olin students, Indico and GPT development",
+      "url": "https://www.olin.edu/sites/default/files/2023-06/How%20a%20couple%20of%20Olin%20College%20students%20h...%20chatbot%20revolution%20-%20The%20Boston%20Globe.pdf",
+      "publisher": "欧林工程学院 / Boston Globe",
+      "access": "page"
+    },
+    "radfordDCGAN": {
+      "title": "Unsupervised Representation Learning with Deep Convolutional GANs",
+      "url": "https://arxiv.org/abs/1511.06434",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "radfordSentiment": {
+      "title": "Unsupervised sentiment neuron",
+      "url": "https://openai.com/index/unsupervised-sentiment-neuron/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "radfordGPT2": {
+      "title": "Language Models are Unsupervised Multitask Learners",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "publisher": "OpenAI",
+      "access": "paper"
+    },
+    "radfordWhisper": {
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "url": "https://arxiv.org/abs/2212.04356",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "radfordWhisperRelease": {
+      "title": "Introducing Whisper",
+      "url": "https://openai.com/index/whisper/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "jakubSchool": {
+      "title": "Gdynia school alumnus appointed chief scientist",
+      "url": "https://edukacja.gdynia.pl/absolwent-iii-lo-nowym-glownym-naukowcem-openai/",
+      "publisher": "格丁尼亚市教育门户",
+      "access": "page"
+    },
+    "jakubCMU": {
+      "title": "Doctoral degrees conferred: Jakub Pachocki",
+      "url": "https://csd.cmu.edu/academics/doctoral/degrees-conferred/jakub-pachocki",
+      "publisher": "卡内基梅隆大学",
+      "access": "page"
+    },
+    "jakubThesis": {
+      "title": "Graphs and Beyond: Faster Algorithms for High Dimensional Convex Optimization",
+      "url": "https://www.csd.cmu.edu/sites/default/files/phd-thesis/CMU-CS-16-107.pdf",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "jakubAppoint": {
+      "title": "Jakub Pachocki announced as chief scientist",
+      "url": "https://openai.com/index/jakub-pachocki-announced-as-chief-scientist/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "jakubFive": {
+      "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+      "url": "https://arxiv.org/abs/1912.06680",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "jakub2026": {
+      "title": "An Alien Mind · chief scientist note",
+      "url": "https://openai.com/index/an-alien-mind/",
+      "publisher": "OpenAI / Jakub Pachocki",
+      "access": "page"
+    },
+    "brownIPO": {
+      "title": "Prospectus · Our Co-Founders, Tom Brown",
+      "url": "https://ipo.anthropic.com/documents/us/prospectus.pdf#page=270",
+      "publisher": "Anthropic",
+      "access": "page"
+    },
+    "brownEarly": {
+      "title": "Building Claude Code and lessons from GPT-3",
+      "url": "https://www.youtube.com/watch?v=JdT78t1Offo",
+      "publisher": "Y Combinator / Tom Brown",
+      "access": "page"
+    },
+    "brownTeam": {
+      "title": "Team update: Tom Brown, MIT, MoPub and Grouper",
+      "url": "https://openai.com/index/team-update-january/",
+      "publisher": "OpenAI",
+      "access": "page"
+    },
+    "brownGoogle": {
+      "title": "Adversarial Patch · Tom B. Brown",
+      "url": "https://research.google/pubs/adversarial-patch/",
+      "publisher": "Google Research",
+      "access": "paper"
+    },
+    "brownReturn": {
+      "title": "Tom Brown 的 Google Brain 和 OpenAI 任职经历",
+      "url": "https://sfstandard.com/2026/08/10/who-anthropic-8-new-billionaires-dictating-future-ai-sf/",
+      "publisher": "San Francisco Standard",
+      "access": "page"
+    },
+    "brownRLHF": {
+      "title": "Deep Reinforcement Learning from Human Preferences",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "brownLeadership": {
+      "title": "Anthropic leadership: Tom Brown",
+      "url": "https://www.anthropic.com/company/leadership",
+      "publisher": "Anthropic",
+      "access": "page"
+    },
+    "silverBio": {
+      "title": "David Silver — selected research and current roles",
+      "url": "https://davidstarsilver.wordpress.com/",
+      "publisher": "David Silver",
+      "access": "page"
+    },
+    "silverUCL": {
+      "title": "David Silver profile and qualifications",
+      "url": "https://profiles.ucl.ac.uk/15149-david-silver",
+      "publisher": "伦敦大学学院",
+      "access": "page"
+    },
+    "silverAlphaZero": {
+      "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "url": "https://arxiv.org/abs/1712.01815",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "silverMuZero": {
+      "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+      "url": "https://arxiv.org/abs/1911.08265",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "silverFirm": {
+      "title": "Ineffable Intelligence leadership and launch",
+      "url": "https://www.ineffable.ai/",
+      "publisher": "Ineffable Intelligence",
+      "access": "page"
+    },
+    "silverRegistry": {
+      "title": "Ineffable Intelligence incorporation and director appointments",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/16865241/filing-history",
+      "publisher": "英国 Companies House",
+      "access": "page"
+    },
+    "silverNvidia": {
+      "title": "Ineffable Intelligence and NVIDIA joint announcement",
+      "url": "https://www.ineffable.ai/blog/nvidia-ineffable-intelligence-team-up-to-build-the-future-of-reinforcement-learning-infrastructure",
+      "publisher": "Ineffable Intelligence / NVIDIA",
+      "access": "page"
+    },
+    "jumperNobel": {
+      "title": "John Jumper – Facts",
+      "url": "https://www.nobelprize.org/prizes/chemistry/2024/jumper/facts/",
+      "publisher": "诺贝尔奖官网",
+      "access": "page"
+    },
+    "jumperCV": {
+      "title": "John Jumper · Career biography",
+      "url": "https://mediatheque.lindau-nobel.org/laureates/jumper/cv",
+      "publisher": "林道诺奖得主大会",
+      "access": "page"
+    },
+    "jumperVandy": {
+      "title": "Boundary-Spanning Genius: John Jumper",
+      "url": "https://news.vanderbilt.edu/2024/10/30/boundary-spanning-genius/",
+      "publisher": "范德堡大学",
+      "access": "page"
+    },
+    "jumperChicago": {
+      "title": "John Jumper’s education and career",
+      "url": "https://news.uchicago.edu/story/how-accidental-chemist-honed-his-approach-uchicago-way-nobel-prize",
+      "publisher": "芝加哥大学",
+      "access": "page"
+    },
+    "jumperSociety": {
+      "title": "John Jumper FRS",
+      "url": "https://royalsociety.org/people/john-jumper-37403/",
+      "publisher": "英国皇家学会",
+      "access": "page"
+    },
+    "jumperAF2": {
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "url": "https://www.nature.com/articles/s41586-021-03819-2",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "jumperAF3": {
+      "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      "url": "https://www.nature.com/articles/s41586-024-07487-w",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "yaoTencentFoundation": {
+      "title": "腾讯基础模型部组建与管理任命",
+      "url": "https://developer.cloud.tencent.com/news/4314055",
+      "publisher": "腾讯云开发者社区 / 任命文件转载",
+      "access": "page"
+    },
+    "yaoTencentData": {
+      "title": "腾讯 AI Data 部门调整与姚顺雨的任命",
+      "url": "https://m.21jingji.com/article/20261020/herald/ba3c2dcdbc9ba5312535811463400dde.html",
+      "publisher": "21 世纪经济报道",
+      "access": "page"
+    },
+    "minimaxFiling": {
+      "title": "MiniMax 招股书：历史、重组及公司架构",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1231/2025123100025.pdf",
+      "publisher": "MiniMax / 港交所",
+      "access": "page"
+    },
+    "minimaxM27": {
+      "title": "MiniMax-M2.7 model and weights",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+      "publisher": "MiniMax",
+      "access": "page"
+    },
+    "yanSenseTime": {
+      "title": "商汤 2021 年报：闫俊杰履历",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0428/2022042802112.pdf",
+      "publisher": "商汤 / 港交所",
+      "access": "page"
+    },
+    "xieAMI": {
+      "title": "Founding team · AMI Labs",
+      "url": "https://amilabs.xyz/",
+      "publisher": "AMI Labs",
+      "access": "page"
+    },
+    "xieAMIDate": {
+      "title": "AMI Labs founding team and public launch",
+      "url": "https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/",
+      "publisher": "TechCrunch / AMI Labs",
+      "access": "page"
+    },
+    "weiEDA": {
+      "title": "EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks",
+      "url": "https://arxiv.org/abs/1901.11196",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "weiMetaMove": {
+      "title": "Jason Wei joins Meta",
+      "url": "https://www.wired.com/story/jason-wei-open-ai-meta/",
+      "publisher": "WIRED / 向本人核对",
+      "access": "page"
+    },
+    "liCMU": {
+      "title": "Doctoral degrees conferred: Mu Li",
+      "url": "https://csd.cmu.edu/academics/doctoral/degrees-conferred/mu-li",
+      "publisher": "卡内基梅隆大学",
+      "access": "page"
+    },
+    "liThesis": {
+      "title": "Scaling Distributed Machine Learning with System and Algorithm Co-design",
+      "url": "https://www.cs.cmu.edu/~muli/file/mu-thesis.pdf",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "liHiggs": {
+      "title": "Higgs Audio V2",
+      "url": "https://huggingface.co/bosonai/higgs-audio-v2-generation-3B-base",
+      "publisher": "Boson AI",
+      "access": "page"
+    },
+    "liBaidu": {
+      "title": "Scaling Distributed Machine Learning with the Parameter Server",
+      "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/li_mu",
+      "publisher": "USENIX / 原始论文",
+      "access": "paper"
+    },
+    "radfordCistercian": {
+      "title": "Cistercian alumni profile: Alec Radford and Indico",
+      "url": "https://www.cistercian.org/school/publications/continuum_pdfs/2016FallContinuum.pdf#page=12",
+      "publisher": "Cistercian / 本人访谈",
+      "access": "page"
+    },
+    "radfordMetaModel": {
+      "title": "Learning a Generative Meta-Model of LLM Activations",
+      "url": "https://arxiv.org/abs/2602.06964",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "radfordAffiliation": {
+      "title": "Learning a Generative Meta-Model of LLM Activations · project and affiliations",
+      "url": "https://generative-latent-prior.github.io/",
+      "publisher": "原研究团队",
+      "access": "page"
+    },
+    "jakubPolish": {
+      "title": "Jakub Pachocki：学校、科研经历与 OpenAI 任命",
+      "url": "https://scienceinpoland.pap.pl/aktualnosci/news%2C102764%2Cpolak-glownym-naukowcem-w-openai.html",
+      "publisher": "波兰科学通讯社",
+      "access": "page"
+    },
+    "jakubSimons": {
+      "title": "Jakub Pachocki researcher profile",
+      "url": "https://simons.berkeley.edu/people/jakub-pachocki",
+      "publisher": "UC Berkeley / Simons Institute",
+      "access": "page"
+    },
+    "silverCareer": {
+      "title": "David Silver inaugural lecture and career biography",
+      "url": "https://www.ucl.ac.uk/engineering/news/2018/jun/david-silver-deepmind-delivers-inaugural-lecture-ucl",
+      "publisher": "伦敦大学学院",
+      "access": "page"
+    },
+    "silverThesis": {
+      "title": "Reinforcement Learning and Simulation-Based Search in Computer Go",
+      "url": "https://ics.uci.edu/~dechter/courses/ics-295/fall-2019/papers/2009-silver-paper_thesis.pdf",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "silverLaunch": {
+      "title": "Ineffable Intelligence public launch",
+      "url": "https://www.ucl.ac.uk/news/2026/apr/ucl-researchers-lead-two-europes-largest-ever-ai-funding-rounds",
+      "publisher": "伦敦大学学院",
+      "access": "page"
+    },
+    "linPragmatik": {
+      "title": "Pragmatik Labs",
+      "url": "https://www.pragmatik.com/",
+      "publisher": "语用科技",
+      "access": "page"
+    },
+    "linPragmatikAnnouncement": {
+      "title": "林俊旸公布创办语用科技",
+      "url": "https://touch.shio.gov.cn/jsp/jjxw_detail_en.jsp?id=20260812190467061",
+      "publisher": "上海市政府新闻办公室 / 本人公告",
+      "access": "page"
+    },
+    "linSummary": {
+      "title": "Global Encoding for Abstractive Summarization",
+      "url": "https://arxiv.org/abs/1805.03989",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "luoDeepseekCareer": {
+      "title": "DeepSeek 背后的年轻人 · 罗福莉履历",
+      "url": "https://news.pku.edu.cn/info/2901/815451.htm",
+      "publisher": "北京大学新闻网",
+      "access": "page"
+    },
+    "luoXiaomiLead": {
+      "title": "小米 MiMo 大模型负责人罗福莉",
+      "url": "https://sie.pku.edu.cn/xwgg/tzgg/b3b578c195034e71bd1fa100b424a81d.htm",
+      "publisher": "北京大学创新创业学院",
+      "access": "page"
+    },
+    "luoBNU": {
+      "title": "2016 年学生表彰：罗福莉",
+      "url": "https://youth.bnu.edu.cn/docs/20161207172435974123.pdf#page=54",
+      "publisher": "北京师范大学",
+      "access": "page"
+    },
+    "luoPKU2018": {
+      "title": "2017–2018 学年优秀科研奖：罗福莉",
+      "url": "https://xgb.pku.edu.cn/docs/2018-12/20181205190435212278.pdf#page=178",
+      "publisher": "北京大学",
+      "access": "page"
+    },
+    "luoMiMo26": {
+      "title": "MiMo-V2.6 · 首次提交日期",
+      "url": "https://arxiv.org/abs/2610.11959",
+      "publisher": "小米 / 原始报告",
+      "access": "paper"
+    },
+    "luoMiMo26Authors": {
+      "title": "MiMo-V2.6 · Contributions",
+      "url": "https://arxiv.org/html/2610.11959v1",
+      "publisher": "小米 / 原始报告",
+      "access": "paper"
     },
     "backprop": {
       "title": "Learning representations by back-propagating errors",
@@ -4761,14 +5931,29 @@
       "title": "AlphaGo 在首尔以 4:1 战胜李世石",
       "summary": "将深度网络、强化学习与搜索结合的团队成果。",
       "sourceIds": [
-        "alphago"
+        "alphago",
+        "silverCareer"
       ],
       "place": "韩国 · 首尔（比赛地点）",
       "participants": [
         {
           "name": "李世石",
           "role": "参赛棋手"
+        },
+        {
+          "person": "dsilver",
+          "name": "David Silver",
+          "role": "领导 AlphaGo 项目"
+        },
+        {
+          "person": "demis",
+          "name": "Demis Hassabis",
+          "role": "DeepMind 联合创办人"
         }
+      ],
+      "people": [
+        "dsilver",
+        "demis"
       ]
     },
     {
@@ -5069,12 +6254,23 @@
       "title": "GPT-2 对外公布",
       "summary": "当时采用分阶段开放方式。",
       "sourceIds": [
-        "gpt2"
+        "gpt2",
+        "radfordGPT2"
       ],
       "model": {
         "name": "GPT-2",
         "stage": "公告及分阶段开放"
-      }
+      },
+      "participants": [
+        {
+          "person": "radford",
+          "name": "Alec Radford",
+          "role": "报告署名首位"
+        }
+      ],
+      "people": [
+        "radford"
+      ]
     },
     {
       "id": "openai-lp",
@@ -5117,15 +6313,44 @@
     },
     {
       "id": "zhipu-start",
-      "date": "2019",
-      "precision": "year",
+      "date": "2019-06-11",
+      "precision": "day",
       "lane": "zhipu",
       "type": "founding",
       "short": "智谱",
       "title": "智谱成立",
-      "summary": "清华公开报道说明其由技术成果转化而来。",
+      "summary": "智谱招股书载明成立日与联合创办人，清华大学公开记录提供研究成果转化背景。",
       "sourceIds": [
-        "zhipu"
+        "zhipu",
+        "zhipuFiling"
+      ],
+      "people": [
+        "tangjie",
+        "zhangpeng"
+      ],
+      "participants": [
+        {
+          "name": "唐杰",
+          "role": "联合创办人",
+          "person": "tangjie"
+        },
+        {
+          "name": "张鹏",
+          "role": "联合创办人",
+          "person": "zhangpeng"
+        },
+        {
+          "name": "刘德兵",
+          "role": "联合创办人"
+        },
+        {
+          "name": "李涓子",
+          "role": "联合创办人"
+        },
+        {
+          "name": "许斌",
+          "role": "联合创办人"
+        }
       ]
     },
     {
@@ -5190,7 +6415,8 @@
         "title": "Language Models are Few-Shot Learners",
         "authors": [
           {
-            "name": "Tom B. Brown"
+            "name": "Tom B. Brown",
+            "person": "tombrown"
           },
           {
             "name": "Benjamin Mann"
@@ -5217,6 +6443,7 @@
         "selected": true
       },
       "people": [
+        "tombrown",
         "jared",
         "ilya",
         "dario"
@@ -5258,7 +6485,24 @@
       "title": "AlphaFold 在 CASP14 取得突破",
       "summary": "官方公告讨论蛋白质结构预测的进展。",
       "sourceIds": [
-        "alphafold"
+        "alphafold",
+        "jumperChicago"
+      ],
+      "participants": [
+        {
+          "person": "jumper",
+          "name": "John Jumper",
+          "role": "领导 AlphaFold2 开发"
+        },
+        {
+          "person": "demis",
+          "name": "Demis Hassabis",
+          "role": "共同推进 AlphaFold"
+        }
+      ],
+      "people": [
+        "jumper",
+        "demis"
       ]
     },
     {
@@ -5293,7 +6537,8 @@
         },
         {
           "name": "Tom Brown",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "tombrown"
         },
         {
           "name": "Jack Clark",
@@ -5341,7 +6586,8 @@
         },
         {
           "name": "Tom Brown",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "tombrown"
         },
         {
           "name": "Jack Clark",
@@ -5389,7 +6635,8 @@
         },
         {
           "name": "Tom Brown",
-          "role": "联合创办人"
+          "role": "联合创办人",
+          "person": "tombrown"
         },
         {
           "name": "Jack Clark",
@@ -5420,7 +6667,8 @@
       "title": "GLM · GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
       "summary": "研究以自回归空白填充统一语言模型预训练。",
       "sourceIds": [
-        "glm"
+        "glm",
+        "zhipuResearch"
       ],
       "paper": {
         "title": "GLM: General Language Model Pretraining with Autoregressive Blank Infilling",
@@ -5454,6 +6702,25 @@
       "people": [
         "yang",
         "tangjie"
+      ],
+      "relatedOrganizations": [
+        "zhipu"
+      ],
+      "participants": [
+        {
+          "name": "Zhengxiao Du",
+          "role": "原论文署名首位"
+        },
+        {
+          "name": "唐杰",
+          "role": "论文共同作者",
+          "person": "tangjie"
+        },
+        {
+          "name": "杨植麟",
+          "role": "论文共同作者",
+          "person": "yang"
+        }
       ]
     },
     {
@@ -5528,12 +6795,23 @@
       "title": "GPT-4 发布",
       "summary": "OpenAI 发布新一代模型。",
       "sourceIds": [
-        "gpt4"
+        "gpt4",
+        "jakubAppoint"
       ],
       "model": {
         "name": "GPT-4",
         "stage": "首次发布"
-      }
+      },
+      "participants": [
+        {
+          "person": "pachocki",
+          "name": "Jakub Pachocki",
+          "role": "推进模型开发的研究主管"
+        }
+      ],
+      "people": [
+        "pachocki"
+      ]
     },
     {
       "id": "altman-return",
@@ -5738,10 +7016,18 @@
       "title": "月之暗面成立",
       "summary": "官网标注 2023 年春天；首版按年映射。",
       "sourceIds": [
-        "moonshot"
+        "moonshot",
+        "yangForumBirth"
       ],
       "people": [
         "yang"
+      ],
+      "participants": [
+        {
+          "name": "杨植麟",
+          "role": "创始人、CEO",
+          "person": "yang"
+        }
       ]
     },
     {
@@ -5896,7 +7182,8 @@
         },
         {
           "name": "John Jumper",
-          "role": "蛋白质结构预测"
+          "role": "蛋白质结构预测",
+          "person": "jumper"
         }
       ]
     },
@@ -5927,7 +7214,8 @@
         },
         {
           "name": "John Jumper",
-          "role": "蛋白质结构预测"
+          "role": "蛋白质结构预测",
+          "person": "jumper"
         }
       ]
     },
@@ -5956,12 +7244,29 @@
       "title": "GPT-4o 发布",
       "summary": "OpenAI 发布面向文本、视觉与音频的多模态模型。",
       "sourceIds": [
-        "gpt4o"
+        "gpt4o",
+        "openaiGPT4oCredits"
       ],
       "model": {
         "name": "GPT-4o",
         "stage": "首次发布"
-      }
+      },
+      "participants": [
+        {
+          "person": "zhaoshengjia",
+          "name": "赵晟佳",
+          "role": "官方贡献名单列名"
+        },
+        {
+          "person": "radford",
+          "name": "Alec Radford",
+          "role": "官方贡献名单列名"
+        }
+      ],
+      "people": [
+        "zhaoshengjia",
+        "radford"
+      ]
     },
     {
       "id": "o1",
@@ -5973,12 +7278,29 @@
       "title": "OpenAI o1-preview 发布",
       "summary": "以推理为重点的模型系列首次推出预览。",
       "sourceIds": [
-        "o1"
+        "o1",
+        "openaiO1Credits"
       ],
       "model": {
         "name": "OpenAI o1-preview / o1-mini",
         "stage": "预览发布"
-      }
+      },
+      "participants": [
+        {
+          "person": "zhaoshengjia",
+          "name": "赵晟佳",
+          "role": "官方贡献名单列名"
+        },
+        {
+          "person": "jasonwei",
+          "name": "Jason Wei",
+          "role": "官方贡献名单列名"
+        }
+      ],
+      "people": [
+        "zhaoshengjia",
+        "jasonwei"
+      ]
     },
     {
       "id": "gpt5",
@@ -6059,12 +7381,23 @@
       "title": "Claude 4 与 Claude Code 正式可用",
       "summary": "公告包含 Opus 4、Sonnet 4，以及 Claude Code 的正式可用状态。",
       "sourceIds": [
-        "claude4"
+        "claude4",
+        "yaoPhysBio"
       ],
       "model": {
         "name": "Claude Opus 4 / Sonnet 4",
         "stage": "首次发布"
-      }
+      },
+      "participants": [
+        {
+          "person": "yaoshunyu-deepmind",
+          "name": "姚顺宇",
+          "role": "参与强化学习算法和训练稳定性研究"
+        }
+      ],
+      "people": [
+        "yaoshunyu-deepmind"
+      ]
     },
     {
       "id": "lawzero",
@@ -6816,11 +8149,20 @@
       "summary": "公开文件列出 Dario 与 Daniela Amodei 的管理角色。",
       "sourceIds": [
         "anthropicNovember",
-        "anthropicSEC"
+        "anthropicSEC",
+        "brownIPO"
       ],
       "people": [
         "dario",
-        "daniela"
+        "daniela",
+        "tombrown"
+      ],
+      "participants": [
+        {
+          "person": "tombrown",
+          "name": "Tom Brown",
+          "role": "联合创办人、首席算力官"
+        }
       ]
     },
     {
@@ -7496,6 +8838,2763 @@
         {
           "name": "Timothée Lacroix",
           "role": "联合创办人"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-damo-launch",
+      "date": "2017-10-11",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "founding",
+      "short": "达摩院",
+      "title": "阿里巴巴宣布成立达摩院",
+      "summary": "达摩院启动全球研究计划，涵盖机器学习、视觉计算和自然语言处理等方向。",
+      "sourceIds": [
+        "alibabaDamoLaunch"
+      ]
+    },
+    {
+      "id": "linjunyang-pku",
+      "date": "2019",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "education",
+      "short": "北大求学",
+      "title": "林俊旸在北京大学攻读硕士",
+      "summary": "北大当年的优秀毕业生推荐名单与研究组校友资料记录了他的硕士阶段。",
+      "sourceIds": [
+        "linPku2019",
+        "pkuLanco"
+      ],
+      "relatedOrganizations": [
+        "pku"
+      ]
+    },
+    {
+      "id": "alibaba-interbert",
+      "date": "2020-03-30",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "research",
+      "short": "InterBERT",
+      "title": "InterBERT 多模态预训练论文公开",
+      "summary": "原论文将 InterBERT 列为 M6 多模态研究系列的早期模型。",
+      "sourceIds": [
+        "interbert"
+      ],
+      "people": [
+        "linjunyang",
+        "zhoujingren"
+      ],
+      "participants": [
+        {
+          "name": "林俊旸",
+          "role": "论文作者，署名首位",
+          "person": "linjunyang"
+        },
+        {
+          "name": "周靖人",
+          "role": "论文共同作者",
+          "person": "zhoujingren"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-m6-paper",
+      "date": "2021-03-01",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "research",
+      "short": "M6",
+      "title": "M6 多模态预训练论文公开",
+      "summary": "阿里巴巴与清华大学合作研究中文多模态预训练。原论文标注了同等贡献和通讯作者。",
+      "sourceIds": [
+        "m6Paper"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ],
+      "people": [
+        "linjunyang",
+        "zhoujingren",
+        "tangjie"
+      ],
+      "participants": [
+        {
+          "name": "林俊旸",
+          "role": "共同第一作者",
+          "person": "linjunyang"
+        },
+        {
+          "name": "周靖人",
+          "role": "论文共同作者",
+          "person": "zhoujingren"
+        },
+        {
+          "name": "唐杰",
+          "role": "通讯作者",
+          "person": "tangjie"
+        }
+      ]
+    },
+    {
+      "id": "qwen-unveiling",
+      "date": "2023-04-11",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "product",
+      "short": "通义千问",
+      "title": "阿里云公开介绍通义千问",
+      "summary": "阿里云公布通义千问并介绍企业产品接入计划。",
+      "sourceIds": [
+        "qwenReveal"
+      ],
+      "model": {
+        "name": "通义千问",
+        "stage": "产品发布公告"
+      },
+      "participants": [
+        {
+          "name": "张勇",
+          "role": "发布会介绍人"
+        }
+      ]
+    },
+    {
+      "id": "qwen-technical-report",
+      "date": "2023-09-28",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "research",
+      "short": "Qwen 技术报告",
+      "title": "Qwen 技术报告首次公开",
+      "summary": "团队公开 Qwen 基础模型与对话模型的技术报告。以下列出已建档的报告署名作者。",
+      "sourceIds": [
+        "qwenReport"
+      ],
+      "model": {
+        "name": "Qwen",
+        "stage": "技术报告公开"
+      },
+      "people": [
+        "linjunyang",
+        "zhoujingren"
+      ],
+      "participants": [
+        {
+          "name": "林俊旸",
+          "role": "报告共同作者",
+          "person": "linjunyang"
+        },
+        {
+          "name": "周靖人",
+          "role": "报告共同作者",
+          "person": "zhoujingren"
+        }
+      ]
+    },
+    {
+      "id": "linjunyang-qwen-team",
+      "date": "2023-12-05",
+      "precision": "day",
+      "lane": "linjunyang",
+      "type": "work",
+      "short": "介绍千问",
+      "title": "在香港科技大学介绍通义千问",
+      "summary": "研讨会讲者资料将林俊旸列为 Qwen 团队负责人。",
+      "sourceIds": [
+        "qwenLin"
+      ],
+      "relatedOrganizations": [
+        "alibaba"
+      ]
+    },
+    {
+      "id": "zhou-apollo",
+      "date": "2014",
+      "precision": "year",
+      "lane": "zhoujingren",
+      "type": "research",
+      "short": "发表 Apollo",
+      "title": "周靖人合作发表 Apollo",
+      "summary": "任职微软期间参与分布式云计算调度研究，论文发表于 OSDI 2014。",
+      "sourceIds": [
+        "zhouBio",
+        "zhouOSDI"
+      ],
+      "relatedOrganizations": [
+        "microsoft"
+      ]
+    },
+    {
+      "id": "zhou-alibaba",
+      "date": "2015",
+      "precision": "year",
+      "lane": "zhoujingren",
+      "type": "work",
+      "short": "加入阿里",
+      "title": "周靖人加入阿里巴巴",
+      "summary": "在微软从事研究与工程后，转向阿里的云计算与数据基础设施。",
+      "sourceIds": [
+        "zhouBio",
+        "zhouAlibaba"
+      ],
+      "relatedOrganizations": [
+        "alibaba"
+      ]
+    },
+    {
+      "id": "zhou-qwen-columbia",
+      "date": "2025-11-21",
+      "precision": "day",
+      "lane": "alibaba",
+      "type": "work",
+      "short": "介绍通义研发",
+      "title": "周靖人讲解基础模型研发实践",
+      "summary": "哥伦比亚大学讲座简介将周靖人列为阿里云 CTO，负责 Qwen 与 Wan 等基础模型的开发。",
+      "sourceIds": [
+        "zhouColumbia"
+      ],
+      "people": [
+        "zhoujingren"
+      ],
+      "relatedOrganizations": [
+        "columbia"
+      ],
+      "participants": [
+        {
+          "name": "周靖人",
+          "role": "讲座讲者、阿里云基础模型研发负责人",
+          "person": "zhoujingren"
+        }
+      ]
+    },
+    {
+      "id": "zhangpeng-tsinghua-bachelor",
+      "date": "2002-07",
+      "precision": "month",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "清华本科毕业",
+      "title": "张鹏获清华大学计算机学士学位",
+      "summary": "智谱招股书记录其在清华获得学士、硕士及博士学位的月份。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "zhangpeng-tsinghua-master",
+      "date": "2005-07",
+      "precision": "month",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "获硕士学位",
+      "title": "张鹏获清华大学计算机硕士学位",
+      "summary": "同年 8 月开始在清华大学工作。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "zhangpeng-tsinghua-phd",
+      "date": "2025-06",
+      "precision": "month",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "获博士学位",
+      "title": "张鹏获清华大学电子信息博士学位",
+      "summary": "学位日期以智谱招股书列出的月份为准。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "zhipu-glm-research",
+      "date": "2020",
+      "precision": "year",
+      "lane": "zhipu",
+      "type": "research",
+      "short": "启动 GLM 研发",
+      "title": "智谱启动 GLM 研发",
+      "summary": "招股书将 2020 年列为通用语言模型研发的起点。",
+      "sourceIds": [
+        "zhipuResearch"
+      ]
+    },
+    {
+      "id": "glm130-paper",
+      "date": "2022-10-05",
+      "precision": "day",
+      "lane": "zhipu",
+      "type": "research",
+      "short": "GLM-130B",
+      "title": "GLM-130B 双语模型论文首次公开",
+      "summary": "论文公开 1300 亿参数中英双语基础模型的研究。",
+      "sourceIds": [
+        "glm130Paper"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ],
+      "model": {
+        "name": "GLM-130B",
+        "stage": "论文公开"
+      },
+      "people": [
+        "tangjie",
+        "zhangpeng"
+      ],
+      "participants": [
+        {
+          "name": "唐杰",
+          "role": "论文共同作者",
+          "person": "tangjie"
+        },
+        {
+          "name": "张鹏",
+          "role": "论文共同作者",
+          "person": "zhangpeng"
+        }
+      ]
+    },
+    {
+      "id": "yang-birth",
+      "date": "1992-11",
+      "precision": "month",
+      "lane": "yang",
+      "type": "life",
+      "short": "出生",
+      "title": "杨植麟出生",
+      "summary": "中关村论坛公开嘉宾资料记载出生年月。",
+      "sourceIds": [
+        "yangForumBirth"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "kimi-assistant-launch",
+      "date": "2023-10",
+      "precision": "month",
+      "lane": "moonshot",
+      "type": "product",
+      "short": "Kimi 助手",
+      "title": "月之暗面上线 Kimi 智能助手",
+      "summary": "首批产品面向长文本对话，支持输入约 20 万汉字。",
+      "sourceIds": [
+        "kimiAssistantStart"
+      ],
+      "model": {
+        "name": "Kimi 智能助手",
+        "stage": "产品上线"
+      }
+    },
+    {
+      "id": "kimi-api-beta",
+      "date": "2024-01-31",
+      "precision": "day",
+      "lane": "moonshot",
+      "type": "product",
+      "short": "Kimi API",
+      "title": "Kimi API 开始公测",
+      "summary": "开放平台开启公测，并推出最长支持 128K 上下文的 moonshot-v1 系列。",
+      "sourceIds": [
+        "kimiBeta"
+      ],
+      "model": {
+        "name": "Kimi API",
+        "stage": "API 公测"
+      }
+    },
+    {
+      "id": "kimi-k2-report",
+      "date": "2025-07-28",
+      "precision": "day",
+      "lane": "moonshot",
+      "type": "research",
+      "short": "Kimi K2 报告",
+      "title": "Kimi K2 技术报告首次公开",
+      "summary": "报告介绍模型训练与后训练，杨植麟列于署名名单。",
+      "sourceIds": [
+        "kimiK2Report"
+      ],
+      "model": {
+        "name": "Kimi K2",
+        "stage": "技术报告公开"
+      },
+      "people": [
+        "yang"
+      ],
+      "participants": [
+        {
+          "name": "杨植麟",
+          "role": "技术报告共同作者",
+          "person": "yang"
+        }
+      ]
+    },
+    {
+      "id": "lei-birth",
+      "date": "1969-12",
+      "precision": "month",
+      "lane": "leijun",
+      "type": "life",
+      "short": "出生",
+      "title": "雷军出生",
+      "summary": "小米集团的公开董事履历记载出生年月。",
+      "sourceIds": [
+        "leiOfficial"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "lei-graduation",
+      "date": "1991-07",
+      "precision": "month",
+      "lane": "leijun",
+      "type": "education",
+      "short": "本科毕业",
+      "title": "雷军获武汉大学计算机科学学士学位",
+      "summary": "小米集团公开董事履历记载毕业年月。",
+      "sourceIds": [
+        "leiOfficial"
+      ],
+      "relatedOrganizations": [
+        "whu"
+      ]
+    },
+    {
+      "id": "lei-kingsoft",
+      "date": "1992",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "work",
+      "short": "加入金山",
+      "title": "雷军加入金山软件",
+      "summary": "先后担任多个高级职务，2011 年 7 月出任公司董事会主席。",
+      "sourceIds": [
+        "leiOfficial"
+      ],
+      "relatedOrganizations": [
+        "kingsoft"
+      ]
+    },
+    {
+      "id": "lei-joyo",
+      "date": "2000",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "founding",
+      "short": "创办卓越网",
+      "title": "雷军创办卓越网",
+      "summary": "小米集团履历记载卓越网于 2004 年被亚马逊收购。",
+      "sourceIds": [
+        "leiOfficial"
+      ]
+    },
+    {
+      "id": "xiaomi-founding",
+      "date": "2010",
+      "precision": "year",
+      "lane": "xiaomi",
+      "type": "founding",
+      "short": "小米成立",
+      "title": "小米集团成立",
+      "summary": "雷军是公司联合创始人。",
+      "sourceIds": [
+        "leiOfficial"
+      ],
+      "people": [
+        "leijun"
+      ],
+      "participants": [
+        {
+          "name": "雷军",
+          "role": "公司联合创办人",
+          "person": "leijun"
+        }
+      ]
+    },
+    {
+      "id": "xiaomi-llm-team",
+      "date": "2023-04",
+      "precision": "month",
+      "lane": "xiaomi",
+      "type": "work",
+      "short": "组建大模型团队",
+      "title": "小米组建大模型团队",
+      "summary": "小米集团中期报告记载 AI 实验室组建专门的大模型团队。",
+      "sourceIds": [
+        "xiaomi2023"
+      ]
+    },
+    {
+      "id": "xiaomi-mimo-first",
+      "date": "2025-04",
+      "precision": "month",
+      "lane": "xiaomi",
+      "type": "product",
+      "short": "MiMo",
+      "title": "小米开放首款推理大模型 MiMo",
+      "summary": "小米一季度公告记载 4 月首发开放推理模型。",
+      "sourceIds": [
+        "xiaomi2025"
+      ],
+      "model": {
+        "name": "MiMo",
+        "stage": "推理模型开放"
+      }
+    },
+    {
+      "id": "xiaomi-mimo-v2-flash",
+      "date": "2025-12-16",
+      "precision": "day",
+      "lane": "xiaomi",
+      "type": "product",
+      "short": "MiMo-V2-Flash",
+      "title": "小米发布 MiMo-V2-Flash",
+      "summary": "正式发布与后续技术报告首次上传分列。",
+      "sourceIds": [
+        "mimoFlash"
+      ],
+      "model": {
+        "name": "MiMo-V2-Flash",
+        "stage": "首次发布"
+      }
+    },
+    {
+      "id": "xiaomi-mimo-v2-flash-report",
+      "date": "2026-01-06",
+      "precision": "day",
+      "lane": "xiaomi",
+      "type": "research",
+      "short": "MiMo-V2-Flash 技术报告",
+      "title": "MiMo-V2-Flash 技术报告首次公开",
+      "summary": "以 arXiv 首次提交作日期，后续版本附录明确列出核心贡献者与通讯作者。",
+      "sourceIds": [
+        "mimoFlashArxiv",
+        "mimoFlashReport"
+      ],
+      "model": {
+        "name": "MiMo-V2-Flash",
+        "stage": "技术报告公开"
+      },
+      "people": [
+        "luofuli"
+      ],
+      "participants": [
+        {
+          "name": "罗福莉",
+          "role": "核心贡献者、通讯作者",
+          "person": "luofuli"
+        }
+      ]
+    },
+    {
+      "id": "luofuli-pku",
+      "date": "2020",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "北大硕士阶段",
+      "title": "罗福莉在北京大学攻读硕士",
+      "summary": "北大当年优秀毕业生初评名单以及研究组资料记录了她的硕士阶段。",
+      "sourceIds": [
+        "luoPku2020",
+        "luoPku",
+        "pkuLanco"
+      ],
+      "relatedOrganizations": [
+        "pku"
+      ]
+    },
+    {
+      "id": "luofuli-veco",
+      "date": "2021-08",
+      "precision": "month",
+      "lane": "luofuli",
+      "type": "research",
+      "short": "VECO",
+      "title": "罗福莉共同发表 VECO 论文",
+      "summary": "ACL-IJCNLP 原始论文将 Fuli Luo 和 Wei Wang 标为同等贡献，作者单位为阿里巴巴。",
+      "sourceIds": [
+        "vecoPaper",
+        "vecoPdf"
+      ],
+      "relatedOrganizations": [
+        "alibaba"
+      ],
+      "participants": [
+        {
+          "name": "罗福莉",
+          "role": "共同第一作者",
+          "person": "luofuli"
+        },
+        {
+          "name": "Wei Wang",
+          "role": "共同第一作者"
+        }
+      ]
+    },
+    {
+      "id": "luofuli-deepseek-v2",
+      "date": "2024-05-07",
+      "precision": "day",
+      "lane": "deepseek",
+      "type": "research",
+      "short": "DeepSeek-V2 报告",
+      "title": "DeepSeek-V2 技术论文公开",
+      "summary": "罗福莉列在原始论文的贡献名单中。",
+      "sourceIds": [
+        "deepseekV2Luo"
+      ],
+      "people": [
+        "luofuli"
+      ],
+      "participants": [
+        {
+          "name": "罗福莉",
+          "role": "报告列名贡献者",
+          "person": "luofuli"
+        }
+      ]
+    },
+    {
+      "id": "luofuli-deepseek-v3",
+      "date": "2024-12-27",
+      "precision": "day",
+      "lane": "deepseek",
+      "type": "research",
+      "short": "DeepSeek-V3 报告",
+      "title": "DeepSeek-V3 技术报告公开",
+      "summary": "报告附录的贡献名单列有罗福莉。",
+      "sourceIds": [
+        "deepseekV3Luo"
+      ],
+      "people": [
+        "luofuli"
+      ],
+      "participants": [
+        {
+          "name": "罗福莉",
+          "role": "报告列名贡献者",
+          "person": "luofuli"
+        }
+      ]
+    },
+    {
+      "id": "jensen-birth",
+      "date": "1963",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "life",
+      "short": "出生",
+      "title": "黄仁勋出生",
+      "summary": "计算机历史博物馆的获奖者传记记载出生年份。",
+      "sourceIds": [
+        "huangBirth"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "elon-birth",
+      "date": "1971-06-28",
+      "precision": "day",
+      "lane": "elon",
+      "type": "life",
+      "short": "出生",
+      "title": "Elon Musk 出生",
+      "summary": "EBSCO 的人物传记记载出生日期。",
+      "sourceIds": [
+        "muskBirth"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "lisa-birth",
+      "date": "1969",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "life",
+      "short": "出生",
+      "title": "苏姿丰出生",
+      "summary": "苏姿丰在与 Society for Science 的访谈中提到 1969 年出生。",
+      "sourceIds": [
+        "suBirth"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "yao-rain-tsinghua",
+      "date": "2015",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "入读清华",
+      "title": "姚顺雨入读清华姚班",
+      "summary": "在清华大学接受本科计算机科学训练。",
+      "sourceIds": [
+        "yaoAgentTencent",
+        "yaoYaoClass"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "yao-rain-princeton",
+      "date": "2019",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "赴普林斯顿",
+      "title": "姚顺雨赴普林斯顿攻读计算机博士",
+      "summary": "博士阶段关注语言模型如何通过推理与行动使用工具。",
+      "sourceIds": [
+        "yaoAgentTencent",
+        "yaoAgentDefense"
+      ],
+      "relatedOrganizations": [
+        "princeton"
+      ]
+    },
+    {
+      "id": "react-paper",
+      "date": "2022-10-06",
+      "precision": "day",
+      "lane": "yaoshunyu-tencent",
+      "type": "research",
+      "short": "提出 ReAct",
+      "title": "提出 ReAct · ReAct: Synergizing Reasoning and Acting in Language Models",
+      "summary": "姚顺雨署名首位。论文让语言模型交替生成推理过程和行动，并从环境中得到反馈。",
+      "sourceIds": [
+        "reactAgent"
+      ],
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [
+        "princeton",
+        "google"
+      ],
+      "paper": {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "authors": [
+          {
+            "name": "Shunyu Yao",
+            "person": "yaoshunyu-tencent"
+          },
+          {
+            "name": "Jeffrey Zhao"
+          },
+          {
+            "name": "Dian Yu"
+          },
+          {
+            "name": "Nan Du"
+          },
+          {
+            "name": "Izhak Shafran"
+          },
+          {
+            "name": "Karthik Narasimhan"
+          },
+          {
+            "name": "Yuan Cao"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "tot-paper",
+      "date": "2023-05-17",
+      "precision": "day",
+      "lane": "yaoshunyu-tencent",
+      "type": "research",
+      "short": "提出思维树",
+      "title": "提出思维树 · Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "summary": "姚顺雨署名首位。论文探索让模型比较多条中间解题路径。",
+      "sourceIds": [
+        "treeThought"
+      ],
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [
+        "princeton",
+        "google"
+      ],
+      "paper": {
+        "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+        "authors": [
+          {
+            "name": "Shunyu Yao",
+            "person": "yaoshunyu-tencent"
+          },
+          {
+            "name": "Dian Yu"
+          },
+          {
+            "name": "Jeffrey Zhao"
+          },
+          {
+            "name": "Izhak Shafran"
+          },
+          {
+            "name": "Thomas L. Griffiths"
+          },
+          {
+            "name": "Yuan Cao"
+          },
+          {
+            "name": "Karthik Narasimhan"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "yao-rain-defense",
+      "date": "2024-05-02",
+      "precision": "day",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "博士答辩",
+      "title": "姚顺雨完成语言智能体博士答辩",
+      "summary": "普林斯顿公开活动档案列出答辩日，论文主题为从下一词预测到数字自动化。",
+      "sourceIds": [
+        "yaoAgentDefense"
+      ],
+      "relatedOrganizations": [
+        "princeton"
+      ]
+    },
+    {
+      "id": "swe-agent-paper",
+      "date": "2024-05-06",
+      "precision": "day",
+      "lane": "princeton",
+      "type": "research",
+      "short": "发表 SWE-agent",
+      "title": "发表 SWE-agent · SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "summary": "研究团队展示智能体如何通过专门的界面完成软件工程任务。",
+      "sourceIds": [
+        "sweAgent"
+      ],
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+        "authors": [
+          {
+            "name": "John Yang"
+          },
+          {
+            "name": "Carlos E. Jimenez"
+          },
+          {
+            "name": "Alexander Wettig"
+          },
+          {
+            "name": "Kilian Lieret"
+          },
+          {
+            "name": "Shunyu Yao",
+            "person": "yaoshunyu-tencent"
+          },
+          {
+            "name": "Karthik Narasimhan"
+          },
+          {
+            "name": "Ofir Press"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "operator-preview",
+      "date": "2025-01-23",
+      "precision": "day",
+      "lane": "openai",
+      "type": "product",
+      "short": "Operator",
+      "title": "Operator 研究预览",
+      "summary": "OpenAI 发布基于计算机使用能力的智能体。姚顺雨本人主页列出 Computer-Using Agent。",
+      "sourceIds": [
+        "operatorOpenAI",
+        "yaoAgentBio"
+      ],
+      "model": {
+        "name": "Operator",
+        "stage": "研究预览"
+      },
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "participants": [
+        {
+          "person": "yaoshunyu-tencent",
+          "name": "姚顺雨",
+          "role": "参与 Computer-Using Agent 研究"
+        }
+      ]
+    },
+    {
+      "id": "openai-deep-research",
+      "date": "2025-02-02",
+      "precision": "day",
+      "lane": "openai",
+      "type": "product",
+      "short": "Deep Research",
+      "title": "Deep Research 首次发布",
+      "summary": "OpenAI 发布面向多步骤网络调研的智能体。",
+      "sourceIds": [
+        "researcherOpenAI",
+        "yaoAgentBio"
+      ],
+      "model": {
+        "name": "Deep Research",
+        "stage": "首次发布"
+      },
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "participants": [
+        {
+          "person": "yaoshunyu-tencent",
+          "name": "姚顺雨",
+          "role": "本人主页列出的参与项目"
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy3-preview",
+      "date": "2026-04",
+      "precision": "month",
+      "lane": "tencent",
+      "type": "product",
+      "short": "混元 Hy3",
+      "title": "混元 Hy3 预览",
+      "summary": "腾讯公开面向智能体与多步骤任务的混元 Hy3 预览。",
+      "sourceIds": [
+        "hy3Preview",
+        "yaoAgentInterview"
+      ],
+      "model": {
+        "name": "混元 Hy3",
+        "stage": "预览"
+      },
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "participants": [
+        {
+          "person": "yaoshunyu-tencent",
+          "name": "姚顺雨",
+          "role": "在腾讯云大会讲解模型迭代"
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy3-release",
+      "date": "2026-07",
+      "precision": "month",
+      "lane": "tencent",
+      "type": "product",
+      "short": "混元 Hy3",
+      "title": "混元 Hy3 正式发布",
+      "summary": "腾讯公布混元 Hy3 正式版，并宣布接入腾讯元宝等产品。",
+      "sourceIds": [
+        "hy3Release",
+        "yaoAgentInterview"
+      ],
+      "model": {
+        "name": "混元 Hy3",
+        "stage": "正式发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "yao-tencent-foundation",
+      "date": "2026-07-24",
+      "precision": "day",
+      "lane": "yaoshunyu-tencent",
+      "type": "work",
+      "short": "负责基础模型",
+      "title": "姚顺雨兼任腾讯基础模型部负责人",
+      "summary": "腾讯基础模型部整合大语言模型与多模态模型团队。",
+      "sourceIds": [
+        "yaoTencentFoundation"
+      ],
+      "relatedOrganizations": [
+        "tencent"
+      ]
+    },
+    {
+      "id": "yao-tencent-data",
+      "date": "2026-09",
+      "precision": "month",
+      "lane": "yaoshunyu-tencent",
+      "type": "work",
+      "short": "负责 AI Data",
+      "title": "姚顺雨兼任腾讯 AI Data 部负责人",
+      "summary": "腾讯调整 AI 数据相关部门，将模型研发与数据能力进一步接在一起。",
+      "sourceIds": [
+        "yaoTencentData"
+      ],
+      "relatedOrganizations": [
+        "tencent"
+      ]
+    },
+    {
+      "id": "yao-physics-tsinghua",
+      "date": "2015",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "入读清华",
+      "title": "姚顺宇入读清华物理方向",
+      "summary": "本科在清华交叉信息研究相关学术环境中研究凝聚态物理。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoYaoClass"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "yao-nonhermitian",
+      "date": "2018-03-05",
+      "precision": "day",
+      "lane": "yaoshunyu-deepmind",
+      "type": "research",
+      "short": "发表非厄米研究",
+      "title": "发表非厄米研究 · Edge States and Topological Invariants of Non-Hermitian Systems",
+      "summary": "与导师 Zhong Wang 研究非厄米系统的边缘态与拓扑不变量。",
+      "sourceIds": [
+        "yaoPhysPaper"
+      ],
+      "people": [
+        "yaoshunyu-deepmind"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ],
+      "paper": {
+        "title": "Edge States and Topological Invariants of Non-Hermitian Systems",
+        "authors": [
+          {
+            "name": "Shunyu Yao",
+            "person": "yaoshunyu-deepmind"
+          },
+          {
+            "name": "Zhong Wang"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "yao-physics-stanford",
+      "date": "2019",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "入读斯坦福",
+      "title": "姚顺宇赴斯坦福攻读理论物理博士",
+      "summary": "跟随 Douglas Stanford、Stephen Shenker 研究量子混沌与引力。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "yao-physics-phd",
+      "date": "2024",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "获物理博士",
+      "title": "姚顺宇获斯坦福理论物理博士学位",
+      "summary": "博士论文研究量子混沌和量子引力。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "yao-anthropic-researcher",
+      "date": "2025-03",
+      "precision": "month",
+      "lane": "yaoshunyu-deepmind",
+      "type": "work",
+      "short": "转任研究科学家",
+      "title": "姚顺宇在 Anthropic 转任研究科学家",
+      "summary": "从驻留研究员转任研究科学家，研究大规模强化学习的算法和数值稳定性。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio"
+      ],
+      "relatedOrganizations": [
+        "anthropic"
+      ]
+    },
+    {
+      "id": "yan-seu",
+      "date": "2010-06",
+      "precision": "month",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "获数学学士",
+      "title": "闫俊杰获东南大学数学学士学位",
+      "summary": "MiniMax 公司履历列出学历及毕业年月。",
+      "sourceIds": [
+        "minimaxYan"
+      ],
+      "relatedOrganizations": [
+        "seu"
+      ]
+    },
+    {
+      "id": "yan-phd",
+      "date": "2015-07",
+      "precision": "month",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "获 AI 博士",
+      "title": "闫俊杰获中科院自动化所博士学位",
+      "summary": "随后在清华大学开展博士后研究。",
+      "sourceIds": [
+        "minimaxYan"
+      ],
+      "relatedOrganizations": [
+        "casia"
+      ]
+    },
+    {
+      "id": "yan-sensetime",
+      "date": "2015",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "work",
+      "short": "加入商汤",
+      "title": "闫俊杰进入商汤的视觉研究团队",
+      "summary": "之后担任商汤副总裁、研究院副院长。任职起点年份见商汤公开资料。",
+      "sourceIds": [
+        "minimaxYan",
+        "yanSenseTime"
+      ],
+      "relatedOrganizations": [
+        "sensetime"
+      ]
+    },
+    {
+      "id": "minimax-m1",
+      "date": "2025-06",
+      "precision": "month",
+      "lane": "minimax",
+      "type": "product",
+      "short": "MiniMax-M1",
+      "title": "MiniMax-M1 开放权重",
+      "summary": "公司发布推理模型 MiniMax-M1，并公开模型与技术说明。",
+      "sourceIds": [
+        "minimaxM1",
+        "minimaxHistory"
+      ],
+      "model": {
+        "name": "MiniMax-M1",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "minimax-hailuo-02",
+      "date": "2025-06-18",
+      "precision": "day",
+      "lane": "minimax",
+      "type": "product",
+      "short": "海螺 02",
+      "title": "海螺 02 首次发布",
+      "summary": "发布面向图生视频与文生视频的 Hailuo 02。",
+      "sourceIds": [
+        "minimaxHailuo",
+        "minimaxHistory"
+      ],
+      "model": {
+        "name": "海螺 02",
+        "stage": "首次发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "minimax-hk-listing",
+      "date": "2026-01-09",
+      "precision": "day",
+      "lane": "minimax",
+      "type": "finance",
+      "short": "在港上市",
+      "title": "MiniMax 在香港交易所上市",
+      "summary": "港交所全球发售结果列出上市日期，闫俊杰为创办人、董事会主席。",
+      "sourceIds": [
+        "minimaxIPO",
+        "minimaxYan"
+      ],
+      "people": [
+        "yanjunjie"
+      ],
+      "participants": [
+        {
+          "person": "yanjunjie",
+          "name": "闫俊杰",
+          "role": "创办人、董事会主席"
+        }
+      ]
+    },
+    {
+      "id": "minimax-m27",
+      "date": "2026-04",
+      "precision": "month",
+      "lane": "minimax",
+      "type": "product",
+      "short": "MiniMax-M2.7",
+      "title": "MiniMax-M2.7 开放权重",
+      "summary": "MiniMax 公开 M2.7 的模型权重与技术说明。",
+      "sourceIds": [
+        "minimaxM27"
+      ],
+      "model": {
+        "name": "MiniMax-M2.7",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "xie-sjtu",
+      "date": "2009-09",
+      "precision": "month",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "入读交大",
+      "title": "谢赛宁入读上海交大计算机 ACM 班",
+      "summary": "其早期简历记录了本科阶段起止年月。",
+      "sourceIds": [
+        "xieCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "xie-nus",
+      "date": "2012-07",
+      "precision": "month",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "赴新加坡访学",
+      "title": "谢赛宁到新加坡国立大学交流与实习",
+      "summary": "跟随颜水成从事视觉识别研究。",
+      "sourceIds": [
+        "xieCV"
+      ],
+      "relatedOrganizations": [
+        "nus"
+      ]
+    },
+    {
+      "id": "xie-ucla",
+      "date": "2013-09",
+      "precision": "month",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "入读 UCLA",
+      "title": "谢赛宁赴 UCLA 攻读计算机科学博士",
+      "summary": "博士导师为朱卓文。",
+      "sourceIds": [
+        "xieCV"
+      ],
+      "relatedOrganizations": [
+        "ucla"
+      ]
+    },
+    {
+      "id": "hed-paper",
+      "date": "2015-04-24",
+      "precision": "day",
+      "lane": "xiesaining",
+      "type": "research",
+      "short": "发表 HED",
+      "title": "发表 HED · Holistically-Nested Edge Detection",
+      "summary": "谢赛宁与朱卓文以加州大学圣迭戈分校署名发表多尺度图像边缘检测研究。",
+      "sourceIds": [
+        "xieHED"
+      ],
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [
+        "ucsd"
+      ],
+      "paper": {
+        "title": "Holistically-Nested Edge Detection",
+        "authors": [
+          {
+            "name": "Saining Xie",
+            "person": "xiesaining"
+          },
+          {
+            "name": "Zhuowen Tu"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "resnext-paper",
+      "date": "2016-11-16",
+      "precision": "day",
+      "lane": "xiesaining",
+      "type": "research",
+      "short": "发表 ResNeXt",
+      "title": "发表 ResNeXt · Aggregated Residual Transformations for Deep Neural Networks",
+      "summary": "谢赛宁署名首位，何恺明等共同署名。研究提出通过聚合并行变换扩展残差网络。",
+      "sourceIds": [
+        "xieResNeXt"
+      ],
+      "people": [
+        "xiesaining",
+        "kaiming"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Aggregated Residual Transformations for Deep Neural Networks",
+        "authors": [
+          {
+            "name": "Saining Xie",
+            "person": "xiesaining"
+          },
+          {
+            "name": "Ross Girshick"
+          },
+          {
+            "name": "Piotr Dollár"
+          },
+          {
+            "name": "Zhuowen Tu"
+          },
+          {
+            "name": "Kaiming He",
+            "person": "kaiming"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "convnext-paper",
+      "date": "2022-01-10",
+      "precision": "day",
+      "lane": "meta",
+      "type": "research",
+      "short": "发表 ConvNeXt",
+      "title": "发表 ConvNeXt · A ConvNet for the 2020s",
+      "summary": "谢赛宁与刘壮等合作，对经典卷积网络架构进行系统更新。",
+      "sourceIds": [
+        "xieConvNeXt"
+      ],
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "A ConvNet for the 2020s",
+        "authors": [
+          {
+            "name": "Zhuang Liu"
+          },
+          {
+            "name": "Hanzi Mao"
+          },
+          {
+            "name": "Chao-Yuan Wu"
+          },
+          {
+            "name": "Christoph Feichtenhofer"
+          },
+          {
+            "name": "Trevor Darrell"
+          },
+          {
+            "name": "Saining Xie",
+            "person": "xiesaining"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "dit-paper",
+      "date": "2022-12-19",
+      "precision": "day",
+      "lane": "xiesaining",
+      "type": "research",
+      "short": "提出 DiT",
+      "title": "提出 DiT · Scalable Diffusion Models with Transformers",
+      "summary": "William Peebles 与谢赛宁将 Transformer 用于扩散模型骨干网络。",
+      "sourceIds": [
+        "xieDiT"
+      ],
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Scalable Diffusion Models with Transformers",
+        "authors": [
+          {
+            "name": "William Peebles"
+          },
+          {
+            "name": "Saining Xie",
+            "person": "xiesaining"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "cambrian-s-paper",
+      "date": "2025-11-06",
+      "precision": "day",
+      "lane": "xiesaining",
+      "type": "research",
+      "short": "发表 Cambrian-S",
+      "title": "发表 Cambrian-S · Cambrian-S: Towards Spatial Supersensing in Video",
+      "summary": "研究视频中的空间感知和推理，谢赛宁、李飞飞、Yann LeCun 等共同署名。",
+      "sourceIds": [
+        "xieCambrianS"
+      ],
+      "people": [
+        "lecun",
+        "feifei",
+        "xiesaining"
+      ],
+      "relatedOrganizations": [
+        "nyu"
+      ],
+      "paper": {
+        "title": "Cambrian-S: Towards Spatial Supersensing in Video",
+        "authors": [
+          {
+            "name": "Shusheng Yang"
+          },
+          {
+            "name": "Jihan Yang"
+          },
+          {
+            "name": "Yann LeCun",
+            "person": "lecun"
+          },
+          {
+            "name": "Li Fei-Fei",
+            "person": "feifei"
+          },
+          {
+            "name": "Saining Xie",
+            "person": "xiesaining"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "ami-official-launch",
+      "date": "2026-03",
+      "precision": "month",
+      "lane": "ami",
+      "type": "founding",
+      "short": "公布 AMI Labs",
+      "title": "AMI Labs 公开启动世界模型研发",
+      "summary": "创办团队包括 Yann LeCun、谢赛宁等，项目聚焦能学习和理解物理世界表征的系统。",
+      "sourceIds": [
+        "xieAMI",
+        "xieAMIDate"
+      ],
+      "people": [
+        "lecun",
+        "xiesaining"
+      ],
+      "participants": [
+        {
+          "person": "lecun",
+          "name": "Yann LeCun",
+          "role": "联合创办人、执行主席"
+        },
+        {
+          "person": "xiesaining",
+          "name": "谢赛宁",
+          "role": "联合创办人、首席科学官"
+        }
+      ]
+    },
+    {
+      "id": "zhao-tsinghua",
+      "date": "2016",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "清华本科毕业",
+      "title": "赵晟佳从清华本科毕业",
+      "summary": "清华研究组资料与本人公开履历记录其本科阶段。",
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "infovae-paper",
+      "date": "2017-06-07",
+      "precision": "day",
+      "lane": "zhaoshengjia",
+      "type": "research",
+      "short": "提出 InfoVAE",
+      "title": "提出 InfoVAE · InfoVAE: Information Maximizing Variational Autoencoders",
+      "summary": "赵晟佳与 Jiaming Song、Stefano Ermon 研究变分自编码器中的信息保留。",
+      "sourceIds": [
+        "zhaoInfoVAE"
+      ],
+      "people": [
+        "zhaoshengjia"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ],
+      "paper": {
+        "title": "InfoVAE: Information Maximizing Variational Autoencoders",
+        "authors": [
+          {
+            "name": "Shengjia Zhao",
+            "person": "zhaoshengjia"
+          },
+          {
+            "name": "Jiaming Song"
+          },
+          {
+            "name": "Stefano Ermon"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "zhao-stanford-phd",
+      "date": "2022",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "获斯坦福博士",
+      "title": "赵晟佳获斯坦福计算机科学博士学位",
+      "summary": "博士研究涉及深度生成模型、不确定性与信息度量。",
+      "sourceIds": [
+        "zhaoStanford",
+        "zhaoJHU",
+        "zhaoProfile"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "wei-eda",
+      "date": "2019-01-31",
+      "precision": "day",
+      "lane": "jasonwei",
+      "type": "research",
+      "short": "发表文本增强研究",
+      "title": "发表文本增强研究 · EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks",
+      "summary": "在达特茅斯本科阶段与 Kai Zou 研究简单的文本数据增强方法。",
+      "sourceIds": [
+        "weiEDA"
+      ],
+      "people": [
+        "jasonwei"
+      ],
+      "relatedOrganizations": [
+        "dartmouth"
+      ],
+      "paper": {
+        "title": "EDA: Easy Data Augmentation Techniques for Boosting Performance on Text Classification Tasks",
+        "authors": [
+          {
+            "name": "Jason Wei",
+            "person": "jasonwei"
+          },
+          {
+            "name": "Kai Zou"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "wei-dartmouth-grad",
+      "date": "2020",
+      "precision": "year",
+      "lane": "jasonwei",
+      "type": "education",
+      "short": "本科毕业",
+      "title": "Jason Wei 从达特茅斯学院毕业",
+      "summary": "达特茅斯校方介绍其为 2020 届校友。",
+      "sourceIds": [
+        "weiDartmouth"
+      ],
+      "relatedOrganizations": [
+        "dartmouth"
+      ]
+    },
+    {
+      "id": "flan-paper",
+      "date": "2021-09-03",
+      "precision": "day",
+      "lane": "google",
+      "type": "research",
+      "short": "发表 FLAN",
+      "title": "发表 FLAN · Finetuned Language Models Are Zero-Shot Learners",
+      "summary": "Jason Wei 等研究在大量自然语言指令任务上微调语言模型。",
+      "sourceIds": [
+        "weiFlan"
+      ],
+      "people": [
+        "jasonwei",
+        "quoc"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Finetuned Language Models Are Zero-Shot Learners",
+        "authors": [
+          {
+            "name": "Jason Wei",
+            "person": "jasonwei"
+          },
+          {
+            "name": "Maarten Bosma"
+          },
+          {
+            "name": "Vincent Y. Zhao"
+          },
+          {
+            "name": "Kelvin Guu"
+          },
+          {
+            "name": "Quoc V. Le",
+            "person": "quoc"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "chain-of-thought-paper",
+      "date": "2022-01-28",
+      "precision": "day",
+      "lane": "google",
+      "type": "research",
+      "short": "发表思维链研究",
+      "title": "发表思维链研究 · Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "summary": "Jason Wei 署名首位。研究展示在提示中提供中间推理步骤对多步骤任务的影响。",
+      "sourceIds": [
+        "weiCot"
+      ],
+      "people": [
+        "jasonwei",
+        "quoc"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "authors": [
+          {
+            "name": "Jason Wei",
+            "person": "jasonwei"
+          },
+          {
+            "name": "Xuezhi Wang"
+          },
+          {
+            "name": "Dale Schuurmans"
+          },
+          {
+            "name": "Maarten Bosma"
+          },
+          {
+            "name": "Brian Ichter"
+          },
+          {
+            "name": "Fei Xia"
+          },
+          {
+            "name": "Ed Chi"
+          },
+          {
+            "name": "Quoc Le",
+            "person": "quoc"
+          },
+          {
+            "name": "Denny Zhou"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "limu-sjtu",
+      "date": "2004-09",
+      "precision": "month",
+      "lane": "limu",
+      "type": "education",
+      "short": "入读交大",
+      "title": "李沐入读上海交通大学计算机 ACM 班",
+      "summary": "本科与早期硕士阶段在上海交大就读。",
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "limu-hkust",
+      "date": "2009-08",
+      "precision": "month",
+      "lane": "limu",
+      "type": "education",
+      "short": "赴港科大访学",
+      "title": "李沐赴香港科技大学访学",
+      "summary": "早期履历记录与 James T. Kwok 的合作。",
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "relatedOrganizations": [
+        "hkust"
+      ]
+    },
+    {
+      "id": "mxnet-paper",
+      "date": "2015-12-03",
+      "precision": "day",
+      "lane": "limu",
+      "type": "research",
+      "short": "发表 MXNet",
+      "title": "发表 MXNet · MXNet: A Flexible and Efficient Machine Learning Library for Heterogeneous Distributed Systems",
+      "summary": "李沐和陈天奇等协作开发支持多设备、分布式计算的开源深度学习框架。",
+      "sourceIds": [
+        "liMXNet"
+      ],
+      "people": [
+        "limu"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "MXNet: A Flexible and Efficient Machine Learning Library for Heterogeneous Distributed Systems",
+        "authors": [
+          {
+            "name": "Tianqi Chen"
+          },
+          {
+            "name": "Mu Li",
+            "person": "limu"
+          },
+          {
+            "name": "Yutian Li"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "limu-parameter-server",
+      "date": "2014",
+      "precision": "year",
+      "lane": "limu",
+      "type": "research",
+      "short": "发表参数服务器研究",
+      "title": "李沐等发表分布式机器学习研究",
+      "summary": "OSDI 论文列出李沐在百度和卡内基梅隆大学的署名。",
+      "sourceIds": [
+        "liBaidu",
+        "liAWS"
+      ],
+      "relatedOrganizations": [
+        "baidu",
+        "cmu"
+      ]
+    },
+    {
+      "id": "limu-cmu-phd",
+      "date": "2017-01",
+      "precision": "month",
+      "lane": "limu",
+      "type": "education",
+      "short": "获 CMU 博士",
+      "title": "李沐完成卡内基梅隆大学博士论文",
+      "summary": "研究主题为大规模分布式机器学习。",
+      "sourceIds": [
+        "liCMU",
+        "liThesis"
+      ],
+      "relatedOrganizations": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "limu-aws",
+      "date": "2017",
+      "precision": "year",
+      "lane": "limu",
+      "type": "work",
+      "short": "任职 AWS",
+      "title": "李沐在 AWS 开展机器学习系统研究",
+      "summary": "AWS 人物介绍记载他曾任百度深度学习研究院首席研究架构师、Marianas Labs CTO。",
+      "sourceIds": [
+        "liAWS"
+      ],
+      "relatedOrganizations": [
+        "amazon",
+        "marianas"
+      ]
+    },
+    {
+      "id": "d2l-manuscript",
+      "date": "2021-06-21",
+      "precision": "day",
+      "lane": "limu",
+      "type": "research",
+      "short": "公开深度学习教材",
+      "title": "公开深度学习教材 · Dive into Deep Learning",
+      "summary": "李沐等合著交互式教材，结合理论、代码和练习讲解深度学习。",
+      "sourceIds": [
+        "liD2LPaper"
+      ],
+      "people": [
+        "limu"
+      ],
+      "relatedOrganizations": [
+        "amazon"
+      ],
+      "paper": {
+        "title": "Dive into Deep Learning",
+        "authors": [
+          {
+            "name": "Aston Zhang"
+          },
+          {
+            "name": "Zachary C. Lipton"
+          },
+          {
+            "name": "Mu Li",
+            "person": "limu"
+          },
+          {
+            "name": "Alexander J. Smola"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "boson-higgs-audio",
+      "date": "2025-07",
+      "precision": "month",
+      "lane": "boson",
+      "type": "product",
+      "short": "开放 Higgs Audio v2",
+      "title": "Boson AI 公开 Higgs Audio v2",
+      "summary": "团队开放面向多说话者、长语音生成的模型。",
+      "sourceIds": [
+        "liHiggs",
+        "liBoson"
+      ],
+      "model": {
+        "name": "Higgs Audio v2",
+        "stage": "模型开放"
+      }
+    },
+    {
+      "id": "radford-olin",
+      "date": "2011",
+      "precision": "year",
+      "lane": "radford",
+      "type": "education",
+      "short": "入读 Olin",
+      "title": "Alec Radford 从中学毕业后入读欧林工程学院",
+      "summary": "早期校友访谈记录了高中毕业届次、大学阶段以及在校创业。",
+      "sourceIds": [
+        "radfordCistercian",
+        "radfordOlin"
+      ],
+      "relatedOrganizations": [
+        "olin"
+      ]
+    },
+    {
+      "id": "radford-indico",
+      "date": "2013",
+      "precision": "year",
+      "lane": "radford",
+      "type": "founding",
+      "short": "联创 Indico",
+      "title": "Alec Radford 在 Olin 就读期间联合创办 Indico",
+      "summary": "与同学开发分析文本和图像的机器学习服务。",
+      "sourceIds": [
+        "radfordCistercian",
+        "radfordOlin",
+        "radfordDCGAN"
+      ],
+      "relatedOrganizations": [
+        "olin",
+        "indico"
+      ]
+    },
+    {
+      "id": "dcgan-paper",
+      "date": "2015-11-19",
+      "precision": "day",
+      "lane": "indico",
+      "type": "research",
+      "short": "发表 DCGAN",
+      "title": "发表 DCGAN · Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks",
+      "summary": "Radford 等研究如何用卷积生成对抗网络学习图像表示。",
+      "sourceIds": [
+        "radfordDCGAN"
+      ],
+      "people": [
+        "radford"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks",
+        "authors": [
+          {
+            "name": "Alec Radford",
+            "person": "radford"
+          },
+          {
+            "name": "Luke Metz"
+          },
+          {
+            "name": "Soumith Chintala"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "radford-sentiment",
+      "date": "2017-04-06",
+      "precision": "day",
+      "lane": "radford",
+      "type": "research",
+      "short": "发表情感神经元研究",
+      "title": "Alec Radford 等公开无监督情感神经元研究",
+      "summary": "研究发现在文本预测模型内部可出现与情感分类相关的单个单元。",
+      "sourceIds": [
+        "radfordSentiment"
+      ],
+      "people": [
+        "ilya"
+      ],
+      "relatedOrganizations": [
+        "openai"
+      ],
+      "participants": [
+        {
+          "person": "radford",
+          "name": "Alec Radford",
+          "role": "项目作者"
+        },
+        {
+          "person": "ilya",
+          "name": "Ilya Sutskever",
+          "role": "项目作者"
+        }
+      ]
+    },
+    {
+      "id": "whisper-release",
+      "date": "2022-09-21",
+      "precision": "day",
+      "lane": "openai",
+      "type": "product",
+      "short": "Whisper",
+      "title": "Whisper 发布模型与代码",
+      "summary": "OpenAI 公开多语种语音识别模型 Whisper。",
+      "sourceIds": [
+        "radfordWhisperRelease",
+        "radfordWhisper"
+      ],
+      "model": {
+        "name": "Whisper",
+        "stage": "发布模型与代码"
+      },
+      "people": [
+        "radford"
+      ],
+      "participants": [
+        {
+          "person": "radford",
+          "name": "Alec Radford",
+          "role": "技术论文署名首位"
+        }
+      ]
+    },
+    {
+      "id": "whisper-paper",
+      "date": "2022-12-06",
+      "precision": "day",
+      "lane": "openai",
+      "type": "research",
+      "short": "发表 Whisper",
+      "title": "发表 Whisper · Robust Speech Recognition via Large-Scale Weak Supervision",
+      "summary": "Radford 等介绍以弱监督大规模音频训练的多语种语音识别模型。",
+      "sourceIds": [
+        "radfordWhisper"
+      ],
+      "people": [
+        "radford",
+        "greg",
+        "ilya"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "authors": [
+          {
+            "name": "Alec Radford",
+            "person": "radford"
+          },
+          {
+            "name": "Jong Wook Kim"
+          },
+          {
+            "name": "Tao Xu"
+          },
+          {
+            "name": "Greg Brockman",
+            "person": "greg"
+          },
+          {
+            "name": "Ilya Sutskever",
+            "person": "ilya"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "radford-meta-model",
+      "date": "2026-02-06",
+      "precision": "day",
+      "lane": "radford",
+      "type": "research",
+      "short": "发表模型激活研究",
+      "title": "发表模型激活研究 · Learning a Generative Meta-Model of LLM Activations",
+      "summary": "研究大语言模型的内部激活。项目页面将 Radford 列为独立研究者。",
+      "sourceIds": [
+        "radfordMetaModel",
+        "radfordAffiliation"
+      ],
+      "people": [
+        "radford"
+      ],
+      "relatedOrganizations": [
+        "berkeley"
+      ],
+      "paper": {
+        "title": "Learning a Generative Meta-Model of LLM Activations",
+        "authors": [
+          {
+            "name": "Grace Luo"
+          },
+          {
+            "name": "Jiahai Feng"
+          },
+          {
+            "name": "Trevor Darrell"
+          },
+          {
+            "name": "Alec Radford",
+            "person": "radford"
+          },
+          {
+            "name": "Jacob Steinhardt"
+          }
+        ],
+        "selected": false
+      },
+      "participants": [
+        {
+          "person": "radford",
+          "name": "Alec Radford",
+          "role": "独立研究者、论文共同作者"
+        }
+      ]
+    },
+    {
+      "id": "jakub-warsaw",
+      "date": "2011",
+      "precision": "year",
+      "lane": "pachocki",
+      "type": "education",
+      "short": "在华沙求学",
+      "title": "Jakub Pachocki 在华沙大学学习计算机",
+      "summary": "之后赴卡内基梅隆大学深造。",
+      "sourceIds": [
+        "jakubSchool",
+        "jakubPolish"
+      ],
+      "relatedOrganizations": [
+        "uwarsaw"
+      ]
+    },
+    {
+      "id": "jakub-cmu-phd",
+      "date": "2016-05",
+      "precision": "month",
+      "lane": "pachocki",
+      "type": "education",
+      "short": "完成博士论文",
+      "title": "Jakub Pachocki 完成卡内基梅隆大学博士论文",
+      "summary": "在 Gary L. Miller 指导下研究图算法与高维凸优化。",
+      "sourceIds": [
+        "jakubCMU",
+        "jakubThesis"
+      ],
+      "relatedOrganizations": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "openai-five-paper",
+      "date": "2019-12-13",
+      "precision": "day",
+      "lane": "openai",
+      "type": "research",
+      "short": "发表 OpenAI Five",
+      "title": "发表 OpenAI Five · Dota 2 with Large Scale Deep Reinforcement Learning",
+      "summary": "团队发表多人电竞环境中的大规模强化学习实验。Pachocki 参与项目研发。",
+      "sourceIds": [
+        "jakubFive"
+      ],
+      "people": [
+        "pachocki"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Dota 2 with Large Scale Deep Reinforcement Learning",
+        "authors": [
+          {
+            "name": "OpenAI"
+          },
+          {
+            "name": "Jakub Pachocki",
+            "person": "pachocki"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "jakub-chief-scientist",
+      "date": "2024-05-14",
+      "precision": "day",
+      "lane": "pachocki",
+      "type": "work",
+      "short": "接任首席科学家",
+      "title": "Jakub Pachocki 接任 OpenAI 首席科学家",
+      "summary": "OpenAI 公告同时确认 Ilya Sutskever 离任，Pachocki 此前推进了 GPT-4 与 OpenAI Five。",
+      "sourceIds": [
+        "jakubAppoint"
+      ],
+      "people": [
+        "ilya"
+      ],
+      "relatedOrganizations": [
+        "openai"
+      ],
+      "participants": [
+        {
+          "person": "pachocki",
+          "name": "Jakub Pachocki",
+          "role": "接任首席科学家"
+        },
+        {
+          "person": "ilya",
+          "name": "Ilya Sutskever",
+          "role": "卸任首席科学家"
+        }
+      ]
+    },
+    {
+      "id": "jakub-2026",
+      "date": "2026-09",
+      "precision": "month",
+      "lane": "pachocki",
+      "type": "work",
+      "short": "发表推理研究说明",
+      "title": "Jakub Pachocki 以 OpenAI 首席科学家身份介绍推理与监督研究",
+      "summary": "文章讨论推理模型、思维链监测及后续研究方向。",
+      "sourceIds": [
+        "jakub2026"
+      ],
+      "relatedOrganizations": [
+        "openai"
+      ]
+    },
+    {
+      "id": "brown-grouper",
+      "date": "2012",
+      "precision": "year",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "参与 Grouper",
+      "title": "Tom Brown 参与创业公司 Grouper",
+      "summary": "在与 Y Combinator 的对谈中回顾了早期的创业和工程经历。",
+      "sourceIds": [
+        "brownEarly"
+      ],
+      "relatedOrganizations": [
+        "grouper"
+      ]
+    },
+    {
+      "id": "deep-rlhf-paper",
+      "date": "2017-06-12",
+      "precision": "day",
+      "lane": "openai",
+      "type": "research",
+      "short": "发表人类反馈强化学习",
+      "title": "发表人类反馈强化学习 · Deep Reinforcement Learning from Human Preferences",
+      "summary": "研究从人对行为片段的偏好中训练奖励模型，再利用奖励模型训练智能体。",
+      "sourceIds": [
+        "brownRLHF"
+      ],
+      "people": [
+        "tombrown",
+        "shane",
+        "dario"
+      ],
+      "relatedOrganizations": [
+        "deepmind"
+      ],
+      "paper": {
+        "title": "Deep Reinforcement Learning from Human Preferences",
+        "authors": [
+          {
+            "name": "Paul F. Christiano"
+          },
+          {
+            "name": "Jan Leike"
+          },
+          {
+            "name": "Tom B. Brown",
+            "person": "tombrown"
+          },
+          {
+            "name": "Miljan Martic"
+          },
+          {
+            "name": "Shane Legg",
+            "person": "shane"
+          },
+          {
+            "name": "Dario Amodei",
+            "person": "dario"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "brown-claude-code",
+      "date": "2025",
+      "precision": "year",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "回顾 Claude Code",
+      "title": "Tom Brown 介绍构建 Claude Code 的经验",
+      "summary": "在 Y Combinator 对谈中回顾从 GPT-3 到 Claude Code 的研发流程。",
+      "sourceIds": [
+        "brownEarly",
+        "brownLeadership"
+      ],
+      "relatedOrganizations": [
+        "anthropic"
+      ]
+    },
+    {
+      "id": "silver-cambridge",
+      "date": "1997",
+      "precision": "year",
+      "lane": "dsilver",
+      "type": "education",
+      "short": "获剑桥本科",
+      "title": "David Silver 获剑桥大学本科学位",
+      "summary": "UCL 履历列出剑桥本科学位和随后获得的硕士学位。",
+      "sourceIds": [
+        "silverUCL"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "silver-elixir",
+      "date": "1997",
+      "precision": "year",
+      "lane": "dsilver",
+      "type": "work",
+      "short": "参与 Elixir",
+      "title": "David Silver 与 Demis Hassabis 在 Elixir Studios 开发游戏",
+      "summary": "在游戏开发阶段从事编程工作。",
+      "sourceIds": [
+        "silverCareer",
+        "silverBio"
+      ],
+      "people": [
+        "demis"
+      ],
+      "relatedOrganizations": [
+        "elixir"
+      ]
+    },
+    {
+      "id": "silver-alberta",
+      "date": "2009",
+      "precision": "year",
+      "lane": "dsilver",
+      "type": "education",
+      "short": "获阿尔伯塔博士",
+      "title": "David Silver 获阿尔伯塔大学博士学位",
+      "summary": "将强化学习和搜索用于围棋程序研究。",
+      "sourceIds": [
+        "silverUCL",
+        "silverThesis"
+      ],
+      "relatedOrganizations": [
+        "alberta"
+      ]
+    },
+    {
+      "id": "alphazero-paper",
+      "date": "2017-12-05",
+      "precision": "day",
+      "lane": "deepmind",
+      "type": "research",
+      "short": "发表 AlphaZero",
+      "title": "发表 AlphaZero · Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "summary": "David Silver 等展示同一自我对弈算法可应用于国际象棋、将棋和围棋。",
+      "sourceIds": [
+        "silverAlphaZero"
+      ],
+      "people": [
+        "dsilver",
+        "demis"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+        "authors": [
+          {
+            "name": "David Silver",
+            "person": "dsilver"
+          },
+          {
+            "name": "Thomas Hubert"
+          },
+          {
+            "name": "Julian Schrittwieser"
+          },
+          {
+            "name": "Demis Hassabis",
+            "person": "demis"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "muzero-paper",
+      "date": "2019-11-19",
+      "precision": "day",
+      "lane": "deepmind",
+      "type": "research",
+      "short": "发表 MuZero",
+      "title": "发表 MuZero · Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+      "summary": "团队展示从经验中学习与规划有关的模型，在多种游戏中使用该模型。",
+      "sourceIds": [
+        "silverMuZero"
+      ],
+      "people": [
+        "dsilver"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+        "authors": [
+          {
+            "name": "Julian Schrittwieser"
+          },
+          {
+            "name": "Ioannis Antonoglou"
+          },
+          {
+            "name": "Thomas Hubert"
+          },
+          {
+            "name": "David Silver",
+            "person": "dsilver"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "ineffable-register",
+      "date": "2025-11-19",
+      "precision": "day",
+      "lane": "ineffable",
+      "type": "founding",
+      "short": "注册 Ineffable",
+      "title": "Ineffable Intelligence 在英国注册",
+      "summary": "英国公司文件载明注册日期。伦敦大学学院将创办年份列为 2025 年。",
+      "sourceIds": [
+        "silverRegistry",
+        "silverLaunch"
+      ],
+      "people": [
+        "dsilver"
+      ],
+      "participants": [
+        {
+          "person": "dsilver",
+          "name": "David Silver",
+          "role": "创办人"
+        }
+      ]
+    },
+    {
+      "id": "ineffable-launch",
+      "date": "2026-04-27",
+      "precision": "day",
+      "lane": "ineffable",
+      "type": "founding",
+      "short": "公布 Ineffable",
+      "title": "Ineffable Intelligence 公开亮相",
+      "summary": "团队介绍其从经验学习的强化学习研究方向。",
+      "sourceIds": [
+        "silverLaunch",
+        "silverFirm"
+      ],
+      "people": [
+        "dsilver"
+      ],
+      "participants": [
+        {
+          "person": "dsilver",
+          "name": "David Silver",
+          "role": "创办人、CEO"
+        }
+      ]
+    },
+    {
+      "id": "ineffable-nvidia",
+      "date": "2026-05-13",
+      "precision": "day",
+      "lane": "ineffable",
+      "type": "work",
+      "short": "与 NVIDIA 合作",
+      "title": "Ineffable Intelligence 与 NVIDIA 宣布研究合作",
+      "summary": "双方公布支持大规模强化学习实验的基础设施合作。",
+      "sourceIds": [
+        "silverNvidia"
+      ],
+      "people": [
+        "dsilver"
+      ],
+      "relatedOrganizations": [
+        "nvidia"
+      ],
+      "participants": [
+        {
+          "person": "dsilver",
+          "name": "David Silver",
+          "role": "联合公告中发言的创办人"
+        }
+      ]
+    },
+    {
+      "id": "jumper-born",
+      "date": "1985",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "life",
+      "short": "出生",
+      "title": "John Jumper 出生",
+      "summary": "诺贝尔奖官网记载其出生于美国小石城。",
+      "sourceIds": [
+        "jumperNobel"
+      ]
+    },
+    {
+      "id": "jumper-vanderbilt",
+      "date": "2007",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "education",
+      "short": "本科毕业",
+      "title": "John Jumper 获范德堡大学物理与数学学位",
+      "summary": "获得马歇尔奖学金后赴剑桥继续学习。",
+      "sourceIds": [
+        "jumperVandy",
+        "jumperCV"
+      ],
+      "relatedOrganizations": [
+        "vanderbilt"
+      ]
+    },
+    {
+      "id": "jumper-phd",
+      "date": "2017",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "education",
+      "short": "获化学博士",
+      "title": "John Jumper 获芝加哥大学化学博士学位",
+      "summary": "博士论文研究粗粒化蛋白质折叠和动力学模拟。",
+      "sourceIds": [
+        "jumperChicago",
+        "jumperCV"
+      ],
+      "relatedOrganizations": [
+        "uchicago"
+      ]
+    },
+    {
+      "id": "alphafold2-paper",
+      "date": "2021-07-15",
+      "precision": "day",
+      "lane": "deepmind",
+      "type": "research",
+      "short": "发表 AlphaFold2",
+      "title": "发表 AlphaFold2 · Highly accurate protein structure prediction with AlphaFold",
+      "summary": "John Jumper 署名首位，与 DeepMind 团队公布 AlphaFold2 的方法和验证。",
+      "sourceIds": [
+        "jumperAF2"
+      ],
+      "people": [
+        "jumper",
+        "demis"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Highly accurate protein structure prediction with AlphaFold",
+        "authors": [
+          {
+            "name": "John Jumper",
+            "person": "jumper"
+          },
+          {
+            "name": "Richard Evans"
+          },
+          {
+            "name": "Alexander Pritzel"
+          },
+          {
+            "name": "Demis Hassabis",
+            "person": "demis"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "alphafold3-paper",
+      "date": "2024-05-08",
+      "precision": "day",
+      "lane": "deepmind",
+      "type": "research",
+      "short": "发表 AlphaFold 3",
+      "title": "发表 AlphaFold 3 · Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+      "summary": "Google DeepMind 与 Isomorphic Labs 合作发表模型，可预测多类分子组成的复合体结构。",
+      "sourceIds": [
+        "jumperAF3"
+      ],
+      "people": [
+        "demis",
+        "jumper"
+      ],
+      "relatedOrganizations": [],
+      "paper": {
+        "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+        "authors": [
+          {
+            "name": "Josh Abramson"
+          },
+          {
+            "name": "Jonas Adler"
+          },
+          {
+            "name": "Jack Dunger"
+          },
+          {
+            "name": "Demis Hassabis",
+            "person": "demis"
+          },
+          {
+            "name": "John Jumper",
+            "person": "jumper"
+          }
+        ],
+        "selected": true
+      }
+    },
+    {
+      "id": "jumper-frs",
+      "date": "2025",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "award",
+      "short": "当选皇家学会会士",
+      "title": "John Jumper 当选英国皇家学会会士",
+      "summary": "皇家学会记录当选年份，并介绍其在 DeepMind 领导 AlphaFold2 的研究。",
+      "sourceIds": [
+        "jumperSociety"
+      ],
+      "relatedOrganizations": [
+        "royalsociety",
+        "deepmind"
+      ]
+    },
+    {
+      "id": "linjunyang-summarization",
+      "date": "2018-05-10",
+      "precision": "day",
+      "lane": "linjunyang",
+      "type": "research",
+      "short": "发表文本摘要研究",
+      "title": "发表文本摘要研究 · Global Encoding for Abstractive Summarization",
+      "summary": "北大求学期间，林俊旸与徐孙等发表生成式文本摘要研究。",
+      "sourceIds": [
+        "linSummary"
+      ],
+      "people": [
+        "linjunyang"
+      ],
+      "relatedOrganizations": [
+        "pku"
+      ],
+      "paper": {
+        "title": "Global Encoding for Abstractive Summarization",
+        "authors": [
+          {
+            "name": "Junyang Lin",
+            "person": "linjunyang"
+          },
+          {
+            "name": "Xu Sun"
+          },
+          {
+            "name": "Shuming Ma"
+          },
+          {
+            "name": "Qi Su"
+          }
+        ],
+        "selected": false
+      }
+    },
+    {
+      "id": "linjunyang-leaves-qwen",
+      "date": "2026-03",
+      "precision": "month",
+      "lane": "linjunyang",
+      "type": "work",
+      "short": "卸任千问",
+      "title": "林俊旸卸任 Qwen 团队职务",
+      "summary": "离开阿里后，数月后公开新公司 Pragmatik Labs。",
+      "sourceIds": [
+        "linPragmatikAnnouncement"
+      ],
+      "relatedOrganizations": [
+        "alibaba"
+      ]
+    },
+    {
+      "id": "luofuli-bnu",
+      "date": "2016",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "在北师大求学",
+      "title": "罗福莉在北京师范大学信息科学与技术学院求学",
+      "summary": "学校学生表彰公告记录了其姓名、院系及年份。",
+      "sourceIds": [
+        "luoBNU"
+      ],
+      "relatedOrganizations": [
+        "bnu"
+      ]
+    },
+    {
+      "id": "xiaomi-mimo-v26",
+      "date": "2026-10-08",
+      "precision": "day",
+      "lane": "xiaomi",
+      "type": "product",
+      "short": "MiMo-V2.6",
+      "title": "MiMo-V2.6 技术报告公开",
+      "summary": "小米公开 MiMo-V2.6 技术报告。",
+      "sourceIds": [
+        "luoMiMo26",
+        "luoMiMo26Authors"
+      ],
+      "model": {
+        "name": "MiMo-V2.6",
+        "stage": "技术报告公开"
+      },
+      "people": [
+        "luofuli"
+      ],
+      "participants": [
+        {
+          "person": "luofuli",
+          "name": "罗福莉",
+          "role": "报告贡献名单列名"
         }
       ]
     },
@@ -9330,6 +13429,529 @@
       "branch": "jared-anthropic"
     },
     {
+      "id": "yao-rain-openai",
+      "date": "2024-08",
+      "precision": "month",
+      "lane": "yaoshunyu-tencent",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "姚顺雨加入 OpenAI",
+      "summary": "完成语言智能体方向的博士研究后加入 OpenAI，从事计算机操作与网络调研智能体研究。",
+      "sourceIds": [
+        "yaoAgentDefense",
+        "yaoAgentBio",
+        "yaoAgentOpenAI"
+      ],
+      "branch": "yao-rain-openai"
+    },
+    {
+      "id": "yao-rain-tencent",
+      "date": "2025-12-17",
+      "precision": "day",
+      "lane": "yaoshunyu-tencent",
+      "type": "work",
+      "short": "加入腾讯",
+      "title": "姚顺雨加入腾讯，出任首席 AI 科学家",
+      "summary": "此前在 OpenAI 参与 Operator 和 Deep Research；腾讯同步调整大模型和 AI Infra 团队。",
+      "sourceIds": [
+        "yaoAgentTencent",
+        "yaoAgentInterview",
+        "yaoAgentOpenAI"
+      ],
+      "branch": "yao-rain-tencent"
+    },
+    {
+      "id": "yao-universe-berkeley",
+      "date": "2024-09",
+      "precision": "month",
+      "lane": "yaoshunyu-deepmind",
+      "type": "work",
+      "short": "赴伯克利",
+      "title": "姚顺宇赴伯克利做理论物理博士后",
+      "summary": "在伯克利理论物理中心短期工作。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ],
+      "branch": "yao-universe-berkeley"
+    },
+    {
+      "id": "yao-universe-anthropic",
+      "date": "2024-10",
+      "precision": "month",
+      "lane": "yaoshunyu-deepmind",
+      "type": "work",
+      "short": "加入 Anthropic",
+      "title": "姚顺宇从理论物理转入 Anthropic",
+      "summary": "从驻留研究员做起，转向大语言模型的强化学习训练。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio"
+      ],
+      "branch": "yao-universe-anthropic"
+    },
+    {
+      "id": "yao-universe-deepmind",
+      "date": "2025-10",
+      "precision": "month",
+      "lane": "yaoshunyu-deepmind",
+      "type": "work",
+      "short": "加入 DeepMind",
+      "title": "姚顺宇公开宣布加入 Google DeepMind",
+      "summary": "从 Anthropic 转至 Google DeepMind，继续研究强化学习。节点按公开宣布月份记录。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio",
+        "yaoPhysMove"
+      ],
+      "branch": "yao-universe-deepmind"
+    },
+    {
+      "id": "yan-minimax",
+      "date": "2022",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "work",
+      "short": "创办 MiniMax",
+      "title": "闫俊杰创办 MiniMax",
+      "summary": "在商汤从事视觉研究、担任管理职务后，参与创办通用多模态模型公司 MiniMax。",
+      "sourceIds": [
+        "minimaxYan",
+        "minimaxHistory",
+        "minimaxFiling"
+      ],
+      "branch": "yan-minimax"
+    },
+    {
+      "id": "xie-fair",
+      "date": "2018",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "work",
+      "short": "加入 FAIR",
+      "title": "谢赛宁从 UCSD 博士毕业后加入 FAIR",
+      "summary": "任研究科学家，研究视觉识别与表示学习。",
+      "sourceIds": [
+        "xiePhD",
+        "xieCMU",
+        "xieBio"
+      ],
+      "branch": "xie-fair"
+    },
+    {
+      "id": "xie-nyu",
+      "date": "2022",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "work",
+      "short": "任教 NYU",
+      "title": "谢赛宁加入纽约大学",
+      "summary": "在 FAIR 从事约四年工业研究后，加入 NYU Courant 研究所，同时指导生成模型研究。",
+      "sourceIds": [
+        "xieCMU",
+        "xieNYU",
+        "xieBio"
+      ],
+      "branch": "xie-nyu"
+    },
+    {
+      "id": "xie-deepmind",
+      "date": "2025",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "work",
+      "short": "加入 DeepMind",
+      "title": "谢赛宁参与 Google DeepMind 生成模型研究",
+      "summary": "本人主页记载曾在 Google DeepMind 的图像生成团队工作，并保有纽约大学的教师身份。",
+      "sourceIds": [
+        "xieBio"
+      ],
+      "branch": "xie-deepmind"
+    },
+    {
+      "id": "xie-ami",
+      "date": "2026-01",
+      "precision": "month",
+      "lane": "xiesaining",
+      "type": "work",
+      "short": "联创 AMI Labs",
+      "title": "谢赛宁联合创办 AMI Labs",
+      "summary": "与 Yann LeCun 等共同创办研究世界模型的机构，任首席科学官。",
+      "sourceIds": [
+        "xieAMI",
+        "xieBio",
+        "xieAMIDate"
+      ],
+      "branch": "xie-ami"
+    },
+    {
+      "id": "zhao-openai",
+      "date": "2022",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "赵晟佳从斯坦福博士毕业后加入 OpenAI",
+      "summary": "从生成模型研究转向大语言模型研发。",
+      "sourceIds": [
+        "zhaoProfile",
+        "zhaoStanford",
+        "openaiO1Credits"
+      ],
+      "branch": "zhao-openai"
+    },
+    {
+      "id": "zhao-meta",
+      "date": "2025-07",
+      "precision": "month",
+      "lane": "zhaoshengjia",
+      "type": "work",
+      "short": "加入 Meta",
+      "title": "赵晟佳出任 Meta 超级智能实验室首席科学家",
+      "summary": "Meta 在 2025 年第二季度业绩会议上确认该项任命。",
+      "sourceIds": [
+        "metaNewLab",
+        "zhaoProfile"
+      ],
+      "branch": "zhao-meta"
+    },
+    {
+      "id": "wei-google",
+      "date": "2020-10",
+      "precision": "month",
+      "lane": "jasonwei",
+      "type": "work",
+      "short": "加入 Google Brain",
+      "title": "Jason Wei 加入 Google Brain",
+      "summary": "从 AI 驻留研究员做起，后来研究指令微调与思维链。",
+      "sourceIds": [
+        "weiDartmouth",
+        "weiCV"
+      ],
+      "branch": "wei-google"
+    },
+    {
+      "id": "wei-openai",
+      "date": "2023-02",
+      "precision": "month",
+      "lane": "jasonwei",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "Jason Wei 从 Google Brain 转入 OpenAI",
+      "summary": "在 OpenAI 从事推理与智能体研究。",
+      "sourceIds": [
+        "weiCV",
+        "weiBio"
+      ],
+      "branch": "wei-openai"
+    },
+    {
+      "id": "wei-meta",
+      "date": "2025-07",
+      "precision": "month",
+      "lane": "jasonwei",
+      "type": "work",
+      "short": "加入 Meta",
+      "title": "Jason Wei 加入 Meta 超级智能实验室",
+      "summary": "本人主页记载从 OpenAI 转入 Meta；同期报道核对到月。",
+      "sourceIds": [
+        "weiBio",
+        "weiMetaMove"
+      ],
+      "branch": "wei-meta"
+    },
+    {
+      "id": "li-boson",
+      "date": "2023",
+      "precision": "year",
+      "lane": "limu",
+      "type": "work",
+      "short": "创办 Boson AI",
+      "title": "李沐与 Alex Smola 联合创办 Boson AI",
+      "summary": "从 AWS 的机器学习系统与教学项目转向交互式生成模型。",
+      "sourceIds": [
+        "liBoson",
+        "liSmola"
+      ],
+      "branch": "li-boson"
+    },
+    {
+      "id": "radford-openai",
+      "date": "2016",
+      "precision": "year",
+      "lane": "radford",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "Alec Radford 从 Indico 转入 OpenAI",
+      "summary": "一开始从事无监督表示学习，后共同研究生成式预训练。",
+      "sourceIds": [
+        "radfordOlin",
+        "radfordSentiment"
+      ],
+      "branch": "radford-openai"
+    },
+    {
+      "id": "jakub-berkeley",
+      "date": "2016",
+      "precision": "year",
+      "lane": "pachocki",
+      "type": "work",
+      "short": "赴伯克利",
+      "title": "Jakub Pachocki 到伯克利做算法研究",
+      "summary": "博士毕业后在 Simons Institute 继续研究理论计算机科学。",
+      "sourceIds": [
+        "jakubSimons",
+        "jakubPolish",
+        "jakubThesis"
+      ],
+      "branch": "jakub-berkeley"
+    },
+    {
+      "id": "jakub-openai",
+      "date": "2017",
+      "precision": "year",
+      "lane": "pachocki",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "Jakub Pachocki 加入 OpenAI",
+      "summary": "从理论计算机科学转向强化学习，后来推进 OpenAI Five。",
+      "sourceIds": [
+        "jakubPolish",
+        "jakubAppoint",
+        "jakubFive"
+      ],
+      "branch": "jakub-openai"
+    },
+    {
+      "id": "brown-openai",
+      "date": "2016",
+      "precision": "year",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "加入 OpenAI",
+      "title": "Tom Brown 加入 OpenAI",
+      "summary": "早年在 MIT 学习计算认知科学，后任职 MoPub，联合创办 Grouper 并任 CTO。加入 OpenAI 后参与人类反馈强化学习研究。",
+      "sourceIds": [
+        "brownEarly",
+        "brownTeam",
+        "brownRLHF",
+        "brownReturn"
+      ],
+      "branch": "brown-openai"
+    },
+    {
+      "id": "brown-google",
+      "date": "2017-12",
+      "precision": "month",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "任职 Google Brain",
+      "title": "Tom Brown 转入 Google Brain",
+      "summary": "Google Research 记录其署名研究。节点月份按可核对的论文首次公开时间。",
+      "sourceIds": [
+        "brownGoogle",
+        "brownReturn"
+      ],
+      "branch": "brown-google"
+    },
+    {
+      "id": "brown-openai-return",
+      "date": "2018",
+      "precision": "year",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "回到 OpenAI",
+      "title": "Tom Brown 回到 OpenAI",
+      "summary": "回归后领导 GPT-3 的工程开发。",
+      "sourceIds": [
+        "brownReturn",
+        "brownIPO"
+      ],
+      "branch": "brown-openai-return"
+    },
+    {
+      "id": "brown-anthropic",
+      "date": "2021-01",
+      "precision": "month",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "联创 Anthropic",
+      "title": "Tom Brown 联合创办 Anthropic",
+      "summary": "与 Dario、Daniela Amodei 等创办 Anthropic，之后负责算力组织。",
+      "sourceIds": [
+        "brownIPO",
+        "brownLeadership"
+      ],
+      "branch": "brown-anthropic"
+    },
+    {
+      "id": "silver-deepmind",
+      "date": "2013",
+      "precision": "year",
+      "lane": "dsilver",
+      "type": "work",
+      "short": "加入 DeepMind",
+      "title": "David Silver 加入 DeepMind",
+      "summary": "在 UCL 任教期间加入 DeepMind，后来领导强化学习团队。",
+      "sourceIds": [
+        "silverBio",
+        "silverCareer"
+      ],
+      "branch": "silver-deepmind"
+    },
+    {
+      "id": "silver-ineffable",
+      "date": "2026-01-16",
+      "precision": "day",
+      "lane": "dsilver",
+      "type": "work",
+      "short": "出任 Ineffable 董事",
+      "title": "David Silver 出任 Ineffable Intelligence 董事",
+      "summary": "英国公司注册文件记载其董事就任日。公司随后公开亮相，Silver 担任创办人兼 CEO。",
+      "sourceIds": [
+        "silverRegistry",
+        "silverLaunch",
+        "silverBio"
+      ],
+      "branch": "silver-ineffable"
+    },
+    {
+      "id": "jumper-deshaw",
+      "date": "2008",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "work",
+      "short": "加入 D. E. Shaw",
+      "title": "John Jumper 转向计算蛋白质研究",
+      "summary": "从剑桥理论物理硕士毕业后，在 D. E. Shaw Research 从事计算模拟。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ],
+      "branch": "jumper-deshaw"
+    },
+    {
+      "id": "jumper-chicago",
+      "date": "2011",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "work",
+      "short": "入读芝加哥大学",
+      "title": "John Jumper 入读芝加哥大学",
+      "summary": "到芝加哥大学攻读化学博士，将计算方法用于蛋白质研究。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ],
+      "branch": "jumper-chicago"
+    },
+    {
+      "id": "jumper-deepmind",
+      "date": "2017",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "work",
+      "short": "加入 DeepMind",
+      "title": "John Jumper 加入 DeepMind",
+      "summary": "取得博士学位并短期从事博士后研究，随后进入 DeepMind 的蛋白结构预测团队。",
+      "sourceIds": [
+        "jumperChicago",
+        "jumperCV"
+      ],
+      "branch": "jumper-deepmind"
+    },
+    {
+      "id": "linjunyang-alibaba",
+      "date": "2019",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "work",
+      "short": "加入达摩院",
+      "title": "林俊旸硕士毕业后加入阿里达摩院",
+      "summary": "从北大语言计算研究进入达摩院，先从事多模态预训练，后领导 Qwen 团队。",
+      "sourceIds": [
+        "linPragmatikAnnouncement",
+        "qwenLin",
+        "pkuLanco"
+      ],
+      "branch": "linjunyang-alibaba"
+    },
+    {
+      "id": "linjunyang-pragmatik",
+      "date": "2026-08-12",
+      "precision": "day",
+      "lane": "linjunyang",
+      "type": "work",
+      "short": "公布 Pragmatik Labs",
+      "title": "林俊旸公开宣布创办 Pragmatik Labs",
+      "summary": "2026 年 3 月卸任 Qwen 团队职务，8 月公布新公司，方向为数字和物理智能体。",
+      "sourceIds": [
+        "linPragmatik",
+        "linPragmatikAnnouncement"
+      ],
+      "branch": "linjunyang-pragmatik"
+    },
+    {
+      "id": "luo-damo",
+      "date": "2020",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "work",
+      "short": "加入达摩院",
+      "title": "罗福莉从北大毕业后加入阿里达摩院",
+      "summary": "从计算语言学研究转向预训练语言模型，后合作发表 VECO。",
+      "sourceIds": [
+        "luoPku2020",
+        "luoDeepseekCareer",
+        "vecoPaper"
+      ],
+      "branch": "luo-damo"
+    },
+    {
+      "id": "luo-highflyer",
+      "date": "2022",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "work",
+      "short": "加入幻方量化",
+      "title": "罗福莉加入幻方量化",
+      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。",
+      "sourceIds": [
+        "luoDeepseekCareer"
+      ],
+      "branch": "luo-highflyer"
+    },
+    {
+      "id": "luo-deepseek",
+      "date": "2024-05-07",
+      "precision": "day",
+      "lane": "luofuli",
+      "type": "work",
+      "short": "参与 DeepSeek-V2",
+      "title": "罗福莉列入 DeepSeek-V2 贡献名单",
+      "summary": "此前在 DeepSeek 母公司幻方量化任职。节点日期为首次可核对的 DeepSeek-V2 技术报告公开日期。",
+      "sourceIds": [
+        "luoDeepseekCareer",
+        "deepseekV2Luo"
+      ],
+      "branch": "luo-deepseek"
+    },
+    {
+      "id": "luo-xiaomi",
+      "date": "2026-01-06",
+      "precision": "day",
+      "lane": "luofuli",
+      "type": "work",
+      "short": "参与小米 MiMo",
+      "title": "罗福莉列为小米 MiMo-V2-Flash 核心贡献者",
+      "summary": "日期取报告首次公开日，后续报告版本及北大资料确认署名与 MiMo 团队经历。",
+      "sourceIds": [
+        "mimoFlashArxiv",
+        "mimoFlashReport",
+        "luoXiaomiLead"
+      ],
+      "branch": "luo-xiaomi"
+    },
+    {
       "id": "gpt1",
       "date": "2018-06-11",
       "precision": "day",
@@ -9350,7 +13972,8 @@
         "title": "Improving Language Understanding by Generative Pre-Training",
         "authors": [
           {
-            "name": "Alec Radford"
+            "name": "Alec Radford",
+            "person": "radford"
           },
           {
             "name": "Karthik Narasimhan"
@@ -9366,6 +13989,7 @@
         "selected": false
       },
       "people": [
+        "radford",
         "ilya"
       ]
     },
@@ -9892,12 +14516,23 @@
       "title": "Claude 3.7 Sonnet 首次发布",
       "summary": "发布可切换标准和扩展思考模式的 Sonnet。",
       "sourceIds": [
-        "release-claude37"
+        "release-claude37",
+        "yaoPhysBio"
       ],
       "model": {
         "name": "Claude 3.7 Sonnet",
         "stage": "首次发布"
-      }
+      },
+      "participants": [
+        {
+          "person": "yaoshunyu-deepmind",
+          "name": "姚顺宇",
+          "role": "参与编程与工具使用能力的强化学习研究"
+        }
+      ],
+      "people": [
+        "yaoshunyu-deepmind"
+      ]
     },
     {
       "id": "command-a",
@@ -10953,7 +15588,8 @@
         "title": "Mastering the game of Go with deep neural networks and tree search",
         "authors": [
           {
-            "name": "David Silver"
+            "name": "David Silver",
+            "person": "dsilver"
           },
           {
             "name": "Aja Huang"
@@ -10969,6 +15605,7 @@
         "selected": true
       },
       "people": [
+        "dsilver",
         "demis"
       ]
     },
@@ -11048,7 +15685,8 @@
             "name": "Prafulla Dhariwal"
           },
           {
-            "name": "Alec Radford"
+            "name": "Alec Radford",
+            "person": "radford"
           },
           {
             "name": "Oleg Klimov"
@@ -11057,7 +15695,8 @@
         "selected": false
       },
       "people": [
-        "schulman"
+        "schulman",
+        "radford"
       ]
     },
     {
@@ -11211,7 +15850,8 @@
             "name": "Tom Henighan"
           },
           {
-            "name": "Tom B. Brown"
+            "name": "Tom B. Brown",
+            "person": "tombrown"
           },
           {
             "name": "Benjamin Chess"
@@ -11223,7 +15863,8 @@
             "name": "Scott Gray"
           },
           {
-            "name": "Alec Radford"
+            "name": "Alec Radford",
+            "person": "radford"
           },
           {
             "name": "Jeffrey Wu"
@@ -11237,6 +15878,8 @@
       },
       "people": [
         "jared",
+        "tombrown",
+        "radford",
         "dario"
       ]
     },
@@ -11347,7 +15990,8 @@
         "title": "Learning Transferable Visual Models From Natural Language Supervision",
         "authors": [
           {
-            "name": "Alec Radford"
+            "name": "Alec Radford",
+            "person": "radford"
           },
           {
             "name": "Jong Wook Kim"
@@ -11387,6 +16031,7 @@
         "selected": false
       },
       "people": [
+        "radford",
         "ilya"
       ]
     },
@@ -14527,6 +19172,910 @@
       "sourceIds": [
         "jaredAnthropic"
       ]
+    },
+    {
+      "person": "linjunyang",
+      "org": "pku",
+      "start": "2018",
+      "end": "2019",
+      "role": "硕士阶段在北京大学外国语学院学习，参与语言计算与机器学习组。起点按论文年份记载。",
+      "sourceIds": [
+        "linSummary",
+        "linPku2019",
+        "pkuLanco"
+      ]
+    },
+    {
+      "person": "linjunyang",
+      "org": "alibaba",
+      "start": "2019",
+      "end": "2026-03",
+      "role": "加入达摩院任算法工程师，研究多模态预训练，后领导通义千问团队。",
+      "sourceIds": [
+        "linPragmatikAnnouncement",
+        "interbert",
+        "m6Paper",
+        "qwenLin"
+      ]
+    },
+    {
+      "person": "linjunyang",
+      "org": "pragmatik",
+      "start": "2026-08-12",
+      "end": "2026-11-19",
+      "role": "创办语用科技，研究数字和物理智能体。起点为公开宣布日期。",
+      "sourceIds": [
+        "linPragmatik",
+        "linPragmatikAnnouncement"
+      ]
+    },
+    {
+      "person": "zhoujingren",
+      "org": "microsoft",
+      "start": "2014",
+      "end": "2014",
+      "role": "在微软从事数据系统研究与工程，参与发表 Apollo。",
+      "sourceIds": [
+        "zhouBio",
+        "zhouOSDI"
+      ]
+    },
+    {
+      "person": "zhoujingren",
+      "org": "alibaba",
+      "start": "2015",
+      "end": "2026-11",
+      "role": "加入阿里巴巴，从事云计算与数据系统，后负责通义基础模型研发。",
+      "sourceIds": [
+        "zhouBio",
+        "zhouAlibaba",
+        "zhouColumbia"
+      ]
+    },
+    {
+      "person": "zhangpeng",
+      "org": "tsinghua",
+      "start": "2002-07",
+      "end": "2002-07",
+      "role": "获清华大学计算机科学与技术学士学位。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ]
+    },
+    {
+      "person": "zhangpeng",
+      "org": "tsinghua",
+      "start": "2005-07",
+      "end": "2005-07",
+      "role": "获清华大学计算机科学与技术硕士学位。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ]
+    },
+    {
+      "person": "zhangpeng",
+      "org": "tsinghua",
+      "start": "2005-08",
+      "end": "2020-12",
+      "role": "在清华大学从事计算机领域工作。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ]
+    },
+    {
+      "person": "zhangpeng",
+      "org": "tsinghua",
+      "start": "2025-06",
+      "end": "2025-06",
+      "role": "获清华大学电子信息博士学位。",
+      "sourceIds": [
+        "zhipuDirectors"
+      ]
+    },
+    {
+      "person": "zhangpeng",
+      "org": "zhipu",
+      "start": "2019-06-11",
+      "end": "2025-12-30",
+      "role": "联合创办智谱。招股书列为执行董事、首席执行官兼总经理。",
+      "sourceIds": [
+        "zhipuFiling",
+        "zhipuDirectors"
+      ]
+    },
+    {
+      "person": "leijun",
+      "org": "whu",
+      "start": "1991-07",
+      "end": "1991-07",
+      "role": "获武汉大学计算机科学学士学位。",
+      "sourceIds": [
+        "leiOfficial"
+      ]
+    },
+    {
+      "person": "leijun",
+      "org": "kingsoft",
+      "start": "1992",
+      "end": "1992",
+      "role": "加入金山软件。",
+      "sourceIds": [
+        "leiOfficial"
+      ]
+    },
+    {
+      "person": "leijun",
+      "org": "kingsoft",
+      "start": "2011-07",
+      "end": "2011-07",
+      "role": "出任金山软件董事会主席。",
+      "sourceIds": [
+        "leiOfficial"
+      ]
+    },
+    {
+      "person": "leijun",
+      "org": "xiaomi",
+      "start": "2010",
+      "end": "2026-11",
+      "role": "联合创办小米，出任董事长兼首席执行官。",
+      "sourceIds": [
+        "leiOfficial"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "bnu",
+      "start": "2016",
+      "end": "2016",
+      "role": "北京师范大学信息科学与技术学院求学。年份取可核对的校方表彰公告。",
+      "sourceIds": [
+        "luoBNU"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "pku",
+      "start": "2018",
+      "end": "2020",
+      "role": "北京大学信息科学技术学院硕士生，获得 2017–2018 学年优秀科研奖，列入 2020 年优秀毕业生初评名单。",
+      "sourceIds": [
+        "luoPKU2018",
+        "luoPku2020",
+        "luoPku",
+        "pkuLanco"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "alibaba",
+      "start": "2020",
+      "end": "2022",
+      "role": "加入阿里达摩院，开展预训练语言模型研究，合作发表 VECO。",
+      "sourceIds": [
+        "luoDeepseekCareer",
+        "vecoPaper",
+        "vecoPdf"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "highflyer",
+      "start": "2022",
+      "end": "2024",
+      "role": "加入幻方量化，随后成为其 DeepSeek 大模型项目成员。终点为 2024 年项目署名节点。",
+      "sourceIds": [
+        "luoDeepseekCareer",
+        "deepseekV2Luo"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "deepseek",
+      "start": "2024-05-07",
+      "end": "2024-12-27",
+      "role": "从 DeepSeek-V2 到 V3 的已公开署名区间，入离职日期未公开。",
+      "sourceIds": [
+        "deepseekV2Luo",
+        "deepseekV3Luo",
+        "luoDeepseekCareer"
+      ]
+    },
+    {
+      "person": "luofuli",
+      "org": "xiaomi",
+      "start": "2026-01-06",
+      "end": "2026-10-08",
+      "role": "MiMo-V2-Flash 技术报告核心贡献者、通讯作者。北大活动将其列为小米 MiMo 负责人。区间止于 MiMo-V2.6 报告。",
+      "sourceIds": [
+        "mimoFlashArxiv",
+        "mimoFlashReport",
+        "luoXiaomiLead",
+        "luoMiMo26",
+        "luoMiMo26Authors"
+      ]
+    },
+    {
+      "person": "yaoshunyu-tencent",
+      "org": "tsinghua",
+      "start": "2015",
+      "end": "2019",
+      "role": "在清华学堂计算机科学实验班（姚班）读本科。",
+      "sourceIds": [
+        "yaoYaoClass",
+        "yaoAgentTencent"
+      ]
+    },
+    {
+      "person": "yaoshunyu-tencent",
+      "org": "princeton",
+      "start": "2019",
+      "end": "2024-05",
+      "role": "攻读计算机科学博士，研究语言智能体，导师为 Karthik Narasimhan。",
+      "sourceIds": [
+        "yaoAgentDefense",
+        "yaoAgentTencent"
+      ]
+    },
+    {
+      "person": "yaoshunyu-tencent",
+      "org": "openai",
+      "start": "2024-08",
+      "end": "2025-09",
+      "role": "任研究员，参与 Operator 和 Deep Research。",
+      "sourceIds": [
+        "yaoAgentBio",
+        "yaoAgentTencent",
+        "yaoAgentOpenAI"
+      ]
+    },
+    {
+      "person": "yaoshunyu-tencent",
+      "org": "tencent",
+      "start": "2025-12-17",
+      "end": "2026-10",
+      "role": "担任首席 AI 科学家，后兼任基础模型部及 AI Data 部负责人。终点为本条所引公开资料。",
+      "sourceIds": [
+        "yaoAgentTencent",
+        "yaoTencentFoundation",
+        "yaoTencentData"
+      ]
+    },
+    {
+      "person": "yaoshunyu-deepmind",
+      "org": "tsinghua",
+      "start": "2015",
+      "end": "2019",
+      "role": "在清华物理方向完成本科，研究非厄米系统。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ]
+    },
+    {
+      "person": "yaoshunyu-deepmind",
+      "org": "stanford",
+      "start": "2019",
+      "end": "2024",
+      "role": "在斯坦福攻读理论物理博士，研究量子混沌与量子引力。",
+      "sourceIds": [
+        "yaoPhysBio",
+        "yaoPhysCV"
+      ]
+    },
+    {
+      "person": "yaoshunyu-deepmind",
+      "org": "berkeley",
+      "start": "2024-09",
+      "end": "2024-09",
+      "role": "在伯克利理论物理中心做短期博士后研究。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ]
+    },
+    {
+      "person": "yaoshunyu-deepmind",
+      "org": "anthropic",
+      "start": "2024-10",
+      "end": "2025-09",
+      "role": "从驻留研究员转为研究科学家，研究大语言模型强化学习。",
+      "sourceIds": [
+        "yaoPhysBio",
+        "yaoPhysCV"
+      ]
+    },
+    {
+      "person": "yaoshunyu-deepmind",
+      "org": "deepmind",
+      "start": "2025-10",
+      "end": "2026-11-19",
+      "role": "本人主页列为 Google DeepMind 高级研究科学家，研究强化学习算法。起点取公开宣布月份。",
+      "sourceIds": [
+        "yaoPhysBio",
+        "yaoPhysMove"
+      ]
+    },
+    {
+      "person": "yanjunjie",
+      "org": "seu",
+      "start": "2010-06",
+      "end": "2010-06",
+      "role": "获得数学学士学位。",
+      "sourceIds": [
+        "minimaxYan"
+      ]
+    },
+    {
+      "person": "yanjunjie",
+      "org": "casia",
+      "start": "2015-07",
+      "end": "2015-07",
+      "role": "获得人工智能方向博士学位。",
+      "sourceIds": [
+        "minimaxYan"
+      ]
+    },
+    {
+      "person": "yanjunjie",
+      "org": "sensetime",
+      "start": "2015",
+      "end": "2021",
+      "role": "商汤任职超过六年，曾任副总裁、研究院副院长。",
+      "sourceIds": [
+        "minimaxYan",
+        "yanSenseTime"
+      ]
+    },
+    {
+      "person": "yanjunjie",
+      "org": "minimax",
+      "start": "2022",
+      "end": "2026-11-19",
+      "role": "创办 MiniMax，担任董事会主席、CEO 兼 CTO。",
+      "sourceIds": [
+        "minimaxYan",
+        "minimaxHistory"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "sjtu",
+      "start": "2009-09",
+      "end": "2013-06",
+      "role": "就读计算机科学 ACM 班。",
+      "sourceIds": [
+        "xieCV"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "nus",
+      "start": "2012-07",
+      "end": "2013-03",
+      "role": "交换、研究实习，加入颜水成团队研究视觉识别。",
+      "sourceIds": [
+        "xieCV"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "ucla",
+      "start": "2013-09",
+      "end": "2013-09",
+      "role": "早期简历记载在 UCLA 开始博士研究，导师为朱卓文。",
+      "sourceIds": [
+        "xieCV"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "ucsd",
+      "start": "2015",
+      "end": "2018",
+      "role": "以 UCSD 署名发表 HED，后在 UCSD 完成计算机科学博士学位。区间起点为已核对的论文年份。",
+      "sourceIds": [
+        "xieHED",
+        "xiePhD",
+        "xieCMU"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "meta",
+      "start": "2018",
+      "end": "2022",
+      "role": "在 FAIR 任研究科学家，从事视觉表示与图像识别研究。",
+      "sourceIds": [
+        "xieBio",
+        "xieCMU",
+        "xieConvNeXt"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "nyu",
+      "start": "2022",
+      "end": "2026-11-19",
+      "role": "加入纽约大学 Courant 研究所，2026 年春夏休假，学校页面仍列为教师。",
+      "sourceIds": [
+        "xieNYU",
+        "xieBio",
+        "xieCMU"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "deepmind",
+      "start": "2025",
+      "end": "2025",
+      "role": "在 Google DeepMind 的生成式 AI 团队研究图像生成。",
+      "sourceIds": [
+        "xieBio"
+      ]
+    },
+    {
+      "person": "xiesaining",
+      "org": "ami",
+      "start": "2026-01",
+      "end": "2026-11-19",
+      "role": "联合创办 AMI Labs，担任首席科学官，研究世界模型。",
+      "sourceIds": [
+        "xieBio",
+        "xieAMI"
+      ]
+    },
+    {
+      "person": "zhaoshengjia",
+      "org": "tsinghua",
+      "start": "2012",
+      "end": "2016",
+      "role": "在清华本科阶段参与朱军研究组。",
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ]
+    },
+    {
+      "person": "zhaoshengjia",
+      "org": "stanford",
+      "start": "2016",
+      "end": "2022",
+      "role": "在斯坦福攻读计算机博士，导师为 Stefano Ermon。",
+      "sourceIds": [
+        "zhaoStanford",
+        "zhaoJHU",
+        "zhaoProfile"
+      ]
+    },
+    {
+      "person": "zhaoshengjia",
+      "org": "openai",
+      "start": "2022",
+      "end": "2025-07",
+      "role": "任研究员，参与 GPT-4o 和 o1。",
+      "sourceIds": [
+        "zhaoProfile",
+        "openaiGPT4oCredits",
+        "openaiO1Credits"
+      ]
+    },
+    {
+      "person": "zhaoshengjia",
+      "org": "meta",
+      "start": "2025-07",
+      "end": "2026-11-19",
+      "role": "出任 Meta 超级智能实验室首席科学家。",
+      "sourceIds": [
+        "metaNewLab",
+        "zhaoProfile"
+      ]
+    },
+    {
+      "person": "jasonwei",
+      "org": "dartmouth",
+      "start": "2019",
+      "end": "2020",
+      "role": "本科期间开展自然语言处理研究，2020 届校友。",
+      "sourceIds": [
+        "weiDartmouth",
+        "weiEDA"
+      ]
+    },
+    {
+      "person": "jasonwei",
+      "org": "google",
+      "start": "2020-10",
+      "end": "2023-02",
+      "role": "加入 Google Brain，先后任驻留研究员、研究工程师、研究科学家。",
+      "sourceIds": [
+        "weiCV",
+        "weiBio"
+      ]
+    },
+    {
+      "person": "jasonwei",
+      "org": "openai",
+      "start": "2023-02",
+      "end": "2025-07",
+      "role": "研究大模型推理和智能体，参与 OpenAI o1。",
+      "sourceIds": [
+        "weiCV",
+        "weiBio",
+        "weiMetaMove",
+        "openaiO1Credits"
+      ]
+    },
+    {
+      "person": "jasonwei",
+      "org": "meta",
+      "start": "2025-07",
+      "end": "2026-11-19",
+      "role": "加入 Meta 超级智能实验室。",
+      "sourceIds": [
+        "weiBio",
+        "weiMetaMove"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "sjtu",
+      "start": "2004-09",
+      "end": "2008-06",
+      "role": "计算机科学与工程本科，ACM 班。",
+      "sourceIds": [
+        "liEarlyCV"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "sjtu",
+      "start": "2008-09",
+      "end": "2010",
+      "role": "继续攻读硕士。区间按早期简历可证时间。",
+      "sourceIds": [
+        "liEarlyCV"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "msra",
+      "start": "2007-06",
+      "end": "2007-10",
+      "role": "本科期间在微软亚洲研究院实习。",
+      "sourceIds": [
+        "liEarlyCV"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "hkust",
+      "start": "2009-08",
+      "end": "2010-02",
+      "role": "硕士阶段赴香港科技大学访学。",
+      "sourceIds": [
+        "liEarlyCV"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "cmu",
+      "start": "2011",
+      "end": "2017-01",
+      "role": "攻读计算机博士，研究大规模机器学习系统。",
+      "sourceIds": [
+        "liCMU",
+        "liThesis",
+        "liAWS"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "baidu",
+      "start": "2014",
+      "end": "2014",
+      "role": "曾任百度深度学习研究院首席研究架构师；区间锚点为署名论文。",
+      "sourceIds": [
+        "liAWS",
+        "liBaidu"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "amazon",
+      "start": "2017",
+      "end": "2023",
+      "role": "在 AWS 从事机器学习系统研究、MXNet 和深度学习教材。终点依据其创办 Boson AI 的年份。",
+      "sourceIds": [
+        "liAWS",
+        "liD2L",
+        "liBoson",
+        "liSmola"
+      ]
+    },
+    {
+      "person": "limu",
+      "org": "boson",
+      "start": "2023",
+      "end": "2026-11-19",
+      "role": "联合创办 Boson AI，研究可交互的生成式模型。",
+      "sourceIds": [
+        "liBoson",
+        "liSmola",
+        "liHiggs"
+      ]
+    },
+    {
+      "person": "radford",
+      "org": "cistercian",
+      "start": "2011",
+      "end": "2011",
+      "role": "中学毕业，校友刊物列为 2011 届。",
+      "sourceIds": [
+        "radfordCistercian"
+      ]
+    },
+    {
+      "person": "radford",
+      "org": "olin",
+      "start": "2011",
+      "end": "2014",
+      "role": "在欧林工程学院学习，读书期间与同学创办 Indico，之后离校集中创业。",
+      "sourceIds": [
+        "radfordCistercian",
+        "radfordOlin"
+      ]
+    },
+    {
+      "person": "radford",
+      "org": "indico",
+      "start": "2013",
+      "end": "2016",
+      "role": "联合创办 Indico，从事图像表示学习，合作发表 DCGAN。",
+      "sourceIds": [
+        "radfordCistercian",
+        "radfordOlin",
+        "radfordDCGAN"
+      ]
+    },
+    {
+      "person": "radford",
+      "org": "openai",
+      "start": "2016",
+      "end": "2024",
+      "role": "参与早期 GPT、CLIP、Whisper 与后续多模态研究。终点按可核对的署名。",
+      "sourceIds": [
+        "radfordOlin",
+        "radfordSentiment",
+        "radfordWhisper",
+        "openaiGPT4oCredits"
+      ]
+    },
+    {
+      "person": "pachocki",
+      "org": "uwarsaw",
+      "start": "2011",
+      "end": "2011",
+      "role": "在华沙大学阶段学习计算机方向，后赴美国求学。",
+      "sourceIds": [
+        "jakubSchool",
+        "jakubPolish"
+      ]
+    },
+    {
+      "person": "pachocki",
+      "org": "cmu",
+      "start": "2011",
+      "end": "2016-05",
+      "role": "在卡内基梅隆大学攻读博士，导师 Gary L. Miller，研究图算法与凸优化。",
+      "sourceIds": [
+        "jakubCMU",
+        "jakubThesis",
+        "jakubPolish"
+      ]
+    },
+    {
+      "person": "pachocki",
+      "org": "berkeley",
+      "start": "2016",
+      "end": "2017",
+      "role": "在伯克利 Simons 研究所做博士后研究。",
+      "sourceIds": [
+        "jakubSimons",
+        "jakubPolish"
+      ]
+    },
+    {
+      "person": "pachocki",
+      "org": "openai",
+      "start": "2017",
+      "end": "2026-09",
+      "role": "先后任研究员、研究主管、首席科学家，推进 OpenAI Five 与 GPT-4。",
+      "sourceIds": [
+        "jakubAppoint",
+        "jakub2026",
+        "jakubPolish"
+      ]
+    },
+    {
+      "person": "tombrown",
+      "org": "grouper",
+      "start": "2012",
+      "end": "2014-06",
+      "role": "在创业公司 Grouper 参与研发和工程团队建设。本人记载 2014 年 6 月离开。",
+      "sourceIds": [
+        "brownEarly"
+      ]
+    },
+    {
+      "person": "tombrown",
+      "org": "openai",
+      "start": "2016",
+      "end": "2017",
+      "role": "首次任职 OpenAI，参与人类反馈强化学习。",
+      "sourceIds": [
+        "brownEarly",
+        "brownTeam",
+        "brownRLHF",
+        "brownReturn"
+      ]
+    },
+    {
+      "person": "tombrown",
+      "org": "google",
+      "start": "2017-12",
+      "end": "2018",
+      "role": "Google Brain 研究阶段。以 2017 年末署名论文和次年回归 OpenAI 为可核查节点。",
+      "sourceIds": [
+        "brownGoogle",
+        "brownReturn"
+      ]
+    },
+    {
+      "person": "tombrown",
+      "org": "openai",
+      "start": "2018",
+      "end": "2020-12",
+      "role": "回归 OpenAI 并领导 GPT-3 工程。",
+      "sourceIds": [
+        "brownReturn",
+        "brownIPO"
+      ]
+    },
+    {
+      "person": "tombrown",
+      "org": "anthropic",
+      "start": "2021-01",
+      "end": "2026-11-19",
+      "role": "联合创办 Anthropic，后担任首席算力官。",
+      "sourceIds": [
+        "brownIPO",
+        "brownLeadership"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "cambridge",
+      "start": "1997",
+      "end": "2000",
+      "role": "取得计算机科学本科、硕士学位。",
+      "sourceIds": [
+        "silverUCL",
+        "silverBio"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "elixir",
+      "start": "1997",
+      "end": "2004",
+      "role": "和 Demis Hassabis 在 Elixir Studios 做游戏开发。区间以公开履历为界。",
+      "sourceIds": [
+        "silverUCL",
+        "silverCareer"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "alberta",
+      "start": "2004",
+      "end": "2009",
+      "role": "攻读强化学习方向博士，在围棋程序中研究搜索和学习。",
+      "sourceIds": [
+        "silverUCL",
+        "silverCareer"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "ucl",
+      "start": "2011",
+      "end": "2026-11-19",
+      "role": "回到英国后在伦敦大学学院任教，后在任教同时开展产业研究。",
+      "sourceIds": [
+        "silverUCL",
+        "silverBio",
+        "silverCareer"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "deepmind",
+      "start": "2013",
+      "end": "2025",
+      "role": "领导强化学习团队，从事 AlphaGo、AlphaZero、MuZero。",
+      "sourceIds": [
+        "silverBio",
+        "silverCareer",
+        "silverAlphaZero",
+        "silverMuZero"
+      ]
+    },
+    {
+      "person": "dsilver",
+      "org": "ineffable",
+      "start": "2025-11-19",
+      "end": "2026-11-19",
+      "role": "创办 Ineffable Intelligence；2026 年登记为董事。研究从经验学习的强化学习系统。",
+      "sourceIds": [
+        "silverRegistry",
+        "silverFirm",
+        "silverLaunch"
+      ]
+    },
+    {
+      "person": "jumper",
+      "org": "vanderbilt",
+      "start": "2007",
+      "end": "2007",
+      "role": "获得物理和数学学士学位。",
+      "sourceIds": [
+        "jumperVandy",
+        "jumperCV"
+      ]
+    },
+    {
+      "person": "jumper",
+      "org": "cambridge",
+      "start": "2007",
+      "end": "2008",
+      "role": "持马歇尔奖学金在剑桥攻读理论凝聚态物理硕士。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperVandy"
+      ]
+    },
+    {
+      "person": "jumper",
+      "org": "deshawresearch",
+      "start": "2008",
+      "end": "2011",
+      "role": "从事分子动力学和蛋白质模拟。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ]
+    },
+    {
+      "person": "jumper",
+      "org": "uchicago",
+      "start": "2011",
+      "end": "2017",
+      "role": "攻读化学博士，用机器学习研究蛋白质粗粒化模拟，随后短期做博士后研究。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ]
+    },
+    {
+      "person": "jumper",
+      "org": "deepmind",
+      "start": "2017",
+      "end": "2026-11-19",
+      "role": "加入 DeepMind 并领导 AlphaFold2；皇家学会列为 Google DeepMind 杰出科学家。",
+      "sourceIds": [
+        "jumperNobel",
+        "jumperChicago",
+        "jumperSociety"
+      ]
     }
   ],
   "careerChanges": [
@@ -16650,6 +22199,532 @@
       "sourceIds": [
         "paper-scaling-laws",
         "jaredAnthropic"
+      ]
+    },
+    {
+      "id": "yao-rain-openai",
+      "person": "yaoshunyu-tencent",
+      "from": "princeton",
+      "to": "openai",
+      "date": "2024-08",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "姚顺雨加入 OpenAI",
+      "summary": "完成语言智能体方向的博士研究后加入 OpenAI，从事计算机操作与网络调研智能体研究。",
+      "sourceIds": [
+        "yaoAgentDefense",
+        "yaoAgentBio",
+        "yaoAgentOpenAI"
+      ]
+    },
+    {
+      "id": "yao-rain-tencent",
+      "person": "yaoshunyu-tencent",
+      "from": "openai",
+      "to": "tencent",
+      "date": "2025-12-17",
+      "kind": "move",
+      "short": "加入腾讯",
+      "title": "姚顺雨加入腾讯，出任首席 AI 科学家",
+      "summary": "此前在 OpenAI 参与 Operator 和 Deep Research；腾讯同步调整大模型和 AI Infra 团队。",
+      "sourceIds": [
+        "yaoAgentTencent",
+        "yaoAgentInterview",
+        "yaoAgentOpenAI"
+      ],
+      "left": "2025-09"
+    },
+    {
+      "id": "yao-universe-berkeley",
+      "person": "yaoshunyu-deepmind",
+      "from": "stanford",
+      "to": "berkeley",
+      "date": "2024-09",
+      "kind": "move",
+      "short": "赴伯克利",
+      "title": "姚顺宇赴伯克利做理论物理博士后",
+      "summary": "在伯克利理论物理中心短期工作。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ]
+    },
+    {
+      "id": "yao-universe-anthropic",
+      "person": "yaoshunyu-deepmind",
+      "from": "berkeley",
+      "to": "anthropic",
+      "date": "2024-10",
+      "kind": "move",
+      "short": "加入 Anthropic",
+      "title": "姚顺宇从理论物理转入 Anthropic",
+      "summary": "从驻留研究员做起，转向大语言模型的强化学习训练。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio"
+      ]
+    },
+    {
+      "id": "yao-universe-deepmind",
+      "person": "yaoshunyu-deepmind",
+      "from": "anthropic",
+      "to": "deepmind",
+      "date": "2025-10",
+      "kind": "move",
+      "short": "加入 DeepMind",
+      "title": "姚顺宇公开宣布加入 Google DeepMind",
+      "summary": "从 Anthropic 转至 Google DeepMind，继续研究强化学习。节点按公开宣布月份记录。",
+      "sourceIds": [
+        "yaoPhysCV",
+        "yaoPhysBio",
+        "yaoPhysMove"
+      ]
+    },
+    {
+      "id": "yan-minimax",
+      "person": "yanjunjie",
+      "from": "sensetime",
+      "to": "minimax",
+      "date": "2022",
+      "kind": "move",
+      "short": "创办 MiniMax",
+      "title": "闫俊杰创办 MiniMax",
+      "summary": "在商汤从事视觉研究、担任管理职务后，参与创办通用多模态模型公司 MiniMax。",
+      "sourceIds": [
+        "minimaxYan",
+        "minimaxHistory",
+        "minimaxFiling"
+      ]
+    },
+    {
+      "id": "xie-fair",
+      "person": "xiesaining",
+      "from": "ucsd",
+      "to": "meta",
+      "date": "2018",
+      "kind": "move",
+      "short": "加入 FAIR",
+      "title": "谢赛宁从 UCSD 博士毕业后加入 FAIR",
+      "summary": "任研究科学家，研究视觉识别与表示学习。",
+      "sourceIds": [
+        "xiePhD",
+        "xieCMU",
+        "xieBio"
+      ]
+    },
+    {
+      "id": "xie-nyu",
+      "person": "xiesaining",
+      "from": "meta",
+      "to": "nyu",
+      "date": "2022",
+      "kind": "move",
+      "short": "任教 NYU",
+      "title": "谢赛宁加入纽约大学",
+      "summary": "在 FAIR 从事约四年工业研究后，加入 NYU Courant 研究所，同时指导生成模型研究。",
+      "sourceIds": [
+        "xieCMU",
+        "xieNYU",
+        "xieBio"
+      ]
+    },
+    {
+      "id": "xie-deepmind",
+      "person": "xiesaining",
+      "from": "nyu",
+      "to": "deepmind",
+      "date": "2025",
+      "kind": "parallel",
+      "short": "加入 DeepMind",
+      "title": "谢赛宁参与 Google DeepMind 生成模型研究",
+      "summary": "本人主页记载曾在 Google DeepMind 的图像生成团队工作，并保有纽约大学的教师身份。",
+      "sourceIds": [
+        "xieBio"
+      ]
+    },
+    {
+      "id": "xie-ami",
+      "person": "xiesaining",
+      "from": "deepmind",
+      "to": "ami",
+      "date": "2026-01",
+      "kind": "move",
+      "short": "联创 AMI Labs",
+      "title": "谢赛宁联合创办 AMI Labs",
+      "summary": "与 Yann LeCun 等共同创办研究世界模型的机构，任首席科学官。",
+      "sourceIds": [
+        "xieAMI",
+        "xieBio",
+        "xieAMIDate"
+      ]
+    },
+    {
+      "id": "zhao-openai",
+      "person": "zhaoshengjia",
+      "from": "stanford",
+      "to": "openai",
+      "date": "2022",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "赵晟佳从斯坦福博士毕业后加入 OpenAI",
+      "summary": "从生成模型研究转向大语言模型研发。",
+      "sourceIds": [
+        "zhaoProfile",
+        "zhaoStanford",
+        "openaiO1Credits"
+      ]
+    },
+    {
+      "id": "zhao-meta",
+      "person": "zhaoshengjia",
+      "from": "openai",
+      "to": "meta",
+      "date": "2025-07",
+      "kind": "move",
+      "short": "加入 Meta",
+      "title": "赵晟佳出任 Meta 超级智能实验室首席科学家",
+      "summary": "Meta 在 2025 年第二季度业绩会议上确认该项任命。",
+      "sourceIds": [
+        "metaNewLab",
+        "zhaoProfile"
+      ]
+    },
+    {
+      "id": "wei-google",
+      "person": "jasonwei",
+      "from": "dartmouth",
+      "to": "google",
+      "date": "2020-10",
+      "kind": "move",
+      "short": "加入 Google Brain",
+      "title": "Jason Wei 加入 Google Brain",
+      "summary": "从 AI 驻留研究员做起，后来研究指令微调与思维链。",
+      "sourceIds": [
+        "weiDartmouth",
+        "weiCV"
+      ]
+    },
+    {
+      "id": "wei-openai",
+      "person": "jasonwei",
+      "from": "google",
+      "to": "openai",
+      "date": "2023-02",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "Jason Wei 从 Google Brain 转入 OpenAI",
+      "summary": "在 OpenAI 从事推理与智能体研究。",
+      "sourceIds": [
+        "weiCV",
+        "weiBio"
+      ]
+    },
+    {
+      "id": "wei-meta",
+      "person": "jasonwei",
+      "from": "openai",
+      "to": "meta",
+      "date": "2025-07",
+      "kind": "move",
+      "short": "加入 Meta",
+      "title": "Jason Wei 加入 Meta 超级智能实验室",
+      "summary": "本人主页记载从 OpenAI 转入 Meta；同期报道核对到月。",
+      "sourceIds": [
+        "weiBio",
+        "weiMetaMove"
+      ]
+    },
+    {
+      "id": "li-boson",
+      "person": "limu",
+      "from": "amazon",
+      "to": "boson",
+      "date": "2023",
+      "kind": "move",
+      "short": "创办 Boson AI",
+      "title": "李沐与 Alex Smola 联合创办 Boson AI",
+      "summary": "从 AWS 的机器学习系统与教学项目转向交互式生成模型。",
+      "sourceIds": [
+        "liBoson",
+        "liSmola"
+      ]
+    },
+    {
+      "id": "radford-openai",
+      "person": "radford",
+      "from": "indico",
+      "to": "openai",
+      "date": "2016",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "Alec Radford 从 Indico 转入 OpenAI",
+      "summary": "一开始从事无监督表示学习，后共同研究生成式预训练。",
+      "sourceIds": [
+        "radfordOlin",
+        "radfordSentiment"
+      ]
+    },
+    {
+      "id": "jakub-berkeley",
+      "person": "pachocki",
+      "from": "cmu",
+      "to": "berkeley",
+      "date": "2016",
+      "kind": "move",
+      "short": "赴伯克利",
+      "title": "Jakub Pachocki 到伯克利做算法研究",
+      "summary": "博士毕业后在 Simons Institute 继续研究理论计算机科学。",
+      "sourceIds": [
+        "jakubSimons",
+        "jakubPolish",
+        "jakubThesis"
+      ]
+    },
+    {
+      "id": "jakub-openai",
+      "person": "pachocki",
+      "from": "berkeley",
+      "to": "openai",
+      "date": "2017",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "Jakub Pachocki 加入 OpenAI",
+      "summary": "从理论计算机科学转向强化学习，后来推进 OpenAI Five。",
+      "sourceIds": [
+        "jakubPolish",
+        "jakubAppoint",
+        "jakubFive"
+      ]
+    },
+    {
+      "id": "brown-openai",
+      "person": "tombrown",
+      "from": "grouper",
+      "to": "openai",
+      "date": "2016",
+      "kind": "move",
+      "short": "加入 OpenAI",
+      "title": "Tom Brown 加入 OpenAI",
+      "summary": "早年在 MIT 学习计算认知科学，后任职 MoPub，联合创办 Grouper 并任 CTO。加入 OpenAI 后参与人类反馈强化学习研究。",
+      "sourceIds": [
+        "brownEarly",
+        "brownTeam",
+        "brownRLHF",
+        "brownReturn"
+      ],
+      "left": "2014-06"
+    },
+    {
+      "id": "brown-google",
+      "person": "tombrown",
+      "from": "openai",
+      "to": "google",
+      "date": "2017-12",
+      "kind": "move",
+      "short": "任职 Google Brain",
+      "title": "Tom Brown 转入 Google Brain",
+      "summary": "Google Research 记录其署名研究。节点月份按可核对的论文首次公开时间。",
+      "sourceIds": [
+        "brownGoogle",
+        "brownReturn"
+      ]
+    },
+    {
+      "id": "brown-openai-return",
+      "person": "tombrown",
+      "from": "google",
+      "to": "openai",
+      "date": "2018",
+      "kind": "resume",
+      "short": "回到 OpenAI",
+      "title": "Tom Brown 回到 OpenAI",
+      "summary": "回归后领导 GPT-3 的工程开发。",
+      "sourceIds": [
+        "brownReturn",
+        "brownIPO"
+      ]
+    },
+    {
+      "id": "brown-anthropic",
+      "person": "tombrown",
+      "from": "openai",
+      "to": "anthropic",
+      "date": "2021-01",
+      "kind": "move",
+      "short": "联创 Anthropic",
+      "title": "Tom Brown 联合创办 Anthropic",
+      "summary": "与 Dario、Daniela Amodei 等创办 Anthropic，之后负责算力组织。",
+      "sourceIds": [
+        "brownIPO",
+        "brownLeadership"
+      ]
+    },
+    {
+      "id": "silver-deepmind",
+      "person": "dsilver",
+      "from": "ucl",
+      "to": "deepmind",
+      "date": "2013",
+      "kind": "parallel",
+      "short": "加入 DeepMind",
+      "title": "David Silver 加入 DeepMind",
+      "summary": "在 UCL 任教期间加入 DeepMind，后来领导强化学习团队。",
+      "sourceIds": [
+        "silverBio",
+        "silverCareer"
+      ]
+    },
+    {
+      "id": "silver-ineffable",
+      "person": "dsilver",
+      "from": "deepmind",
+      "to": "ineffable",
+      "date": "2026-01-16",
+      "kind": "move",
+      "short": "出任 Ineffable 董事",
+      "title": "David Silver 出任 Ineffable Intelligence 董事",
+      "summary": "英国公司注册文件记载其董事就任日。公司随后公开亮相，Silver 担任创办人兼 CEO。",
+      "sourceIds": [
+        "silverRegistry",
+        "silverLaunch",
+        "silverBio"
+      ]
+    },
+    {
+      "id": "jumper-deshaw",
+      "person": "jumper",
+      "from": "cambridge",
+      "to": "deshawresearch",
+      "date": "2008",
+      "kind": "move",
+      "short": "加入 D. E. Shaw",
+      "title": "John Jumper 转向计算蛋白质研究",
+      "summary": "从剑桥理论物理硕士毕业后，在 D. E. Shaw Research 从事计算模拟。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ]
+    },
+    {
+      "id": "jumper-chicago",
+      "person": "jumper",
+      "from": "deshawresearch",
+      "to": "uchicago",
+      "date": "2011",
+      "kind": "move",
+      "short": "入读芝加哥大学",
+      "title": "John Jumper 入读芝加哥大学",
+      "summary": "到芝加哥大学攻读化学博士，将计算方法用于蛋白质研究。",
+      "sourceIds": [
+        "jumperCV",
+        "jumperChicago"
+      ]
+    },
+    {
+      "id": "jumper-deepmind",
+      "person": "jumper",
+      "from": "uchicago",
+      "to": "deepmind",
+      "date": "2017",
+      "kind": "move",
+      "short": "加入 DeepMind",
+      "title": "John Jumper 加入 DeepMind",
+      "summary": "取得博士学位并短期从事博士后研究，随后进入 DeepMind 的蛋白结构预测团队。",
+      "sourceIds": [
+        "jumperChicago",
+        "jumperCV"
+      ]
+    },
+    {
+      "id": "linjunyang-alibaba",
+      "person": "linjunyang",
+      "from": "pku",
+      "to": "alibaba",
+      "date": "2019",
+      "kind": "move",
+      "short": "加入达摩院",
+      "title": "林俊旸硕士毕业后加入阿里达摩院",
+      "summary": "从北大语言计算研究进入达摩院，先从事多模态预训练，后领导 Qwen 团队。",
+      "sourceIds": [
+        "linPragmatikAnnouncement",
+        "qwenLin",
+        "pkuLanco"
+      ]
+    },
+    {
+      "id": "linjunyang-pragmatik",
+      "person": "linjunyang",
+      "from": "alibaba",
+      "to": "pragmatik",
+      "date": "2026-08-12",
+      "kind": "move",
+      "short": "公布 Pragmatik Labs",
+      "title": "林俊旸公开宣布创办 Pragmatik Labs",
+      "summary": "2026 年 3 月卸任 Qwen 团队职务，8 月公布新公司，方向为数字和物理智能体。",
+      "sourceIds": [
+        "linPragmatik",
+        "linPragmatikAnnouncement"
+      ],
+      "left": "2026-03"
+    },
+    {
+      "id": "luo-damo",
+      "person": "luofuli",
+      "from": "pku",
+      "to": "alibaba",
+      "date": "2020",
+      "kind": "move",
+      "short": "加入达摩院",
+      "title": "罗福莉从北大毕业后加入阿里达摩院",
+      "summary": "从计算语言学研究转向预训练语言模型，后合作发表 VECO。",
+      "sourceIds": [
+        "luoPku2020",
+        "luoDeepseekCareer",
+        "vecoPaper"
+      ]
+    },
+    {
+      "id": "luo-highflyer",
+      "person": "luofuli",
+      "from": "alibaba",
+      "to": "highflyer",
+      "date": "2022",
+      "kind": "move",
+      "short": "加入幻方量化",
+      "title": "罗福莉加入幻方量化",
+      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。",
+      "sourceIds": [
+        "luoDeepseekCareer"
+      ]
+    },
+    {
+      "id": "luo-deepseek",
+      "person": "luofuli",
+      "from": "highflyer",
+      "to": "deepseek",
+      "date": "2024-05-07",
+      "kind": "join",
+      "short": "参与 DeepSeek-V2",
+      "title": "罗福莉列入 DeepSeek-V2 贡献名单",
+      "summary": "此前在 DeepSeek 母公司幻方量化任职。节点日期为首次可核对的 DeepSeek-V2 技术报告公开日期。",
+      "sourceIds": [
+        "luoDeepseekCareer",
+        "deepseekV2Luo"
+      ]
+    },
+    {
+      "id": "luo-xiaomi",
+      "person": "luofuli",
+      "from": "deepseek",
+      "to": "xiaomi",
+      "date": "2026-01-06",
+      "kind": "move",
+      "short": "参与小米 MiMo",
+      "title": "罗福莉列为小米 MiMo-V2-Flash 核心贡献者",
+      "summary": "日期取报告首次公开日，后续报告版本及北大资料确认署名与 MiMo 团队经历。",
+      "sourceIds": [
+        "mimoFlashArxiv",
+        "mimoFlashReport",
+        "luoXiaomiLead"
       ]
     }
   ],

@@ -1,6 +1,7 @@
 const riverDay=86400000;
 const riverYear=365.25*riverDay;
-const riverColors=['#71defa','#9cafff','#48a9ff','#c3adff','#68cdd6','#a1d9ff','#82b8f6'];
+const riverColors=['#59cfff','#ff82b4','#a9e575','#bd9eff','#ff9879','#50dfb7','#89a8ff','#e0d8e9'];
+const riverFocusColor='var(--rv-focus)';
 const riverClamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const riverEase=value=>value*value*(3-2*value);
 
@@ -29,22 +30,21 @@ function riverScale(start,end,baseRate,windows) {
 }
 
 function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) {
-  const team=events.find(record=>record.id==='alexnet-ilsvrc-win');
   const members=record=>displayParticipants(record,people).map(member=>member.person).filter(person=>people.has(person));
   const related=new Map(events.map(record=>[record.id,members(record)]));
   const org=orgs.has(id)?id:null;
-  const follow=anchor|| (id==='alexnet-team'?team:null);
-  const subjects=follow?related.get(follow.id):people.has(id)?[id]:org?
+  const subjects=anchor?related.get(anchor.id):people.has(id)?[id]:org?
     [...new Set(spansFor(org).map(span=>span.person))].slice(0,3):[];
   const ids=new Set(subjects);
   const raw=distinctRecords(events.filter(record=>record===anchor||id==='all'||
-    record.lane===org||related.get(record.id).some(person=>ids.has(person))||
+    record.lane===org||record.relatedOrganizations?.includes(org)||related.get(record.id).some(person=>ids.has(person))||
     (org && (branches.get(record.branch)?.from===org||branches.get(record.branch)?.to===org))));
   if(anchor&&!raw.includes(anchor)) raw.push(anchor);
   const spans=subjects.flatMap(person=>spansFor(person));
-  const startYear=id==='alexnet-team'?Number(team.date.slice(0,4)):id==='all'?meta.coverageStart:
+  const isAlexNet=anchor?.id==='alexnet-ilsvrc-win';
+  const startYear=isAlexNet?Number(anchor.date.slice(0,4)):id==='all'?meta.coverageStart:
     Math.min(...[...raw.map(record=>record.date),...spans.map(span=>span.start)].map(value=>Number(value.slice(0,4))));
-  const start=id==='alexnet-team'?Date.UTC(startYear,8,1):
+  const start=isAlexNet?Date.UTC(startYear,8,1):
     Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
   const end=careerDate(meta.asOf);
   const seen=new Set();
@@ -89,7 +89,7 @@ function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) 
     return {person,intervals,moves,primaryMoves,placement,transferAt,first:Math.max(start,Math.min(...range)),
       last:Math.min(end,Math.max(...range))};
   });
-  return {start,end,nodes,tracks,org};
+  return {start,end,nodes,tracks,org,focus:org||(people.has(id)?id:null)};
 }
 
 function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
@@ -100,7 +100,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
   const cursor=root.querySelector('.rv-route-now');
   const roster=root.querySelector('.rv-route-roster');
   const beacons=root.querySelector('.rv-route-beacons');
-  let scope,geometry,time,highlighted,width=0,drag;
+  let scope,trackColors,geometry,time,highlighted,width=0,drag;
 
   function setScope(next) {
     scope=next;
@@ -108,11 +108,14 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     geometry=null;
     time=scope.start;
     highlighted=null;
-    roster.replaceChildren(...scope.tracks.map(({person},i)=>{
+    let colorIndex=0;
+    trackColors=new Map(scope.tracks.map(({person})=>[person,person===scope.focus?riverFocusColor:riverColors[colorIndex++%riverColors.length]]));
+    roster.replaceChildren(...scope.tracks.map(({person})=>{
       const profile=people.get(person);
       const link=document.createElement('a');
       link.href='#directory/'+person;link.dataset.almanacLink='';link.dataset.person=person;
-      link.style.setProperty('--trail-color',riverColors[i%riverColors.length]);
+      link.style.setProperty('--trail-color',trackColors.get(person));
+      link.toggleAttribute('data-focus',person===scope.focus);
       link.innerHTML=`<img alt="" src="${portraitURL(profile)}"><span><b>${safeText(profile.name.split(' · ')[0])}</b><small></small></span>`;
       return link;
     }));
@@ -171,6 +174,19 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     const rate=Math.max((narrow?116:170)/riverYear,(width-inset*2-2)/(scope.end-scope.start));
     const {width:graphWidth,xAt,timeAt}=riverScale(scope.start,scope.end,rate,windows);
     const {rails,rows}=makeRails();
+    const reserved=new Set(trackColors.values());
+    const available=riverColors.filter(color=>!reserved.has(color));
+    const palette=available.length?available:riverColors;
+    const usedUntil=new Map();
+    let colorIndex=0;
+    const railColors=new Map(rails.map(rail=>{
+      if(rail.id===scope.focus) return [rail.id,riverFocusColor];
+      const choices=[...palette.slice(colorIndex),...palette.slice(0,colorIndex)];
+      const color=choices.find(choice=>(usedUntil.get(choice)??-Infinity)<rail.start)||choices[0];
+      usedUntil.set(color,Math.max(usedUntil.get(color)??-Infinity,rail.end));
+      colorIndex=(palette.indexOf(color)+1)%palette.length;
+      return [rail.id,color];
+    }));
     const ownY=index=>22+index*12;
     const railTop=scope.tracks.length?ownY(scope.tracks.length-1)+23:28;
     const yByOrg=new Map(rails.map(rail=>[rail.id,railTop+rail.row*rowHeight]));
@@ -207,7 +223,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
         }
         return band(time);
       }
-      trailById.set(track.person,{...track,index,base,color:riverColors[index%riverColors.length],meetings:[],transfers,cuts});
+      trailById.set(track.person,{...track,index,base,color:trackColors.get(track.person),meetings:[],transfers,cuts});
     }
 
     // Events sharing participants on the same date share one physical point. Independent events can keep separate points.
@@ -264,12 +280,13 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     if(!scope.tracks.length&&!scope.org) bands.push(`<path class="rv-route-band" d="M${inset} ${ownY(0)}H${graphWidth-inset}"/>`);
     for(const rail of rails) {
       const y=yByOrg.get(rail.id);
+      const appearance=`data-org="${rail.id}"${rail.id===scope.focus?' data-focus':''} style="--trail-color:${railColors.get(rail.id)}"`;
       for(const part of rail.spans) {
         const start=xAt(part.start), end=Math.max(start+3,xAt(part.end));
-        bands.push(`<path class="rv-route-band" data-org="${rail.id}" d="M${start} ${y}H${end}"/>`);
+        bands.push(`<path class="rv-route-band" ${appearance} d="M${start} ${y}H${end}"/>`);
         const text=safeText(orgs.get(rail.id).label);
         for(let x=start;x<=end;x+=riverClamp(width*.45,150,320)) {
-          bands.push(`<text class="rv-route-org" x="${Math.min(x+2,graphWidth-inset)}" y="${y+18}">${text}</text>`);
+          bands.push(`<text class="rv-route-org" ${appearance} x="${Math.min(x+2,graphWidth-inset)}" y="${y+18}">${text}</text>`);
         }
       }
     }
@@ -282,12 +299,12 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       for(let i=1;i<steps;i++) times.add(timeAt(from+(to-from)*i/steps));
       const path=[...times].filter(t=>t>=trail.first&&t<=trail.last).sort((a,b)=>a-b).map((t,i)=>
         (i?'L':'M')+xAt(t).toFixed(3)+' '+yAt(trail,t).toFixed(3)).join(' ');
-      paths.push(`<path class="rv-route-thread" data-person="${trail.person}" style="--trail-color:${trail.color}" d="${path}"/>
+      paths.push(`<path class="rv-route-thread" data-person="${trail.person}"${trail.person===scope.focus?' data-focus':''} style="--trail-color:${trail.color}" d="${path}"/>
         <path class="rv-route-current" d="${path}"/>`);
       for(const move of trail.moves.filter(move=>move.arrive>=scope.start&&move.arrive<=scope.end&&
         (move.kind==='parallel'||move.kind==='join')&&yByOrg.has(move.to))) {
         const x=xAt(move.arrive), y=orgY(move.to,trail.index), from=yAt(trail,move.arrive);
-        branches.push(`<path class="rv-route-fork" data-branch="${move.id}" data-from="${move.from}" data-to="${move.to}" d="M${x-24} ${from} Q${x} ${from} ${x} ${y}"/>`);
+        branches.push(`<path class="rv-route-fork" data-branch="${move.id}" data-from="${move.from}" data-to="${move.to}" style="--trail-color:${trail.color}" d="M${x-24} ${from} Q${x} ${from} ${x} ${y}"/>`);
       }
     }
 
@@ -307,6 +324,8 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       button.dataset.kind=kind;button.dataset.event=record.id;
       if(record.precision!=='day')button.dataset.approximate='';
       button.style.cssText=`left:${x}px;top:${markerY}px`;
+      const color=trail?.color??railColors.get(record.lane)??railColors.get(scope.org);
+      if(color&&kind!=='shared') button.style.setProperty('--trail-color',color);
       button.title=`${record.date} · ${eventDisplayTitle(record,people)}`;
       button.setAttribute('aria-label',button.title);
       button.append(document.createElement('i'));
@@ -315,7 +334,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       occupied.push({x,y:markerY});
       if(markerY!==y) stems.push(`<path class="rv-route-stem" d="M${x} ${y}V${markerY}"/>`);
     }
-    geometry={xAt,timeAt,trailById,yAt};
+    geometry={xAt,timeAt,trailById,railColors,yAt};
     world.style.cssText=`width:${graphWidth}px;height:${height}px`;
     drawing.setAttribute('viewBox',`0 0 ${graphWidth} ${height}`);
     drawing.innerHTML=`${ticks.join('')}<path class="rv-route-axis" d="M${inset} ${axisY}H${graphWidth-inset}"/>${bands.join('')}${branches.join('')}${paths.join('')}${stems.join('')}`;
@@ -324,6 +343,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     beacons.replaceChildren(...[...trailById.values()].map(trail=>{
       const dot=document.createElement('i');
       dot.className='rv-route-beacon';dot.style.setProperty('--trail-color',trail.color);
+      dot.toggleAttribute('data-focus',trail.person===scope.focus);
       return dot;
     }));
     sync(time??scope.start,highlighted,true);
@@ -350,7 +370,10 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       const label=roster.children[i]?.querySelector('small');
       const description=date<trail.first||date>trail.last?'该日期无履历记录':
         active?orgs.get(active).label:trail.transferAt(date)?'转任中':'机构未注明';
-      if(label&&label.textContent!==description) label.textContent=description;
+      if(label&&label.textContent!==description) {
+        label.textContent=description;
+        label.style.color=geometry.railColors.get(active)||'';
+      }
     }
   }
 

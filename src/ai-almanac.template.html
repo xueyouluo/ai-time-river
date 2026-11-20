@@ -30,9 +30,23 @@
               <div class="aa-chart-nav"><button type="button" id="aa-earlier" aria-label="查看更早的一段时间">‹</button><span id="aa-range-label"></span><button type="button" id="aa-later" aria-label="查看更近的一段时间">›</button></div>
             </div>
           </header>
-          <div class="aa-chart-guide"><span id="aa-scale-description">蓝框 · 当前窗口　柱高 · 有记录的主体数</span><label class="aa-row-filter" id="aa-institution-filter" hidden><input type="checkbox" id="aa-more-institutions" aria-controls="aa-chart-host">显示更多机构</label><a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a></div>
+          <div class="aa-chart-guide">
+            <button id="aa-subject-toggle" type="button" aria-expanded="false" aria-controls="aa-subject-panel">筛选人物与机构</button>
+            <label class="aa-row-filter" id="aa-institution-filter" hidden><input type="checkbox" id="aa-more-institutions" aria-controls="aa-chart-host">显示更多机构</label>
+            <span id="aa-scale-description">蓝框 · 当前窗口　柱高 · 有记录的主体数</span>
+            <a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a>
+          </div>
+          <div class="aa-subject-selection" hidden>
+            <div id="aa-subject-tags" aria-label="已选人物与机构"></div>
+            <button id="aa-subject-clear" type="button">清空</button>
+          </div>
+          <div id="aa-subject-panel" hidden>
+            <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
+            <div id="aa-subject-results"></div>
+            <p id="aa-subject-empty" hidden>没有找到匹配的人物或机构。</p>
+          </div>
           <div id="aa-chart-host"></div>
-          <p id="aa-no-rows" hidden>这段时间暂无此类记录。</p>
+          <p id="aa-no-rows" hidden>当前分类没有选中的人物或机构。</p>
           <div class="aa-chart-footer">
             <span>蓝线 · 连续履历　<span class="aa-overview-key" hidden>圆点 · 事件　</span><span class="aa-fork-key">琥珀 · 机构变化</span></span>
             <div class="aa-pages" hidden aria-label="年表行分页">
