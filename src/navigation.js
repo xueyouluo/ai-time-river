@@ -26,9 +26,10 @@ function almanacRoute(hash=location.hash) {
     }
     app.dispatchEvent(new window.CustomEvent('almanac:view',{detail:{...route,focus:scroll}}));
     if(scroll) {
-      const junction=route.recordId && river.querySelector('.rv-confluence:not([hidden])');
-      (junction || (route.anchor==='river-library'?library:app)).scrollIntoView({block:'start'});
-      if(junction) junction.querySelector('h2').focus({preventScroll:true});
+      const junction=route.recordId && river.querySelector('.rv-junction-event:not([hidden])');
+      const target=junction?river.querySelector('#river-events'):route.anchor==='river-library'?library:app;
+      target.scrollIntoView({block:'start'});
+      if(junction) junction.focus({preventScroll:true});
     }
   }
 

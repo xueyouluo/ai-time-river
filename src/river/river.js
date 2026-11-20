@@ -19,16 +19,18 @@
   const ruler=find('.rv-ruler'), careers=find('.rv-careers'), careerList=find('.rv-career-list');
   const sceneHead=find('.rv-scene-head'), laneHost=find('.rv-lanes');
   const showEvents=find('#river-show-events'), eventList=find('#river-event-list');
-  const confluence=find('.rv-confluence'), confluencePeopleList=find('.rv-confluence-people');
-  const showConfluence=find('#river-show-confluence');
-  const confluenceEvent=find('.rv-confluence-event'), confluencePaths=find('.rv-confluence-paths');
-  const confluenceNav=find('.rv-confluence-nav');
+  const junctionCard=find('.rv-junction-event'), junctionPin=find('.rv-junction-pin');
+  const confluenceNav=find('.rv-junction-nav');
   const [previousConfluence,nextConfluence]=confluenceNav.querySelectorAll('button');
   const sharedEvents=new Map(events.flatMap(record=>{
     const members=confluencePeople(record,peopleById);
-    return members.length?[[record.id,{record,members}]]:[];
+    if(!members.length) return [];
+    // A shared award can also have a matching entry on each recipient's timeline.
+    const key=JSON.stringify([record.date,record.type,[...record.sourceIds].sort(),members.map(member=>member.person).sort()]);
+    return [[record.id,{record,members,key}]];
   }));
   let visibleConfluences=[], activeConfluence=null;
+  let junction=null;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const precisionText={year:'精确到年',month:'精确到月',day:'精确到日'};
@@ -48,43 +50,40 @@
   const labelPeriod=p=>p.key.slice(0,4)+' 年'+(p.key.length>4?' '+Number(p.key.slice(5))+' 月':' · 年度节点');
   function selectConfluence(item) {
     const index=visibleConfluences.indexOf(item);
-    confluence.hidden=showConfluence.hidden=!item;
-    if(!item){activeConfluence=null;return;}
+    activeConfluence=item||null;
     confluenceNav.hidden=visibleConfluences.length<2;
     previousConfluence.disabled=index===0;
     nextConfluence.disabled=index===visibleConfluences.length-1;
     confluenceNav.querySelector('span').textContent=`${index+1} / ${visibleConfluences.length}`;
-    if(activeConfluence===item) return;
-    activeConfluence=item;
-    const {record,members}=item;
-    const featured=members.slice(0,3);
-    confluence.dataset.event=record.id;
-    confluencePeopleList.innerHTML=featured.map(({name,person,role})=>
-      `<li><a href="#directory/${person}" data-almanac-link><img alt="" src="${portraitURL(peopleById.get(person))}"><span>${safeText(name)}</span></a>${role?`<small>${safeText(role)}</small>`:''}</li>`).join('');
-    confluencePaths.innerHTML=featured.map((_,row)=>{
-      const y=(row+.5)*100/featured.length;
-      return `<path d="M 0 ${y} C 48 ${y}, 56 50, 100 50"></path>`;
-    }).join('');
-    const time=confluenceEvent.querySelector('time');
-    time.dateTime=time.textContent=record.date;
-    confluenceEvent.querySelector('b').textContent=eventDisplayTitle(record,peopleById);
-    const total=displayParticipants(record,peopleById).length;
-    confluenceEvent.querySelector('span').textContent=`${total} 位相关人物 · 查看事件 ↗`;
   }
   function syncConfluence(day,recordId) {
-    visibleConfluences=scene.records.map(record=>sharedEvents.get(record.id)).filter(item=>
-      item && (item.record.precision!=='day'||Number(item.record.date.slice(-2))===day));
+    const date=day===null?scene.stops[0]:day;
+    const dated=date===undefined?[]:scene.recordsByDay.get(date)||[];
+    const candidates=dated.length?dated:scene.records;
+    const unique=new Map();
+    const preferred=recordId||activeConfluence?.record.id;
+    for(const record of candidates){
+      const item=sharedEvents.get(record.id);
+      if(item && (!unique.has(item.key)||record.id===preferred)) unique.set(item.key,item);
+    }
+    // Keep month-only records accessible in the event list without assigning them an exact day.
+    const selected=sharedEvents.get(recordId);
+    if(selected && scene.records.includes(selected.record)) unique.set(selected.key,selected);
+    visibleConfluences=[...unique.values()];
     selectConfluence(visibleConfluences.find(item=>item.record.id===recordId)||
       visibleConfluences.find(item=>item===activeConfluence)||visibleConfluences[0]);
   }
-  previousConfluence.addEventListener('click',()=>selectConfluence(visibleConfluences[visibleConfluences.indexOf(activeConfluence)-1]));
-  nextConfluence.addEventListener('click',()=>selectConfluence(visibleConfluences[visibleConfluences.indexOf(activeConfluence)+1]));
-  confluenceEvent.addEventListener('click',()=>showDetail(activeConfluence.record));
-  showConfluence.addEventListener('click',()=>{
+  function stepConfluence(offset) {
     setPlaying(false);
-    confluence.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});
-    find('#river-confluence-title').focus({preventScroll:true});
-  });
+    selectConfluence(visibleConfluences[visibleConfluences.indexOf(activeConfluence)+offset]);
+    renderFocus(focusDay);
+    updateDate(position);
+  }
+  previousConfluence.addEventListener('click',()=>stepConfluence(-1));
+  nextConfluence.addEventListener('click',()=>stepConfluence(1));
+  for(const control of [junctionCard,junctionPin]) {
+    control.addEventListener('click',()=>showDetail(activeConfluence.record));
+  }
   const grouped=(items,key)=>{
     const map=new Map();
     for(const item of items){const k=key(item);if(!map.has(k))map.set(k,[]);map.get(k).push(item);}
@@ -177,6 +176,11 @@
   function showDetail(record) {
     setPlaying(false);
     if(record.precision==='day')seek(Number(record.date.slice(-2)));
+    if(sharedEvents.has(record.id)){
+      syncConfluence(focusDay,record.id);
+      renderFocus(focusDay);
+      updateDate(position);
+    }
     const artwork=artworkFor(record);
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
@@ -279,9 +283,12 @@
     const el=document.createElement('div');
     el.className='rv-lane';el.dataset.lane=owner.id;
     const publication=owner===paperLane;
-    const label=document.createElement(publication?'div':'button');
+    const label=document.createElement(!record?'a':publication?'div':'button');
     label.className='rv-label';
-    if(!publication) {
+    if(!record){
+      label.href='#directory/'+owner.id;
+      label.dataset.almanacLink='';
+    }else if(!publication) {
       label.type='button';
       label.setAttribute('aria-label','查看'+ownerName(owner)+'的全部记录');
       label.addEventListener('click',()=>filter(owner.id,scene.key));
@@ -295,7 +302,12 @@
       label.append(mark);
     }
     const name=document.createElement('span');name.className='rv-name';name.textContent=ownerName(owner);
-    const sub=document.createElement('small');sub.textContent=publication?'发表记录':organization?'机构':'人物履历';name.append(sub);label.append(name);el.append(label);
+    if(record){
+      const sub=document.createElement('small');sub.textContent=publication?'发表记录':organization?'机构':'人物履历';name.append(sub);
+    }
+    label.append(name);el.append(label);
+    const hue=hues[(owner.series||2)-1]+(organization?0:10);
+    if(!record) return {el,label,mark:null,hue};
     const precise=record.precision==='day';
     const pin=document.createElement('span');pin.className='rv-pin';pin.hidden=!precise;pin.setAttribute('aria-hidden','true');
     const card=document.createElement('button');card.className='rv-event';card.type='button';card.dataset.event=record.id;
@@ -327,7 +339,7 @@
     card.setAttribute('aria-label',ownerName(owner)+'，'+record.date+'，'+title+'，查看详情');
     card.addEventListener('click',()=>showDetail(record));el.append(pin,card);
     const mark={record,pin,card,day:precise?Number(record.date.slice(-2)):null};
-    return {el,label,mark,hue:hues[(owner.series||2)-1]+(organization?0:10)};
+    return {el,label,mark,hue};
   }
   function toggleEventList(open) {
     eventList.hidden=!open;
@@ -358,15 +370,15 @@
       if(featured.size===maxLanes) break;
     }
     const ownersInOrder=new Set(scene.records.map(record=>sceneOwner(record).id));
+    const shared=activeConfluence?.record;
     const records=[...ownersInOrder].map(id=>featured.get(id)).filter(Boolean);
-    const key=records.map(record=>record.id+'/'+sceneOwner(record).id).join('|');
+    const displayed=shared?activeConfluence.members.map(member=>({owner:peopleById.get(member.person),record:null})):
+      records.map(record=>({owner:sceneOwner(record),record}));
+    const key=shared?'shared/'+shared.id:records.map(record=>record.id+'/'+sceneOwner(record).id).join('|');
     if(key===focusKey) return false;
     focusKey=key;
-    const previous=new Map(lanes.map(lane=>[lane.mark.record.id+'/'+lane.el.dataset.lane,lane]));
-    const next=records.map(record=>{
-      const owner=sceneOwner(record);
-      return previous.get(record.id+'/'+owner.id)||makeLane(owner,record);
-    });
+    const previous=new Map(lanes.map(lane=>[(lane.mark?.record.id||'')+'/'+lane.el.dataset.lane,lane]));
+    const next=displayed.map(({owner,record})=>previous.get((record?.id||'')+'/'+owner.id)||makeLane(owner,record));
     for(const lane of lanes) if(!next.includes(lane)) lane.el.remove();
     next.forEach((lane,i)=>{
       const current=laneHost.children[i];
@@ -374,8 +386,24 @@
     });
     lanes=next;
     stage.style.setProperty('--lane-count',lanes.length);
-    find('.rv-focus-count').textContent=records.length<scene.records.length?`显示 ${records.length} / ${scene.records.length} 条`:'';
-    showEvents.hidden=records.length===scene.records.length && eventList.hidden;
+    stage.classList.toggle('rv-junction-mode',!!shared);
+    junctionCard.hidden=junctionPin.hidden=!shared;
+    if(shared){
+      junctionCard.dataset.event=shared.id;
+      junctionCard.querySelector('img').src=assets[artworkFor(shared)];
+      const time=junctionCard.querySelector('time');
+      time.dateTime=shared.date;
+      time.textContent=shared.date+(shared.precision==='day'?'':' · '+precisionText[shared.precision]);
+      const title=eventDisplayTitle(shared,peopleById);
+      junctionCard.querySelector('b').textContent=title;
+      const total=displayParticipants(shared,peopleById).length;
+      junctionCard.querySelector('small').textContent=`人物交汇 · ${activeConfluence.members.length} 条轨道`+
+        (total>activeConfluence.members.length?` · 详情列出 ${total} 人`:'');
+      junctionPin.setAttribute('aria-label',title+'，查看事件详情');
+    }
+    const shown=shared?1:records.length;
+    find('.rv-focus-count').textContent=shown<scene.records.length?`显示 ${shown} / ${scene.records.length} 条`:'';
+    showEvents.hidden=shown===scene.records.length && eventList.hidden;
     layout();
     return true;
   }
@@ -412,8 +440,34 @@
   }
   const xFor=value=>left+span*(value-scene.first)/(scene.last-scene.first);
   function centerY(i,x) {
-    const u=(x-left)/Math.max(width-left,1),row=height/lanes.length;
+    const u=(x-left)/Math.max(width-left,1);
+    if(junction){
+      const row=(height-junction.top)/lanes.length;
+      return junction.top+row*(i+.5)+Math.sin(9*u+i*1.5)*Math.min(5,row*.10);
+    }
+    const row=height/lanes.length;
     return row*(i+.76)+row*(.11*Math.sin(8*u+i*1.7)+.07*Math.sin(16*u-i*1.2));
+  }
+  function gatherAt(x) {
+    if(!junction) return 1;
+    const run=x<junction.x?junction.lead:junction.tail;
+    const t=clamp(Math.abs(x-junction.x)/run,0,1);
+    return t*t*(3-2*t);
+  }
+  function sampleLane(i,start) {
+    const length=width-start, count=Math.ceil(length/7);
+    const xs=Array.from({length:count+1},(_,j)=>start+j/count*length);
+    if(junction) xs.splice(xs.findIndex(x=>x>=junction.x),0,junction.x);
+    const spine=new Path2D();
+    const samples=xs.map((x,j)=>{
+      const u=(x-start)/length, blend=gatherAt(x), center=centerY(i,x);
+      const y=junction?junction.y+(center-junction.y)*blend:center;
+      const thickness=junction?(5+2*Math.sin(15*u+2*i))*blend:
+        (9+9*(.5+.5*Math.sin(15*u+2*i)))*Math.min(1,width/460);
+      if(j) spine.lineTo(x,y);else spine.moveTo(x,y);
+      return {u,x,y,thickness};
+    });
+    return {spine,samples};
   }
   function layout() {
     const box=stage.getBoundingClientRect(),ruler=axis.getBoundingClientRect();
@@ -422,7 +476,29 @@
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx?.setTransform(ratio,0,0,ratio,0,0);
     const narrow=width<610,row=height/lanes.length;
+    const record=activeConfluence?.record;
+    junction=null;
+    if(record){
+      const x=record.precision==='day'?xFor(Number(record.date.slice(-2))):left+span/2;
+      const start=left*(narrow?.80:.89);
+      const cardWidth=Math.min(narrow?240:346,width-8);
+      const cardLeft=clamp(x-cardWidth/2,4,width-cardWidth-4);
+      junctionCard.style.left=cardLeft+'px';
+      junctionCard.style.width=cardWidth+'px';
+      const top=junctionCard.offsetHeight+26;
+      const y=(top+height)/2;
+      junction={x,y,top,start,lead:Math.max(1,(x-start)*.80),tail:Math.max(1,(width-x)*.86),
+        guideX:clamp(x,cardLeft+10,cardLeft+cardWidth-10),guideY:junctionCard.offsetHeight+6};
+      junctionPin.style.left=x+'px';
+      junctionPin.style.top=y+'px';
+      junctionPin.classList.toggle('rv-junction-approximate',record.precision!=='day');
+    }
     lanes.forEach((lane,i)=>{
+      lane.geometry=sampleLane(i,junction?.start??left*.63);
+      if(junction){
+        lane.label.style.top=centerY(i,junction.start)+'px';
+        return;
+      }
       lane.label.style.top=clamp(centerY(i,left*.6),i*row+38,(i+1)*row-38)+'px';
       const mark=lane.mark, fraction=.42+.16*(i%2);
       const pinX=mark.day===null?left+span*fraction:xFor(mark.day),pinY=centerY(i,pinX);
@@ -439,19 +515,20 @@
   function draw() {
     if (!ctx || !width) return;
     ctx.clearRect(0,0,width,height);
+    if(junction){
+      const {x,y,guideX,guideY}=junction;
+      ctx.strokeStyle='#a4bbd888';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(guideX,guideY);
+      ctx.quadraticCurveTo(x,guideY+12,x,y);
+      ctx.stroke();
+    }
     // The envelope stays attached to its dated pin. Individual strands twist and drift within it.
     lanes.forEach((lane,i)=>{
-      const start=left*.63, length=width-start, count=Math.ceil(length/7);
+      const {spine,samples}=lane.geometry;
+      const start=samples[0].x,length=width-start;
       ctx.lineJoin='round';
-      const spine=new Path2D();
-      const samples=[];
-      for(let j=0;j<=count;j++){
-        const u=j/count,x=start+u*length,y=centerY(i,x);
-        const thickness=(9+9*(.5+.5*Math.sin(15*u+2*i)))*Math.min(1,width/460);
-        samples.push({u,x,y,thickness});
-        if(j) spine.lineTo(x,y);else spine.moveTo(x,y);
-      }
-      for(const [weight,alpha] of [[26,.04],[16,.08],[7,.14]]){
+      const glow=junction?[[14,.04],[8,.12],[3,.26]]:[[26,.04],[16,.08],[7,.14]];
+      for(const [weight,alpha] of glow){
         ctx.strokeStyle=`hsla(${lane.hue},100%,62%,${alpha})`;
         ctx.lineWidth=weight;ctx.stroke(spine);
       }
@@ -467,7 +544,7 @@
           const sample=samples[j];
           if(j)ctx.lineTo(sample.x,edge(sample,a));else ctx.moveTo(sample.x,edge(sample,a));
         }
-        for(let j=count;j>=0;j--){const sample=samples[j];ctx.lineTo(sample.x,edge(sample,b));}
+        for(let j=samples.length-1;j>=0;j--){const sample=samples[j];ctx.lineTo(sample.x,edge(sample,b));}
         ctx.closePath();
         ctx.fillStyle=`hsla(${lane.hue+strip},100%,56%,${.08+.08*(1+Math.cos(a))})`;
         ctx.fill();
@@ -485,14 +562,15 @@
         ctx.stroke();
       }
       for(let k=0;k<5;k++){
-        const u=(phase*.052+k*.207+i*.21)%1,x=start+u*length,y=centerY(i,x);
+        const u=(phase*.052+k*.207+i*.21)%1,x=start+u*length,center=centerY(i,x);
+        const y=junction?junction.y+(center-junction.y)*gatherAt(x):center;
         const flare=ctx.createRadialGradient(x,y,0,x,y,8);
         flare.addColorStop(0,'#deefff');flare.addColorStop(.18,`hsla(${lane.hue},100%,76%,.8)`);flare.addColorStop(1,'transparent');
         ctx.fillStyle=flare;ctx.fillRect(x-8,y-8,16,16);
       }
       ctx.globalCompositeOperation='source-over';
       const mark=lane.mark;
-      if(mark.day!==null && mark.anchor){
+      if(mark?.day!=null && mark.anchor){
         const {pinX,pinY,cx,cy}=mark.anchor;
         ctx.strokeStyle='#aec5e68c';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(pinX,pinY);
         ctx.lineTo(cx+4,cy);ctx.stroke();
@@ -504,7 +582,7 @@
     const day=Math.floor(position+1e-7);
     const dated=scene.stops.length>0;
     const nearestStop=scene.stops.findLast(stop=>stop<=day)??null;
-    if(nearestStop!==focusDay){focusDay=nearestStop;renderFocus(focusDay);syncConfluence(focusDay);}
+    if(nearestStop!==focusDay){focusDay=nearestStop;syncConfluence(focusDay);renderFocus(focusDay);}
     const [year,month]=scene.key.split('-').map(Number);
     route.syncCursor(dated?Date.UTC(year,month-1,1)+(position-1)*86400000:careerDate(scene.key));
     const x=dated && motion.matches && playing?day:position;
@@ -515,7 +593,13 @@
     const spoken=dated?labelPeriod(scene)+' '+day+' 日':labelPeriod(scene)+' · 阅读进度 '+Math.round(position*100)+'%';
     if(scrub.getAttribute('aria-valuetext')!==spoken)scrub.setAttribute('aria-valuetext',spoken);
     const count=position<day+.55?(scene.recordsByDay.get(day)?.length||0):0;
+    const shared=activeConfluence?.record;
+    const meetingDay=shared?.precision==='day'?Number(shared.date.slice(-2)):null;
+    const meetingActive=meetingDay!==null && position>=meetingDay && position<meetingDay+.55;
+    junctionPin.classList.toggle('rv-lit',meetingActive);
+    junctionCard.classList.toggle('rv-lit',meetingActive);
     for(const {mark} of lanes){
+      if(!mark) continue;
       const active=mark.day!==null && position>=mark.day && position<mark.day+.55;
       if(mark.active!==active){
         mark.active=active; mark.pin.classList.toggle('rv-lit',active);mark.card.classList.toggle('rv-lit',active);
@@ -571,6 +655,8 @@
     filter('all',record.date.slice(0,7));
     if(record.precision==='day') seek(Number(record.date.slice(-2)));
     syncConfluence(focusDay,recordId);
+    renderFocus(focusDay);
+    updateDate(position);
     return true;
   }
   subject.addEventListener('change',()=>filter(subject.value,scene.key));
@@ -593,7 +679,7 @@
   });
   let dragging=null;
   stage.addEventListener('pointerdown',event=>{
-    if(!event.isPrimary || event.button!==0 || event.target.closest('button'))return;
+    if(!event.isPrimary || event.button!==0 || event.target.closest('button,a'))return;
     dragging={id:event.pointerId,x:event.clientX,y:event.clientY,started:false};
   });
   stage.addEventListener('pointermove',event=>{
@@ -638,7 +724,7 @@
   linkedSubject=initialRoute.page==='time-river' && selectable.has(initialRoute.id)?initialRoute.id:undefined;
   if(jumpToConfluence(initialRoute.recordId)){
     window.addEventListener('load',()=>setTimeout(()=>{
-      if(almanacRoute().recordId===initialRoute.recordId) confluence.scrollIntoView({block:'start'});
+      if(almanacRoute().recordId===initialRoute.recordId) sceneHead.scrollIntoView({block:'start'});
     }),{once:true});
   }else filter(linkedSubject||'all',linkedSubject?String(meta.coverageStart):meta.asOf.slice(0,7));
 })();
