@@ -27,6 +27,7 @@
 
   function identity(subject) {
     if(peopleById.has(subject.id)) return `<img class="ad-avatar" src="${portraitURL(subject)}" alt="">`;
+    if(assets[subject.id]) return `<img class="ad-avatar ad-logo" src="${assets[subject.id]}" alt="">`;
     return `<span class="ad-avatar ad-symbol" aria-hidden="true">${safeText(subject.label.slice(0,2))}</span>`;
   }
 

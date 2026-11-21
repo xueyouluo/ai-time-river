@@ -19,6 +19,7 @@
 .ad-list a:hover {border-color:#8edcff7a;background:#142945}
 .ad-list b {font-size:14px;font-weight:650}
 .ad-avatar {display:block;width:40px;aspect-ratio:1;object-fit:cover;border:1px solid #8aa3c569;border-radius:50%}
+.ad-logo {object-fit:contain;border-radius:9px}
 .ad-symbol {display:grid;place-items:center;background:#163050;color:#b9ddff;border-radius:9px;font-weight:700;font-size:13px}
 .ad-arrow {color:var(--rv-ice)}
 .ad-view .ad-empty {padding:18px 0;color:var(--rv-muted)}

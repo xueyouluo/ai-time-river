@@ -103,7 +103,14 @@ function createRiverPicker(select,{searchLabel,moreLabels}={}) {
         if(option.parentElement.hasAttribute('data-extra')) row.dataset.extra='';
         row.setAttribute('role','option');
         row.setAttribute('aria-selected',String(option.value===select.value));
-        row.textContent=option.textContent;
+        if(option.dataset.avatar){
+          const label=document.createElement('span'), avatar=document.createElement('img');
+          label.className='rv-picker-identity';
+          avatar.src=option.dataset.avatar;
+          avatar.alt='';
+          label.append(avatar,option.textContent);
+          row.append(label);
+        }else row.textContent=option.textContent;
         list.append(row);
         choices.push(row);
       }

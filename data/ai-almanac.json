@@ -562,9 +562,9 @@
     },
     {
       "id": "bytedance",
-      "name": "字节跳动 Seed",
+      "name": "字节跳动 · ByteDance",
       "series": 3,
-      "label": "字节 Seed"
+      "label": "字节跳动"
     },
     {
       "id": "mitpress",
@@ -1028,6 +1028,90 @@
       "name": "英国皇家学会",
       "label": "皇家学会",
       "series": 4
+    },
+    {
+      "id": "buffalo",
+      "name": "纽约州立大学布法罗分校",
+      "series": 1,
+      "label": "布法罗大学"
+    },
+    {
+      "id": "idd",
+      "name": "IDD Information Services",
+      "series": 3,
+      "label": "IDD"
+    },
+    {
+      "id": "infoseek",
+      "name": "Infoseek",
+      "series": 3,
+      "label": "Infoseek"
+    },
+    {
+      "id": "hit",
+      "name": "哈尔滨工业大学",
+      "series": 2,
+      "label": "哈工大"
+    },
+    {
+      "id": "toshiba",
+      "name": "东芝 · Toshiba",
+      "series": 3,
+      "label": "东芝"
+    },
+    {
+      "id": "isilk",
+      "name": "iSilk.com",
+      "series": 4,
+      "label": "iSilk.com"
+    },
+    {
+      "id": "nankai",
+      "name": "南开大学",
+      "series": 2,
+      "label": "南开"
+    },
+    {
+      "id": "kuxun",
+      "name": "酷讯",
+      "series": 3,
+      "label": "酷讯"
+    },
+    {
+      "id": "fanfou",
+      "name": "饭否",
+      "series": 3,
+      "label": "饭否"
+    },
+    {
+      "id": "99fang",
+      "name": "九九房",
+      "series": 4,
+      "label": "九九房"
+    },
+    {
+      "id": "beihang",
+      "name": "北京航空航天大学",
+      "series": 2,
+      "label": "北航"
+    },
+    {
+      "id": "ucriverside",
+      "name": "加州大学河滨分校",
+      "series": 1,
+      "label": "UC Riverside"
+    },
+    {
+      "id": "nju",
+      "name": "南京大学",
+      "series": 2,
+      "label": "南大"
+    },
+    {
+      "id": "ucsb",
+      "name": "加州大学圣巴巴拉分校",
+      "series": 1,
+      "label": "UC Santa Barbara"
     }
   ],
   "people": [
@@ -1396,6 +1480,54 @@
       "name": "John Jumper",
       "label": "John Jumper",
       "description": "从物理与化学研究进入 DeepMind，领导 AlphaFold2 开发，获 2024 年诺贝尔化学奖。"
+    },
+    {
+      "id": "robinli",
+      "name": "李彦宏 · Robin Li",
+      "label": "李彦宏",
+      "description": "百度联合创办人。早年从事搜索技术，之后在百度发布文心一言并介绍文心大模型。"
+    },
+    {
+      "id": "wanghaifeng",
+      "name": "王海峰 · Haifeng Wang",
+      "label": "王海峰",
+      "description": "百度 CTO，参与飞桨和文心体系建设，是早期 ERNIE 论文的共同作者。"
+    },
+    {
+      "id": "huawu",
+      "name": "吴华 · Hua Wu",
+      "label": "吴华",
+      "description": "自然语言处理和机器翻译研究者，早期 ERNIE 论文共同作者，担任百度技术委员会主席。"
+    },
+    {
+      "id": "zhangyiming",
+      "name": "张一鸣 · Yiming Zhang",
+      "label": "张一鸣",
+      "description": "字节跳动联合创办人，曾任 CEO，早期参与酷讯、饭否和九九房。"
+    },
+    {
+      "id": "wuyonghui",
+      "name": "吴永辉 · Yonghui Wu",
+      "label": "吴永辉",
+      "description": "Google 神经机器翻译论文署名首位，后加入字节跳动 Seed 负责研究。"
+    },
+    {
+      "id": "zhuwenjia",
+      "name": "朱文佳 · Wenjia Zhu",
+      "label": "朱文佳",
+      "description": "曾从事百度搜索和今日头条推荐与搜索，后参与字节跳动 Seed 的大模型工作。"
+    },
+    {
+      "id": "yangzhenyuan",
+      "name": "杨震原 · Zhenyuan Yang",
+      "label": "杨震原",
+      "description": "字节跳动技术副总裁，早期负责推荐系统，公开介绍过集团的机器学习工程和大模型探索。"
+    },
+    {
+      "id": "leili",
+      "name": "李磊 · Lei Li",
+      "label": "李磊",
+      "description": "字节跳动 AI Lab 创始负责人，曾任职百度，后在加州大学圣巴巴拉分校和卡内基梅隆大学任教。"
     }
   ],
   "sources": {
@@ -3859,6 +3991,438 @@
       "publisher": "小米 / 原始报告",
       "access": "paper"
     },
+    "robinBaidu": {
+      "title": "Robin Li — management biography",
+      "url": "https://ir.baidu.com/management/robin-li/",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "robinBuffalo": {
+      "title": "Robin Li, MS ’94",
+      "url": "https://www.buffalo.edu/news/releases/2012/03/13280.html",
+      "publisher": "布法罗大学",
+      "access": "page"
+    },
+    "robinPKU": {
+      "title": "Robin Li Yanhong — educational and career background",
+      "url": "https://pku-jri.ucla.edu/ssp/aboutssp/robinliyanhong",
+      "publisher": "北大与 UCLA 联合研究机构",
+      "access": "page"
+    },
+    "baiduFounderFiling": {
+      "title": "Baidu 20-F · History and executive background",
+      "url": "https://www.sec.gov/Archives/edgar/data/1329099/000119312506133151/d20f.htm",
+      "publisher": "百度 / 美国 SEC",
+      "access": "page"
+    },
+    "rankdexPatent": {
+      "title": "Hypertext document retrieval system and method",
+      "url": "https://patents.google.com/patent/US5920859A/en",
+      "publisher": "美国专利原文",
+      "access": "page"
+    },
+    "haifengHIT": {
+      "title": "哈工大校友王海峰的求学经历",
+      "url": "https://cs.hit.edu.cn/2024/0123/c11270a338100/page.htm",
+      "publisher": "哈尔滨工业大学",
+      "access": "page"
+    },
+    "haifengEarly": {
+      "title": "王海峰 · 教育和任职履历",
+      "url": "https://ir.hit.edu.cn/2024/1021/c19599a356041/page.htm",
+      "publisher": "哈尔滨工业大学",
+      "access": "page"
+    },
+    "haifengSchoolYears": {
+      "title": "王海峰：让 AI 造福人类",
+      "url": "https://www.isefc.org/index.php/en/2021-04-21-12-41-39/2021-08-13-04-19-43/33-2021-01-11-01-07-41/2021-01-11-05-29-33/440-ai",
+      "publisher": "中华国际科学交流基金会",
+      "access": "page"
+    },
+    "haifengBio": {
+      "title": "Haifeng Wang · current position and background",
+      "url": "https://haifengwang.net/",
+      "publisher": "王海峰",
+      "access": "page"
+    },
+    "haifengSVP": {
+      "title": "Baidu promotes Haifeng Wang to senior vice president",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/qi-lu-transition-new-role-baidu-baidu-promotes-haifeng-wang-0/",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "haifengCTO": {
+      "title": "Baidu executive biography and appointments",
+      "url": "https://ir.baidu.com/static-files/ee02be35-ab39-496b-9119-3f30a5e99e6f",
+      "publisher": "百度 2019 年度报告",
+      "access": "page"
+    },
+    "huawuBio": {
+      "title": "Hua Wu · affiliations and publications",
+      "url": "https://wuhuanlp.github.io/index.html",
+      "publisher": "吴华",
+      "access": "page"
+    },
+    "huawuCAS": {
+      "title": "吴华与王海峰访问中科院模式识别国家重点实验室",
+      "url": "https://nlpr.ia.ac.cn/cip/cqzongAcademicActsBefore.htm",
+      "publisher": "中科院自动化所",
+      "access": "page"
+    },
+    "huawuMSRA": {
+      "title": "Hua Wu · academic and professional biography",
+      "url": "https://aclanthology.org/anthology-files/anthology-files/pdf/bppf/2021.bppf-1.pdf",
+      "publisher": "ACL / 作者简介",
+      "access": "paper"
+    },
+    "huawuBaidu2010": {
+      "title": "百度研究人员公布自然语言处理研究进展",
+      "url": "https://home.baidu.com/home/index/news_detail/id/17441",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "pivotPaper": {
+      "title": "Pivot Language Approach for Phrase-Based Statistical Machine Translation",
+      "url": "https://aclanthology.org/P07-1108/",
+      "publisher": "ACL / 原始论文",
+      "access": "paper"
+    },
+    "paddleOpen": {
+      "title": "Baidu to Open Source New Platform for Deep Learning Community",
+      "url": "https://www.globenewswire.com/news-release/2016/09/01/1188805/0/en/Baidu-to-Open-Source-New-Platform-for-Deep-Learning-Community.html",
+      "publisher": "百度 / 公司发布",
+      "access": "page"
+    },
+    "ernie1Paper": {
+      "title": "ERNIE: Enhanced Representation through Knowledge Integration",
+      "url": "https://arxiv.org/abs/1904.09223",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "ernie2Paper": {
+      "title": "ERNIE 2.0: A Continual Pre-training Framework for Language Understanding",
+      "url": "https://arxiv.org/abs/1907.12412",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "ernie3Paper": {
+      "title": "ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "url": "https://arxiv.org/abs/2107.02137",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "ernieTitanPaper": {
+      "title": "ERNIE 3.0 Titan: Exploring Larger-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "url": "https://arxiv.org/abs/2112.12731",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "ernieBotLaunch": {
+      "title": "Baidu Unveils ERNIE Bot",
+      "url": "https://www.prnewswire.com/news-releases/baidu-unveils-ernie-bot-the-latest-generative-ai-mastering-chinese-language-and-multi-modal-generation-301774240.html",
+      "publisher": "百度 / 公司发布",
+      "access": "page"
+    },
+    "erniePress": {
+      "title": "文心一言新闻发布会录像",
+      "url": "https://www.youtube.com/watch?v=RnE_jI8p5Cg",
+      "publisher": "发布会现场录像",
+      "access": "page"
+    },
+    "ernieBotPublic": {
+      "title": "China’s Baidu makes AI chatbot Ernie Bot publicly available",
+      "url": "https://apnews.com/article/627bd09608816847907d41f44da235d9",
+      "publisher": "美联社 / 百度声明",
+      "access": "page"
+    },
+    "ernieAnnual": {
+      "title": "Form 20-F 2025 · ERNIE product history",
+      "url": "https://baidu.gcs-web.com/static-files/f655f8c4-bfaa-41c5-872c-005087bce94f",
+      "publisher": "百度 2025 年度报告",
+      "access": "page"
+    },
+    "ernie4Launch": {
+      "title": "Baidu Launches ERNIE 4.0 Foundation Model",
+      "url": "https://www.prnewswire.com/news-releases/baidu-launches-ernie-4-0-foundation-model-leading-a-new-wave-of-ai-native-applications-301958681.html",
+      "publisher": "百度 / 公司发布",
+      "access": "page"
+    },
+    "ernie4Turbo": {
+      "title": "Second quarter 2024 results · ERNIE 4.0 Turbo",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-second-quarter-2024-results",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "ernie45X1": {
+      "title": "Baidu Unveils ERNIE 4.5 and Reasoning Model ERNIE X1",
+      "url": "https://www.prnewswire.com/news-releases/baidu-unveils-ernie-4-5-and-reasoning-model-ernie-x1--makes-ernie-bot-free-ahead-of-schedule-302402490.html",
+      "publisher": "百度 / 公司发布",
+      "access": "page"
+    },
+    "ernie45Open": {
+      "title": "Announcing the Open Source Release of the ERNIE 4.5 Model Family",
+      "url": "https://ernie.baidu.com/research/posts/ernie4.5/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernie5Preview": {
+      "title": "Third quarter 2025 results · ERNIE 5.0 preview at Baidu World",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2025-results",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "ernie5World": {
+      "title": "Baidu Unveils ERNIE 5.0 at Baidu World 2025",
+      "url": "https://www.prnewswire.com/news-releases/baidu-unveils-ernie-5-0-and-a-series-of-ai-applications-at-baidu-world-2025--ramps-up-global-push-302614531.html",
+      "publisher": "百度 / 公司发布",
+      "access": "page"
+    },
+    "ernie5Model": {
+      "title": "ERNIE 5.0 · model overview",
+      "url": "https://ernie.baidu.com/blog/posts/ernie5.0/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernieImage": {
+      "title": "Introducing ERNIE-Image",
+      "url": "https://ernie.baidu.com/research/posts/ernie-image/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernie51": {
+      "title": "ERNIE 5.1 officially released",
+      "url": "https://ernie.baidu.com/blog/posts/ernie-5.1-0508-release/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernie55Base": {
+      "title": "Introducing ERNIE 5.5 Flash Base",
+      "url": "https://ernie.baidu.com/release/ernie-5-5-flash-base",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernie55Preview": {
+      "title": "Introducing ERNIE 5.5 Flash Preview",
+      "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "ernie55Index": {
+      "title": "Baidu ERNIE · dated release index",
+      "url": "https://ernie.baidu.com/",
+      "publisher": "百度文心",
+      "access": "page"
+    },
+    "baidu2026Q3": {
+      "title": "Third quarter 2026 results · November announcements",
+      "url": "https://ir.baidu.com/news-releases/news-release-details/baidu-announces-third-quarter-2026-results",
+      "publisher": "百度",
+      "access": "page"
+    },
+    "bytedanceAbout": {
+      "title": "关于我们 · 字节跳动产品与发展历程",
+      "url": "https://www.bytedance.com/about?locale=zh",
+      "publisher": "字节跳动",
+      "access": "page"
+    },
+    "zhangNankai": {
+      "title": "张一鸣在南开大学软件学院新生开学典礼上的讲话",
+      "url": "https://cs.nankai.edu.cn/info/1079/1292.htm",
+      "publisher": "南开大学 / 张一鸣",
+      "access": "page"
+    },
+    "zhangCaixin": {
+      "title": "CGI People Profile: Zhang Yiming",
+      "url": "https://www.caixinglobal.com/upload/People-Profile-Zhang-Yiming.pdf",
+      "publisher": "财新国际",
+      "access": "page"
+    },
+    "zhangCareer": {
+      "title": "张一鸣自述：因为刺激，所以创业",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8588291",
+      "publisher": "澎湃新闻 / 张一鸣自述",
+      "access": "page"
+    },
+    "zhangCEO": {
+      "title": "张一鸣公布卸任 CEO 计划及梁汝波接任",
+      "url": "https://www.yicai.com/news/101056345.html",
+      "publisher": "第一财经 / 张一鸣公开信",
+      "access": "page"
+    },
+    "zhangNankaiGift": {
+      "title": "南开校友张一鸣、梁汝波支持数学研究和人才培养",
+      "url": "https://news.nankai.edu.cn/ywsd/system/2024/08/20/030062959.shtml",
+      "publisher": "南开大学",
+      "access": "page"
+    },
+    "wuGNMT": {
+      "title": "Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+      "url": "https://arxiv.org/abs/1609.08144",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "wuParti": {
+      "title": "Scaling Autoregressive Models for Content-Rich Text-to-Image Generation",
+      "url": "https://arxiv.org/abs/2206.10789",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "wuPhD": {
+      "title": "2008 年博士毕业及早期 Google 任职 · 作者简介",
+      "url": "https://www.cs.ucr.edu/~stelo/papers/tcbb2010.pdf#page=14",
+      "publisher": "IEEE / 合著论文作者简介",
+      "access": "paper"
+    },
+    "wuEarly": {
+      "title": "南京大学本科、微软任职与河滨分校博士阶段 · 作者简介",
+      "url": "https://www.cs.ucr.edu/~stelo/papers/jbcb08.pdf#page=19",
+      "publisher": "原始论文作者简介",
+      "access": "paper"
+    },
+    "wuByteMove": {
+      "title": "Veteran Google AI researcher joins ByteDance in a leadership role",
+      "url": "https://www.scmp.com/tech/big-tech/article/3299146/veteran-google-ai-researcher-joins-tiktok-owner-bytedance-lead-foundational-research",
+      "publisher": "南华早报",
+      "access": "page"
+    },
+    "wuSeed2026": {
+      "title": "晚点独家丨吴永辉接管字节 Seed 这一年",
+      "url": "https://finance.sina.com.cn/roll/2026-02-09/doc-inhmfcph5447695.shtml",
+      "publisher": "晚点 LatePost / 新浪财经转载",
+      "access": "page"
+    },
+    "zhuToutiao": {
+      "title": "接棒陈林，今日头条新 CEO 朱文佳",
+      "url": "https://www.tmtpost.com/4192693.html",
+      "publisher": "钛媒体 / 本人采访",
+      "access": "page"
+    },
+    "zhuTiktok": {
+      "title": "朱文佳调任 TikTok 研发团队",
+      "url": "https://news.pedaily.cn/202102/467216.shtml",
+      "publisher": "投资界",
+      "access": "page"
+    },
+    "zhuSeed": {
+      "title": "字节 Seed 全员会，朱文佳和吴永辉介绍团队方向",
+      "url": "https://m.cls.cn/detail/1975683",
+      "publisher": "财联社",
+      "access": "page"
+    },
+    "yangBaiduCareer": {
+      "title": "杨震原在北航和百度的履历",
+      "url": "https://tech.ifeng.com/c/7lefqHuOQxk",
+      "publisher": "同期人物报道 / 凤凰网转载",
+      "access": "page"
+    },
+    "yangScience": {
+      "title": "杨震原负责字节 Seed 旗下 AI4S 团队",
+      "url": "https://www.nbd.com.cn/articles/2026-05-29/4412589.html",
+      "publisher": "每日经济新闻",
+      "access": "page"
+    },
+    "yangSpeech": {
+      "title": "杨震原回顾推荐系统与大模型探索",
+      "url": "https://www.36kr.com/p/3568362445405060",
+      "publisher": "36氪 / 杨震原公开讲话",
+      "access": "page"
+    },
+    "leiliCV": {
+      "title": "Lei Li · curriculum vitae",
+      "url": "https://www.cs.cmu.edu/~leili/lilei-cv.pdf",
+      "publisher": "李磊 / 卡内基梅隆大学",
+      "access": "page"
+    },
+    "leiliCMU": {
+      "title": "Lei Li · faculty biography",
+      "url": "https://www.lti.cs.cmu.edu/people/faculty/li-lei.html",
+      "publisher": "卡内基梅隆大学",
+      "access": "page"
+    },
+    "leiliLightSeq": {
+      "title": "LightSeq: A High Performance Inference Library for Transformers",
+      "url": "https://arxiv.org/abs/2010.13887",
+      "publisher": "原始论文",
+      "access": "paper"
+    },
+    "seedPortfolio": {
+      "title": "Seed Model Portfolio",
+      "url": "https://seed.bytedance.com/en/seed_model_portfolio",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "doubaoLaunch": {
+      "title": "豆包大模型正式发布 · 火山引擎原动力大会",
+      "url": "https://docs.volcengine.com/docs/technical-analysis/byte-dance-doubao-foundation-model-released-volcano-engine-full-stack-ai?lang=zh",
+      "publisher": "火山引擎",
+      "access": "page"
+    },
+    "seed16Launch": {
+      "title": "Seed1.6",
+      "url": "https://seed.bytedance.com/en/seed1_6",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedOSS": {
+      "title": "Seed-OSS: Long-Context Foundation Language Models",
+      "url": "https://github.com/ByteDance-Seed/seed-oss",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seed20Launch": {
+      "title": "Seed 2.0 Official Launch",
+      "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seed21Launch": {
+      "title": "Seed2.1 Officially Released: Advancing AI Productivity",
+      "url": "https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedance10Launch": {
+      "title": "Tech Report of Seedance 1.0 Is Now Publicly Available",
+      "url": "https://seed.bytedance.com/en/blog/seedance-1-0-%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%E6%8A%80%E6%9C%AF%E6%8A%A5%E5%91%8A%E5%85%AC%E5%BC%80",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedance20Launch": {
+      "title": "Seedance 2.0 Official Launch",
+      "url": "https://seed.bytedance.com/en/blog/seedance-2-0-official-launch",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedance25Launch": {
+      "title": "One-Take Creation, Flexible Referencing: Introducing Seedance 2.5",
+      "url": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedRealtimeLaunch": {
+      "title": "SeedRealtime 音视频全双工大模型发布",
+      "url": "https://seed.bytedance.com/zh/blog/seedrealtime-audio-visual-full-duplex-llm-released-toward-omni-modal-natural-interaction",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedream40Launch": {
+      "title": "Seedream 4.0 · model page",
+      "url": "https://seed.bytedance.com/en/seedream4_0/",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedream50ProLaunch": {
+      "title": "Beyond Generation, It Understands Design | Introducing Seedream 5.0 Pro",
+      "url": "https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
+    "seedream55Launch": {
+      "title": "生成更真实，百轮编辑更稳定｜Seedream 5.5 发布",
+      "url": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+      "publisher": "字节跳动 Seed",
+      "access": "page"
+    },
     "backprop": {
       "title": "Learning representations by back-propagating errors",
       "url": "https://www.nature.com/articles/323533a0",
@@ -4640,9 +5204,9 @@
       "access": "page"
     },
     "release-doubao15": {
-      "title": "Doubao-1.5-pro — 发布资料",
+      "title": "豆包 1.5 Pro — 发布资料",
       "url": "https://seed.bytedance.com/en/seed_model_portfolio",
-      "publisher": "字节跳动 Seed",
+      "publisher": "字节跳动 · ByteDance",
       "access": "page"
     },
     "release-grok3": {
@@ -4724,9 +5288,9 @@
       "access": "page"
     },
     "release-seed20": {
-      "title": "Seed2.0 — 发布资料",
-      "url": "https://seed.bytedance.com/en/seed_model_portfolio",
-      "publisher": "字节跳动 Seed",
+      "title": "豆包 Seed2.0 — 发布资料",
+      "url": "https://seed.bytedance.com/en/blog/seed-2-0-official-launch",
+      "publisher": "字节跳动 · ByteDance",
       "access": "page"
     },
     "release-qwen35": {
@@ -11599,6 +12163,1264 @@
       ]
     },
     {
+      "id": "robin-pku",
+      "date": "1991",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "毕业于北大",
+      "title": "李彦宏获得北京大学学士学位",
+      "summary": "毕业后赴布法罗大学继续学习。",
+      "sourceIds": [
+        "robinPKU",
+        "robinBuffalo"
+      ],
+      "relatedOrganizations": [
+        "pku"
+      ]
+    },
+    {
+      "id": "robin-buffalo",
+      "date": "1991",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "赴布法罗求学",
+      "title": "李彦宏到布法罗大学读计算机科学",
+      "summary": "于 1994 年获得硕士学位。",
+      "sourceIds": [
+        "robinBuffalo",
+        "robinPKU"
+      ],
+      "relatedOrganizations": [
+        "buffalo"
+      ]
+    },
+    {
+      "id": "robin-rankdex",
+      "date": "1999-07-06",
+      "precision": "day",
+      "lane": "robinli",
+      "type": "research",
+      "short": "取得搜索专利",
+      "title": "李彦宏的超文本检索专利获授权",
+      "summary": "专利说明如何利用网页之间的超链接辅助排序。",
+      "sourceIds": [
+        "rankdexPatent",
+        "baiduFounderFiling"
+      ],
+      "relatedOrganizations": [
+        "infoseek"
+      ]
+    },
+    {
+      "id": "baidu-founded",
+      "date": "2000-01",
+      "precision": "month",
+      "lane": "baidu",
+      "type": "founding",
+      "short": "创办百度",
+      "title": "李彦宏与徐勇联合创办百度",
+      "summary": "早期向网站提供中文检索服务。",
+      "sourceIds": [
+        "baiduFounderFiling",
+        "robinBuffalo"
+      ],
+      "people": [
+        "robinli"
+      ],
+      "participants": [
+        {
+          "person": "robinli",
+          "name": "李彦宏",
+          "role": "联合创办人"
+        },
+        {
+          "name": "徐勇",
+          "role": "联合创办人"
+        }
+      ]
+    },
+    {
+      "id": "haifeng-hit-entrance",
+      "date": "1989",
+      "precision": "year",
+      "lane": "wanghaifeng",
+      "type": "education",
+      "short": "入读哈工大",
+      "title": "王海峰入读哈工大计算机系",
+      "summary": "在本科毕业设计中接触机器翻译研究。",
+      "sourceIds": [
+        "haifengSchoolYears",
+        "haifengHIT"
+      ],
+      "relatedOrganizations": [
+        "hit"
+      ]
+    },
+    {
+      "id": "haifeng-hit-phd",
+      "date": "1999-03",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "education",
+      "short": "博士毕业",
+      "title": "王海峰在哈工大取得计算机专业博士学位",
+      "summary": "此前在同一所学校获得学士和硕士学位，求学阶段连在一条线上。",
+      "sourceIds": [
+        "haifengHIT",
+        "haifengEarly"
+      ],
+      "relatedOrganizations": [
+        "hit"
+      ]
+    },
+    {
+      "id": "haifeng-svp",
+      "date": "2018-05-18",
+      "precision": "day",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "出任百度高级副总裁",
+      "title": "王海峰出任百度高级副总裁、AI 技术平台体系负责人",
+      "summary": "管理机器学习、自然语言处理、知识图谱等技术方向。",
+      "sourceIds": [
+        "haifengSVP"
+      ],
+      "relatedOrganizations": [
+        "baidu"
+      ]
+    },
+    {
+      "id": "haifeng-cto",
+      "date": "2019-05",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "出任百度 CTO",
+      "title": "王海峰出任百度首席技术官",
+      "summary": "2019 年百度年报记载了该任命。",
+      "sourceIds": [
+        "haifengCTO"
+      ],
+      "relatedOrganizations": [
+        "baidu"
+      ]
+    },
+    {
+      "id": "huawu-phd",
+      "date": "2001",
+      "precision": "year",
+      "lane": "huawu",
+      "type": "education",
+      "short": "获中科院博士学位",
+      "title": "吴华在中国科学院自动化研究所获博士学位",
+      "summary": "毕业后曾在微软亚洲研究院和东芝中国研发中心从事自然语言处理。",
+      "sourceIds": [
+        "huawuCAS",
+        "huawuMSRA"
+      ],
+      "relatedOrganizations": [
+        "casia"
+      ]
+    },
+    {
+      "id": "toshiba-pivot-translation",
+      "date": "2007-06",
+      "precision": "month",
+      "lane": "toshiba",
+      "type": "research",
+      "short": "发表机器翻译研究",
+      "title": "发表机器翻译研究 · Pivot Language Approach for Phrase-Based Statistical Machine Translation",
+      "summary": "吴华和王海峰在东芝任职期间共同研究借助中间语言的统计机器翻译。",
+      "sourceIds": [
+        "pivotPaper"
+      ],
+      "paper": {
+        "title": "Pivot Language Approach for Phrase-Based Statistical Machine Translation",
+        "authors": [
+          {
+            "name": "Hua Wu",
+            "person": "huawu"
+          },
+          {
+            "name": "Haifeng Wang",
+            "person": "wanghaifeng"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "huawu",
+        "wanghaifeng"
+      ]
+    },
+    {
+      "id": "baidu-paddle-open",
+      "date": "2016-09-01",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "宣布开源飞桨",
+      "title": "百度宣布开源 PaddlePaddle 深度学习平台",
+      "summary": "百度公布将面向开发者开放自研深度学习框架的计划。",
+      "sourceIds": [
+        "paddleOpen"
+      ]
+    },
+    {
+      "id": "ernie-original",
+      "date": "2019-04-19",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "research",
+      "short": "文心 ERNIE",
+      "title": "文心 ERNIE · ERNIE: Enhanced Representation through Knowledge Integration",
+      "summary": "百度团队公开结合词组和实体知识的语言预训练研究。",
+      "sourceIds": [
+        "ernie1Paper"
+      ],
+      "paper": {
+        "title": "ERNIE: Enhanced Representation through Knowledge Integration",
+        "authors": [
+          {
+            "name": "Yu Sun"
+          },
+          {
+            "name": "Shuohuan Wang"
+          },
+          {
+            "name": "Hua Wu",
+            "person": "huawu"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "huawu"
+      ],
+      "model": {
+        "name": "文心 ERNIE",
+        "stage": "论文公开"
+      }
+    },
+    {
+      "id": "ernie-2",
+      "date": "2019-07-29",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "research",
+      "short": "文心 ERNIE 2.0",
+      "title": "文心 ERNIE 2.0 · ERNIE 2.0: A Continual Pre-training Framework for Language Understanding",
+      "summary": "论文提出持续加入预训练任务的框架。",
+      "sourceIds": [
+        "ernie2Paper"
+      ],
+      "paper": {
+        "title": "ERNIE 2.0: A Continual Pre-training Framework for Language Understanding",
+        "authors": [
+          {
+            "name": "Yu Sun"
+          },
+          {
+            "name": "Shuohuan Wang"
+          },
+          {
+            "name": "Hua Wu",
+            "person": "huawu"
+          },
+          {
+            "name": "Haifeng Wang",
+            "person": "wanghaifeng"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "huawu",
+        "wanghaifeng"
+      ],
+      "model": {
+        "name": "文心 ERNIE 2.0",
+        "stage": "论文公开"
+      }
+    },
+    {
+      "id": "ernie-3",
+      "date": "2021-07-05",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "research",
+      "short": "文心 ERNIE 3.0",
+      "title": "文心 ERNIE 3.0 · ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "summary": "论文将语言理解与生成任务纳入统一的知识增强预训练框架。",
+      "sourceIds": [
+        "ernie3Paper"
+      ],
+      "paper": {
+        "title": "ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+        "authors": [
+          {
+            "name": "Yu Sun"
+          },
+          {
+            "name": "Shuohuan Wang"
+          },
+          {
+            "name": "Hua Wu",
+            "person": "huawu"
+          },
+          {
+            "name": "Haifeng Wang",
+            "person": "wanghaifeng"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "huawu",
+        "wanghaifeng"
+      ],
+      "model": {
+        "name": "文心 ERNIE 3.0",
+        "stage": "论文公开"
+      }
+    },
+    {
+      "id": "ernie-titan",
+      "date": "2021-12-23",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "research",
+      "short": "文心 ERNIE 3.0 Titan",
+      "title": "文心 ERNIE 3.0 Titan · ERNIE 3.0 Titan: Exploring Larger-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "summary": "公开 2600 亿参数的知识增强语言模型研究。",
+      "sourceIds": [
+        "ernieTitanPaper"
+      ],
+      "paper": {
+        "title": "ERNIE 3.0 Titan: Exploring Larger-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+        "authors": [
+          {
+            "name": "Shuohuan Wang"
+          },
+          {
+            "name": "Yu Sun"
+          },
+          {
+            "name": "Hua Wu",
+            "person": "huawu"
+          },
+          {
+            "name": "Haifeng Wang",
+            "person": "wanghaifeng"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "huawu",
+        "wanghaifeng"
+      ],
+      "model": {
+        "name": "文心 ERNIE 3.0 Titan",
+        "stage": "论文公开"
+      }
+    },
+    {
+      "id": "baidu-ernie-bot",
+      "date": "2023-03-16",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "推出文心一言",
+      "title": "百度展示文心一言并开启邀请测试",
+      "summary": "李彦宏展示对话、文本生成等场景，王海峰介绍技术和研发历程。",
+      "sourceIds": [
+        "ernieBotLaunch",
+        "erniePress"
+      ],
+      "people": [
+        "robinli",
+        "wanghaifeng"
+      ],
+      "participants": [
+        {
+          "person": "robinli",
+          "name": "李彦宏",
+          "role": "发布会主讲"
+        },
+        {
+          "person": "wanghaifeng",
+          "name": "王海峰",
+          "role": "发布会主讲"
+        }
+      ]
+    },
+    {
+      "id": "ernie-35",
+      "date": "2023-05",
+      "precision": "month",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 3.5",
+      "title": "文心 ERNIE 3.5 发布",
+      "summary": "据百度年报，ERNIE 3.5 成为文心一言的基础模型。",
+      "sourceIds": [
+        "ernieAnnual"
+      ],
+      "model": {
+        "name": "文心 ERNIE 3.5",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "baidu-ernie-bot-public",
+      "date": "2023-08-31",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "开放文心一言",
+      "title": "文心一言面向公众开放",
+      "summary": "文心一言此前采用邀请测试。",
+      "sourceIds": [
+        "ernieBotPublic"
+      ]
+    },
+    {
+      "id": "ernie-40",
+      "date": "2023-10-17",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 4.0",
+      "title": "文心 ERNIE 4.0 发布",
+      "summary": "百度世界大会公布新一代基础模型，展示理解、生成、推理与记忆能力。",
+      "sourceIds": [
+        "ernie4Launch"
+      ],
+      "model": {
+        "name": "文心 ERNIE 4.0",
+        "stage": "发布"
+      },
+      "people": [
+        "robinli"
+      ],
+      "participants": [
+        {
+          "person": "robinli",
+          "name": "李彦宏",
+          "role": "发布会主讲"
+        }
+      ]
+    },
+    {
+      "id": "ernie-40-turbo",
+      "date": "2024-06",
+      "precision": "month",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 4.0 Turbo",
+      "title": "文心 ERNIE 4.0 Turbo 发布",
+      "summary": "百度在第二季度业绩公告中将模型发布时间列为 2024 年 6 月。",
+      "sourceIds": [
+        "ernie4Turbo"
+      ],
+      "model": {
+        "name": "文心 ERNIE 4.0 Turbo",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-45",
+      "date": "2025-03-16",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 4.5",
+      "title": "文心 ERNIE 4.5 发布",
+      "summary": "百度推出新一代原生多模态基础模型。",
+      "sourceIds": [
+        "ernie45X1"
+      ],
+      "model": {
+        "name": "文心 ERNIE 4.5",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-x1",
+      "date": "2025-03-16",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE X1",
+      "title": "文心 ERNIE X1 发布",
+      "summary": "推理模型与 ERNIE 4.5 同日发布，支持调用工具。",
+      "sourceIds": [
+        "ernie45X1"
+      ],
+      "model": {
+        "name": "文心 ERNIE X1",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-45-open",
+      "date": "2025-06-30",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 4.5",
+      "title": "文心 ERNIE 4.5 开放权重",
+      "summary": "百度开放 ERNIE 4.5 系列不同参数规模的多模态及文本模型权重。",
+      "sourceIds": [
+        "ernie45Open"
+      ],
+      "model": {
+        "name": "文心 ERNIE 4.5",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-50-preview",
+      "date": "2025-11-13",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 5.0",
+      "title": "文心 ERNIE 5.0 公布预览",
+      "summary": "百度世界大会介绍原生全模态基础模型，覆盖文本、图像、音频和视频。",
+      "sourceIds": [
+        "ernie5World",
+        "ernie5Preview"
+      ],
+      "model": {
+        "name": "文心 ERNIE 5.0",
+        "stage": "公布预览"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-50",
+      "date": "2026-01",
+      "precision": "month",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 5.0",
+      "title": "文心 ERNIE 5.0 发布更新版",
+      "summary": "百度在年报中记载 2026 年 1 月发布更新版本。",
+      "sourceIds": [
+        "ernieAnnual",
+        "ernie5Model"
+      ],
+      "model": {
+        "name": "文心 ERNIE 5.0",
+        "stage": "发布更新版"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-image",
+      "date": "2026-04-15",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE-Image",
+      "title": "文心 ERNIE-Image 开放权重",
+      "summary": "发布面向图像生成的模型，支持复杂文字排版与版式控制。",
+      "sourceIds": [
+        "ernieImage",
+        "ernie55Index"
+      ],
+      "model": {
+        "name": "文心 ERNIE-Image",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-51",
+      "date": "2026-05-09",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 5.1",
+      "title": "文心 ERNIE 5.1 正式发布",
+      "summary": "按百度文心官方英文发布索引记载的正式发布日期收录。",
+      "sourceIds": [
+        "ernie51",
+        "ernie55Index"
+      ],
+      "model": {
+        "name": "文心 ERNIE 5.1",
+        "stage": "正式发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-55-flash-base",
+      "date": "2026-11-05",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 5.5 Flash Base",
+      "title": "文心 ERNIE 5.5 Flash Base 开放权重",
+      "summary": "开放 Flash 基座预训练权重。",
+      "sourceIds": [
+        "ernie55Base",
+        "ernie55Index"
+      ],
+      "model": {
+        "name": "文心 ERNIE 5.5 Flash Base",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "ernie-55-flash-preview",
+      "date": "2026-11-11",
+      "precision": "day",
+      "lane": "baidu",
+      "type": "product",
+      "short": "文心 ERNIE 5.5 Flash Preview",
+      "title": "文心 ERNIE 5.5 Flash Preview 开放预览",
+      "summary": "百度公布面向助手场景的后训练版本，通过百度智能云千帆提供预览调用。",
+      "sourceIds": [
+        "ernie55Preview",
+        "ernie55Index",
+        "baidu2026Q3"
+      ],
+      "model": {
+        "name": "文心 ERNIE 5.5 Flash Preview",
+        "stage": "开放预览"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "zhang-nankai",
+      "date": "2001",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "入读南开",
+      "title": "张一鸣入读南开大学",
+      "summary": "先学习微电子，后转入软件工程。",
+      "sourceIds": [
+        "zhangNankai",
+        "zhangCaixin"
+      ],
+      "relatedOrganizations": [
+        "nankai"
+      ]
+    },
+    {
+      "id": "bytedance-founded",
+      "date": "2012-03",
+      "precision": "month",
+      "lane": "bytedance",
+      "type": "founding",
+      "short": "创办字节跳动",
+      "title": "张一鸣与梁汝波等联合创办字节跳动",
+      "summary": "今日头条在同年推出。",
+      "sourceIds": [
+        "bytedanceAbout",
+        "zhangCEO",
+        "zhangCareer"
+      ],
+      "people": [
+        "zhangyiming"
+      ],
+      "participants": [
+        {
+          "person": "zhangyiming",
+          "name": "张一鸣",
+          "role": "联合创办人"
+        },
+        {
+          "name": "梁汝波",
+          "role": "联合创办人"
+        }
+      ]
+    },
+    {
+      "id": "zhang-ceo-handover",
+      "date": "2021-05-20",
+      "precision": "day",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "宣布卸任 CEO",
+      "title": "张一鸣宣布将卸任字节跳动 CEO",
+      "summary": "公开信宣布由联合创办人梁汝波接任，双方随后交接。",
+      "sourceIds": [
+        "zhangCEO"
+      ],
+      "relatedOrganizations": [
+        "bytedance"
+      ]
+    },
+    {
+      "id": "zhang-nankai-gift",
+      "date": "2024-08-20",
+      "precision": "day",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "支持南开数学研究",
+      "title": "张一鸣与梁汝波支持南开大学数学研究",
+      "summary": "南开大学公布两位校友的联合捐赠，用于科研和人才培养。",
+      "sourceIds": [
+        "zhangNankaiGift"
+      ],
+      "relatedOrganizations": [
+        "nankai"
+      ]
+    },
+    {
+      "id": "wu-nju",
+      "date": "2001-07",
+      "precision": "month",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "毕业于南京大学",
+      "title": "吴永辉获南京大学计算机科学与工程学士学位",
+      "summary": "毕业后在微软上海从事技术工作。",
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "relatedOrganizations": [
+        "nju"
+      ]
+    },
+    {
+      "id": "wu-ucr-phd",
+      "date": "2008-08",
+      "precision": "month",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "获计算机博士学位",
+      "title": "吴永辉在加州大学河滨分校获博士学位",
+      "summary": "论文作者简介列出毕业时间、导师及其后的 Google 任职。",
+      "sourceIds": [
+        "wuPhD"
+      ],
+      "relatedOrganizations": [
+        "ucriverside"
+      ]
+    },
+    {
+      "id": "google-gnmt",
+      "date": "2016-09-26",
+      "precision": "day",
+      "lane": "google",
+      "type": "research",
+      "short": "发表 Google 神经机器翻译",
+      "title": "发表 Google 神经机器翻译 · Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+      "summary": "吴永辉署名首位，系统应用端到端神经网络进行机器翻译。",
+      "sourceIds": [
+        "wuGNMT"
+      ],
+      "paper": {
+        "title": "Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+        "authors": [
+          {
+            "name": "Yonghui Wu",
+            "person": "wuyonghui"
+          },
+          {
+            "name": "Mike Schuster"
+          },
+          {
+            "name": "Zhifeng Chen"
+          },
+          {
+            "name": "Quoc V. Le",
+            "person": "quoc"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "wuyonghui",
+        "quoc"
+      ]
+    },
+    {
+      "id": "google-parti",
+      "date": "2022-06-22",
+      "precision": "day",
+      "lane": "google",
+      "type": "research",
+      "short": "发表 Parti",
+      "title": "发表 Parti · Scaling Autoregressive Models for Content-Rich Text-to-Image Generation",
+      "summary": "Google 团队研究自回归文本生成图像，吴永辉为共同作者。",
+      "sourceIds": [
+        "wuParti"
+      ],
+      "paper": {
+        "title": "Scaling Autoregressive Models for Content-Rich Text-to-Image Generation",
+        "authors": [
+          {
+            "name": "Jiahui Yu"
+          },
+          {
+            "name": "Yonghui Wu",
+            "person": "wuyonghui"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "wuyonghui"
+      ]
+    },
+    {
+      "id": "seed-research-leads",
+      "date": "2025-03-18",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "work",
+      "short": "介绍 Seed 研究分工",
+      "title": "吴永辉与朱文佳介绍字节跳动 Seed 的研究方向",
+      "summary": "两人在 Seed 全员会上介绍基础研究、模型应用与团队方向。",
+      "sourceIds": [
+        "zhuSeed"
+      ],
+      "people": [
+        "wuyonghui",
+        "zhuwenjia"
+      ],
+      "participants": [
+        {
+          "person": "wuyonghui",
+          "name": "吴永辉",
+          "role": "基础研究"
+        },
+        {
+          "person": "zhuwenjia",
+          "name": "朱文佳",
+          "role": "模型应用"
+        }
+      ]
+    },
+    {
+      "id": "zhu-toutiao-ceo",
+      "date": "2019-11",
+      "precision": "month",
+      "lane": "zhuwenjia",
+      "type": "work",
+      "short": "出任今日头条 CEO",
+      "title": "朱文佳以今日头条 CEO 身份公开亮相",
+      "summary": "从推荐与搜索算法工作转至产品负责岗位。",
+      "sourceIds": [
+        "zhuToutiao"
+      ],
+      "relatedOrganizations": [
+        "bytedance"
+      ]
+    },
+    {
+      "id": "zhu-tiktok",
+      "date": "2021-02",
+      "precision": "month",
+      "lane": "zhuwenjia",
+      "type": "work",
+      "short": "调任 TikTok 研发",
+      "title": "朱文佳在字节跳动内部调任 TikTok 研发团队",
+      "summary": "从今日头条转到 TikTok 技术团队。",
+      "sourceIds": [
+        "zhuTiktok"
+      ],
+      "relatedOrganizations": [
+        "bytedance"
+      ]
+    },
+    {
+      "id": "yang-beihang",
+      "date": "2005",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "education",
+      "short": "毕业于北航",
+      "title": "杨震原从北航计算机系毕业",
+      "summary": "毕业后在百度从事搜索架构工作。",
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ],
+      "relatedOrganizations": [
+        "beihang"
+      ]
+    },
+    {
+      "id": "yang-research-retrospective",
+      "date": "2025-11",
+      "precision": "month",
+      "lane": "yangzhenyuan",
+      "type": "work",
+      "short": "回顾字节大模型探索",
+      "title": "杨震原回顾字节的推荐系统和早期大模型实验",
+      "summary": "在奖学金颁奖活动上回顾从推荐工程到大模型训练的过程。",
+      "sourceIds": [
+        "yangSpeech"
+      ],
+      "relatedOrganizations": [
+        "bytedance"
+      ]
+    },
+    {
+      "id": "yang-ai4s",
+      "date": "2026-05-29",
+      "precision": "day",
+      "lane": "yangzhenyuan",
+      "type": "work",
+      "short": "负责 AI for Science",
+      "title": "杨震原接管字节 Seed 旗下 AI for Science 团队",
+      "summary": "同期报道确认团队调整，研究方向包括人工智能辅助科研。",
+      "sourceIds": [
+        "yangScience"
+      ],
+      "relatedOrganizations": [
+        "bytedance"
+      ]
+    },
+    {
+      "id": "leili-sjtu",
+      "date": "2002-09",
+      "precision": "month",
+      "lane": "leili",
+      "type": "education",
+      "short": "入读上海交大",
+      "title": "李磊入读上海交大计算机系 ACM 班",
+      "summary": "本科毕业设计方向为语义搜索。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "leili-cmu-phd",
+      "date": "2011-09",
+      "precision": "month",
+      "lane": "leili",
+      "type": "education",
+      "short": "获计算机博士学位",
+      "title": "李磊在卡内基梅隆大学获博士学位",
+      "summary": "博士论文研究协同演化时间序列的挖掘算法。",
+      "sourceIds": [
+        "leiliCV"
+      ],
+      "relatedOrganizations": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "bytedance-lightseq",
+      "date": "2020-10-23",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "research",
+      "short": "发表 LightSeq",
+      "title": "发表 LightSeq · LightSeq: A High Performance Inference Library for Transformers",
+      "summary": "李磊等发表面向 Transformer 的推理加速库研究。",
+      "sourceIds": [
+        "leiliLightSeq"
+      ],
+      "paper": {
+        "title": "LightSeq: A High Performance Inference Library for Transformers",
+        "authors": [
+          {
+            "name": "Xiaohui Wang"
+          },
+          {
+            "name": "Ying Xiong"
+          },
+          {
+            "name": "Yang Wei"
+          },
+          {
+            "name": "Mingxuan Wang"
+          },
+          {
+            "name": "Lei Li",
+            "person": "leili"
+          }
+        ],
+        "selected": true
+      },
+      "people": [
+        "leili"
+      ]
+    },
+    {
+      "id": "doubao-initial",
+      "date": "2024-05-15",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "豆包大模型 Pro / Lite",
+      "title": "豆包大模型 Pro / Lite 首次发布",
+      "summary": "火山引擎原动力大会发布字节跳动自研豆包大模型，通过火山方舟提供服务。",
+      "sourceIds": [
+        "doubaoLaunch"
+      ],
+      "model": {
+        "name": "豆包大模型 Pro / Lite",
+        "stage": "首次发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-15-vl",
+      "date": "2025-05-13",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "豆包 Seed1.5-VL",
+      "title": "豆包 Seed1.5-VL 公布",
+      "summary": "字节跳动推出视觉语言模型，覆盖图像理解和多模态推理。",
+      "sourceIds": [
+        "seedPortfolio"
+      ],
+      "model": {
+        "name": "豆包 Seed1.5-VL",
+        "stage": "公布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedance-10",
+      "date": "2025-06-11",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedance 1.0",
+      "title": "Seedance 1.0 发布",
+      "summary": "推出支持文本和图像输入的视频生成模型，并公布技术报告。",
+      "sourceIds": [
+        "seedance10Launch"
+      ],
+      "model": {
+        "name": "Seedance 1.0",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-16",
+      "date": "2025-06-25",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "豆包 Seed1.6",
+      "title": "豆包 Seed1.6 发布",
+      "summary": "Seed 团队发布支持多模态理解和推理的通用模型。",
+      "sourceIds": [
+        "seed16Launch",
+        "seedPortfolio"
+      ],
+      "model": {
+        "name": "豆包 Seed1.6",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-oss-36b",
+      "date": "2025-08-20",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seed-OSS 36B",
+      "title": "Seed-OSS 36B 开放权重",
+      "summary": "公开基础和指令版本，模型卡标注 Apache 2.0 许可证与 512K 上下文。",
+      "sourceIds": [
+        "seedOSS"
+      ],
+      "model": {
+        "name": "Seed-OSS 36B",
+        "stage": "开放权重"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedream-40",
+      "date": "2025-09-09",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedream 4.0",
+      "title": "Seedream 4.0 发布",
+      "summary": "模型统一支持图像生成与编辑。",
+      "sourceIds": [
+        "seedream40Launch",
+        "seedPortfolio"
+      ],
+      "model": {
+        "name": "Seedream 4.0",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-18",
+      "date": "2025-12-17",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "豆包 Seed1.8",
+      "title": "豆包 Seed1.8 发布",
+      "summary": "字节跳动推出新一代通用多模态模型。",
+      "sourceIds": [
+        "seedPortfolio"
+      ],
+      "model": {
+        "name": "豆包 Seed1.8",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedance-20",
+      "date": "2026-02-12",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedance 2.0",
+      "title": "Seedance 2.0 发布",
+      "summary": "模型支持文本、图像、音频和视频等参考输入，用于音视频生成。",
+      "sourceIds": [
+        "seedance20Launch"
+      ],
+      "model": {
+        "name": "Seedance 2.0",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-21",
+      "date": "2026-06-23",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "豆包 Seed2.1",
+      "title": "豆包 Seed2.1 发布",
+      "summary": "发布 Pro 和 Turbo 两个型号，重点面向智能体和代码工程任务。",
+      "sourceIds": [
+        "seed21Launch",
+        "seedPortfolio"
+      ],
+      "model": {
+        "name": "豆包 Seed2.1",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedream-50-pro",
+      "date": "2026-07-08",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedream 5.0 Pro",
+      "title": "Seedream 5.0 Pro 发布",
+      "summary": "面向设计场景的图像生成与编辑模型，支持图文排版和分层输出。",
+      "sourceIds": [
+        "seedream50ProLaunch"
+      ],
+      "model": {
+        "name": "Seedream 5.0 Pro",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedance-25",
+      "date": "2026-07-31",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedance 2.5",
+      "title": "Seedance 2.5 发布",
+      "summary": "提供音视频联合生成与多种参考控制，陆续上线即梦 AI、豆包专业版等平台。",
+      "sourceIds": [
+        "seedance25Launch"
+      ],
+      "model": {
+        "name": "Seedance 2.5",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seed-realtime",
+      "date": "2026-08-05",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "SeedRealtime",
+      "title": "SeedRealtime 发布",
+      "summary": "原生音视频全双工大模型，支持基于音频、视频和文本流实时交互。",
+      "sourceIds": [
+        "seedRealtimeLaunch"
+      ],
+      "model": {
+        "name": "SeedRealtime",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
+      "id": "seedream-55",
+      "date": "2026-11-09",
+      "precision": "day",
+      "lane": "bytedance",
+      "type": "product",
+      "short": "Seedream 5.5",
+      "title": "Seedream 5.5 发布",
+      "summary": "推出支持图像生成和连续多轮编辑的新版模型。",
+      "sourceIds": [
+        "seedream55Launch"
+      ],
+      "model": {
+        "name": "Seedream 5.5",
+        "stage": "发布"
+      },
+      "people": [],
+      "participants": []
+    },
+    {
       "id": "hinton-mrc",
       "date": "1980-10",
       "precision": "month",
@@ -13952,6 +15774,376 @@
       "branch": "luo-xiaomi"
     },
     {
+      "id": "robin-idd",
+      "date": "1994",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "work",
+      "short": "加入 IDD",
+      "title": "李彦宏在布法罗大学毕业后加入 IDD",
+      "summary": "在道琼斯旗下的金融信息服务部门从事信息检索。",
+      "sourceIds": [
+        "robinBuffalo",
+        "baiduFounderFiling"
+      ],
+      "branch": "robin-idd"
+    },
+    {
+      "id": "robin-infoseek",
+      "date": "1997",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "work",
+      "short": "加入 Infoseek",
+      "title": "李彦宏加入 Infoseek",
+      "summary": "从金融信息服务转向互联网搜索。",
+      "sourceIds": [
+        "baiduFounderFiling"
+      ],
+      "branch": "robin-infoseek"
+    },
+    {
+      "id": "robin-baidu",
+      "date": "2000-01",
+      "precision": "month",
+      "lane": "robinli",
+      "type": "work",
+      "short": "联创百度",
+      "title": "李彦宏与徐勇联合创办百度",
+      "summary": "在搜索行业工作数年后回国创业，起初为门户网站提供搜索服务。",
+      "sourceIds": [
+        "robinBuffalo",
+        "baiduFounderFiling"
+      ],
+      "branch": "robin-baidu"
+    },
+    {
+      "id": "haifeng-microsoft",
+      "date": "1999-03",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "加入微软研究院",
+      "title": "王海峰博士毕业后加入微软中国研究院",
+      "summary": "任副研究员。",
+      "sourceIds": [
+        "haifengEarly"
+      ],
+      "branch": "haifeng-microsoft"
+    },
+    {
+      "id": "haifeng-isilk",
+      "date": "2000-08",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "加入 iSilk.com",
+      "title": "王海峰加入 iSilk.com",
+      "summary": "担任研究科学家。",
+      "sourceIds": [
+        "haifengEarly"
+      ],
+      "branch": "haifeng-isilk"
+    },
+    {
+      "id": "haifeng-toshiba",
+      "date": "2002-03",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "加入东芝研发",
+      "title": "王海峰加入东芝中国研发中心",
+      "summary": "从事自然语言处理、机器翻译研究，后来担任首席研究员等职务。",
+      "sourceIds": [
+        "haifengEarly",
+        "haifengCTO"
+      ],
+      "branch": "haifeng-toshiba"
+    },
+    {
+      "id": "haifeng-baidu",
+      "date": "2010",
+      "precision": "year",
+      "lane": "wanghaifeng",
+      "type": "work",
+      "short": "加入百度",
+      "title": "王海峰从东芝研发中心转入百度",
+      "summary": "加入后组建自然语言处理部门。",
+      "sourceIds": [
+        "haifengEarly",
+        "haifengCTO",
+        "haifengSVP"
+      ],
+      "branch": "haifeng-baidu"
+    },
+    {
+      "id": "huawu-baidu",
+      "date": "2010",
+      "precision": "year",
+      "lane": "huawu",
+      "type": "work",
+      "short": "任职百度",
+      "title": "吴华从东芝研发中心转入百度",
+      "summary": "百度当年公布她以高级研究员身份参与自然语言处理研究。",
+      "sourceIds": [
+        "huawuBio",
+        "huawuBaidu2010"
+      ],
+      "branch": "huawu-baidu"
+    },
+    {
+      "id": "zhang-kuxun",
+      "date": "2006-02",
+      "precision": "month",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "加入酷讯",
+      "title": "张一鸣加入酷讯",
+      "summary": "由工程师升任技术负责人。",
+      "sourceIds": [
+        "zhangCaixin"
+      ],
+      "branch": "zhang-kuxun"
+    },
+    {
+      "id": "zhang-microsoft",
+      "date": "2008",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "加入微软",
+      "title": "张一鸣短暂任职微软",
+      "summary": "离开酷讯后加入微软，随后转到饭否。",
+      "sourceIds": [
+        "zhangCareer"
+      ],
+      "branch": "zhang-microsoft"
+    },
+    {
+      "id": "zhang-fanfou",
+      "date": "2008-09",
+      "precision": "month",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "加入饭否",
+      "title": "张一鸣加入饭否担任技术合伙人",
+      "summary": "负责产品的技术工作。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ],
+      "branch": "zhang-fanfou"
+    },
+    {
+      "id": "zhang-99fang",
+      "date": "2009-10",
+      "precision": "month",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "创办九九房",
+      "title": "张一鸣创办九九房",
+      "summary": "在房产搜索创业项目中担任 CEO。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ],
+      "branch": "zhang-99fang"
+    },
+    {
+      "id": "zhang-bytedance",
+      "date": "2012-03",
+      "precision": "month",
+      "lane": "zhangyiming",
+      "type": "work",
+      "short": "联创字节跳动",
+      "title": "张一鸣与梁汝波等联合创办字节跳动",
+      "summary": "早期产品包括今日头条。",
+      "sourceIds": [
+        "bytedanceAbout",
+        "zhangCEO",
+        "zhangCareer"
+      ],
+      "branch": "zhang-bytedance"
+    },
+    {
+      "id": "wu-microsoft",
+      "date": "2001",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "work",
+      "short": "加入微软",
+      "title": "吴永辉从南京大学毕业后加入微软",
+      "summary": "在微软上海工作约三年。",
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "branch": "wu-microsoft"
+    },
+    {
+      "id": "wu-ucr",
+      "date": "2004",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "work",
+      "short": "赴美攻读博士",
+      "title": "吴永辉赴加州大学河滨分校深造",
+      "summary": "时间依据本科毕业后任职三年的作者简介推算。",
+      "sourceIds": [
+        "wuEarly",
+        "wuPhD"
+      ],
+      "branch": "wu-ucr"
+    },
+    {
+      "id": "wu-google",
+      "date": "2008",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "work",
+      "short": "加入 Google",
+      "title": "吴永辉博士毕业后加入 Google",
+      "summary": "从搜索排序工程做起，随后转向深度学习研究。",
+      "sourceIds": [
+        "wuPhD",
+        "wuByteMove"
+      ],
+      "branch": "wu-google"
+    },
+    {
+      "id": "wu-deepmind",
+      "date": "2023",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "work",
+      "short": "出任 DeepMind 研究副总裁",
+      "title": "吴永辉在 Google 研究团队整合后出任研究副总裁",
+      "summary": "Google Brain 与 DeepMind 整合为 Google DeepMind，吴永辉参与 Gemini 的相关研发。",
+      "sourceIds": [
+        "deepmind",
+        "wuSeed2026"
+      ],
+      "branch": "wu-deepmind"
+    },
+    {
+      "id": "wu-bytedance",
+      "date": "2025-02",
+      "precision": "month",
+      "lane": "wuyonghui",
+      "type": "work",
+      "short": "加入字节 Seed",
+      "title": "吴永辉从 Google DeepMind 转入字节跳动 Seed",
+      "summary": "在 Google 工作约 17 年后加入字节跳动，负责基础研究。",
+      "sourceIds": [
+        "wuByteMove",
+        "zhuSeed"
+      ],
+      "branch": "wu-bytedance"
+    },
+    {
+      "id": "zhu-bytedance",
+      "date": "2015",
+      "precision": "year",
+      "lane": "zhuwenjia",
+      "type": "work",
+      "short": "加入字节跳动",
+      "title": "朱文佳从百度搜索转入字节跳动",
+      "summary": "此前在百度做网页搜索，加入字节跳动后从事产品算法工作。",
+      "sourceIds": [
+        "zhuToutiao"
+      ],
+      "branch": "zhu-bytedance"
+    },
+    {
+      "id": "yang-bytedance",
+      "date": "2014",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "work",
+      "short": "加入字节跳动",
+      "title": "杨震原从百度搜索转入字节跳动",
+      "summary": "加入后参与搭建用于今日头条的推荐系统，负责推荐和广告等技术。",
+      "sourceIds": [
+        "zhuToutiao",
+        "yangSpeech",
+        "yangScience"
+      ],
+      "branch": "yang-bytedance"
+    },
+    {
+      "id": "leili-berkeley",
+      "date": "2011-10",
+      "precision": "month",
+      "lane": "leili",
+      "type": "work",
+      "short": "赴伯克利做博士后",
+      "title": "李磊博士毕业后赴伯克利",
+      "summary": "从事机器学习和数据挖掘相关研究。",
+      "sourceIds": [
+        "leiliCV"
+      ],
+      "branch": "leili-berkeley"
+    },
+    {
+      "id": "leili-baidu",
+      "date": "2014-10",
+      "precision": "month",
+      "lane": "leili",
+      "type": "work",
+      "short": "加入百度研究院",
+      "title": "李磊加入百度美国深度学习研究院",
+      "summary": "任主任研究员。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "branch": "leili-baidu"
+    },
+    {
+      "id": "leili-bytedance",
+      "date": "2016-03",
+      "precision": "month",
+      "lane": "leili",
+      "type": "work",
+      "short": "创立字节 AI Lab",
+      "title": "李磊加入字节跳动，建立 AI Lab",
+      "summary": "从百度研究院转至字节后，负责 AI Lab 研究及工程团队。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "branch": "leili-bytedance"
+    },
+    {
+      "id": "leili-ucsb",
+      "date": "2021-07",
+      "precision": "month",
+      "lane": "leili",
+      "type": "work",
+      "short": "赴 UC Santa Barbara 任教",
+      "title": "李磊离开字节跳动，到加州大学圣巴巴拉分校任教",
+      "summary": "在计算机系担任助理教授，之后获终身教职。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "branch": "leili-ucsb"
+    },
+    {
+      "id": "leili-cmu",
+      "date": "2023-08",
+      "precision": "month",
+      "lane": "leili",
+      "type": "work",
+      "short": "任教卡内基梅隆",
+      "title": "李磊到卡内基梅隆大学语言技术研究所任教",
+      "summary": "个人履历记载同期兼任加州大学圣巴巴拉分校教职。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "branch": "leili-cmu"
+    },
+    {
       "id": "gpt1",
       "date": "2018-06-11",
       "precision": "day",
@@ -14478,15 +16670,15 @@
       "precision": "day",
       "lane": "bytedance",
       "type": "product",
-      "short": "Doubao-1.5-pro",
-      "title": "Doubao-1.5-pro 首次发布",
+      "short": "豆包 1.5 Pro",
+      "title": "豆包 1.5 Pro 发布",
       "summary": "字节跳动 Seed 团队公布豆包 1.5 Pro。",
       "sourceIds": [
         "release-doubao15"
       ],
       "model": {
-        "name": "Doubao-1.5-pro",
-        "stage": "首次发布"
+        "name": "豆包 1.5 Pro",
+        "stage": "发布"
       }
     },
     {
@@ -14727,15 +16919,15 @@
       "precision": "day",
       "lane": "bytedance",
       "type": "product",
-      "short": "Seed2.0",
-      "title": "Seed2.0 官方产品目录日期",
-      "summary": "字节跳动 Seed 团队发布新一代模型系列。",
+      "short": "豆包 Seed2.0",
+      "title": "豆包 Seed2.0 发布",
+      "summary": "字节跳动 Seed 团队发布 Pro、Lite、Mini 三个通用型号以及面向编程的 Code 版本。",
       "sourceIds": [
         "release-seed20"
       ],
       "model": {
-        "name": "Seed2.0",
-        "stage": "官方产品目录日期"
+        "name": "豆包 Seed2.0",
+        "stage": "发布"
       }
     },
     {
@@ -20076,6 +22268,409 @@
         "jumperChicago",
         "jumperSociety"
       ]
+    },
+    {
+      "person": "robinli",
+      "org": "pku",
+      "start": "1991",
+      "end": "1991",
+      "role": "获得北京大学信息管理学士学位。",
+      "sourceIds": [
+        "robinPKU"
+      ]
+    },
+    {
+      "person": "robinli",
+      "org": "buffalo",
+      "start": "1991",
+      "end": "1994",
+      "role": "赴美国攻读计算机科学硕士。",
+      "sourceIds": [
+        "robinBuffalo",
+        "robinPKU"
+      ]
+    },
+    {
+      "person": "robinli",
+      "org": "idd",
+      "start": "1994",
+      "end": "1997",
+      "role": "从事金融信息服务和信息检索系统开发。",
+      "sourceIds": [
+        "baiduFounderFiling"
+      ]
+    },
+    {
+      "person": "robinli",
+      "org": "infoseek",
+      "start": "1997",
+      "end": "1999",
+      "role": "任搜索引擎工程师。",
+      "sourceIds": [
+        "baiduFounderFiling"
+      ]
+    },
+    {
+      "person": "robinli",
+      "org": "baidu",
+      "start": "2000-01",
+      "end": "2026-11-16",
+      "role": "联合创办百度，长期担任 CEO；2026 年第三季度财报仍列为联合创办人兼 CEO。",
+      "sourceIds": [
+        "robinBaidu",
+        "baiduFounderFiling",
+        "baidu2026Q3"
+      ]
+    },
+    {
+      "person": "wanghaifeng",
+      "org": "hit",
+      "start": "1989",
+      "end": "1999-03",
+      "role": "在哈工大连续获得计算机专业学士、硕士和博士学位。",
+      "sourceIds": [
+        "haifengHIT",
+        "haifengEarly",
+        "haifengSchoolYears"
+      ]
+    },
+    {
+      "person": "wanghaifeng",
+      "org": "microsoft",
+      "start": "1999-03",
+      "end": "2000-06",
+      "role": "在微软中国研究院任副研究员。",
+      "sourceIds": [
+        "haifengEarly"
+      ]
+    },
+    {
+      "person": "wanghaifeng",
+      "org": "isilk",
+      "start": "2000-08",
+      "end": "2002-02",
+      "role": "在 iSilk.com 任研究科学家。",
+      "sourceIds": [
+        "haifengEarly"
+      ]
+    },
+    {
+      "person": "wanghaifeng",
+      "org": "toshiba",
+      "start": "2002-03",
+      "end": "2010-01",
+      "role": "在东芝中国研发中心任首席研究员，并担任研究管理职务。",
+      "sourceIds": [
+        "haifengEarly",
+        "haifengCTO"
+      ]
+    },
+    {
+      "person": "wanghaifeng",
+      "org": "baidu",
+      "start": "2010",
+      "end": "2026-11-19",
+      "role": "加入百度后建立自然语言处理部门，曾负责核心搜索产品，2019 年起担任 CTO。",
+      "sourceIds": [
+        "haifengCTO",
+        "haifengSVP",
+        "haifengBio"
+      ]
+    },
+    {
+      "person": "huawu",
+      "org": "casia",
+      "start": "2001",
+      "end": "2001",
+      "role": "获中科院自动化所工学博士学位。",
+      "sourceIds": [
+        "huawuCAS",
+        "huawuMSRA"
+      ]
+    },
+    {
+      "person": "huawu",
+      "org": "toshiba",
+      "start": "2007",
+      "end": "2010",
+      "role": "于东芝中国研发中心研究统计机器翻译；起点取可核对的机构署名年份。",
+      "sourceIds": [
+        "pivotPaper",
+        "huawuCAS",
+        "huawuBio"
+      ]
+    },
+    {
+      "person": "huawu",
+      "org": "baidu",
+      "start": "2010",
+      "end": "2026-11-19",
+      "role": "参与百度自然语言处理研究，后来担任技术委员会主席。",
+      "sourceIds": [
+        "huawuBaidu2010",
+        "huawuBio"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "nankai",
+      "start": "2001",
+      "end": "2005",
+      "role": "南开大学求学，从微电子转到软件工程。",
+      "sourceIds": [
+        "zhangNankai",
+        "zhangCaixin"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "kuxun",
+      "start": "2006-02",
+      "end": "2008",
+      "role": "从工程师做到技术负责人。",
+      "sourceIds": [
+        "zhangCaixin"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "microsoft",
+      "start": "2008",
+      "end": "2008",
+      "role": "短暂任职于微软。",
+      "sourceIds": [
+        "zhangCareer"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "fanfou",
+      "start": "2008-09",
+      "end": "2009",
+      "role": "在饭否任技术合伙人。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "99fang",
+      "start": "2009-10",
+      "end": "2012",
+      "role": "创办房产搜索服务九九房并担任 CEO。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ]
+    },
+    {
+      "person": "zhangyiming",
+      "org": "bytedance",
+      "start": "2012-03",
+      "end": "2021",
+      "role": "联合创办字节跳动并担任 CEO，2021 年宣布交棒给梁汝波。",
+      "sourceIds": [
+        "bytedanceAbout",
+        "zhangCEO"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "nju",
+      "start": "2001-07",
+      "end": "2001-07",
+      "role": "获得南京大学计算机科学与工程学士学位。",
+      "sourceIds": [
+        "wuEarly"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "microsoft",
+      "start": "2001",
+      "end": "2004",
+      "role": "本科毕业后在微软上海工作三年。",
+      "sourceIds": [
+        "wuEarly"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "ucriverside",
+      "start": "2004",
+      "end": "2008-08",
+      "role": "在加州大学河滨分校攻读计算机科学与工程博士；入学年份按本科毕业后在微软任职三年的作者自述推得。",
+      "sourceIds": [
+        "wuEarly",
+        "wuPhD"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "google",
+      "start": "2008",
+      "end": "2023",
+      "role": "先从事 Google 搜索排序，后在 Google Brain 参与神经机器翻译与生成模型研究。",
+      "sourceIds": [
+        "wuPhD",
+        "wuGNMT",
+        "wuParti",
+        "wuSeed2026"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "deepmind",
+      "start": "2023",
+      "end": "2025-02",
+      "role": "Google 研究团队整合后任 Google DeepMind 研究副总裁，参与 Gemini 研发。",
+      "sourceIds": [
+        "deepmind",
+        "zhuSeed",
+        "wuSeed2026"
+      ]
+    },
+    {
+      "person": "wuyonghui",
+      "org": "bytedance",
+      "start": "2025-02",
+      "end": "2026-02",
+      "role": "加入字节跳动 Seed，负责基础研究；区间延伸至可核实的 2026 年 2 月职责报道。",
+      "sourceIds": [
+        "wuByteMove",
+        "wuSeed2026"
+      ]
+    },
+    {
+      "person": "zhuwenjia",
+      "org": "baidu",
+      "start": "2014",
+      "end": "2015",
+      "role": "先在百度网页搜索部从事技术研发；起点取可定位的共事年份。",
+      "sourceIds": [
+        "zhuToutiao"
+      ]
+    },
+    {
+      "person": "zhuwenjia",
+      "org": "bytedance",
+      "start": "2015",
+      "end": "2026-02",
+      "role": "从今日头条算法岗位、今日头条 CEO 转到 TikTok 研发，后参与字节跳动 Seed 大模型组织。",
+      "sourceIds": [
+        "zhuToutiao",
+        "zhuTiktok",
+        "zhuSeed",
+        "wuSeed2026"
+      ]
+    },
+    {
+      "person": "yangzhenyuan",
+      "org": "beihang",
+      "start": "2005",
+      "end": "2005",
+      "role": "本科毕业于北京航空航天大学计算机系。",
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ]
+    },
+    {
+      "person": "yangzhenyuan",
+      "org": "baidu",
+      "start": "2005",
+      "end": "2014",
+      "role": "负责搜索架构，后任网页搜索部技术副总监。",
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ]
+    },
+    {
+      "person": "yangzhenyuan",
+      "org": "bytedance",
+      "start": "2014",
+      "end": "2026-05-29",
+      "role": "参与搭建推荐算法和数据平台，任技术副总裁。2026 年另负责 Seed 旗下 AI for Science 团队。",
+      "sourceIds": [
+        "yangSpeech",
+        "yangScience"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "sjtu",
+      "start": "2002-09",
+      "end": "2006-06",
+      "role": "在上海交大计算机系 ACM 班完成本科。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "cmu",
+      "start": "2006",
+      "end": "2011-09",
+      "role": "攻读计算机科学博士，研究时序数据挖掘。",
+      "sourceIds": [
+        "leiliCV"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "berkeley",
+      "start": "2011-10",
+      "end": "2014-10",
+      "role": "在伯克利从事博士后研究。",
+      "sourceIds": [
+        "leiliCV"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "baidu",
+      "start": "2014-10",
+      "end": "2016-03",
+      "role": "在百度美国深度学习研究院担任主任研究员。",
+      "sourceIds": [
+        "leiliCV"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "bytedance",
+      "start": "2016-03",
+      "end": "2021-07",
+      "role": "建立字节跳动 AI Lab，带队研究自然语言处理、机器学习和机器人。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "ucsb",
+      "start": "2021-07",
+      "end": "2024-06",
+      "role": "由助理教授晋升为终身教职副教授，后保有兼职关系。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "person": "leili",
+      "org": "cmu",
+      "start": "2023-08",
+      "end": "2026-11-19",
+      "role": "在卡内基梅隆大学语言技术研究所任教，2025 年升为副教授。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
     }
   ],
   "careerChanges": [
@@ -22725,6 +25320,380 @@
         "mimoFlashArxiv",
         "mimoFlashReport",
         "luoXiaomiLead"
+      ]
+    },
+    {
+      "id": "robin-idd",
+      "person": "robinli",
+      "from": "buffalo",
+      "to": "idd",
+      "date": "1994",
+      "kind": "move",
+      "short": "加入 IDD",
+      "title": "李彦宏在布法罗大学毕业后加入 IDD",
+      "summary": "在道琼斯旗下的金融信息服务部门从事信息检索。",
+      "sourceIds": [
+        "robinBuffalo",
+        "baiduFounderFiling"
+      ]
+    },
+    {
+      "id": "robin-infoseek",
+      "person": "robinli",
+      "from": "idd",
+      "to": "infoseek",
+      "date": "1997",
+      "kind": "move",
+      "short": "加入 Infoseek",
+      "title": "李彦宏加入 Infoseek",
+      "summary": "从金融信息服务转向互联网搜索。",
+      "sourceIds": [
+        "baiduFounderFiling"
+      ]
+    },
+    {
+      "id": "robin-baidu",
+      "person": "robinli",
+      "from": "infoseek",
+      "to": "baidu",
+      "date": "2000-01",
+      "kind": "move",
+      "short": "联创百度",
+      "title": "李彦宏与徐勇联合创办百度",
+      "summary": "在搜索行业工作数年后回国创业，起初为门户网站提供搜索服务。",
+      "sourceIds": [
+        "robinBuffalo",
+        "baiduFounderFiling"
+      ],
+      "left": "1999"
+    },
+    {
+      "id": "haifeng-microsoft",
+      "person": "wanghaifeng",
+      "from": "hit",
+      "to": "microsoft",
+      "date": "1999-03",
+      "kind": "move",
+      "short": "加入微软研究院",
+      "title": "王海峰博士毕业后加入微软中国研究院",
+      "summary": "任副研究员。",
+      "sourceIds": [
+        "haifengEarly"
+      ]
+    },
+    {
+      "id": "haifeng-isilk",
+      "person": "wanghaifeng",
+      "from": "microsoft",
+      "to": "isilk",
+      "date": "2000-08",
+      "kind": "move",
+      "short": "加入 iSilk.com",
+      "title": "王海峰加入 iSilk.com",
+      "summary": "担任研究科学家。",
+      "sourceIds": [
+        "haifengEarly"
+      ],
+      "left": "2000-06"
+    },
+    {
+      "id": "haifeng-toshiba",
+      "person": "wanghaifeng",
+      "from": "isilk",
+      "to": "toshiba",
+      "date": "2002-03",
+      "kind": "move",
+      "short": "加入东芝研发",
+      "title": "王海峰加入东芝中国研发中心",
+      "summary": "从事自然语言处理、机器翻译研究，后来担任首席研究员等职务。",
+      "sourceIds": [
+        "haifengEarly",
+        "haifengCTO"
+      ],
+      "left": "2002-02"
+    },
+    {
+      "id": "haifeng-baidu",
+      "person": "wanghaifeng",
+      "from": "toshiba",
+      "to": "baidu",
+      "date": "2010",
+      "kind": "move",
+      "short": "加入百度",
+      "title": "王海峰从东芝研发中心转入百度",
+      "summary": "加入后组建自然语言处理部门。",
+      "sourceIds": [
+        "haifengEarly",
+        "haifengCTO",
+        "haifengSVP"
+      ]
+    },
+    {
+      "id": "huawu-baidu",
+      "person": "huawu",
+      "from": "toshiba",
+      "to": "baidu",
+      "date": "2010",
+      "kind": "move",
+      "short": "任职百度",
+      "title": "吴华从东芝研发中心转入百度",
+      "summary": "百度当年公布她以高级研究员身份参与自然语言处理研究。",
+      "sourceIds": [
+        "huawuBio",
+        "huawuBaidu2010"
+      ]
+    },
+    {
+      "id": "zhang-kuxun",
+      "person": "zhangyiming",
+      "from": "nankai",
+      "to": "kuxun",
+      "date": "2006-02",
+      "kind": "move",
+      "short": "加入酷讯",
+      "title": "张一鸣加入酷讯",
+      "summary": "由工程师升任技术负责人。",
+      "sourceIds": [
+        "zhangCaixin"
+      ],
+      "left": "2005"
+    },
+    {
+      "id": "zhang-microsoft",
+      "person": "zhangyiming",
+      "from": "kuxun",
+      "to": "microsoft",
+      "date": "2008",
+      "kind": "move",
+      "short": "加入微软",
+      "title": "张一鸣短暂任职微软",
+      "summary": "离开酷讯后加入微软，随后转到饭否。",
+      "sourceIds": [
+        "zhangCareer"
+      ]
+    },
+    {
+      "id": "zhang-fanfou",
+      "person": "zhangyiming",
+      "from": "microsoft",
+      "to": "fanfou",
+      "date": "2008-09",
+      "kind": "move",
+      "short": "加入饭否",
+      "title": "张一鸣加入饭否担任技术合伙人",
+      "summary": "负责产品的技术工作。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ]
+    },
+    {
+      "id": "zhang-99fang",
+      "person": "zhangyiming",
+      "from": "fanfou",
+      "to": "99fang",
+      "date": "2009-10",
+      "kind": "move",
+      "short": "创办九九房",
+      "title": "张一鸣创办九九房",
+      "summary": "在房产搜索创业项目中担任 CEO。",
+      "sourceIds": [
+        "zhangCaixin",
+        "zhangCareer"
+      ]
+    },
+    {
+      "id": "zhang-bytedance",
+      "person": "zhangyiming",
+      "from": "99fang",
+      "to": "bytedance",
+      "date": "2012-03",
+      "kind": "move",
+      "short": "联创字节跳动",
+      "title": "张一鸣与梁汝波等联合创办字节跳动",
+      "summary": "早期产品包括今日头条。",
+      "sourceIds": [
+        "bytedanceAbout",
+        "zhangCEO",
+        "zhangCareer"
+      ]
+    },
+    {
+      "id": "wu-microsoft",
+      "person": "wuyonghui",
+      "from": "nju",
+      "to": "microsoft",
+      "date": "2001",
+      "kind": "move",
+      "short": "加入微软",
+      "title": "吴永辉从南京大学毕业后加入微软",
+      "summary": "在微软上海工作约三年。",
+      "sourceIds": [
+        "wuEarly"
+      ]
+    },
+    {
+      "id": "wu-ucr",
+      "person": "wuyonghui",
+      "from": "microsoft",
+      "to": "ucriverside",
+      "date": "2004",
+      "kind": "move",
+      "short": "赴美攻读博士",
+      "title": "吴永辉赴加州大学河滨分校深造",
+      "summary": "时间依据本科毕业后任职三年的作者简介推算。",
+      "sourceIds": [
+        "wuEarly",
+        "wuPhD"
+      ]
+    },
+    {
+      "id": "wu-google",
+      "person": "wuyonghui",
+      "from": "ucriverside",
+      "to": "google",
+      "date": "2008",
+      "kind": "move",
+      "short": "加入 Google",
+      "title": "吴永辉博士毕业后加入 Google",
+      "summary": "从搜索排序工程做起，随后转向深度学习研究。",
+      "sourceIds": [
+        "wuPhD",
+        "wuByteMove"
+      ]
+    },
+    {
+      "id": "wu-deepmind",
+      "person": "wuyonghui",
+      "from": "google",
+      "to": "deepmind",
+      "date": "2023",
+      "kind": "move",
+      "short": "出任 DeepMind 研究副总裁",
+      "title": "吴永辉在 Google 研究团队整合后出任研究副总裁",
+      "summary": "Google Brain 与 DeepMind 整合为 Google DeepMind，吴永辉参与 Gemini 的相关研发。",
+      "sourceIds": [
+        "deepmind",
+        "wuSeed2026"
+      ]
+    },
+    {
+      "id": "wu-bytedance",
+      "person": "wuyonghui",
+      "from": "deepmind",
+      "to": "bytedance",
+      "date": "2025-02",
+      "kind": "move",
+      "short": "加入字节 Seed",
+      "title": "吴永辉从 Google DeepMind 转入字节跳动 Seed",
+      "summary": "在 Google 工作约 17 年后加入字节跳动，负责基础研究。",
+      "sourceIds": [
+        "wuByteMove",
+        "zhuSeed"
+      ]
+    },
+    {
+      "id": "zhu-bytedance",
+      "person": "zhuwenjia",
+      "from": "baidu",
+      "to": "bytedance",
+      "date": "2015",
+      "kind": "move",
+      "short": "加入字节跳动",
+      "title": "朱文佳从百度搜索转入字节跳动",
+      "summary": "此前在百度做网页搜索，加入字节跳动后从事产品算法工作。",
+      "sourceIds": [
+        "zhuToutiao"
+      ]
+    },
+    {
+      "id": "yang-bytedance",
+      "person": "yangzhenyuan",
+      "from": "baidu",
+      "to": "bytedance",
+      "date": "2014",
+      "kind": "move",
+      "short": "加入字节跳动",
+      "title": "杨震原从百度搜索转入字节跳动",
+      "summary": "加入后参与搭建用于今日头条的推荐系统，负责推荐和广告等技术。",
+      "sourceIds": [
+        "zhuToutiao",
+        "yangSpeech",
+        "yangScience"
+      ]
+    },
+    {
+      "id": "leili-berkeley",
+      "person": "leili",
+      "from": "cmu",
+      "to": "berkeley",
+      "date": "2011-10",
+      "kind": "move",
+      "short": "赴伯克利做博士后",
+      "title": "李磊博士毕业后赴伯克利",
+      "summary": "从事机器学习和数据挖掘相关研究。",
+      "sourceIds": [
+        "leiliCV"
+      ]
+    },
+    {
+      "id": "leili-baidu",
+      "person": "leili",
+      "from": "berkeley",
+      "to": "baidu",
+      "date": "2014-10",
+      "kind": "move",
+      "short": "加入百度研究院",
+      "title": "李磊加入百度美国深度学习研究院",
+      "summary": "任主任研究员。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "id": "leili-bytedance",
+      "person": "leili",
+      "from": "baidu",
+      "to": "bytedance",
+      "date": "2016-03",
+      "kind": "move",
+      "short": "创立字节 AI Lab",
+      "title": "李磊加入字节跳动，建立 AI Lab",
+      "summary": "从百度研究院转至字节后，负责 AI Lab 研究及工程团队。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "id": "leili-ucsb",
+      "person": "leili",
+      "from": "bytedance",
+      "to": "ucsb",
+      "date": "2021-07",
+      "kind": "move",
+      "short": "赴 UC Santa Barbara 任教",
+      "title": "李磊离开字节跳动，到加州大学圣巴巴拉分校任教",
+      "summary": "在计算机系担任助理教授，之后获终身教职。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ]
+    },
+    {
+      "id": "leili-cmu",
+      "person": "leili",
+      "from": "ucsb",
+      "to": "cmu",
+      "date": "2023-08",
+      "kind": "parallel",
+      "short": "任教卡内基梅隆",
+      "title": "李磊到卡内基梅隆大学语言技术研究所任教",
+      "summary": "个人履历记载同期兼任加州大学圣巴巴拉分校教职。",
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
       ]
     }
   ],

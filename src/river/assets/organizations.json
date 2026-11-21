@@ -1,0 +1,244 @@
+{
+  "alibaba": {
+    "author": "Simple Icons / alibabadotcom",
+    "url": "https://simpleicons.org/?q=alibabadotcom"
+  },
+  "amazon": {
+    "url": "https://www.aboutamazon.com/",
+    "author": "www.aboutamazon.com"
+  },
+  "amd": {
+    "author": "Simple Icons / amd",
+    "url": "https://simpleicons.org/?q=amd"
+  },
+  "ami": {
+    "url": "https://amilabs.xyz/",
+    "author": "amilabs.xyz"
+  },
+  "anthropic": {
+    "author": "Simple Icons / anthropic",
+    "url": "https://simpleicons.org/?q=anthropic"
+  },
+  "baidu": {
+    "author": "Simple Icons / baidu",
+    "url": "https://simpleicons.org/?q=baidu"
+  },
+  "berkeley": {
+    "author": "University of California, Berkeley; This SVG file: User:RaphaelQS",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_University_of_California,_Berkeley.svg",
+    "license": "Public domain"
+  },
+  "bnu": {
+    "url": "https://www.bnu.edu.cn/",
+    "author": "www.bnu.edu.cn"
+  },
+  "boson": {
+    "url": "https://www.boson.ai/",
+    "author": "www.boson.ai"
+  },
+  "bytedance": {
+    "author": "Simple Icons / bytedance",
+    "url": "https://simpleicons.org/?q=bytedance"
+  },
+  "caltech": {
+    "url": "https://www.caltech.edu/",
+    "author": "www.caltech.edu"
+  },
+  "cambridge": {
+    "author": "Own work based on: Cambridge University Crest.svg by Massive hair",
+    "url": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Cambridge.svg",
+    "license": "CC BY-SA 3.0"
+  },
+  "cifar": {
+    "url": "https://cifar.ca/",
+    "author": "cifar.ca"
+  },
+  "cmu": {
+    "url": "https://www.cmu.edu/",
+    "author": "www.cmu.edu"
+  },
+  "coursera": {
+    "url": "https://www.coursera.org/",
+    "author": "www.coursera.org"
+  },
+  "cuhk": {
+    "url": "https://www.cuhk.edu.hk/",
+    "author": "www.cuhk.edu.hk"
+  },
+  "dartmouth": {
+    "url": "https://home.dartmouth.edu/",
+    "author": "home.dartmouth.edu"
+  },
+  "deepmind": {
+    "author": "Google DeepMind",
+    "url": "https://deepmind.google/"
+  },
+  "deepseek": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/deepseek-color.svg"
+  },
+  "google": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/google-color.svg"
+  },
+  "harvard": {
+    "author": "Harvard University",
+    "url": "https://commons.wikimedia.org/wiki/File:Harvard_University_coat_of_arms.svg",
+    "license": "Public domain"
+  },
+  "hkust": {
+    "url": "https://hkust.edu.hk/",
+    "author": "hkust.edu.hk"
+  },
+  "indico": {
+    "url": "https://indicodata.ai/",
+    "author": "indicodata.ai"
+  },
+  "ineffable": {
+    "url": "https://www.ineffable.ai/",
+    "author": "www.ineffable.ai"
+  },
+  "iso": {
+    "url": "https://www.isomorphiclabs.com/",
+    "author": "www.isomorphiclabs.com"
+  },
+  "meta": {
+    "author": "Simple Icons / meta",
+    "url": "https://simpleicons.org/?q=meta"
+  },
+  "microsoft": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/microsoft-color.svg"
+  },
+  "mila": {
+    "url": "https://mila.quebec/",
+    "author": "mila.quebec"
+  },
+  "minimax": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/minimax-color.svg"
+  },
+  "mistral": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/mistral-color.svg"
+  },
+  "mit": {
+    "author": "SVG extracted from this pdf (back page), color guidelines from the MIT Graphic Identity website here and here",
+    "url": "https://en.wikipedia.org/wiki/File:MIT_Seal.svg",
+    "license": "Fair use"
+  },
+  "moonshot": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/moonshot.svg"
+  },
+  "msra": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/microsoft-color.svg"
+  },
+  "nvidia": {
+    "author": "Simple Icons / nvidia",
+    "url": "https://simpleicons.org/?q=nvidia"
+  },
+  "openai": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openai.svg"
+  },
+  "oxford": {
+    "author": "University of Oxford",
+    "url": "https://commons.wikimedia.org/wiki/File:University_of_Oxford.svg",
+    "license": "Public domain"
+  },
+  "pku": {
+    "url": "https://www.pku.edu.cn/",
+    "author": "www.pku.edu.cn"
+  },
+  "pragmatik": {
+    "url": "https://www.pragmatik.com/",
+    "author": "www.pragmatik.com"
+  },
+  "princeton": {
+    "author": "Original author unknown. The shield was described in an 1896 minutes of the meeting",
+    "url": "https://commons.wikimedia.org/wiki/File:Princeton_seal.svg",
+    "license": "Public domain"
+  },
+  "sjtu": {
+    "url": "https://www.sjtu.edu.cn/",
+    "author": "www.sjtu.edu.cn"
+  },
+  "sogou": {
+    "url": "https://www.sogou.com/",
+    "author": "www.sogou.com"
+  },
+  "stanford": {
+    "author": "Arthur Bridgeman Clark",
+    "url": "https://commons.wikimedia.org/wiki/File:Seal_of_Leland_Stanford_Junior_University.svg",
+    "license": "Public domain"
+  },
+  "stripe": {
+    "author": "Simple Icons / stripe",
+    "url": "https://simpleicons.org/?q=stripe"
+  },
+  "tencent": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/tencent-color.svg"
+  },
+  "tesla": {
+    "author": "Tesla",
+    "url": "https://commons.wikimedia.org/wiki/File:Tesla_Motors.svg",
+    "license": "Public domain"
+  },
+  "thinkingmachines": {
+    "url": "https://thinkingmachines.ai/",
+    "author": "thinkingmachines.ai"
+  },
+  "toronto": {
+    "author": "The logo may be obtained from University of Toronto.",
+    "url": "https://en.wikipedia.org/wiki/File:Utoronto_coa.svg",
+    "license": "Fair use"
+  },
+  "tsinghua": {
+    "author": "Tsinghua University",
+    "url": "https://commons.wikimedia.org/wiki/File:Tsinghua_University_Logo.svg",
+    "license": "Public domain"
+  },
+  "uchicago": {
+    "url": "https://www.uchicago.edu/",
+    "author": "www.uchicago.edu"
+  },
+  "ucl": {
+    "url": "https://magazine.ucl.ac.uk/archive/",
+    "author": "University College London"
+  },
+  "ucla": {
+    "url": "https://www.ucla.edu/",
+    "author": "www.ucla.edu"
+  },
+  "ucsd": {
+    "url": "https://ucsd.edu/",
+    "author": "ucsd.edu"
+  },
+  "udem": {
+    "url": "https://www.umontreal.ca/",
+    "author": "www.umontreal.ca"
+  },
+  "vanderbilt": {
+    "url": "https://www.vanderbilt.edu/",
+    "author": "www.vanderbilt.edu"
+  },
+  "vector": {
+    "url": "https://vectorinstitute.ai/",
+    "author": "vectorinstitute.ai"
+  },
+  "xai": {
+    "author": "Lobe Icons",
+    "url": "https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/xai.svg"
+  },
+  "xiaomi": {
+    "url": "https://www.mi.com/global/",
+    "author": "www.mi.com"
+  },
+  "zhipu": {
+    "url": "https://z.ai/",
+    "author": "z.ai"
+  }
+}

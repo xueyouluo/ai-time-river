@@ -103,19 +103,21 @@ const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverPicker,riverApp]=
   ['river.html','river.css','routes.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
 const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
+const logoCredits=JSON.parse(await readFile(resolve(riverDir,'assets/organizations.json'),'utf8'));
 const artworkThemes=['birth','study','graduation','joining','leaving','appointment','founding','collaboration',
   'merger','finance','publication','research','release','preview','open-release','award','remembrance'];
-const files=[
-  ...people.filter(p=>portraitCredits[p.id]).map(p=>[p.id,'people/'+p.id+'.webp']),
-  ...artworkThemes.map(id=>[id,'paintings/'+id+'.webp']),
-];
-const images=Object.fromEntries(await Promise.all(files.map(async ([id,file])=>{
-  const bytes=await readFile(resolve(riverDir,'assets',file));
+const images=Object.fromEntries(await Promise.all(artworkThemes.map(async id=>{
+  const bytes=await readFile(resolve(riverDir,'assets/paintings',id+'.webp'));
   return [id,'data:image/webp;base64,'+bytes.toString('base64')];
 })));
-for(const [id,credit] of Object.entries(portraitCredits)){
-  assert(personIds.has(id) && credit.url,`Invalid portrait credit: ${id}`);
-}
+const avatarGroups=[['people',portraitCredits,personIds],['organizations',logoCredits,organizationIds]];
+const avatarFiles=avatarGroups.flatMap(([folder,records,validIds])=>Object.entries(records).map(([id,credit])=>{
+  assert(validIds.has(id) && /^[a-z0-9-]+$/.test(id) && credit.author && new URL(credit.url).protocol==='https:',`Invalid avatar credit: ${id}`);
+  assert(!Object.hasOwn(images,id),`Duplicate image id: ${id}`);
+  const file=folder+'/'+id+'.webp';
+  images[id]='./assets/'+file;
+  return file;
+}));
 const musicTracks=[
   {file:'pulsing-arpeggio.mp3',style:'动感',title:'Pulsing Arpeggio'},
   {file:'patient-cycles.mp3',style:'舒缓',title:'Patient Cycles'},
@@ -128,7 +130,7 @@ const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).repla
   .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
 const assets=${scriptJSON(images)};
-const credits=${scriptJSON(portraitCredits)};
+const credits=${scriptJSON({...portraitCredits,...logoCredits})};
 ${sharedVisuals}
 ${navigation}
 ${almanacLabels}
@@ -158,7 +160,8 @@ const document=standalone?`<!doctype html>
 <body>${fragment}</body>
 </html>`:fragment;
 const assetDir=resolve(dirname(target),'assets');
-await mkdir(assetDir,{recursive:true});
+await Promise.all(avatarGroups.map(([folder])=>mkdir(resolve(assetDir,folder),{recursive:true})));
+await Promise.all(avatarFiles.map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
 await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');

@@ -6,6 +6,7 @@ import {industryOrganizations,industryPeople,industrySources,industryPositions,i
 import {eventParticipants} from './participants.mjs';
 import {chinaOrganizations,chinaPeople,chinaSources,chinaPositions,chinaEvents,chinaEventUpdates} from './china-models.mjs';
 import {notableOrganizations,notablePeople,notableSources,notablePositions,notableChanges,notableEvents,notableEventLinks} from './notable-people.mjs';
+import {platformOrganizations,platformPeople,platformSources,platformPositions,platformChanges,platformEvents} from './baidu-bytedance.mjs';
 
 // Public milestone records. Dates retain source precision; no synthetic day/month.
 export const meta = {
@@ -24,10 +25,10 @@ export const resources = [
 ];
 
 const publicationVenues=new Set(['nature','science','mitpress']);
-export const groups = [...organizations,...researchOrganizations,...industryOrganizations,...chinaOrganizations,...notableOrganizations].map(group=>
+export const groups = [...organizations,...researchOrganizations,...industryOrganizations,...chinaOrganizations,...notableOrganizations,...platformOrganizations].map(group=>
   publicationVenues.has(group.id)?{...group,kind:'publication'}:group);
-export const positions = [...careerPositions,...researchPositions,...industryPositions,...chinaPositions,...notablePositions];
-export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges];
+export const positions = [...careerPositions,...researchPositions,...industryPositions,...chinaPositions,...notablePositions,...platformPositions];
+export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges,...platformChanges];
 
 export const people = [
   {id:'hinton', name:'Geoffrey Hinton', label:'Hinton', description:'反向传播、深度学习、AlexNet；2024 年诺贝尔物理学奖得主。'},
@@ -51,6 +52,7 @@ export const people = [
   ...industryPeople,
   ...chinaPeople,
   ...notablePeople,
+  ...platformPeople,
 ];
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
@@ -61,6 +63,7 @@ export const sources = {
   ...modelSources,
   ...chinaSources,
   ...notableSources,
+  ...platformSources,
   backprop:{title:'Learning representations by back-propagating errors',url:'https://www.nature.com/articles/323533a0',publisher:'Nature',access:'index'},
   alexnet:{title:'ImageNet Classification with Deep Convolutional Neural Networks',url:'https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html',publisher:'NeurIPS',access:'paper'},
   dnn:{title:'Google acquires U of T neural networks company',url:'https://www.utoronto.ca/news/google-acquires-u-t-neural-networks-company',publisher:'University of Toronto',access:'index'},
@@ -276,6 +279,7 @@ const milestones = [
   ...industryEvents.map(args=>event(...args)),
   ...chinaEvents.map(args=>event(...args)),
   ...notableEvents.map(args=>event(...args)),
+  ...platformEvents.map(args=>event(...args)),
 ];
 
 const byEventId = new Map(milestones.map(item=>[item.id,item]));

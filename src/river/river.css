@@ -104,6 +104,8 @@
 .rv-picker-option:is(:hover,[data-active]) {background:#1c3654;border-color:#709ec35b}
 .rv-picker-option[aria-selected=true] {color:#a5e5ff}
 .rv-picker-option[aria-selected=true]::after {content:"✓";color:var(--rv-ice)}
+.rv-picker-identity {display:flex;align-items:center;gap:7px;min-width:0}
+.rv-picker-identity img {width:22px;height:22px;border-radius:5px;flex:none;object-fit:cover}
 .rv-picker-empty {padding:12px 8px;color:var(--rv-muted);font-size:13px}
 #time-river .rv-picker-more {display:block;width:100%;margin-top:5px;padding:6px 8px;border:1px solid #749bc950;border-radius:6px;background:#142943;color:var(--rv-ice);font-size:12px;text-align:left}
 .rv-controls .rv-picker-menu {left:auto;right:0;min-width:88px}
@@ -160,6 +162,9 @@
 
 .rv-route {margin:0 0 20px;scroll-margin-top:12px;border:1px solid #819bc245;border-radius:14px;background:radial-gradient(ellipse at 65% 45%,#12263e,#0a1527 68%);min-width:0}
 .rv-route-head {display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #819bc226}
+.rv-route-heading {display:flex;align-items:center;gap:8px;min-width:0}
+#river-scope-avatar {width:27px;height:27px;flex:none;border-radius:6px;object-fit:cover}
+#river-scope-avatar[data-person] {border-radius:50%}
 #time-river #river-route-title {font-size:clamp(14px,1.5vw,20px);line-height:1.25}
 .rv-route-key {display:flex;flex-wrap:wrap;gap:5px 14px;color:#bacbe2;font-size:11px}
 .rv-route-key span {display:flex;align-items:center;gap:6px}

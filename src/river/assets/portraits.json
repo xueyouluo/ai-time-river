@@ -102,5 +102,177 @@
   "yang": {
     "author": "杨植麟个人主页",
     "url": "https://kimiyoung.github.io/"
+  },
+  "alex": {
+    "author": "计算机历史博物馆",
+    "url": "https://computerhistory.org/blog/chm-releases-alexnet-source-code/"
+  },
+  "arthur": {
+    "author": "Jan2342342423",
+    "url": "https://commons.wikimedia.org/wiki/File:Arthur_Mensch.png",
+    "license": "CC0"
+  },
+  "ashish": {
+    "author": "The Montgomery Summit",
+    "url": "https://montgomerysummit.com/speakers/ashish-vaswani/"
+  },
+  "dsilver": {
+    "author": "David Silver",
+    "url": "https://davidstarsilver.wordpress.com/"
+  },
+  "elon": {
+    "author": "Gage Skidmore",
+    "url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "greg": {
+    "author": "TechCrunch",
+    "url": "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838200316)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "jakob": {
+    "author": "Handelsblatt / Tech Europe",
+    "url": "https://www.tech-europe.org/speaker/jakob-uszkoreit"
+  },
+  "jared": {
+    "author": "TechCrunch",
+    "url": "https://commons.wikimedia.org/wiki/File:Jared_Kaplan_(3%C3%974_cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "jasonwei": {
+    "author": "达特茅斯学院",
+    "url": "https://home.dartmouth.edu/news/2023/05/recent-alumnus-lectures-advances-ai"
+  },
+  "jensen": {
+    "author": "Anderseidesvik",
+    "url": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "jiadeng": {
+    "author": "普林斯顿大学",
+    "url": "https://www.cs.princeton.edu/people/profile/jiadeng"
+  },
+  "jiansun": {
+    "url": "https://cloud.tencent.com/developer/article/2024643",
+    "author": "旷视科技讣告 / 腾讯云转载"
+  },
+  "jumper": {
+    "author": "诺贝尔奖官网",
+    "url": "https://www.nobelprize.org/prizes/chemistry/2024/jumper/facts/"
+  },
+  "kaiming": {
+    "author": "何恺明 / MIT CSAIL",
+    "url": "https://people.csail.mit.edu/kaiming/index.html"
+  },
+  "leijun": {
+    "author": "Pool Moncloa/Borja Puig de la Bellacasa",
+    "url": "https://commons.wikimedia.org/wiki/File:PM_Sanchez_with_Lei_Jun_(2026)_(cropped_2).jpg",
+    "license": "Attribution"
+  },
+  "limu": {
+    "author": "Boson AI",
+    "url": "https://www.boson.ai/about/team"
+  },
+  "linjunyang": {
+    "url": "https://www.caixinglobal.com/2026-03-04/alibabas-ai-model-chief-resigns-102419448.html",
+    "author": "Caixin Global"
+  },
+  "lisa": {
+    "url": "https://www.amd.com/en/corporate/leadership/lisa-su.html",
+    "author": "AMD"
+  },
+  "luofuli": {
+    "author": "北京大学",
+    "url": "https://newsen.pku.edu.cn/news_events/news/people/15385.html"
+  },
+  "mira": {
+    "url": "https://www.financialexpress.com/life/technology-mira-muratis-thinking-machines-lab-loses-another-top-executive-to-her-ex-boss-sam-altmans-openai-4150429/",
+    "author": "Financial Express"
+  },
+  "mustafa": {
+    "author": "Christopher Wilson",
+    "url": "https://commons.wikimedia.org/wiki/File:Mustafa_Suleyman_photo_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "noam": {
+    "author": "Axios HQ",
+    "url": "https://axioshq.com/event/ai-hq-character-ai"
+  },
+  "oriol": {
+    "url": "https://www.3cat.cat/3catinfo/oriol-vinyals-google-deepmind-podem-arribar-a-una-ia-que-ens-iguali-en-un-horitz-a-2-a-10-anys/noticia/3382678/",
+    "author": "3CatInfo"
+  },
+  "pachocki": {
+    "author": "ICPCNews",
+    "url": "https://commons.wikimedia.org/wiki/File:Jakub_Pachocki_in_2012_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "quoc": {
+    "author": "Fulbright University Vietnam",
+    "url": "https://fulbright.edu.vn/commencement-speakers"
+  },
+  "radford": {
+    "url": "https://x.com/AlecRad",
+    "author": "Alec Radford"
+  },
+  "schulman": {
+    "url": "https://cdss.berkeley.edu/events/ai-lecture-john-schulman-berkeley-alumnus-and-co-founder-openai",
+    "author": "UC Berkeley CDSS"
+  },
+  "shane": {
+    "author": "Libor.burian",
+    "url": "https://commons.wikimedia.org/wiki/File:Shane_Legg.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "shaoqing": {
+    "author": "中国科学技术大学 / 任少卿",
+    "url": "https://faculty.ustc.edu.cn/sqren/en/index/1023334/list/index.htm"
+  },
+  "tombrown": {
+    "author": "Anthropic",
+    "url": "https://www.anthropic.com/company/leadership"
+  },
+  "xiangyu": {
+    "author": "西安交通大学校友会",
+    "url": "https://alumni.xjtu.edu.cn/info/1042/5640.htm"
+  },
+  "xiesaining": {
+    "author": "MIT Technology Review",
+    "url": "https://www.innovatorsunder35.com/the-list/saining-xie/"
+  },
+  "yanjunjie": {
+    "url": "https://www.geekpark.net/news/335533",
+    "author": "极客公园 / 闫俊杰访谈"
+  },
+  "yaoshunyu-deepmind": {
+    "author": "张小珺商业访谈录 / 姚顺宇",
+    "url": "https://www.aitntnews.com/newDetail.html?newId=24941"
+  },
+  "yaoshunyu-tencent": {
+    "author": "姚顺雨",
+    "url": "https://ysymyth.github.io/"
+  },
+  "zhangpeng": {
+    "author": "36氪 / 智谱",
+    "url": "https://www.36kr.com/p/2417368812643329"
+  },
+  "zhaoshengjia": {
+    "url": "https://www.ibtimes.sg/who-shengjia-zhao-meta-appoints-chatgpt-co-creator-head-superintelligence-ai-team-80916",
+    "author": "Shengjia Zhao / IBTimes Singapore"
+  },
+  "zhoujingren": {
+    "author": "周靖人",
+    "url": "https://www.cs.columbia.edu/~jrzhou/"
+  },
+  "zisserman": {
+    "author": "牛津大学工程科学系",
+    "url": "https://eng.ox.ac.uk/people/andrew-zisserman"
   }
 }

@@ -250,7 +250,7 @@
       const y=head+index*rowHeight, mid=y+rowHeight/2, group=groupById.has(row.id);
       const color=`var(--aa-series-${row.series||2})`;
       affiliations+=group?organizationBands(row.id,mid):affiliationBands(row.id,mid);
-      const avatar=group
+      const avatar=group&&!assets[row.id]
         ?`<circle class="aa-symbol-disc" cx="13" cy="13" r="12"/><text class="aa-symbol" x="13" y="17" text-anchor="middle">${escape(row.label[0])}</text>`
         :`<image href="${portraitURL(row)}" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#aa-avatar-clip)"/><circle class="aa-avatar-outline" cx="13" cy="13" r="12.5"/>`;
       lanes+=`<g class="aa-lane${group?' aa-group-lane':''}" style="color:${color}"><path d="M${labelWidth} ${mid}H${width}"/></g>`;
@@ -711,10 +711,10 @@
   });
   $('#aa-scope').textContent=`${data.meta.scope} 资料检索日期：${data.meta.researchedOn}。`;
   $('#aa-resources').innerHTML=data.resources.map(r=>`<div class="aa-resource"><a href="${escape(r.url)}" target="_blank" rel="noopener noreferrer">${escape(r.title)} ↗</a><div>${escape(r.kind)} · ${escape(r.note)}</div>${r.license?'<div class="text-muted">'+escape(r.license)+'</div>':''}</div>`).join('');
-  $('#aa-image-credits').innerHTML='<div>事件配图为按行为绘制的示意图。头像已裁切。</div>'+data.people.filter(person=>credits[person.id]).map(person=>{
-    const credit=credits[person.id];
+  $('#aa-image-credits').innerHTML='<div>事件配图为按行为绘制的示意图。人物照片经裁切，机构标志适配为小图标。</div>'+[...data.people,...data.groups].filter(subject=>credits[subject.id]).map(subject=>{
+    const credit=credits[subject.id];
     const license=credit.licenseUrl?` · <a href="${escape(credit.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escape(credit.license)}</a>`:credit.license?` · ${escape(credit.license)}`:'';
-    return `<div class="aa-resource">${escape(person.name)} · <a href="${escape(credit.url)}" target="_blank" rel="noopener noreferrer">${escape(credit.author)} ↗</a>${license}</div>`;
+    return `<div class="aa-resource">${escape(subject.name)} · <a href="${escape(credit.url)}" target="_blank" rel="noopener noreferrer">${escape(credit.author)} ↗</a>${license}</div>`;
   }).join('');
   const yearScale=$('.aa-tick-labels');
   for (const tick of [min,1990,2000,2010,2020,max]) {

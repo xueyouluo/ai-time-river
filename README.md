@@ -20,7 +20,7 @@
 - `data/researchers.mjs` 维护由代表论文补充的人物档案，`data/papers.mjs` 维护论文及署名，`data/models.mjs` 维护模型公开节点与发布阶段。
 - `data/china-models.mjs` 维护通义千问、智谱、月之暗面和小米的机构沿革，以及可核实的人物角色与来源。
 - `data/ai-almanac.json`：构建生成的可复用 JSON。
-- `src/river/`：按原始日期精度编排时段、播放、人物及行业筛选、图片详情。人物头像及其署名保存在 `assets/people/` 与 `assets/portraits.json`，事件彩绘保存在 `assets/paintings/`。
+- `src/river/`：按原始日期精度编排时段、播放、人物及行业筛选、图片详情。人物照片和机构标志分别保存在 `assets/people/` 与 `assets/organizations/`，来源记录在 `assets/portraits.json` 与 `assets/organizations.json`。事件彩绘保存在 `assets/paintings/`。
 - `src/directory.*`：人物与机构名单、搜索和可直接分享的单独时间线。
 - `src/ai-almanac.template.html`：交互图模板，无网络请求。
 - `scripts/build.mjs`：检查日期、精度、ID、引用完整性，再输出聊天可视化片段。

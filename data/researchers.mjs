@@ -1,5 +1,5 @@
 export const researchOrganizations = [
-  ['microsoft','微软',2],['xai','xAI',4],['mistral','Mistral AI',1],['bytedance','字节跳动 Seed',3,'字节 Seed'],
+  ['microsoft','微软',2],['xai','xAI',4],['mistral','Mistral AI',1],['bytedance','字节跳动 · ByteDance',3,'字节跳动'],
   ['mitpress','MIT Press',3],['oxford','牛津大学',3,'牛津'],['washington','华盛顿大学',2,'UW'],['umn','明尼苏达大学',3,'明大'],
   ['michigan','密歇根大学',2,'密歇根'],['usc','南加州大学',3,'USC'],['xjtu','西安交通大学',5,'西安交大'],
   ['megvii','旷视科技',5,'旷视'],['dessa','Dessa',3],['dec','DEC／Compaq 西部研究实验室',2,'DEC／Compaq'],

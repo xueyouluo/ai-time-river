@@ -32,7 +32,11 @@
   function populate(label,items) {
     const group=document.createElement('optgroup');
     group.label=label;
-    for(const owner of items) group.append(new Option(ownerName(owner),owner.id));
+    for(const owner of items) {
+      const option=new Option(ownerName(owner),owner.id);
+      if(assets[owner.id]) option.dataset.avatar=assets[owner.id];
+      group.append(option);
+    }
     subject.append(group);
     return group;
   }
@@ -68,6 +72,11 @@
     if(!profile.hidden) profile.href='#directory/'+id;
     const scopeLabel=subject.selectedOptions[0]?.textContent;
     find('#river-route-title').textContent=scopeLabel;
+    const avatar=find('#river-scope-avatar');
+    avatar.hidden=!assets[id];
+    avatar.toggleAttribute('data-person',peopleById.has(id));
+    if(avatar.hidden) avatar.removeAttribute('src');
+    else avatar.src=assets[id];
     stops=[...new Set([scope.start,...scope.nodes.map(node=>node.time),scope.end])].sort((a,b)=>a-b);
     const transfers=scope.tracks.flatMap(track=>track.primaryMoves.filter(move=>move.arrive>move.depart));
     segments=[];
@@ -243,7 +252,7 @@
     const credit=find('.rv-image-credit'),c=credits[record.lane];
     credit.textContent='配图为按行为绘制的示意图。';
     if(c){
-      credit.append(' 头像已裁切：',linkTo(c.author,c.url));
+      credit.append(peopleById.has(record.lane)?' 人物头像来源：':' 机构标志来源：',linkTo(c.author,c.url));
       if(c.license)credit.append(' · ',c.licenseUrl?linkTo(c.license,c.licenseUrl):c.license);
     }
     dialog.showModal();
