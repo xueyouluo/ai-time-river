@@ -163,6 +163,9 @@
 .rv-route {margin:0 0 20px;scroll-margin-top:12px;border:1px solid #819bc245;border-radius:14px;background:radial-gradient(ellipse at 65% 45%,#12263e,#0a1527 68%);min-width:0}
 .rv-route-head {display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #819bc226}
 .rv-route-heading {display:flex;align-items:center;gap:8px;min-width:0}
+.rv-route-scale {display:inline-flex;gap:2px;margin-inline-start:auto;padding:3px;border:1px solid #42668280;border-radius:7px;background:#0b1728}
+#time-river .rv-route-scale button {min-width:34px;min-height:28px;padding:3px 8px;border:1px solid transparent;border-radius:4px;background:transparent;color:#aebfda;font-size:12px;font-weight:650}
+#time-river .rv-route-scale button:is(:hover,[aria-pressed=true]) {border-color:#5d9ec980;background:#17324a;color:#cdeeff}
 #river-scope-avatar {width:27px;height:27px;flex:none;border-radius:6px;object-fit:cover}
 #river-scope-avatar[data-person] {border-radius:50%}
 #time-river #river-route-title {font-size:clamp(14px,1.5vw,20px);line-height:1.25}
@@ -181,7 +184,9 @@
 .rv-route-roster b,.rv-route-roster small {display:block;line-height:1.25;font-size:11px}
 .rv-route-roster b {color:var(--trail-color)}
 .rv-route-roster small {color:var(--rv-muted);font-size:10px}
-.rv-route-map {position:relative;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#385773 transparent;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none}
+.rv-route-window {position:relative;isolation:isolate}
+.rv-route-map {position:relative;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#385773 transparent;touch-action:pan-y pinch-zoom;user-select:none}
+.rv-route-flow {position:absolute;top:0;left:0;pointer-events:none}
 .rv-route-map:focus-visible {outline-offset:-4px}
 .rv-route-world {position:relative}
 .rv-route-drawing,.rv-route-overlay,.rv-route-beacons {position:absolute;inset:0;width:100%;height:100%}
@@ -190,14 +195,12 @@
 .rv-route-band[data-focus] {stroke-width:11;stroke-opacity:.83;filter:drop-shadow(0 0 5px #ffd2758a)}
 .rv-route-thread {fill:none;stroke:var(--trail-color);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
 .rv-route-thread[data-focus] {stroke-width:4.7;filter:drop-shadow(0 0 4px #ffd2759e)}
-.rv-route-current {fill:none;stroke:#e4f9ff;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1 29;opacity:0}
-.rv-playing .rv-route-current {opacity:.74;animation:rv-flow 1.4s linear infinite}
-@keyframes rv-flow {to{stroke-dashoffset:-60}}
-@media(prefers-reduced-motion:reduce) {.rv-playing .rv-route-current {animation:none;opacity:0}}
 .rv-route-fork {fill:none;stroke:var(--trail-color);stroke-width:1.6;stroke-dasharray:3 3;stroke-linecap:round}
 .rv-route-grid {stroke:#6f9dd92e;stroke-dasharray:2 5}
+.rv-route-grid[data-major] {stroke:#86b5ee65}
 .rv-route-axis,.rv-route-stem {stroke:#7492bb69;fill:none}
 .rv-route-year {fill:#a9bbd7;font:11px var(--rv-mono);text-anchor:middle}
+.rv-route-year[data-major] {fill:#d6e7ff}
 .rv-route-org {fill:var(--trail-color);font-size:11px;font-weight:650;paint-order:stroke;stroke:#0c182b;stroke-width:3px;stroke-linejoin:round}
 .rv-route-org[data-focus] {font-size:12px;font-weight:750}
 #time-river .rv-route-marker {position:absolute;display:grid;place-items:center;width:21px;height:21px;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);pointer-events:auto}
@@ -229,7 +232,7 @@
 .rv-event-list button:hover {background:#182941}
 .rv-event-list time {color:var(--rv-gold);white-space:nowrap;font:11px/1.6 var(--rv-mono)}
 @media(max-width:640px) {
-  .rv-route-head {padding:9px 10px}
+  .rv-route-head {padding:9px 10px;align-items:center}
   .rv-route-roster {padding-inline:9px}
   .rv-ruler,.rv-current,.rv-route-records {padding-inline:9px}
   #time-river .rv-route-card {grid-template-columns:46px minmax(0,1fr) auto;gap:7px}

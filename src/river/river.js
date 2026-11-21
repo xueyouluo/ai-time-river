@@ -23,7 +23,7 @@
     const change=branches.get(record.branch);
     return eventArtwork(record,change,change?rolesFor(change.person):[]);
   };
-  let scope,stops=[],segments=[],total=0,position,clock=0,active=null,playing=false,frame=0,lastTick=null;
+  let scope,segments=[],total=0,position,clock=0,active=null,playing=false,frame=0,lastTick=null;
   const route=createContinuousRiver({root,people:peopleById,orgs,
     onSelect:node=>selectNode(node,true),
     onSeek:(time,follow)=>{setPlaying(false);seek(time,follow);},
@@ -48,7 +48,7 @@
   populate('主要机构',institutions.filter(owner=>primaryIds.has(owner.id)));
   populate('其他机构',institutions.filter(owner=>!primaryIds.has(owner.id))).dataset.extra='';
   const subjectPicker=createRiverPicker(subject,{searchLabel:'搜索人物或机构',moreLabels:{more:'显示更多机构',less:'只看主要机构'}});
-  const periodPicker=createRiverPicker(period,{searchLabel:'搜索年份、月份或事件'});
+  const periodPicker=createRiverPicker(period,{searchLabel:'搜索日期或事件'});
   const speedPicker=createRiverPicker(speedSelect);
   const subjectButton=find('#river-subject-button');
   const previous=find('#river-prev'), next=find('#river-next');
@@ -77,18 +77,28 @@
     avatar.toggleAttribute('data-person',peopleById.has(id));
     if(avatar.hidden) avatar.removeAttribute('src');
     else avatar.src=assets[id];
-    stops=[...new Set([scope.start,...scope.nodes.map(node=>node.time),scope.end])].sort((a,b)=>a-b);
+    const arrivalsByDate=new Map();
+    for(const node of scope.nodes){
+      if(!arrivalsByDate.has(node.time)) arrivalsByDate.set(node.time,[]);
+      arrivalsByDate.get(node.time).push(node);
+    }
+    const stops=[...new Set([scope.start,...arrivalsByDate.keys(),scope.end])].sort((a,b)=>a-b);
     const transfers=scope.tracks.flatMap(track=>track.primaryMoves.filter(move=>move.arrive>move.depart));
     segments=[];
     total=0;
     for(let i=0;i<stops.length;i++){
       const from=stops[i],to=stops[i+1]??from;
-      const important=scope.nodes.some(node=>node.time===from && (node.change||node.persons.length>1||node.record.type==='award'));
-      const hold=important?680:220;
+      let hold=0;
+      const arrivals=(arrivalsByDate.get(from)||[]).map(node=>{
+        const offset=hold;
+        hold+=node.change||node.persons.length>1||node.record.type==='award'?680:220;
+        return {node,offset};
+      });
+      hold||=220;
       const transfer=transfers.find(move=>move.depart<=from&&move.arrive>=to);
       const transferTravel=transfer?1000*(to-from)/(transfer.arrive-transfer.depart):0;
       const travel=to===from?0:Math.min(2300,Math.max(95,transferTravel,Math.sqrt((to-from)/riverYear)*1050));
-      segments.push({from,to,start:total,hold,travel});
+      segments.push({from,to,start:total,hold,travel,arrivals});
       total+=hold+travel;
     }
     const options=new Map();
@@ -114,7 +124,8 @@
     }));
     active=undefined;
     route.setScope(scope);
-    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):id==='all'?scope.nodes[0]:null;
+    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):
+      id==='all'?scope.nodes[0]:scope.founding;
     status.textContent=`${new Date(scope.start).getUTCFullYear()}—${new Date(scope.end).getUTCFullYear()} · ${scope.nodes.length} 个节点`;
     if(startingRecord) seek(startingRecord.time,true,startingRecord);
     else seek(scope.start,true);
@@ -155,7 +166,8 @@
   function seek(time,follow=true,preferred=null) {
     const value=riverClamp(time,scope.start,scope.end);
     const segment=segments.findLast(item=>item.from<=value);
-    clock=segment.start+(value===segment.from?0:segment.hold+(value-segment.from)/(segment.to-segment.from)*segment.travel);
+    const offset=segment.arrivals.find(arrival=>arrival.node===preferred)?.offset??0;
+    clock=segment.start+(value===segment.from?offset:segment.hold+(value-segment.from)/(segment.to-segment.from)*segment.travel);
     updateTime(value,follow,preferred);
     updatePlay();
   }
@@ -185,9 +197,11 @@
     if(lastTick!==null) clock+=Math.min(120,now-lastTick)*Number(speedSelect.value);
     lastTick=now;
     const segment=segments.findLast(item=>item.start<=clock);
-    const progress=segment.travel?riverClamp((clock-segment.start-segment.hold)/segment.travel,0,1):0;
+    const elapsed=clock-segment.start;
+    const progress=segment.travel?riverClamp((elapsed-segment.hold)/segment.travel,0,1):0;
     const time=motion.matches?segment.from:segment.from+(segment.to-segment.from)*progress;
-    updateTime(time);
+    const arrival=elapsed<segment.hold?segment.arrivals.findLast(item=>item.offset<=elapsed):null;
+    updateTime(time,true,arrival?.node);
     if(clock>=total) setPlaying(false);
     else frame=requestAnimationFrame(tick);
   }

@@ -40,6 +40,8 @@ function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) 
     record.lane===org||record.relatedOrganizations?.includes(org)||related.get(record.id).some(person=>ids.has(person))||
     (org && (branches.get(record.branch)?.from===org||branches.get(record.branch)?.to===org))));
   if(anchor&&!raw.includes(anchor)) raw.push(anchor);
+  const foundingRecord=org?raw.find(record=>record.lane===org&&record.type==='founding'):null;
+  const foundedOn=foundingRecord?careerDate(foundingRecord.date,'start'):-Infinity;
   const spans=subjects.flatMap(person=>spansFor(person));
   const isAlexNet=anchor?.id==='alexnet-ilsvrc-win';
   const startYear=isAlexNet?Number(anchor.date.slice(0,4)):id==='all'?meta.coverageStart:
@@ -63,8 +65,10 @@ function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) 
     });
   const tracks=subjects.map(person=>{
     const intervals=spansFor(person).map(span=>({
-      org:span.org,start:careerDate(span.start,'start'),end:careerDate(span.end,'end'),
-    })).sort((a,b)=>a.start-b.start);
+      org:span.org,
+      start:Math.max(careerDate(span.start,'start'),span.org===org&&span.start.length<10?foundedOn:-Infinity),
+      end:careerDate(span.end,'end'),
+    })).filter(span=>span.start<=span.end).sort((a,b)=>a.start-b.start);
     const moves=[...branches.values()].filter(change=>change.person===person).map(change=>{
       const arrive=careerDate(change.date);
       const movable=change.kind==='move'||change.kind==='resume';
@@ -89,18 +93,27 @@ function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) 
     return {person,intervals,moves,primaryMoves,placement,transferAt,first:Math.max(start,Math.min(...range)),
       last:Math.min(end,Math.max(...range))};
   });
-  return {start,end,nodes,tracks,org,focus:org||(people.has(id)?id:null)};
+  const founding=nodes.find(({record})=>record===foundingRecord);
+  return {start,end,nodes,tracks,org,founding,focus:org||(people.has(id)?id:null)};
 }
 
 function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
   const viewport=root.querySelector('.rv-route-map');
   const world=root.querySelector('.rv-route-world');
   const drawing=root.querySelector('.rv-route-drawing');
+  const guides=drawing.querySelector('.rv-route-guides');
+  const lines=drawing.querySelector('.rv-route-lines');
+  const labels=drawing.querySelector('.rv-route-labels');
   const overlay=root.querySelector('.rv-route-overlay');
   const cursor=root.querySelector('.rv-route-now');
   const roster=root.querySelector('.rv-route-roster');
   const beacons=root.querySelector('.rv-route-beacons');
-  let scope,trackColors,geometry,time,highlighted,width=0,drag;
+  const canvas=root.querySelector('.rv-route-flow');
+  const ctx=canvas.getContext('2d');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const zoomButtons=[...root.querySelectorAll('[data-river-scale]')];
+  let scope,trackColors,geometry,time,highlighted,width=0,drag,zoom='month',guideWindow;
+  let flowFrame=0,flowVisible=false,phase=0,drift=0,lastPaint=0;
 
   function setScope(next) {
     scope=next;
@@ -125,12 +138,14 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
 
   function makeRails() {
     const intervals=new Map();
+    const foundingDate=scope.founding?careerDate(scope.founding.record.date,'start'):scope.start;
     const add=(id,start,end)=>{
-      if(end<scope.start||start>scope.end) return;
+      const from=Math.max(start,id===scope.org?foundingDate:scope.start);
+      if(end<from||from>scope.end) return;
       if(!intervals.has(id)) intervals.set(id,[]);
-      intervals.get(id).push({start:Math.max(scope.start,start),end:Math.min(scope.end,end)});
+      intervals.get(id).push({start:from,end:Math.min(scope.end,end)});
     };
-    if(scope.org) add(scope.org,scope.start,scope.end);
+    if(scope.org) add(scope.org,foundingDate,scope.end);
     for(const track of scope.tracks) {
       for(const span of track.intervals) add(span.org,span.start,span.end);
       for(const move of track.moves) {
@@ -166,12 +181,14 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     if(!viewWidth||viewWidth===width) return;
     width=viewWidth;
     const narrow=width<600, rowHeight=narrow?39:44, inset=44;
+    const bendDistance=24;
     const bendFor=move=>move.depart===move.arrive?move.depart-65*riverDay:move.depart;
     const windows=scope.tracks.flatMap(track=>track.primaryMoves).filter(move=>move.date.length>4&&
       move.arrive<=scope.end&&move.arrive>scope.start).map(move=>({
         start:Math.max(scope.start,bendFor(move)),end:move.arrive,width:narrow?58:83,
       }));
-    const rate=Math.max((narrow?116:170)/riverYear,(width-inset*2-2)/(scope.end-scope.start));
+    const rateByZoom={year:(narrow?116:170)/riverYear,month:(narrow?60:68)/(riverYear/12),day:40/riverDay};
+    const rate=Math.max(rateByZoom[zoom],(width-inset*2-2)/Math.max(riverDay,scope.end-scope.start));
     const {width:graphWidth,xAt,timeAt}=riverScale(scope.start,scope.end,rate,windows);
     const {rails,rows}=makeRails();
     const reserved=new Set(trackColors.values());
@@ -196,10 +213,10 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     for(const [index,track] of scope.tracks.entries()) {
       const band=time=>orgY(track.placement(time),index);
       const transfers=track.primaryMoves.filter(move=>yByOrg.has(move.from)&&yByOrg.has(move.to))
-        .map(move=>({...move,bend:bendFor(move)}));
+        .map(move=>({...move,bend:move.depart===move.arrive?
+          Math.max(bendFor(move),timeAt(xAt(move.arrive)-bendDistance*1.45)):move.depart}));
       const cuts=[...new Set(track.intervals.flatMap(span=>[span.start,span.end+1]))].sort((a,b)=>a-b);
       const smoothCuts=cuts.filter(cut=>!transfers.some(move=>move.bend<=cut&&cut<=move.arrive+riverDay));
-      const bendDistance=24;
       function base(time) {
         const x=xAt(time);
         const move=transfers.findLast(item=>item.bend<=time&&item.arrive>=time);
@@ -265,42 +282,45 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       const u=riverClamp(Math.abs(x-meeting.x)/reach,0,1);
       return meeting.y+(base-meeting.y)*riverEase(u);
     }
-    const ticks=[],bands=[],paths=[],branches=[],stems=[];
-    const firstYear=new Date(scope.start).getUTCFullYear(), lastYear=new Date(scope.end).getUTCFullYear();
-    let lastLabel=-Infinity;
-    for(let year=firstYear;year<=lastYear;year++){
-      const boundary=Math.max(scope.start,Date.UTC(year,0,1));
-      const x=xAt(boundary), label=new Date(boundary).getUTCMonth()?new Date(boundary).toISOString().slice(0,7):year;
-      ticks.push(`<path class="rv-route-grid" d="M${x} 12V${axisY}"/>`);
-      if(x-lastLabel>=53){
-        ticks.push(`<text class="rv-route-year" x="${x}" y="${axisY+19}">${label}</text>`);
-        lastLabel=x;
-      }
+    const bands=[],paths=[],branches=[],stems=[],flowPaths=[],railLabels=[];
+    if(!scope.tracks.length&&!scope.org){
+      const y=ownY(0);
+      bands.push(`<path class="rv-route-band" d="M${inset} ${y}H${graphWidth-inset}"/>`);
+      flowPaths.push({points:[[inset,y],[graphWidth-inset,y]],color:'#64caff',span:7,alpha:.75});
     }
-    if(!scope.tracks.length&&!scope.org) bands.push(`<path class="rv-route-band" d="M${inset} ${ownY(0)}H${graphWidth-inset}"/>`);
     for(const rail of rails) {
       const y=yByOrg.get(rail.id);
       const appearance=`data-org="${rail.id}"${rail.id===scope.focus?' data-focus':''} style="--trail-color:${railColors.get(rail.id)}"`;
       for(const part of rail.spans) {
         const start=xAt(part.start), end=Math.max(start+3,xAt(part.end));
         bands.push(`<path class="rv-route-band" ${appearance} d="M${start} ${y}H${end}"/>`);
-        const text=safeText(orgs.get(rail.id).label);
-        for(let x=start;x<=end;x+=riverClamp(width*.45,150,320)) {
-          bands.push(`<text class="rv-route-org" ${appearance} x="${Math.min(x+2,graphWidth-inset)}" y="${y+18}">${text}</text>`);
-        }
+        railLabels.push({start,end,y:y+18,appearance,text:safeText(orgs.get(rail.id).label)});
+        const focus=rail.id===scope.focus;
+        flowPaths.push({points:[[start,y],[end,y]],color:focus?'#ffd275':railColors.get(rail.id),
+          span:focus?6:4,alpha:focus?.67:.37});
       }
     }
     for(const trail of trailById.values()){
       if(trail.last<trail.first) continue;
       const times=new Set([trail.first,trail.last,...trail.meetings.map(meeting=>meeting.date),...trail.cuts,
+        ...scope.nodes.filter(node=>node.persons.includes(trail.person)).map(node=>node.time),
         ...trail.transfers.flatMap(move=>[move.bend,move.depart,move.arrive])]);
-      const from=xAt(trail.first),to=xAt(trail.last);
-      const steps=Math.max(1,Math.ceil((to-from)/3));
-      for(let i=1;i<steps;i++) times.add(timeAt(from+(to-from)*i/steps));
-      const path=[...times].filter(t=>t>=trail.first&&t<=trail.last).sort((a,b)=>a-b).map((t,i)=>
-        (i?'L':'M')+xAt(t).toFixed(3)+' '+yAt(trail,t).toFixed(3)).join(' ');
-      paths.push(`<path class="rv-route-thread" data-person="${trail.person}"${trail.person===scope.focus?' data-focus':''} style="--trail-color:${trail.color}" d="${path}"/>
-        <path class="rv-route-current" d="${path}"/>`);
+      // Long, straight spans need no samples. Sample just the bends and confluences at every zoom.
+      function sample(from,to){
+        const steps=riverClamp(Math.ceil((to-from)/3),2,32);
+        for(let i=0;i<=steps;i++) times.add(timeAt(from+(to-from)*i/steps));
+      }
+      for(const cut of trail.cuts) sample(xAt(cut)-bendDistance,xAt(cut)+bendDistance);
+      for(const move of trail.transfers) sample(xAt(move.bend),xAt(move.arrive));
+      for(const meeting of trail.meetings){
+        sample(meeting.x-meeting.lead,meeting.x);
+        sample(meeting.x,meeting.x+meeting.tail);
+      }
+      const points=[...times].filter(t=>t>=trail.first&&t<=trail.last).sort((a,b)=>a-b).map(t=>[xAt(t),yAt(trail,t)]);
+      const path=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(3)+' '+y.toFixed(3)).join(' ');
+      const focus=trail.person===scope.focus;
+      paths.push(`<path class="rv-route-thread" data-person="${trail.person}"${focus?' data-focus':''} style="--trail-color:${trail.color}" d="${path}"/>`);
+      flowPaths.push({points,color:focus?'#ffd275':trail.color,span:5,alpha:.9});
       for(const move of trail.moves.filter(move=>move.arrive>=scope.start&&move.arrive<=scope.end&&
         (move.kind==='parallel'||move.kind==='join')&&yByOrg.has(move.to))) {
         const x=xAt(move.arrive), y=orgY(move.to,trail.index), from=yAt(trail,move.arrive);
@@ -334,10 +354,11 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       occupied.push({x,y:markerY});
       if(markerY!==y) stems.push(`<path class="rv-route-stem" d="M${x} ${y}V${markerY}"/>`);
     }
-    geometry={xAt,timeAt,trailById,railColors,yAt};
+    geometry={xAt,timeAt,trailById,railColors,yAt,axisY,graphWidth,railLabels,flowPaths};
+    guideWindow=null;
     world.style.cssText=`width:${graphWidth}px;height:${height}px`;
     drawing.setAttribute('viewBox',`0 0 ${graphWidth} ${height}`);
-    drawing.innerHTML=`${ticks.join('')}<path class="rv-route-axis" d="M${inset} ${axisY}H${graphWidth-inset}"/>${bands.join('')}${branches.join('')}${paths.join('')}${stems.join('')}`;
+    lines.innerHTML=`<path class="rv-route-axis" d="M${inset} ${axisY}H${graphWidth-inset}"/>${bands.join('')}${branches.join('')}${paths.join('')}${stems.join('')}`;
     overlay.replaceChildren(...markerNodes);
     delete overlay.dataset.active;
     beacons.replaceChildren(...[...trailById.values()].map(trail=>{
@@ -346,16 +367,160 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       dot.toggleAttribute('data-focus',trail.person===scope.focus);
       return dot;
     }));
+    if(ctx){
+      const ratio=Math.min(2,devicePixelRatio||1);
+      canvas.style.cssText=`width:${width}px;height:${height}px`;
+      canvas.width=Math.round(width*ratio);
+      canvas.height=Math.round(height*ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+    }
     sync(time??scope.start,highlighted,true);
+    drawGuides();
+    paintFlow();
   }
+
+  function drawGuides() {
+    if(!geometry) return;
+    const left=Math.floor(viewport.scrollLeft/160)*160;
+    if(guideWindow===left) return;
+    guideWindow=left;
+    const {xAt,timeAt,axisY,railLabels}=geometry;
+    const from=left-160,to=left+width+320;
+    const first=new Date(timeAt(from));
+    const startOfDay=Math.floor(first.getTime()/riverDay)*riverDay;
+    let time=zoom==='day'?startOfDay:Date.UTC(first.getUTCFullYear(),zoom==='month'?first.getUTCMonth():0,1);
+    let lastLabel=-Infinity;
+    const ticks=[];
+    while(time<=scope.end){
+      const day=new Date(time),x=xAt(time);
+      if(x>to) break;
+      if(time>=scope.start){
+        const major=zoom==='day'?day.getUTCDate()===1:zoom==='month'?day.getUTCMonth()===0:true;
+        const emphasis=major?' data-major':'';
+        const iso=day.toISOString();
+        const label=zoom==='year'?iso.slice(0,4):zoom==='month'?iso.slice(0,7):iso.slice(5,10);
+        ticks.push(`<path class="rv-route-grid"${emphasis} d="M${x} 12V${axisY}"/>`);
+        if(x-lastLabel>=(zoom==='day'?37:53)){
+          ticks.push(`<text class="rv-route-year"${emphasis} x="${x}" y="${axisY+19}">${label}</text>`);
+          lastLabel=x;
+        }
+      }
+      time=zoom==='day'?time+riverDay:Date.UTC(day.getUTCFullYear()+(zoom==='year'?1:0),
+        zoom==='month'?day.getUTCMonth()+1:0,1);
+    }
+    guides.innerHTML=ticks.join('');
+    const repeat=riverClamp(width*.45,150,320);
+    labels.innerHTML=railLabels.flatMap(({start,end,y,appearance,text})=>{
+      const visible=[];
+      for(let x=start+Math.max(0,Math.floor((from-start)/repeat))*repeat;x<=Math.min(to,end);x+=repeat){
+        visible.push(`<text class="rv-route-org" ${appearance} x="${x+2}" y="${y}">${text}</text>`);
+      }
+      return visible;
+    }).join('');
+  }
+
+  function paintFlow() {
+    if(!ctx||!geometry) return;
+    const {axisY,flowPaths}=geometry;
+    ctx.clearRect(0,0,width,axisY+31);
+    if(motion.matches) return;
+    const scroll=viewport.scrollLeft;
+    ctx.globalCompositeOperation='lighter';
+    for(const {points,color,span,alpha} of flowPaths){
+      const first=points[0][0],last=points.at(-1)[0];
+      const from=Math.max(first,scroll-12),to=Math.min(last,scroll+width+12);
+      if(to-from<2) continue;
+      let index=0;
+      const samples=[];
+      const steps=Math.ceil((to-from)/5);
+      for(let i=0;i<=steps;i++){
+        const x=from+(to-from)*i/steps;
+        while(index<points.length-2&&points[index+1][0]<=x) index++;
+        const [a,ya]=points[index],[b,yb]=points[index+1];
+        const y=a===b?yb:ya+(yb-ya)*(x-a)/(b-a);
+        const taper=riverClamp(Math.min(x-first,last-x)/15,0,1);
+        samples.push({x:x-scroll,y,angle:(x-first)*.058,spread:span*taper});
+      }
+      ctx.lineJoin='round';
+      for(let fiber=0;fiber<5;fiber++){
+        const offset=fiber*Math.PI*.4;
+        ctx.beginPath();
+        for(const {x,y,angle,spread} of samples){
+          const wave=Math.sin(angle*.67-phase*2.3+offset)*.68+Math.sin(angle-phase*3.8+offset*.55)*.32;
+          ctx.lineTo(x,y+wave*spread);
+        }
+        ctx.strokeStyle=color;
+        ctx.globalAlpha=alpha*(fiber===0?.77:.48);
+        ctx.lineWidth=fiber===0?1.5:.8;
+        ctx.stroke();
+      }
+      const spacing=126;
+      const lead=((drift-(from-first))%spacing+spacing)%spacing;
+      for(let x=from+lead;x<to;x+=spacing){
+        const sample=samples[Math.round((x-from)*steps/(to-from))];
+        const glow=ctx.createRadialGradient(x-scroll,sample.y,0,x-scroll,sample.y,8);
+        glow.addColorStop(0,'#f2fbff');
+        glow.addColorStop(.28,color);
+        glow.addColorStop(1,'transparent');
+        ctx.globalAlpha=alpha;
+        ctx.fillStyle=glow;
+        ctx.fillRect(x-scroll-8,sample.y-8,16,16);
+      }
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='source-over';
+  }
+  function scheduleFlow() {
+    const animate=ctx&&flowVisible&&!root.hidden&&!document.hidden&&!motion.matches;
+    if(animate&&!flowFrame) flowFrame=requestAnimationFrame(flowTick);
+    if(!animate&&flowFrame){
+      cancelAnimationFrame(flowFrame);
+      flowFrame=0;
+      lastPaint=0;
+    }
+  }
+  function flowTick(now) {
+    flowFrame=0;
+    if(now-lastPaint>=30){
+      const elapsed=Math.min(70,now-lastPaint)*.001;
+      phase+=elapsed;
+      drift+=elapsed*(root.classList.contains('rv-playing')?76:42);
+      lastPaint=now;
+      paintFlow();
+    }
+    scheduleFlow();
+  }
+  new IntersectionObserver(([entry])=>{
+    flowVisible=entry.isIntersecting;
+    scheduleFlow();
+  }).observe(viewport);
+  root.closest('.rv-app').addEventListener('almanac:view',scheduleFlow);
+  document.addEventListener('visibilitychange',scheduleFlow);
+  motion.addEventListener('change',()=>{
+    paintFlow();
+    scheduleFlow();
+  });
+  viewport.addEventListener('scroll',()=>{
+    drawGuides();
+    if(!flowFrame) paintFlow();
+  },{passive:true});
+
+  for(const button of zoomButtons) button.addEventListener('click',()=>{
+    if(zoom===button.dataset.riverScale) return;
+    zoom=button.dataset.riverScale;
+    for(const choice of zoomButtons) choice.setAttribute('aria-pressed',String(choice===button));
+    width=0;
+    render();
+  });
 
   function sync(date,recordId,follow=false) {
     time=date;highlighted=recordId;
     if(!geometry) return;
     const x=geometry.xAt(date);
     cursor.style.left=x+'px';
-    if(follow) viewport.scrollLeft=x-viewport.clientWidth*.42;
-    if(overlay.dataset.active!==recordId){
+    if(follow) viewport.scrollLeft=x-width*.42;
+    drawGuides();
+    if(overlay.dataset.active!==(recordId||'')){
       const old=overlay.querySelector('.rv-lit');old?.classList.remove('rv-lit');
       const current=[...overlay.children].find(marker=>marker.dataset.event===recordId);
       current?.classList.add('rv-lit');
@@ -377,10 +542,9 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
     }
   }
 
-  const chartX=event=>event.clientX-viewport.getBoundingClientRect().left+viewport.scrollLeft;
   viewport.addEventListener('pointerdown',event=>{
     if(!geometry||event.button!==0||event.target.closest('button,a')) return;
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,started:false};
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,scroll:viewport.scrollLeft,started:false};
   });
   viewport.addEventListener('pointermove',event=>{
     if(!drag||drag.id!==event.pointerId) return;
@@ -389,9 +553,11 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       if(Math.max(x,y)<6) return;
       if(y>x){drag=null;return;}
       drag.started=true;
+      drag.anchor=riverClamp(geometry.xAt(time)-drag.scroll,0,width);
       viewport.setPointerCapture(event.pointerId);
     }
-    onSeek(geometry.timeAt(chartX(event)),false);
+    viewport.scrollLeft=drag.scroll+drag.x-event.clientX;
+    onSeek(geometry.timeAt(viewport.scrollLeft+drag.anchor),false);
   });
   const release=()=>{
     drag=null;
