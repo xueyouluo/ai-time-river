@@ -54,6 +54,7 @@ function monthPositionAtTime(time){
   const musicToggle=app.querySelector('.rv-music-toggle');
   const musicStyle=app.querySelector('.rv-music-style');
   const musicStatus=app.querySelector('.rv-music-status');
+  let musicEnabled=true, musicNeedsGesture=true, musicAttempt=0;
 
   music.volume=0.28;
   function syncMusicToggle() {
@@ -71,9 +72,22 @@ function monthPositionAtTime(time){
     syncMusicToggle();
   }
   function playMusic() {
-    const source=music.src;
-    music.play().catch(error=>{
-      if(music.src===source && error.name!=='AbortError') showMusicError();
+    const source=music.src, attempt=++musicAttempt;
+    music.play().then(()=>{
+      if(attempt!==musicAttempt||!musicEnabled) return;
+      musicNeedsGesture=false;
+      musicStatus.textContent='';
+      syncMusicToggle();
+    }).catch(error=>{
+      if(attempt!==musicAttempt||music.src!==source||!musicEnabled) return;
+      if(error.name==='NotAllowedError') {
+        musicNeedsGesture=true;
+        musicStatus.textContent='轻点页面后播放背景音乐。';
+        syncMusicToggle();
+      }else if(error.name!=='AbortError') {
+        musicNeedsGesture=false;
+        showMusicError();
+      }
     });
   }
   selectMusicTrack();
@@ -81,21 +95,34 @@ function monthPositionAtTime(time){
   music.addEventListener('pause',syncMusicToggle);
   music.addEventListener('error',showMusicError);
   musicStyle.addEventListener('change',()=>{
-    const wasPlaying=!music.paused && !music.error;
+    musicAttempt++;
     music.pause();
     musicStatus.textContent='';
     selectMusicTrack();
-    if(wasPlaying) playMusic();
+    if(musicEnabled) playMusic();
   });
   musicToggle.addEventListener('click',()=>{
     musicStatus.textContent='';
     if(music.error) music.load();
     if(!music.paused) {
+      musicEnabled=false;
+      musicNeedsGesture=false;
+      musicAttempt++;
       music.pause();
       return;
     }
+    musicEnabled=true;
     playMusic();
   });
+  function startMusicOnGesture(event) {
+    if(!musicEnabled||!musicNeedsGesture||event.target.closest('.rv-music-controls')) return;
+    if(event.type==='keydown'&&(event.repeat||['Alt','Control','Meta','Shift'].includes(event.key))) return;
+    musicNeedsGesture=false;
+    playMusic();
+  }
+  app.addEventListener('pointerup',startMusicOnGesture);
+  app.addEventListener('keydown',startMusicOnGesture);
+  playMusic();
 
   function showView(hash,scroll=false) {
     const route=almanacRoute(hash);

@@ -4,11 +4,83 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
-const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverEventArrow:eventArrow}=
-  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverEventArrow});');
+const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
+  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
 const event=(...ids)=>({ids});
 const history=(nodes,pinned=[])=>buildHistory(nodes,pinned,node=>node.ids);
 const names=frame=>[...frame.keys()];
+
+test('dense consecutive cards use separate columns and rows instead of covering each other',()=>{
+  const entries=[0,100,200].map((position,i)=>({id:String(i),ids:['person'],position}));
+  const stacked=stackCaptions(entries,1,240,616);
+  assert.deepEqual([...stacked].map(entry=>entry.captionRow),[0,0,1]);
+  const horizontal=layoutCaptions(stacked.map(entry=>({id:entry.id,x:400+entry.position,groupX:400+entry.captionAnchor,
+    row:entry.captionRow,column:entry.captionColumn,columns:entry.captionColumns})),154,770);
+  const boxes=nearCaptions(stacked.map(entry=>({id:entry.id,x:400+entry.position,y:500,width:240,height:80,
+    offsetY:entry.captionOffsetY,preferredLeft:horizontal.find(item=>item.id===entry.id).left})),154,770);
+  for(let i=0;i<boxes.length;i++) for(let j=i+1;j<boxes.length;j++){
+    const a=boxes[i],b=boxes[j];
+    assert(a.left+a.width<=b.left||b.left+b.width<=a.left||a.top+a.height<=b.top||b.top+b.height<=a.top);
+  }
+});
+
+test('unrelated or distant events do not push caption stacks further away',()=>{
+  const stacked=stackCaptions([{ids:['a'],position:0},{ids:['b'],position:30},{ids:['a'],position:600}],1);
+  assert.deepEqual([...stacked].map(entry=>entry.captionDepth),[0,0,0]);
+  const mobile=stackCaptions([{ids:['a'],position:0},{ids:['a'],position:60}],1,152,152);
+  assert.deepEqual([...mobile].map(entry=>entry.captionRow),[0,1]);
+  assert.equal(mobile[1].captionOffsetY,-116);
+});
+
+test('caption staggering does not change while a wave rises or neighboring cards enter',()=>{
+  const entries=stackCaptions([{id:'older',ids:['a'],position:0},{id:'newer',ids:['a'],position:100}],1,180,180);
+  const newer=entries[1];
+  for(let y=600;y>=300;y-=20){
+    const point={id:newer.id,x:310,y,width:180,height:60,offsetY:newer.captionOffsetY,preferredLeft:220};
+    const alone=nearCaptions([point],154,770)[0];
+    const together=nearCaptions([{id:'older',x:300,y:230,width:180,height:60},point],154,770).find(item=>item.id===point.id);
+    assert.deepEqual(together,alone);assert.equal(alone.left,220);assert.equal(alone.top,y-200);
+  }
+});
+const {buildRiverScope:buildScope,riverActorsForEvent:actorsForEvent}=vm.runInNewContext(
+  readFileSync(new URL('../src/visuals.js',import.meta.url),'utf8')+'\n'+
+  readFileSync(new URL('../src/river/routes.js',import.meta.url),'utf8')+'\n'+source+
+  '\n({buildRiverScope,riverActorsForEvent});');
+
+function categoryScope(category){
+  const people=new Map(Array.from({length:6},(_,i)=>['p'+i,{id:'p'+i,name:'Person '+i}]));
+  const orgs=new Map(Array.from({length:6},(_,i)=>['o'+i,{id:'o'+i,name:'Organization '+i}]));
+  const events=Array.from({length:6},(_,i)=>({id:'event'+i,date:String(2000+i),lane:'o'+i,
+    type:'work',people:['p'+i],relatedOrganizations:['o'+i],sourceIds:[]}));
+  const subjectIds=[...(category==='people'?people:orgs).keys()];
+  const scope=buildScope({subjectIds,events,people,orgs,branches:new Map(),spansFor:()=>[],meta:{coverageStart:1980,asOf:'2026-11-19'}});
+  return {scope,people,orgs,owners:new Map([...people,...orgs])};
+}
+
+test('selecting every person keeps all matching events and rotates beyond the first five',()=>{
+  const {scope,people,owners}=categoryScope('people');
+  assert.equal(scope.nodes.length,6);assert.equal(scope.actorCategory,'people');assert.equal(scope.pinnedActors.length,0);
+  const frames=buildHistory(scope.nodes,scope.pinnedActors,node=>actorsForEvent(node,scope,people,owners)).frames;
+  assert.equal(frames.at(-1).size,5);assert(frames.at(-1).has('p5'));assert(!frames.at(-1).has('p0'));
+});
+
+test('selecting every institution displays institutions even when their events name people',()=>{
+  const {scope,people,owners}=categoryScope('organizations');
+  assert.equal(scope.actorCategory,'organizations');assert.equal(scope.pinnedActors.length,0);
+  for(const node of scope.nodes) assert.deepEqual([...actorsForEvent(node,scope,people,owners)],[node.record.lane]);
+});
+
+test('bulk person selection does not add institution-only actors',()=>{
+  const {scope,people,owners}=categoryScope('people');
+  const unrelated={record:{lane:'o0',type:'product'},persons:[]};
+  assert.deepEqual([...actorsForEvent(unrelated,scope,people,owners)],[]);
+});
+
+test('event dates show year-month-day slots without inventing unknown months or days',()=>{
+  assert.deepEqual({...dateLabel('1983')},{text:'1983-??-??',note:'＊月日待核实'});
+  assert.deepEqual({...dateLabel('1980-10')},{text:'1980-10-??',note:'＊日待核实'});
+  assert.deepEqual({...dateLabel('2023-05-01')},{text:'2023-05-01',note:''});
+});
 
 test('incoming actors rise when their event enters the right edge, before reaching the center',()=>{
   const nodes=[event('a'),event('b'),event('c')];
@@ -82,10 +154,6 @@ function assertCaptionLayout(points,left,right){
     assert(item.left>=left-0.001,'caption extends beyond the left edge');
     assert(item.left+item.width<=right+0.001,'caption extends beyond the right edge');
   }
-  for(let i=0;i<result.length;i++) for(let j=i+1;j<result.length;j++){
-    const a=result[i],b=result[j];
-    if(a.row===b.row) assert(a.left+a.width+8<=b.left+0.001||b.left+b.width+8<=a.left+0.001,'captions overlap');
-  }
   return result;
 }
 
@@ -95,16 +163,19 @@ test('every visible point gets a caption, including points near both edges',()=>
   assert(result.every(item=>item.row===0));
 });
 
-test('dense same-date markers receive separate captions without overlaps',()=>{
+test('dense same-date markers do not push or shrink each other’s captions',()=>{
   const points=Array.from({length:8},(_,i)=>({id:String(i),x:600+i*4}));
   const result=assertCaptionLayout(points,154,770);
-  assert(Math.max(...result.map(item=>item.row))>0);
+  for(const point of points){
+    const alone=layoutCaptions([point],154,770)[0];
+    assert.deepEqual(result.find(item=>item.id===point.id),alone);
+  }
 });
 
 test('narrow mobile layouts keep all captions inside the river',()=>{
   const points=[{id:'previous',x:160},{id:'current',x:190},{id:'next',x:230}];
   const result=assertCaptionLayout(points,126,278);
-  assert.deepEqual([...result].map(item=>item.row),[0,1,2]);
+  assert.deepEqual([...result].map(item=>item.row),[0,0,0]);
 });
 
 test('an empty river has no orphaned captions',()=>{
@@ -145,13 +216,14 @@ test('the event arrow connects the caption edge to the correct point',()=>{
   assert.equal(arrow.c2.x,370);
 });
 
-test('mobile arrows route around lower caption cards instead of passing behind them',()=>{
+test('arrows do not detour when another caption crosses their path',()=>{
   const caption={left:126,top:8,width:214,height:72};
   const lower={left:126,top:88,width:214,height:92};
   const arrow=eventArrow(caption,{x:168,y:220},[caption,lower]);
-  assert.equal(arrow.start.x,126);
-  assert(arrow.rail.x<lower.left);
-  assert(arrow.rail.bottom>lower.top+lower.height);
+  assert.deepEqual(arrow,eventArrow(caption,{x:168,y:220}));
+  assert.equal(arrow.start.x,168);
+  assert.equal(arrow.start.y,83);
+  assert.equal(arrow.rail,undefined);
   assert.equal(arrow.end.x,168);
 });
 
@@ -171,14 +243,16 @@ test('a caption follows its wave point during vertical motion',()=>{
   assert.equal(moved.top-first.top,80);
 });
 
-test('nearby event boxes avoid each other and other visible event circles',()=>{
-  const points=[{id:'current',x:300,y:230,width:180,height:60,current:true},{id:'nearby',x:310,y:180,width:180,height:60}];
-  const boxes=nearCaptions(points,154,770);
-  for(const box of boxes){
-    for(const dot of points) assert(!(dot.x>box.left-12&&dot.x<box.left+box.width+12&&dot.y>box.top-12&&dot.y<box.top+box.height+12));
+test('an entering card follows its own point through nearby cards without avoidance',()=>{
+  const stationary={id:'current',x:300,y:230,width:180,height:60,current:true};
+  const fixed=nearCaptions([stationary],154,770)[0];
+  for(let y=600;y>=140;y-=10){
+    const incoming={id:'nearby',x:310,y,width:180,height:60};
+    const boxes=nearCaptions([stationary,incoming],154,770);
+    assert.deepEqual(boxes.find(box=>box.id===stationary.id),fixed);
+    assert.deepEqual(boxes.find(box=>box.id===incoming.id),nearCaptions([incoming],154,770)[0]);
+    assert.equal(boxes.find(box=>box.id===incoming.id).top,y-84);
   }
-  const [a,b]=boxes;
-  assert(a.left+a.width+8<=b.left||b.left+b.width+8<=a.left||a.top+a.height+8<=b.top||b.top+b.height+8<=a.top);
 });
 
 test('narrow-screen boxes stay next to their own rows without horizontal overflow',()=>{
@@ -195,11 +269,12 @@ test('side-positioned boxes use arrows pointing horizontally toward their circle
   assert.equal(arrow.start.x,328);
 });
 
-test('multiple events on the same wave fit near edge points without overlapping',()=>{
+test('events near the edge keep their own anchors even when their cards overlap',()=>{
   const points=[{id:'current',x:418,y:160,width:240,height:80,current:true},{id:'next',x:735,y:160,width:240,height:60}];
   const horizontal=layoutCaptions(points,154,770);
   const boxes=nearCaptions(points.map(point=>({...point,preferredLeft:horizontal.find(item=>item.id===point.id).left})),154,770);
   const [a,b]=boxes;
-  assert(a.left+a.width+8<=b.left||b.left+b.width+8<=a.left);
+  assert.equal(a.left,298);assert.equal(b.left,530);
+  assert.equal(a.width,240);assert.equal(b.width,240);
   assert.equal(160-a.top-a.height,24);assert.equal(160-b.top-b.height,24);
 });

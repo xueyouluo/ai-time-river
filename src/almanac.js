@@ -9,7 +9,9 @@
   const kinds = {life:'早年经历',education:'求学 / 教育',work:'机构 / 职业节点',research:'研究成果',founding:'创办机构',product:'产品 / 模型',award:'奖项',finance:'融资 / 上市'};
   const lastMonth=Number(data.meta.asOf.slice(5,7));
   const monthsIn=y=>y===max?lastMonth:12;
-  let year = max, month = lastMonth, mode = 'year', selectedLane = null, chartScale = 'year';
+  const firstRecord=[...data.events].sort((a,b)=>careerDate(a.date)-careerDate(b.date))[0];
+  const firstDate=new Date(firstRecord?careerDate(firstRecord.date):Date.UTC(min,0,1));
+  let year = firstDate.getUTCFullYear(), month = firstDate.getUTCMonth()+1, mode = 'year', selectedLane = null, chartScale = 'year';
   const pickedSubjects=new Set();
   const yearOf = e => Number(e.date.slice(0,4));
   const escape = safeText;
@@ -92,6 +94,7 @@
   const subjectToggle=sharedFilter('#aa-subject-toggle'), subjectPanel=sharedFilter('#aa-subject-panel');
   const subjectSearch=sharedFilter('#aa-subject-search'), subjectResults=sharedFilter('#aa-subject-results');
   const subjectTags=sharedFilter('#aa-subject-tags'), subjectClear=sharedFilter('#aa-subject-clear');
+  const categorySelections=[...subjectPanel.querySelectorAll('[data-select-category]')];
   const subjectOptions=allRows.map(row=>({row,keywords:[row.name,row.label,row.id].filter(Boolean).join(' ').toLowerCase()}));
   const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
   const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
@@ -1369,14 +1372,23 @@
     $('.aa-row-kind').hidden=pickedSubjects.size>0;
     const selectionSummary=$('#aa-filter-context');
     selectionSummary.hidden=pickedSubjects.size===0;
-    selectionSummary.querySelector('span').textContent='已选：'+[...pickedSubjects].map(name).join('、');
+    const peopleCount=[...pickedSubjects].filter(id=>peopleById.has(id)).length;
+    const organizationCount=pickedSubjects.size-peopleCount;
+    const countSummary=[peopleCount?`${peopleCount} 位人物`:'',organizationCount?`${organizationCount} 家机构`:''].filter(Boolean).join(' · ');
+    selectionSummary.querySelector('span').textContent='已选：'+(pickedSubjects.size>5?countSummary:[...pickedSubjects].map(name).join('、'));
     $('#aa-chart-title').textContent={all:'人物与机构',people:'人物',organizations:'机构'}[rowKind];
     $('#aa-institution-filter').hidden=rowKind==='people'||pickedSubjects.size>0;
     const selectionCount=pickedSubjects.size;
     subjectToggle.textContent=selectionCount?`已选 ${selectionCount} 项`:'筛选人物与机构';
     subjectToggle.setAttribute('aria-label',selectionCount?`筛选人物与机构，已选 ${selectionCount} 项`:'筛选人物与机构');
     sharedFilter('.aa-subject-selection').hidden=selectionCount===0;
-    subjectTags.innerHTML=[...pickedSubjects].map(id=>`<button type="button" data-remove-subject="${escape(id)}" aria-label="移除 ${escape(name(id))}">${escape(pickable.get(id).label||name(id))}<span aria-hidden="true">×</span></button>`).join('');
+    subjectTags.innerHTML=selectionCount>5?`<button type="button" data-edit-subjects>${countSummary} · 调整</button>`:
+      [...pickedSubjects].map(id=>`<button type="button" data-remove-subject="${escape(id)}" aria-label="移除 ${escape(name(id))}">${escape(pickable.get(id).label||name(id))}<span aria-hidden="true">×</span></button>`).join('');
+    for(const button of categorySelections){
+      const category=button.dataset.selectCategory;
+      const ids=allRows.filter(row=>category==='all'||categoryOf(row.id)===category).map(row=>row.id);
+      button.setAttribute('aria-pressed',String(ids.length===selectionCount&&ids.every(id=>pickedSubjects.has(id))));
+    }
     for(const input of subjectResults.querySelectorAll('input[data-subject]')) input.checked=pickedSubjects.has(input.dataset.subject);
   }
   function setSubjectPanel(open) {
@@ -1428,6 +1440,16 @@
     $('.aa-row-kind button[aria-pressed=true]').focus({preventScroll:true});
   });
   subjectSearch.addEventListener('input',renderSubjectResults);
+  for(const button of categorySelections) button.addEventListener('click',()=>{
+    stopMotion();
+    pickedSubjects.clear();
+    const category=button.dataset.selectCategory;
+    for(const row of allRows) if(category==='all'||categoryOf(row.id)===category) pickedSubjects.add(row.id);
+    subjectSearch.value='';
+    renderSubjectResults();
+    updateRows();
+    save();
+  });
   subjectPanel.addEventListener('keydown',event=>{
     if(event.key!=='Escape') return;
     event.preventDefault();
@@ -1443,6 +1465,7 @@
     save();
   });
   subjectTags.addEventListener('click',event=>{
+    if(event.target.closest('[data-edit-subjects]')) {setSubjectPanel(true);return;}
     const chip=event.target.closest('[data-remove-subject]');
     if(!chip) return;
     const index=[...pickedSubjects].indexOf(chip.dataset.removeSubject);
@@ -1452,12 +1475,14 @@
     next.focus({preventScroll:true});
     save();
   });
-  subjectClear.addEventListener('click',()=>{
+  function clearSubjectSelection(){
     pickedSubjects.clear();
     updateRows();
     (subjectPanel.hidden?subjectToggle:subjectSearch).focus({preventScroll:true});
     save();
-  });
+  }
+  subjectClear.addEventListener('click',clearSubjectSelection);
+  subjectPanel.querySelector('[data-clear-subjects]').addEventListener('click',clearSubjectSelection);
   moreInstitutions.addEventListener('change',()=>{updateRows();save();});
   for(const filter of rowFilters) filter.addEventListener('click',()=>{
     if(rowKind===filter.dataset.rowKind) return;

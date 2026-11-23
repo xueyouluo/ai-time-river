@@ -94,7 +94,10 @@ function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor
       last:Math.min(end,Math.max(...range))};
   });
   const founding=nodes.find(({record})=>record===foundingRecord);
-  return {start,end,nodes,tracks,org,organizations,founding,pinnedActors:subjectIds,focus:subjectIds.length===1?subjectIds[0]:null};
+  const actorCategory=subjectIds.length>5?(subjectIds.every(id=>people.has(id))?'people':
+    subjectIds.every(id=>orgs.has(id))?'organizations':null):null;
+  return {start,end,nodes,tracks,org,organizations,founding,actorCategory,selectedActors:subjectIds,
+    pinnedActors:subjectIds.length<=5?subjectIds:[],focus:subjectIds.length===1?subjectIds[0]:null};
 }
 
 function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {

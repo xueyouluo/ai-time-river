@@ -30,20 +30,37 @@ function buildRiverActorHistory(nodes,pinnedActors,actorsForNode,capacity=5) {
   return {initial,frames,indexByNode};
 }
 
-function layoutRiverEventCaptions(points,left,right,{minWidth=160,preferredWidth=240,gap=8}={}) {
-  const available=right-left;
-  const columns=Math.max(1,Math.floor((available+gap)/(minWidth+gap)));
-  const sorted=[...points].sort((a,b)=>a.x-b.x), result=[];
-  for(let start=0;start<sorted.length;start+=columns){
-    const group=sorted.slice(start,start+columns);
-    const width=Math.min(preferredWidth,(available-gap*(group.length-1))/group.length);
-    const positions=group.map(point=>Math.max(left,Math.min(right-width,point.x-width/2)));
-    for(let i=1;i<positions.length;i++) positions[i]=Math.max(positions[i],positions[i-1]+width+gap);
-    positions[positions.length-1]=Math.min(positions.at(-1),right-width);
-    for(let i=positions.length-2;i>=0;i--) positions[i]=Math.min(positions[i],positions[i+1]-width-gap);
-    group.forEach((point,i)=>result.push({id:point.id,left:positions[i],width,row:Math.floor(start/columns)}));
+function layoutRiverEventCaptions(points,left,right,{preferredWidth=240,gap=8}={}) {
+  const width=Math.min(preferredWidth,right-left);
+  return points.map(point=>{
+    const columns=point.columns||1,total=columns*width+(columns-1)*gap;
+    const start=Math.max(left,Math.min(right-total,(point.groupX??point.x)-width/2));
+    return {id:point.id,width,row:point.row||0,left:start+(point.column||0)*(width+gap)};
+  });
+}
+
+function stackRiverEventCaptions(entries,density,width=240,available=width) {
+  const lastByActor=new Map(),groups=[],assignment=new Map();
+  const sequence=new Map(entries.map((entry,index)=>[entry,index]));
+  for(const entry of entries){
+    const actor=entry.ids[0],previous=lastByActor.get(actor);
+    let group=previous?.group;
+    if(!previous||(entry.position-previous.position)*density>=width+12){
+      group={anchor:entry.position,entries:[]};groups.push(group);
+    }
+    group.entries.push(entry);lastByActor.set(actor,{position:entry.position,group});
   }
-  return result;
+  const maxColumns=Math.max(1,Math.floor((available+8)/(width+8)));
+  for(const group of groups){
+    const columns=Math.min(maxColumns,group.entries.length);
+    group.entries.forEach((entry,index)=>{
+      const row=Math.floor(index/columns);
+      assignment.set(entry,{...entry,captionDepth:index,captionColumn:index%columns,captionColumns:columns,
+        captionRow:row,captionRows:Math.ceil(group.entries.length/columns),captionAnchor:group.anchor,
+        captionOffsetY:-row*116,captionLayer:entries.length-sequence.get(entry)+4});
+    });
+  }
+  return entries.map(entry=>assignment.get(entry));
 }
 
 function riverActorFrameAtEdge(history,entries,rightPosition) {
@@ -64,43 +81,22 @@ function riverActorMotionAt(transition,elapsed,reduced=false) {
     alpha:transition.kind==='exit'?1-progress:1,done:progress===1};
 }
 
-function placeRiverCaptionsNearPoints(points,left,right,{gap=8,pointGap=24,top=8}={}) {
-  const placed=[];
-  const intersects=(a,b)=>a.left<b.left+b.width+gap&&a.left+a.width+gap>b.left&&a.top<b.top+b.height+gap&&a.top+a.height+gap>b.top;
-  const sorted=[...points].sort((a,b)=>Number(Boolean(b.current))-Number(Boolean(a.current))||a.y-b.y||a.x-b.x);
-  for(const point of sorted){
-    const width=Math.min(point.width,right-left),height=point.height;
-    const clampX=x=>Math.max(left,Math.min(right-width,x));
-    const above=point.y-pointGap-height;
-    const candidates=[
-      {left:clampX(point.preferredLeft??point.x-width/2),top:above},
-      {left:clampX(point.x-width+18),top:above},
-      {left:clampX(point.x-18),top:above},
-      {left:point.x+pointGap,top:point.y-height/2},
-      {left:point.x-pointGap-width,top:point.y-height/2},
-    ];
-    for(const other of placed){
-      candidates.push({left:clampX(point.x-width/2),top:other.top-height-gap});
-      candidates.push({left:other.left-width-gap,top:above},{left:other.left+other.width+gap,top:above});
-    }
-    const valid=candidate=>candidate.left>=left&&candidate.left+width<=right+.001&&candidate.top>=top&&
-      !placed.some(other=>intersects({...candidate,width,height},other))&&
-      !points.some(dot=>dot.x>candidate.left-12&&dot.x<candidate.left+width+12&&dot.y>candidate.top-12&&dot.y<candidate.top+height+12);
-    let chosen=candidates.find(valid);
-    if(!chosen){
-      let y=above;
-      while(y>=top&&!chosen){
-        const candidate={left:clampX(point.x-width/2),top:y};
-        if(valid(candidate)) chosen=candidate;
-        y-=height+gap;
-      }
-    }
-    placed.push({id:point.id,width,height,...(chosen||{left:clampX(point.x-width/2),top:Math.max(top,above)})});
-  }
-  return placed;
+function riverEventDateLabel(date) {
+  const [year,month,day]=date.split('-');
+  return {text:`${year}-${month||'??'}-${day||'??'}`,
+    note:!month?'＊月日待核实':!day?'＊日待核实':''};
 }
 
-function riverEventArrow(caption,point,obstacles=[]) {
+function placeRiverCaptionsNearPoints(points,left,right,{pointGap=24,top=8}={}) {
+  return points.map(point=>{
+    const width=Math.min(point.width,right-left),height=point.height;
+    return {id:point.id,width,height,
+      left:Math.max(left,Math.min(right-width,point.preferredLeft??point.x-width/2)),
+      top:Math.max(top,point.y-pointGap-height+(point.offsetY||0))};
+  });
+}
+
+function riverEventArrow(caption,point) {
   if(caption.left>=point.x+12||caption.left+caption.width<=point.x-12){
     const onRight=caption.left>=point.x+12;
     const start={x:onRight?caption.left-2:caption.left+caption.width+2,
@@ -112,14 +108,22 @@ function riverEventArrow(caption,point,obstacles=[]) {
   const start={x:Math.max(caption.left+12,Math.min(caption.left+caption.width-12,point.x)),y:caption.top+caption.height+3};
   const end={x:point.x,y:point.y-10};
   const bend=Math.max(12,(end.y-start.y)*.42);
-  const lower=obstacles.filter(other=>other.top>=caption.top+caption.height&&other.top<point.y);
-  const blocked=lower.some(other=>other.left<=Math.max(start.x,end.x)&&other.left+other.width>=Math.min(start.x,end.x));
-  if(blocked){
-    const rail={x:Math.min(caption.left,...lower.map(other=>other.left))-8,
-      bottom:Math.min(end.y-6,Math.max(...lower.map(other=>other.top+other.height))+8)};
-    return {start:{x:caption.left,y:caption.top+caption.height/2},end,rail};
-  }
   return {start,end,c1:{x:start.x,y:start.y+bend},c2:{x:end.x,y:end.y-bend}};
+}
+
+function riverActorsForEvent(node,scope,people,owners,capacity=5) {
+  const selected=new Set(scope.selectedActors||[]);
+  if(scope.actorCategory==='organizations') {
+    return [...new Set([node.record.lane,...(node.record.relatedOrganizations||[]),node.change?.from,node.change?.to])]
+      .filter(id=>selected.has(id)).slice(0,capacity);
+  }
+  let ids=node.change?.person?[node.change.person]:
+    displayParticipants(node.record,people).map(member=>member.person).filter(id=>people.has(id));
+  if(scope.actorCategory==='people') ids=ids.filter(id=>selected.has(id));
+  if(scope.focus&&ids.includes(scope.focus)) ids.unshift(...ids.splice(ids.indexOf(scope.focus),1));
+  const lane=node.record.lane;
+  if(!ids.length&&scope.actorCategory!=='people'&&owners.get(lane)?.kind!=='publication') ids.push(lane);
+  return ids.slice(0,capacity);
 }
 
 function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
@@ -196,12 +200,7 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
     return projection?.eventOffset(node.record.id,node.time)??node.time;
   }
   function sceneActors(node){
-    if(node.change?.person) return [node.change.person];
-    const ids=displayParticipants(node.record,people).map(member=>member.person).filter(id=>people.has(id));
-    const lane=node.record.lane;
-    if(scope.focus&&ids.includes(scope.focus)) ids.unshift(...ids.splice(ids.indexOf(scope.focus),1));
-    if(!ids.length&&owners.get(lane)?.kind!=='publication') ids.push(lane);
-    return ids.slice(0,capacity);
+    return riverActorsForEvent(node,scope,people,owners,capacity);
   }
   function actorFor(id){
     if(actors.has(id)) return actors.get(id);
@@ -284,13 +283,16 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
   function layoutEvents(){
     const {narrow,density}=layout;
     const width=44;
+    const available=layout.right-layout.left,captionWidth=Math.min(240,available);
     if(eventLayout?.scope===scope&&eventLayout.projection===projection&&
-      eventLayout.width===width&&eventLayout.density===density&&eventLayout.narrow===narrow) return eventLayout;
+      eventLayout.width===width&&eventLayout.available===available&&eventLayout.density===density&&eventLayout.narrow===narrow) return eventLayout;
     // Each visible marker receives a matching, independently clickable caption.
-    const entries=scope.nodes.map(node=>({
+    const ordered=scope.nodes.map(node=>({
       node,ids:sceneActors(node),position:eventPosition(node)
     })).sort((a,b)=>a.position-b.position);
-    eventLayout={scope,projection,width,density,narrow,entries};
+    // Stagger consecutive cards once in timeline space, independently of entry animation.
+    const entries=stackRiverEventCaptions(ordered,density,captionWidth,available);
+    eventLayout={scope,projection,width,captionWidth,available,density,narrow,entries};
     return eventLayout;
   }
   function positionCards(events){
@@ -324,17 +326,23 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
         caption.innerHTML='<time></time><b></b><span></span>';
         const {record,change}=node;
         const when=caption.querySelector('time');
-        when.dateTime=record.date;when.textContent=record.date;
+        const dateLabel=riverEventDateLabel(record.date);
+        when.dateTime=record.date;when.textContent=dateLabel.text;
+        if(dateLabel.note){
+          const note=document.createElement('small');
+          note.className='rv-date-precision';note.textContent=dateLabel.note;when.append(note);
+        }
         caption.querySelector('b').textContent=record.paper?record.short+' · 共同研究':eventDisplayTitle(record,people);
         const summary=change?orgs.get(change.from).label+(change.kind==='parallel'?' + ':' → ')+orgs.get(change.to).label:
           record.summary.split(/[。；]/)[0];
         caption.querySelector('span').textContent=summary.length>52?summary.slice(0,52)+'…':summary;
-        caption.setAttribute('aria-label',label+'，查看详情');
+        caption.setAttribute('aria-label',label+(dateLabel.note?'，'+dateLabel.note:'')+'，查看详情');
         caption.addEventListener('click',()=>onSelect(node,true));
         captions.set(id,caption);cardList.append(caption);
       }
       const caption=captions.get(id), selected=node===current;
-      if(caption.hasAttribute('data-current')!==selected) captionHeights.delete(id);
+      caption.style.zIndex=entry.captionLayer;
+      caption.dataset.stack=entry.captionDepth;
       card.toggleAttribute('data-current',selected);
       caption.toggleAttribute('data-current',selected);
       const color=actors.get(ids.find(id=>actors.get(id)?.target))?.color||'#8edcff';
@@ -345,7 +353,8 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
       card.inert=false;
       visibleIds.add(id);
       const actorId=ids.find(id=>actors.get(id)?.target&&actors.get(id).node===node)||ids.find(id=>actors.get(id)?.target);
-      pins.push({node,ids,actorId,x,card,opacity});
+      pins.push({node,ids,actorId,x,card,opacity,captionRow:entry.captionRow,captionRows:entry.captionRows,captionColumn:entry.captionColumn,
+        captionColumns:entry.captionColumns,captionAnchor:entry.captionAnchor,captionOffsetY:entry.captionOffsetY});
     }
     for(const [id,card] of cards){
       if(visibleIds.has(id)) continue;
@@ -364,8 +373,12 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
     return riverActorFrameAtEdge(actorHistory,events.entries,rightPosition);
   }
   function updateCaptions(){
-    const groups=new Map(roster.map(id=>[id,[]])), reserves=new Map();
-    for(const pin of layout.pins) groups.get(pin.actorId)?.push({id:pin.node.record.id,x:pin.x});
+    const groups=new Map(roster.map(id=>[id,[]])), reserves=new Map(),requiredRows=new Map();
+    for(const pin of layout.pins){
+      groups.get(pin.actorId)?.push({id:pin.node.record.id,x:pin.x,
+        groupX:positionX(pin.captionAnchor),row:pin.captionRow,column:pin.captionColumn,columns:pin.captionColumns});
+      requiredRows.set(pin.actorId,Math.max(requiredRows.get(pin.actorId)||1,pin.captionRows));
+    }
     for(const [id,points] of groups){
       const specs=layoutRiverEventCaptions(points,layout.left,layout.right), heights=[];
       for(const spec of specs){
@@ -377,7 +390,9 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
         if(!captionHeights.has(spec.id)) captionHeights.set(spec.id,captions.get(spec.id).offsetHeight);
         heights[spec.row]=Math.max(heights[spec.row]||0,captionHeights.get(spec.id));
       }
-      reserves.set(id,heights.length?heights.reduce((sum,height)=>sum+height+8,16):0);
+      const rows=requiredRows.get(id)||1;
+      const reserve=heights.length?Math.max(...Object.entries(heights).map(([row,height])=>Number(row)*116+height)):0;
+      reserves.set(id,heights.length?Math.max(reserve,rows>1?(rows-1)*116+104:0)+24:0);
     }
     captionBand=Math.max(132,(reserves.get(roster[0])||0)+16);
     layout.actorTop=captionBand;
@@ -473,7 +488,7 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
       return {...pin,y,ribbon};
     });
     const placements=placeRiverCaptionsNearPoints(pointViews.map(pin=>({
-      id:pin.node.record.id,x:pin.x,y:pin.y,current:pin.node===current,
+      id:pin.node.record.id,x:pin.x,y:pin.y,offsetY:pin.captionOffsetY,
       width:parseFloat(captions.get(pin.node.record.id).style.width),height:captionHeights.get(pin.node.record.id),
       preferredLeft:captionLefts.get(pin.node.record.id),
     })),left,right);
@@ -493,28 +508,24 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
     for(const {node,x,y,ribbon,opacity} of pointViews){
       if(x<left-4||x>right+4) continue;
       if(y>axis-16) continue;
-      const selected=node===current;
       const caption=captionRects.get(node.record.id);
       if(caption&&y>=captionBand-2){
-        const arrow=riverEventArrow(caption,{x,y},[...captionRects.values()]);
+        const arrow=riverEventArrow(caption,{x,y});
         ctx.strokeStyle=ribbon?.color||'#a9c7e5';
-        ctx.lineWidth=selected?1.3:1;
-        ctx.globalAlpha=selected ? .65 : .38;
+        ctx.lineWidth=1.3;
+        ctx.globalAlpha=.65;
         ctx.setLineDash([3,4]);
         ctx.beginPath();ctx.moveTo(arrow.start.x,arrow.start.y);
-        if(arrow.rail){
-          ctx.lineTo(arrow.rail.x,arrow.start.y);ctx.lineTo(arrow.rail.x,arrow.rail.bottom);
-          ctx.bezierCurveTo(arrow.rail.x,arrow.end.y-8,arrow.end.x,arrow.end.y-8,arrow.end.x,arrow.end.y);
-        }else ctx.bezierCurveTo(arrow.c1.x,arrow.c1.y,arrow.c2.x,arrow.c2.y,arrow.end.x,arrow.end.y);
+        ctx.bezierCurveTo(arrow.c1.x,arrow.c1.y,arrow.c2.x,arrow.c2.y,arrow.end.x,arrow.end.y);
         ctx.stroke();ctx.setLineDash([]);
-        ctx.globalAlpha=selected ? .95 : .7;
+        ctx.globalAlpha=.95;
         const length=Math.hypot(x-arrow.end.x,y-arrow.end.y)||1;
         const ux=(x-arrow.end.x)/length,uy=(y-arrow.end.y)/length;
         ctx.beginPath();ctx.moveTo(arrow.end.x-ux*6-uy*4,arrow.end.y-uy*6+ux*4);
         ctx.lineTo(arrow.end.x,arrow.end.y);ctx.lineTo(arrow.end.x-ux*6+uy*4,arrow.end.y-uy*6-ux*4);ctx.stroke();
       }
       ctx.globalAlpha=opacity;
-      ctx.fillStyle=selected?'#ffdfab':ribbon?.color||'#bcddff';
+      ctx.fillStyle='#ffdfab';
       ctx.beginPath();
       ctx.arc(x,y,4,0,Math.PI*2);
       ctx.fill();

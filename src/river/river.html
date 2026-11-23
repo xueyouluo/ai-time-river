@@ -22,10 +22,7 @@
   <div class="rv-timeline-transport">
     <div class="rv-shell rv-head">
       <div><h1 id="river-title">时间轴</h1></div>
-      <div class="rv-controls"><a class="rv-almanac-link" data-almanac-link href="#parallel">对照年表 ↓</a>
-        <button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
-        <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
-      </div>
+      <a class="rv-almanac-link" data-almanac-link href="#parallel">对照年表 ↓</a>
     </div>
   </div>
 <section id="time-river" aria-labelledby="river-heading">
@@ -39,6 +36,12 @@
           <button id="aa-subject-clear" type="button">清空</button>
         </div>
         <div id="aa-subject-panel" hidden>
+          <div class="aa-subject-actions" role="group" aria-label="按类别全选">
+            <button type="button" data-select-category="people" aria-pressed="false" title="全选人物，并取消机构选择">全选人物</button>
+            <button type="button" data-select-category="organizations" aria-pressed="false" title="全选机构，并取消人物选择">全选机构</button>
+            <button type="button" data-select-category="all" aria-pressed="false">全选全部</button>
+            <button type="button" data-clear-subjects>清空选择</button>
+          </div>
           <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
           <div id="aa-subject-results"></div>
           <p id="aa-subject-empty" hidden>没有找到匹配的人物或机构。</p>
@@ -85,6 +88,10 @@
         <canvas class="rv-route-flow" aria-hidden="true"></canvas>
       </div>
       <div class="rv-ruler">
+        <div class="rv-controls rv-playback-controls" role="group" aria-label="时间轴播放">
+          <button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
+          <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
+        </div>
         <output id="river-date" for="river-scrub"></output>
         <input id="river-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="时间河日期">
       </div>

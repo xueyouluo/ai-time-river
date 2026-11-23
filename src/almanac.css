@@ -80,6 +80,9 @@
 #time-river #aa-subject-clear {flex:none;min-height:30px;padding:3px 5px;border:0;background:none;color:var(--rv-muted);font-size:12px}
 #time-river #aa-subject-clear:hover {color:var(--rv-ice);text-decoration:underline}
 #aa-subject-panel {margin:0 0 12px;padding:9px;border:1px solid #789cca67;border-radius:9px;background:#091524}
+.aa-subject-actions {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+#time-river .aa-subject-actions button {min-height:36px;padding:5px 10px;border:1px solid #759bb054;border-radius:7px;background:#142943;color:#d3e6f9;font:inherit;font-size:12px;cursor:pointer}
+#time-river .aa-subject-actions button:is(:hover,[aria-pressed=true]) {border-color:#85ccff80;background:#193a55;color:#d6f3ff}
 #aa-subject-search {width:100%;min-height:35px;padding:6px 10px;border:1px solid #6488ac68;border-radius:6px;background:#111f34;color:var(--rv-paper);font:inherit;font-size:13px;color-scheme:dark}
 #aa-subject-search::placeholder {color:var(--rv-muted)}
 #aa-subject-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,106px),1fr));gap:10px;margin-top:6px}
