@@ -6,7 +6,7 @@
   const byId = new Map([...data.people, ...data.groups].map(item => [item.id,item]));
   const {orgs:groupById,branches,rolesFor,spansFor,touchesYear} = careerIndex(data);
   const min = data.meta.coverageStart, max = data.meta.coverageEnd;
-  const kinds = {life:'早年经历',education:'求学 / 教育',work:'机构 / 职业节点',research:'研究成果',founding:'创办机构',product:'产品 / 模型',award:'奖项'};
+  const kinds = {life:'早年经历',education:'求学 / 教育',work:'机构 / 职业节点',research:'研究成果',founding:'创办机构',product:'产品 / 模型',award:'奖项',finance:'融资 / 上市'};
   const lastMonth=Number(data.meta.asOf.slice(5,7));
   const monthsIn=y=>y===max?lastMonth:12;
   let year = max, month = lastMonth, mode = 'year', selectedLane = null, chartScale = 'year';
@@ -916,7 +916,7 @@
     const precision={year:'精确到年',month:'精确到月',day:'精确到日'}[event.precision];
     const change=branches.get(event.branch);
     const context=eventParticipantsHTML(event,peopleById);
-    const kind=event.model?event.model.name+' · '+event.model.stage:kinds[event.type];
+    const kind=event.model?event.model.name+' · '+event.model.stage:(kinds[event.type]||'公开事件');
     const artwork=eventArtwork(event,change,change?rolesFor(change.person):[]);
     const owner=isPublication(event)?'':`<div class="aa-owner">${escape(name(event.lane))}</div>`;
     return `<article class="aa-record" data-event="${event.id}"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(eventDisplayTitle(event,peopleById))}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
