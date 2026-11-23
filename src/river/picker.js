@@ -1,4 +1,4 @@
-function createRiverPicker(select,{searchLabel,moreLabels}={}) {
+function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
   const picker=document.createElement('div');
   picker.className='rv-picker';
   const trigger=document.createElement('button');
@@ -140,6 +140,7 @@ function createRiverPicker(select,{searchLabel,moreLabels}={}) {
   }
 
   function open() {
+    onOpen?.();
     if(search) search.value='';
     expanded=false;
     menu.hidden=false;

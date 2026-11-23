@@ -29,25 +29,25 @@ function riverScale(start,end,baseRate,windows) {
   };
 }
 
-function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) {
+function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor,meta}) {
   const members=record=>displayParticipants(record,people).map(member=>member.person).filter(person=>people.has(person));
   const related=new Map(events.map(record=>[record.id,members(record)]));
-  const org=orgs.has(id)?id:null;
-  const subjects=anchor?related.get(anchor.id):people.has(id)?[id]:org?
-    [...new Set(spansFor(org).map(span=>span.person))].slice(0,3):[];
+  const organizations=subjectIds.filter(id=>orgs.has(id));
+  const org=organizations.length===1?organizations[0]:null;
+  const subjects=[...new Set([
+    ...subjectIds.filter(id=>people.has(id)),
+    ...organizations.flatMap(id=>[...new Set(spansFor(id).map(span=>span.person))].slice(0,3))
+  ])];
   const ids=new Set(subjects);
-  const raw=distinctRecords(events.filter(record=>record===anchor||id==='all'||
-    record.lane===org||record.relatedOrganizations?.includes(org)||related.get(record.id).some(person=>ids.has(person))||
-    (org && (branches.get(record.branch)?.from===org||branches.get(record.branch)?.to===org))));
+  const raw=distinctRecords(subjectIds.length?
+    [...new Set(subjectIds.flatMap(id=>recordsForOwner(events,id,branches)))]:events);
   if(anchor&&!raw.includes(anchor)) raw.push(anchor);
   const foundingRecord=org?raw.find(record=>record.lane===org&&record.type==='founding'):null;
   const foundedOn=foundingRecord?careerDate(foundingRecord.date,'start'):-Infinity;
   const spans=subjects.flatMap(person=>spansFor(person));
-  const isAlexNet=anchor?.id==='alexnet-ilsvrc-win';
-  const startYear=isAlexNet?Number(anchor.date.slice(0,4)):id==='all'?meta.coverageStart:
+  const startYear=!subjectIds.length?meta.coverageStart:
     Math.min(...[...raw.map(record=>record.date),...spans.map(span=>span.start)].map(value=>Number(value.slice(0,4))));
-  const start=isAlexNet?Date.UTC(startYear,8,1):
-    Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
+  const start=Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
   const end=careerDate(meta.asOf);
   const seen=new Set();
   const nodes=raw.map(record=>{
@@ -94,7 +94,7 @@ function buildRiverScope({id,anchor,events,people,orgs,branches,spansFor,meta}) 
       last:Math.min(end,Math.max(...range))};
   });
   const founding=nodes.find(({record})=>record===foundingRecord);
-  return {start,end,nodes,tracks,org,founding,focus:org||(people.has(id)?id:null)};
+  return {start,end,nodes,tracks,org,organizations,founding,pinnedActors:subjectIds,focus:subjectIds.length===1?subjectIds[0]:null};
 }
 
 function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
@@ -145,7 +145,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       if(!intervals.has(id)) intervals.set(id,[]);
       intervals.get(id).push({start:from,end:Math.min(scope.end,end)});
     };
-    if(scope.org) add(scope.org,foundingDate,scope.end);
+    for(const id of scope.organizations) add(id,id===scope.org?foundingDate:scope.start,scope.end);
     for(const track of scope.tracks) {
       for(const span of track.intervals) add(span.org,span.start,span.end);
       for(const move of track.moves) {
@@ -283,7 +283,7 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       return meeting.y+(base-meeting.y)*riverEase(u);
     }
     const bands=[],paths=[],branches=[],stems=[],flowPaths=[],railLabels=[];
-    if(!scope.tracks.length&&!scope.org){
+    if(!scope.tracks.length&&!scope.organizations.length){
       const y=ownY(0);
       bands.push(`<path class="rv-route-band" d="M${inset} ${y}H${graphWidth-inset}"/>`);
       flowPaths.push({points:[[inset,y],[graphWidth-inset,y]],color:'#64caff',span:7,alpha:.75});

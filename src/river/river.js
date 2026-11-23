@@ -3,19 +3,17 @@
   const find=selector=>root.querySelector(selector);
   const data=JSON.parse(document.getElementById('aa-data').textContent);
   const {people,groups,sources,meta}=data;
-  const events=data.events.filter(record=>!isBirthRecord(record));
+  const events=data.events;
   const recordsById=new Map(events.map(record=>[record.id,record]));
   const alexnet=recordsById.get('alexnet-ilsvrc-win');
   const peopleById=new Map(people.map(person=>[person.id,person]));
   const owners=new Map([...people,...groups].map(owner=>[owner.id,owner]));
   const {orgs,branches,rolesFor,spansFor}=careerIndex(data);
   const institutions=directoryInstitutions(data);
-  const primaryIds=primaryInstitutionIds(events,institutions,spansFor);
-  const selectable=new Set(['all',...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
-  const scrub=find('#river-scrub'), play=find('#river-play'), date=find('#river-date'), status=find('#river-status');
-  const subject=find('#river-subject'), period=find('#river-period'), speedSelect=find('#river-speed'), dialog=find('dialog');
+  const selectable=new Set([...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
+  const scrub=find('#river-scrub'), date=find('#river-date'), status=find('#river-status');
+  const period=find('#river-period'), speedSelect=document.getElementById('river-speed'), dialog=find('dialog');
   const card=find('.rv-route-card'), eventList=find('#river-event-list');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const precisionText={year:'精确到年',month:'精确到月',day:'精确到日'};
   const ownerName=owner=>owner.name.split(' · ')[0];
   const titleFor=record=>eventDisplayTitle(record,peopleById);
@@ -23,84 +21,62 @@
     const change=branches.get(record.branch);
     return eventArtwork(record,change,change?rolesFor(change.person):[]);
   };
-  let scope,segments=[],total=0,position,clock=0,active=null,playing=false,frame=0,lastTick=null;
+  let scope,position,active=null,flowProjection=null;
+  let presentation='scene',zoom='month';
+  const pause=()=>timeline.emit('pause');
+  const setDate=(time,follow)=>seek(time,follow);
   const route=createContinuousRiver({root,people:peopleById,orgs,
     onSelect:node=>selectNode(node,true),
-    onSeek:(time,follow)=>{setPlaying(false);seek(time,follow);},
+    onSeek:setDate,
+  });
+  const scene=createRiverScene({root,people:peopleById,owners,orgs,
+    onSelect:node=>selectNode(node,true),onSeek:setDate,
+  });
+  const riverTitle=document.getElementById('river-title');
+  const presentations=[...root.querySelectorAll('[data-presentation]')];
+  for(const button of presentations) button.addEventListener('click',()=>{
+    if(presentation===button.dataset.presentation) return;
+    presentation=button.dataset.presentation;
+    for(const choice of presentations) choice.setAttribute('aria-pressed',String(choice===button));
+    updatePresentation();
+    updateTime(position,true,active);
+    if(presentation==='scene') scene.measure();
+    else route.render();
+  });
+  for(const button of root.querySelectorAll('[data-river-scale]')) button.addEventListener('click',()=>{
+    zoom=button.dataset.riverScale;
+    if(presentation==='scene') updateTime(position,true,active);
   });
 
-  function populate(label,items) {
-    const group=document.createElement('optgroup');
-    group.label=label;
-    for(const owner of items) {
-      const option=new Option(ownerName(owner),owner.id);
-      if(assets[owner.id]) option.dataset.avatar=assets[owner.id];
-      group.append(option);
-    }
-    subject.append(group);
-    return group;
+  function updatePresentation(){
+    const immersive=presentation==='scene';
+    root.dataset.riverPresentation=presentation;
+    find('.rv-scene').hidden=!immersive;
+    find('.rv-route-window').hidden=immersive;
   }
-  const eventCohortOption=new Option('','event-team');
-  eventCohortOption.hidden=true;
-  eventCohortOption.dataset.label='事件参与者';
-  subject.append(new Option('全部事件','all'));
-  populate('人物',people);
-  populate('主要机构',institutions.filter(owner=>primaryIds.has(owner.id)));
-  populate('其他机构',institutions.filter(owner=>!primaryIds.has(owner.id))).dataset.extra='';
-  const subjectPicker=createRiverPicker(subject,{searchLabel:'搜索人物或机构',moreLabels:{more:'显示更多机构',less:'只看主要机构'}});
-  const periodPicker=createRiverPicker(period,{searchLabel:'搜索日期或事件'});
+  updatePresentation();
+
+  const periodPicker=createRiverPicker(period,{searchLabel:'搜索日期或事件',onOpen:pause});
   const speedPicker=createRiverPicker(speedSelect);
-  const subjectButton=find('#river-subject-button');
   const previous=find('#river-prev'), next=find('#river-next');
 
-  function setScope(id,selected=null,anchor=null) {
-    setPlaying(false);
-    scope=buildRiverScope({id,anchor,events,people:peopleById,orgs,branches,spansFor,meta});
-    if(anchor){
-      eventCohortOption.textContent=titleFor(anchor)+' · 相关人物';
-      subject.prepend(eventCohortOption);
-    }else eventCohortOption.remove();
-    subject.value=id;
-    subjectPicker.update();
-    subjectButton.toggleAttribute('data-focus',Boolean(scope.focus));
+  function setScope(ids,selected=null){
+    scope=buildRiverScope({subjectIds:ids,anchor:selected,events,people:peopleById,orgs,branches,spansFor,meta});
     const legend=find('.rv-route-key');
-    legend.hidden=!scope.tracks.length&&!scope.org;
+    legend.hidden=!scope.tracks.length&&!scope.organizations.length;
     legend.querySelector('[data-focus]').hidden=!scope.focus;
     legend.querySelector('[data-key=person]').hidden=!scope.tracks.length;
     const profile=find('#river-subject-profile');
-    profile.hidden=!owners.has(id);
-    if(!profile.hidden) profile.href='#directory/'+id;
-    const scopeLabel=subject.selectedOptions[0]?.textContent;
-    find('#river-route-title').textContent=scopeLabel;
+    profile.hidden=!scope.focus;
+    if(scope.focus) profile.href='#directory/'+scope.focus;
+    const label=scope.focus?ownerName(owners.get(scope.focus)):ids.length?`已选 ${ids.length} 个主体`:'全部事件';
+    find('#river-route-title').textContent=label;
     const avatar=find('#river-scope-avatar');
-    avatar.hidden=!assets[id];
-    avatar.toggleAttribute('data-person',peopleById.has(id));
+    avatar.hidden=!assets[scope.focus];
+    avatar.toggleAttribute('data-person',peopleById.has(scope.focus));
     if(avatar.hidden) avatar.removeAttribute('src');
-    else avatar.src=assets[id];
-    const arrivalsByDate=new Map();
-    for(const node of scope.nodes){
-      if(!arrivalsByDate.has(node.time)) arrivalsByDate.set(node.time,[]);
-      arrivalsByDate.get(node.time).push(node);
-    }
-    const stops=[...new Set([scope.start,...arrivalsByDate.keys(),scope.end])].sort((a,b)=>a-b);
-    const transfers=scope.tracks.flatMap(track=>track.primaryMoves.filter(move=>move.arrive>move.depart));
-    segments=[];
-    total=0;
-    for(let i=0;i<stops.length;i++){
-      const from=stops[i],to=stops[i+1]??from;
-      let hold=0;
-      const arrivals=(arrivalsByDate.get(from)||[]).map(node=>{
-        const offset=hold;
-        hold+=node.change||node.persons.length>1||node.record.type==='award'?680:220;
-        return {node,offset};
-      });
-      hold||=220;
-      const transfer=transfers.find(move=>move.depart<=from&&move.arrive>=to);
-      const transferTravel=transfer?1000*(to-from)/(transfer.arrive-transfer.depart):0;
-      const travel=to===from?0:Math.min(2300,Math.max(95,transferTravel,Math.sqrt((to-from)/riverYear)*1050));
-      segments.push({from,to,start:total,hold,travel,arrivals});
-      total+=hold+travel;
-    }
+    else avatar.src=assets[scope.focus];
+    timeline.emit('river-records',scope.nodes.map(node=>({id:node.record.id,time:node.time})));
     const options=new Map();
     for(const node of scope.nodes){
       const year=node.record.date.slice(0,4);
@@ -124,17 +100,18 @@
     }));
     active=undefined;
     route.setScope(scope);
-    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):
-      id==='all'?scope.nodes[0]:scope.founding;
+    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):null;
     status.textContent=`${new Date(scope.start).getUTCFullYear()}—${new Date(scope.end).getUTCFullYear()} · ${scope.nodes.length} 个节点`;
     if(startingRecord) seek(startingRecord.time,true,startingRecord);
-    else seek(scope.start,true);
+    else if(timeline.time===null) seek(scope.start);
+    else updateTime(timeline.time);
   }
 
   function updateCard(node) {
     if(node===active) return;
     active=node;
     card.hidden=!node;
+    find('.rv-current-empty').hidden=!!node;
     if(node){
       const {record,persons,change}=node;
       card.dataset.event=record.id;
@@ -142,37 +119,44 @@
       const when=card.querySelector('time');
       when.dateTime=record.date;
       when.textContent=record.date+(record.precision==='day'?'':' · '+precisionText[record.precision]);
-      card.querySelector('b').textContent=titleFor(record);
-      card.querySelector('small').textContent=change?
-        `${orgs.get(change.from).label} → ${orgs.get(change.to).label}`:
+      card.querySelector('.rv-current-title').textContent=titleFor(record);
+      card.querySelector('.rv-current-summary').textContent=record.summary;
+      card.querySelector('.rv-current-people').innerHTML=eventParticipantsHTML(record,peopleById);
+      const separator=change?.kind==='parallel'?' + ':' → ';
+      const parallelNote=change?.kind==='parallel'?' · 并行任职':'';
+      card.querySelector('.rv-current-context').textContent=change?
+        `${orgs.get(change.from).label}${separator}${orgs.get(change.to).label}${parallelNote}`:
         persons.length>1?`${persons.length} 条人物轨迹交汇`:ownerName(owners.get(record.lane));
     }else delete card.dataset.event;
     period.value=node?.record.id||'start';
     periodPicker.update();
   }
   function updateTime(time,follow=true,preferred=null) {
-    position=riverClamp(time,scope.start,scope.end);
+    position=time;
     const current=preferred||scope.nodes.findLast(node=>node.time<=position)||null;
     updateCard(current);
-    route.sync(position,current?.record.id,follow);
-    scrub.value=Math.round((position-scope.start)/riverDay);
+    if(presentation==='scene'){
+      const origin=timeline.flowOffset??flowProjection?.startAt(position,timeline.recordIsManual?preferred?.record.id:null);
+      scene.sync(scope,position,current,zoom,flowProjection,origin);
+    }
+    else route.sync(position,current?.record.id,follow);
+    const day=String(Math.max(0,Math.min(Number(scrub.max),Math.round((position-scope.start)/riverDay))));
+    if(scrub.value!==day) scrub.value=day;
     const iso=new Date(position).toISOString().slice(0,10);
+    if(riverTitle.dataset.month!==iso.slice(0,7)){
+      riverTitle.dataset.month=iso.slice(0,7);
+      riverTitle.innerHTML=`${iso.slice(0,4)}<small>年</small>${iso.slice(5,7)}<small>月</small>`;
+    }
     const label=current?.time===position?current.record.date:iso;
     if(date.value!==label) date.value=label;
-    scrub.setAttribute('aria-valuetext',label);
+    if(scrub.getAttribute('aria-valuetext')!==label) scrub.setAttribute('aria-valuetext',label);
     previous.disabled=!adjacent(-1);
     next.disabled=!adjacent(1);
   }
   function seek(time,follow=true,preferred=null) {
-    const value=riverClamp(time,scope.start,scope.end);
-    const segment=segments.findLast(item=>item.from<=value);
-    const offset=segment.arrivals.find(arrival=>arrival.node===preferred)?.offset??0;
-    clock=segment.start+(value===segment.from?offset:segment.hold+(value-segment.from)/(segment.to-segment.from)*segment.travel);
-    updateTime(value,follow,preferred);
-    updatePlay();
+    timeline.emit('seek',{time:riverClamp(time,scope.start,scope.end),recordId:preferred?.record.id,follow});
   }
   function selectNode(node,details=false) {
-    setPlaying(false);
     seek(node.time,true,node);
     if(details) showDetail(node.record);
   }
@@ -180,36 +164,11 @@
     if(active?.time===position) return scope.nodes[scope.nodes.indexOf(active)+direction];
     return direction===1?scope.nodes.find(node=>node.time>position):scope.nodes.findLast(node=>node.time<position);
   }
-  function updatePlay() {
-    play.setAttribute('aria-pressed',String(playing));
-    root.classList.toggle('rv-playing',playing);
-    play.querySelector('span').textContent=playing?'暂停':scope&&position>=scope.end?'重播':'播放';
-  }
-  function setPlaying(on) {
-    playing=on;
-    lastTick=null;
-    if(frame){cancelAnimationFrame(frame);frame=0;}
-    updatePlay();
-    if(on) frame=requestAnimationFrame(tick);
-  }
-  function tick(now) {
-    frame=0;
-    if(lastTick!==null) clock+=Math.min(120,now-lastTick)*Number(speedSelect.value);
-    lastTick=now;
-    const segment=segments.findLast(item=>item.start<=clock);
-    const elapsed=clock-segment.start;
-    const progress=segment.travel?riverClamp((elapsed-segment.hold)/segment.travel,0,1):0;
-    const time=motion.matches?segment.from:segment.from+(segment.to-segment.from)*progress;
-    const arrival=elapsed<segment.hold?segment.arrivals.findLast(item=>item.offset<=elapsed):null;
-    updateTime(time,true,arrival?.node);
-    if(clock>=total) setPlaying(false);
-    else frame=requestAnimationFrame(tick);
-  }
   function linkTo(text,url) {
     const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
   function showDetail(record) {
-    setPlaying(false);
+    pause();
     const artwork=artworkFor(record);
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
@@ -234,17 +193,12 @@
         const note=document.createElement('span');note.textContent='部分作者';authors.append(note);
       }
       for(const author of record.paper.authors){
-        const tag=document.createElement(author.person?'button':'span');
+        const tag=document.createElement(author.person?'a':'span');
         tag.textContent=author.name;
         if(author.person){
-          tag.type='button';tag.dataset.person=author.person;
+          tag.href='#directory/'+author.person;
+          tag.dataset.almanacLink='';
           tag.title=owners.get(author.person).name;
-          tag.addEventListener('click',()=>{
-            dialog.close();
-            setScope(author.person,record);
-            subjectButton.focus({preventScroll:true});
-            find('.rv-route').scrollIntoView?.({block:'start',behavior:motion.matches?'instant':'smooth'});
-          });
         }
         authors.append(tag);
       }
@@ -273,23 +227,23 @@
   }
   find('.rv-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-almanac-link]'))dialog.close();});
+  function followRecord(record){
+    const ids=displayParticipants(record,peopleById).map(member=>member.person).filter(id=>selectable.has(id));
+    if(!ids.length&&selectable.has(record.lane)) ids.push(record.lane);
+    timeline.emit('set-subjects',[...new Set(ids)]);
+    setScope(timeline.subjects,record);
+  }
   function openRecord(record) {
     const existing=scope.nodes.find(node=>node.record.id===record.id);
     if(existing){selectNode(existing,true);return;}
-    const person=displayParticipants(record,peopleById).some(member=>member.person);
-    setScope(person?'event-team':'all',record,person?record:null);
+    followRecord(record);
     showDetail(record);
   }
-  function jumpRecord(record) {
-    setScope('event-team',record,record);
-  }
 
-  subject.addEventListener('change',()=>setScope(subject.value));
-  find('#river-period-button').addEventListener('click',()=>{if(playing)setPlaying(false);});
   period.addEventListener('change',()=>{
     const node=scope.nodes.find(node=>node.record.id===period.value);
     if(node) selectNode(node);
-    else{setPlaying(false);seek(scope.start);}
+    else seek(scope.start);
   });
   previous.addEventListener('click',()=>{
     const node=adjacent(-1);
@@ -299,37 +253,37 @@
     const node=adjacent(1);
     if(node) selectNode(node);
   });
-  play.addEventListener('click',()=>{
-    if(!playing&&position>=scope.end) seek(scope.start);
-    setPlaying(!playing);
-  });
-  scrub.addEventListener('pointerdown',()=>setPlaying(false));
-  scrub.addEventListener('input',()=>{
-    setPlaying(false);
-    seek(scope.start+Number(scrub.value)*riverDay);
-  });
-  card.addEventListener('click',()=>{if(active)showDetail(active.record);});
+  scrub.addEventListener('pointerdown',pause);
+  scrub.addEventListener('input',()=>seek(scope.start+Number(scrub.value)*riverDay));
+  find('.rv-current-open').addEventListener('click',()=>{if(active)showDetail(active.record);});
 
+  let appliedRoute;
   function applyRoute({id,recordId}) {
-    const record=id==='alexnet-team'?alexnet:recordsById.get(recordId);
-    if(record) jumpRecord(record);
-    else if(selectable.has(id) && id!==subject.value) setScope(id);
+    const key=recordId?'event/'+recordId:id?'subject/'+id:null;
+    if(key&&key!==appliedRoute){
+      const record=id==='alexnet-team'?alexnet:recordsById.get(recordId);
+      if(record) followRecord(record);
+      else if(selectable.has(id)) timeline.emit('set-subjects',[id]);
+      else if(id==='all') timeline.emit('set-subjects',[]);
+    }
+    appliedRoute=key;
     route.render();
   }
+  timeline.on('river-projection',projection=>{flowProjection=projection;});
+  timeline.on('subjects',ids=>setScope(ids));
+  timeline.on('playback',playing=>root.classList.toggle('rv-playing',playing));
+  timeline.on('position',({time,recordId,follow=true})=>{
+    if(!scope) return;
+    const preferred=recordId?scope.nodes.find(node=>node.record.id===recordId):null;
+    updateTime(time,follow,preferred);
+  });
   const firstPage=almanacRoute();
-  if(firstPage.page==='time-river') applyRoute(firstPage);
-  if(!scope) setScope('all');
+  if(firstPage.page==='timeline') applyRoute(firstPage);
+  if(!scope) setScope(timeline.subjects);
   root.closest('.rv-app').addEventListener('almanac:view',event=>{
-    if(root.hidden) {
-      for(const picker of [subjectPicker,periodPicker,speedPicker]) picker.close();
-      setPlaying(false);
+    if(root.hidden){
+      for(const picker of [periodPicker,speedPicker]) picker.close();
     }else applyRoute(event.detail);
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false);});
   createRecordLibrary(root,events,owners,openRecord);
-  if(firstPage.recordId){
-    window.addEventListener('load',()=>setTimeout(()=>{
-      if(almanacRoute().recordId===firstPage.recordId) find('.rv-head').scrollIntoView({block:'start'});
-    }),{once:true});
-  }
 })();

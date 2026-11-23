@@ -1,0 +1,205 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const source=readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
+const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverEventArrow:eventArrow}=
+  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverEventArrow});');
+const event=(...ids)=>({ids});
+const history=(nodes,pinned=[])=>buildHistory(nodes,pinned,node=>node.ids);
+const names=frame=>[...frame.keys()];
+
+test('incoming actors rise when their event enters the right edge, before reaching the center',()=>{
+  const nodes=[event('a'),event('b'),event('c')];
+  const entries=nodes.map((node,i)=>({node,position:i*300}));
+  const frames=history(nodes);
+  assert.deepEqual(names(frameAtEdge(frames,entries,-1)),[]);
+  assert.deepEqual(names(frameAtEdge(frames,entries,299)),['a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,300)),['b','a']);
+  assert.equal(frameAtEdge(frames,entries,300),frameAtEdge(frames,entries,580));
+  assert.deepEqual(names(frameAtEdge(frames,entries,600)),['c','b','a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,299)),['a']);
+});
+
+test('right-edge arrivals keep the five-person limit and pinned actors',()=>{
+  const nodes=['a','b','c','d','e','f'].map(id=>event(id));
+  const entries=nodes.map((node,i)=>({node,position:i*300}));
+  assert.deepEqual(names(frameAtEdge(history(nodes,['selected']),entries,1500)),['f','e','d','c','selected']);
+});
+
+test('fills the five rows before removing anyone, without introducing future actors',()=>{
+  const frames=history(['a','b','c','d','e','f'].map(id=>event(id))).frames;
+  assert.deepEqual(names(frames[0]),['a']);
+  assert.deepEqual(names(frames[1]),['b','a']);
+  assert.deepEqual(names(frames[4]),['e','d','c','b','a']);
+  assert.deepEqual(names(frames[5]),['f','e','d','c','b']);
+});
+
+test('moves the current actor to the top while preserving least-recent-event eviction',()=>{
+  const nodes=['a','b','c','d','e','a','f'].map(id=>event(id));
+  const {frames}=history(nodes);
+  assert.deepEqual(names(frames[5]),['a','e','d','c','b']);
+  assert.deepEqual(names(frames[6]),['f','a','e','d','c']);
+  assert.equal(frames[6].get('a'),nodes[5]);
+});
+
+test('protects every current participant when a shared event replaces older actors',()=>{
+  const nodes=['a','b','c','d','e'].map(id=>event(id));
+  nodes.push(event('f','a','g','b'));
+  assert.deepEqual(names(history(nodes).frames.at(-1)),['f','a','g','b','e']);
+});
+
+test('same-date events advance individually rather than prematurely adding later participants',()=>{
+  const nodes=[event('a'),event('b'),event('c')].map(node=>({...node,time:123}));
+  const {frames,indexByNode}=history(nodes);
+  assert.deepEqual(names(frames[indexByNode.get(nodes[1])]),['b','a']);
+});
+
+test('explicitly selected actors stay pinned when other actors are replaced',()=>{
+  const {initial,frames}=history(['a','b','c','d','e','f'].map(id=>event(id)),['selected']);
+  assert.deepEqual(names(initial),['selected']);
+  assert.deepEqual(names(frames.at(-1)),['f','e','d','c','selected']);
+});
+
+test('seeking backward restores the historical roster without changing later snapshots',()=>{
+  const {frames}=history(['a','b','c','d','e','a','f'].map(id=>event(id)));
+  assert.deepEqual(names(frames[6]),['f','a','e','d','c']);
+  assert.deepEqual(names(frames[1]),['b','a']);
+  assert.deepEqual(names(frames[6]),['f','a','e','d','c']);
+});
+
+test('five pinned subjects cannot be displaced or exceed capacity',()=>{
+  const pinned=['a','b','c','d','e'];
+  const {frames}=history([event('f','g','h')],pinned);
+  assert.deepEqual(names(frames[0]),pinned);
+});
+
+function assertCaptionLayout(points,left,right){
+  const result=layoutCaptions(points,left,right);
+  assert.deepEqual([...result].map(item=>item.id).sort(),points.map(item=>item.id).sort());
+  for(const item of result){
+    assert(item.left>=left-0.001,'caption extends beyond the left edge');
+    assert(item.left+item.width<=right+0.001,'caption extends beyond the right edge');
+  }
+  for(let i=0;i<result.length;i++) for(let j=i+1;j<result.length;j++){
+    const a=result[i],b=result[j];
+    if(a.row===b.row) assert(a.left+a.width+8<=b.left+0.001||b.left+b.width+8<=a.left+0.001,'captions overlap');
+  }
+  return result;
+}
+
+test('every visible point gets a caption, including points near both edges',()=>{
+  const points=[{id:'previous',x:170},{id:'current',x:470},{id:'next',x:750}];
+  const result=assertCaptionLayout(points,154,770);
+  assert(result.every(item=>item.row===0));
+});
+
+test('dense same-date markers receive separate captions without overlaps',()=>{
+  const points=Array.from({length:8},(_,i)=>({id:String(i),x:600+i*4}));
+  const result=assertCaptionLayout(points,154,770);
+  assert(Math.max(...result.map(item=>item.row))>0);
+});
+
+test('narrow mobile layouts keep all captions inside the river',()=>{
+  const points=[{id:'previous',x:160},{id:'current',x:190},{id:'next',x:230}];
+  const result=assertCaptionLayout(points,126,278);
+  assert.deepEqual([...result].map(item=>item.row),[0,1,2]);
+});
+
+test('an empty river has no orphaned captions',()=>{
+  assert.equal(layoutCaptions([],154,770).length,0);
+});
+
+test('a new wave travels from below the viewport instead of fading in at its target',()=>{
+  const entry={kind:'enter',from:430,to:180,delay:0,duration:900};
+  assert.equal(actorMotion(entry,0).y,430);
+  assert.equal(actorMotion(entry,450).y,305);
+  assert.equal(actorMotion(entry,450).alpha,1);
+  assert.equal(actorMotion(entry,900).y,180);
+  assert.equal(actorMotion(entry,900).done,true);
+});
+
+test('the old wave can exit before replacement and row shifts begin',()=>{
+  const entry={kind:'enter',from:430,to:300,delay:260,duration:900};
+  const shift={kind:'shift',from:220,to:176,delay:260,duration:520};
+  assert.equal(actorMotion(entry,200).y,430);
+  assert.equal(actorMotion(shift,200).y,220);
+  assert(actorMotion(entry,600).y<430);
+  assert(actorMotion(shift,600).y<220);
+  const exit=actorMotion({kind:'exit',from:132,to:430,delay:0,duration:260},260);
+  assert.equal(exit.y,430);assert.equal(exit.alpha,0);assert.equal(exit.done,true);
+});
+
+test('reduced motion immediately places the wave at its destination',()=>{
+  const pose=actorMotion({kind:'enter',from:430,to:180,delay:260,duration:900},0,true);
+  assert.equal(pose.y,180);assert.equal(pose.done,true);
+});
+
+test('the event arrow connects the caption edge to the correct point',()=>{
+  const arrow=eventArrow({left:200,top:8,width:160,height:72},{x:370,y:250});
+  assert.equal(arrow.start.x,348);
+  assert.equal(arrow.start.y,83);
+  assert.equal(arrow.end.x,370);
+  assert.equal(arrow.end.y,240);
+  assert.equal(arrow.c2.x,370);
+});
+
+test('mobile arrows route around lower caption cards instead of passing behind them',()=>{
+  const caption={left:126,top:8,width:214,height:72};
+  const lower={left:126,top:88,width:214,height:92};
+  const arrow=eventArrow(caption,{x:168,y:220},[caption,lower]);
+  assert.equal(arrow.start.x,126);
+  assert(arrow.rail.x<lower.left);
+  assert(arrow.rail.bottom>lower.top+lower.height);
+  assert.equal(arrow.end.x,168);
+});
+
+test('captions attach to their own point heights instead of sharing a top band',()=>{
+  const points=[{id:'current',x:300,y:150,width:180,height:60,current:true},{id:'other',x:600,y:330,width:180,height:60}];
+  const boxes=nearCaptions(points,154,770);
+  for(const point of points){
+    const box=boxes.find(box=>box.id===point.id);
+    assert.equal(point.y-(box.top+box.height),24);
+  }
+  assert.notEqual(boxes[0].top,boxes[1].top);
+});
+
+test('a caption follows its wave point during vertical motion',()=>{
+  const first=nearCaptions([{id:'a',x:300,y:180,width:180,height:60}],154,770)[0];
+  const moved=nearCaptions([{id:'a',x:300,y:260,width:180,height:60}],154,770)[0];
+  assert.equal(moved.top-first.top,80);
+});
+
+test('nearby event boxes avoid each other and other visible event circles',()=>{
+  const points=[{id:'current',x:300,y:230,width:180,height:60,current:true},{id:'nearby',x:310,y:180,width:180,height:60}];
+  const boxes=nearCaptions(points,154,770);
+  for(const box of boxes){
+    for(const dot of points) assert(!(dot.x>box.left-12&&dot.x<box.left+box.width+12&&dot.y>box.top-12&&dot.y<box.top+box.height+12));
+  }
+  const [a,b]=boxes;
+  assert(a.left+a.width+8<=b.left||b.left+b.width+8<=a.left||a.top+a.height+8<=b.top||b.top+b.height+8<=a.top);
+});
+
+test('narrow-screen boxes stay next to their own rows without horizontal overflow',()=>{
+  const points=[{id:'current',x:190,y:180,width:152,height:60,current:true},{id:'other',x:230,y:330,width:152,height:60}];
+  const boxes=nearCaptions(points,126,278);
+  assert.equal(boxes.length,2);
+  for(const box of boxes){assert(box.left>=126);assert(box.left+box.width<=278);}
+  assert.equal(boxes[0].top,96);assert.equal(boxes[1].top,246);
+});
+
+test('side-positioned boxes use arrows pointing horizontally toward their circle',()=>{
+  const arrow=eventArrow({left:330,top:200,width:180,height:60},{x:300,y:230});
+  assert.equal(arrow.end.x,310);assert.equal(arrow.end.y,230);
+  assert.equal(arrow.start.x,328);
+});
+
+test('multiple events on the same wave fit near edge points without overlapping',()=>{
+  const points=[{id:'current',x:418,y:160,width:240,height:80,current:true},{id:'next',x:735,y:160,width:240,height:60}];
+  const horizontal=layoutCaptions(points,154,770);
+  const boxes=nearCaptions(points.map(point=>({...point,preferredLeft:horizontal.find(item=>item.id===point.id).left})),154,770);
+  const [a,b]=boxes;
+  assert(a.left+a.width+8<=b.left||b.left+b.width+8<=a.left);
+  assert.equal(160-a.top-a.height,24);assert.equal(160-b.top-b.height,24);
+});

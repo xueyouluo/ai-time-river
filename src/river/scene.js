@@ -1,0 +1,694 @@
+function buildRiverActorHistory(nodes,pinnedActors,actorsForNode,capacity=5) {
+  const pinned=new Set(pinnedActors.slice(0,capacity));
+  const roster=new Map([...pinned].map(id=>[id,null]));
+  const lastSeen=new Map([...pinned].map(id=>[id,-1]));
+  const initial=new Map(roster), frames=[], indexByNode=new Map();
+  nodes.forEach((node,index)=>{
+    const ids=[...new Set(actorsForNode(node))].slice(0,capacity);
+    const protectedIds=new Set([...pinned,...ids]);
+    for(const id of ids) {
+      if(roster.has(id)) roster.set(id,node);
+      lastSeen.set(id,index);
+    }
+    for(const id of ids) {
+      if(roster.has(id)) continue;
+      if(roster.size===capacity) {
+        const oldest=[...roster.keys()].filter(key=>!protectedIds.has(key))
+          .sort((a,b)=>lastSeen.get(a)-lastSeen.get(b))[0];
+        if(oldest===undefined) continue;
+        roster.delete(oldest);
+      }
+      roster.set(id,node);
+    }
+    const ordered=[...ids.filter(id=>roster.has(id)),...[...roster.keys()].filter(id=>!ids.includes(id))]
+      .map(id=>[id,roster.get(id)]);
+    roster.clear();
+    for(const [id,record] of ordered) roster.set(id,record);
+    indexByNode.set(node,index);
+    frames.push(new Map(roster));
+  });
+  return {initial,frames,indexByNode};
+}
+
+function layoutRiverEventCaptions(points,left,right,{minWidth=160,preferredWidth=240,gap=8}={}) {
+  const available=right-left;
+  const columns=Math.max(1,Math.floor((available+gap)/(minWidth+gap)));
+  const sorted=[...points].sort((a,b)=>a.x-b.x), result=[];
+  for(let start=0;start<sorted.length;start+=columns){
+    const group=sorted.slice(start,start+columns);
+    const width=Math.min(preferredWidth,(available-gap*(group.length-1))/group.length);
+    const positions=group.map(point=>Math.max(left,Math.min(right-width,point.x-width/2)));
+    for(let i=1;i<positions.length;i++) positions[i]=Math.max(positions[i],positions[i-1]+width+gap);
+    positions[positions.length-1]=Math.min(positions.at(-1),right-width);
+    for(let i=positions.length-2;i>=0;i--) positions[i]=Math.min(positions[i],positions[i+1]-width-gap);
+    group.forEach((point,i)=>result.push({id:point.id,left:positions[i],width,row:Math.floor(start/columns)}));
+  }
+  return result;
+}
+
+function riverActorFrameAtEdge(history,entries,rightPosition) {
+  let low=0,high=entries.length;
+  while(low<high){
+    const middle=(low+high)>>>1;
+    if(entries[middle].position<=rightPosition) low=middle+1;
+    else high=middle;
+  }
+  if(!low) return history.initial;
+  return history.frames[history.indexByNode.get(entries[low-1].node)];
+}
+
+function riverActorMotionAt(transition,elapsed,reduced=false) {
+  const progress=reduced?1:Math.max(0,Math.min(1,(elapsed-transition.delay)/transition.duration));
+  const eased=progress*progress*(3-2*progress);
+  return {y:transition.from+(transition.to-transition.from)*eased,
+    alpha:transition.kind==='exit'?1-progress:1,done:progress===1};
+}
+
+function placeRiverCaptionsNearPoints(points,left,right,{gap=8,pointGap=24,top=8}={}) {
+  const placed=[];
+  const intersects=(a,b)=>a.left<b.left+b.width+gap&&a.left+a.width+gap>b.left&&a.top<b.top+b.height+gap&&a.top+a.height+gap>b.top;
+  const sorted=[...points].sort((a,b)=>Number(Boolean(b.current))-Number(Boolean(a.current))||a.y-b.y||a.x-b.x);
+  for(const point of sorted){
+    const width=Math.min(point.width,right-left),height=point.height;
+    const clampX=x=>Math.max(left,Math.min(right-width,x));
+    const above=point.y-pointGap-height;
+    const candidates=[
+      {left:clampX(point.preferredLeft??point.x-width/2),top:above},
+      {left:clampX(point.x-width+18),top:above},
+      {left:clampX(point.x-18),top:above},
+      {left:point.x+pointGap,top:point.y-height/2},
+      {left:point.x-pointGap-width,top:point.y-height/2},
+    ];
+    for(const other of placed){
+      candidates.push({left:clampX(point.x-width/2),top:other.top-height-gap});
+      candidates.push({left:other.left-width-gap,top:above},{left:other.left+other.width+gap,top:above});
+    }
+    const valid=candidate=>candidate.left>=left&&candidate.left+width<=right+.001&&candidate.top>=top&&
+      !placed.some(other=>intersects({...candidate,width,height},other))&&
+      !points.some(dot=>dot.x>candidate.left-12&&dot.x<candidate.left+width+12&&dot.y>candidate.top-12&&dot.y<candidate.top+height+12);
+    let chosen=candidates.find(valid);
+    if(!chosen){
+      let y=above;
+      while(y>=top&&!chosen){
+        const candidate={left:clampX(point.x-width/2),top:y};
+        if(valid(candidate)) chosen=candidate;
+        y-=height+gap;
+      }
+    }
+    placed.push({id:point.id,width,height,...(chosen||{left:clampX(point.x-width/2),top:Math.max(top,above)})});
+  }
+  return placed;
+}
+
+function riverEventArrow(caption,point,obstacles=[]) {
+  if(caption.left>=point.x+12||caption.left+caption.width<=point.x-12){
+    const onRight=caption.left>=point.x+12;
+    const start={x:onRight?caption.left-2:caption.left+caption.width+2,
+      y:Math.max(caption.top+12,Math.min(caption.top+caption.height-12,point.y))};
+    const end={x:point.x+(onRight?10:-10),y:point.y};
+    const bend=Math.max(10,Math.abs(end.x-start.x)*.42);
+    return {start,end,c1:{x:start.x+(onRight?-bend:bend),y:start.y},c2:{x:end.x+(onRight?bend:-bend),y:end.y}};
+  }
+  const start={x:Math.max(caption.left+12,Math.min(caption.left+caption.width-12,point.x)),y:caption.top+caption.height+3};
+  const end={x:point.x,y:point.y-10};
+  const bend=Math.max(12,(end.y-start.y)*.42);
+  const lower=obstacles.filter(other=>other.top>=caption.top+caption.height&&other.top<point.y);
+  const blocked=lower.some(other=>other.left<=Math.max(start.x,end.x)&&other.left+other.width>=Math.min(start.x,end.x));
+  if(blocked){
+    const rail={x:Math.min(caption.left,...lower.map(other=>other.left))-8,
+      bottom:Math.min(end.y-6,Math.max(...lower.map(other=>other.top+other.height))+8)};
+    return {start:{x:caption.left,y:caption.top+caption.height/2},end,rail};
+  }
+  return {start,end,c1:{x:start.x,y:start.y+bend},c2:{x:end.x,y:end.y-bend}};
+}
+
+function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
+  const stage=root.querySelector('.rv-scene');
+  const canvas=stage.querySelector('canvas'), ctx=canvas.getContext('2d');
+  const actorList=stage.querySelector('.rv-scene-actors'), cardList=stage.querySelector('.rv-scene-events');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const colors=['#52caff','#a394ff','#73dcad','#ff8ab7','#ffc67b'];
+  const actorColors=new Map(), actors=new Map(), cards=new Map();
+  const captions=new Map(), captionHeights=new Map();
+  const captionLefts=new Map();
+  const captionRects=new Map();
+  const capacity=5;
+  let pendingScene=false, roster=[];
+  let scope,time,current,zoom='month',layout,frame=0,visible=false,phase=0,lastFrame=0,drag;
+  let projection=null,flowOffset=0,tickCache,eventLayout;
+  let actorHistory=null,captionBand=112;
+
+  function schedule(){
+    const live=visible&&!stage.hidden&&!root.hidden&&!document.hidden&&!motion.matches;
+    if(live&&!frame) frame=requestAnimationFrame(animate);
+    if(!live&&frame){cancelAnimationFrame(frame);frame=0;lastFrame=0;}
+  }
+  function animate(now){
+    frame=0;
+    const elapsed=lastFrame?Math.min(42,now-lastFrame):16;
+    phase+=elapsed*.00072;
+    lastFrame=now;
+    if(pendingScene){
+      pendingScene=false;
+      update(false);
+    }
+    draw(elapsed);
+    schedule();
+  }
+  function measure(){
+    const width=stage.clientWidth,height=stage.clientHeight;
+    if(!width||!height) return;
+    const narrow=width<620;
+    const left=narrow?126:154,right=width-20,axis=height-35;
+    const actorTop=captionBand,rowGap=narrow?42:46;
+    layout={width,height,left,right,axis,narrow,actorTop,rowGap,bend:rowGap*.32};
+    for(const actor of actors.values()){
+      if(actor.transition?.kind==='enter'&&actor.transition.elapsed===0){
+        actor.transition.from=axis+48;actor.y=axis+48;
+      }
+    }
+    stage.toggleAttribute('data-narrow',narrow);
+    cardList.style.clipPath=`inset(0 ${width-right}px 0 ${left}px)`;
+    if(ctx){
+      const scale=Math.min(2,devicePixelRatio||1);
+      canvas.width=width*scale;canvas.height=height*scale;
+      ctx.setTransform(scale,0,0,scale,0,0);
+    }
+    update();
+  }
+  function rate(){
+    const {narrow}=layout;
+    if(projection){
+      if(zoom==='day') return narrow ? .055 : .14;
+      if(zoom==='month') return narrow ? .038 : .065;
+      return narrow ? .024 : .035;
+    }
+    return zoom==='day'?(narrow?64:162)/riverDay:
+      zoom==='month'?(narrow?64:154)/(riverYear/12):(narrow?60:148)/riverYear;
+  }
+  function positionX(value){
+    return layout.anchor+(value-(projection?flowOffset:time))*layout.density;
+  }
+  function timeX(date){
+    return positionX(projection?.offsetAtDate(date)??date);
+  }
+  function eventPosition(node){
+    return projection?.eventOffset(node.record.id,node.time)??node.time;
+  }
+  function sceneActors(node){
+    if(node.change?.person) return [node.change.person];
+    const ids=displayParticipants(node.record,people).map(member=>member.person).filter(id=>people.has(id));
+    const lane=node.record.lane;
+    if(scope.focus&&ids.includes(scope.focus)) ids.unshift(...ids.splice(ids.indexOf(scope.focus),1));
+    if(!ids.length&&owners.get(lane)?.kind!=='publication') ids.push(lane);
+    return ids.slice(0,capacity);
+  }
+  function actorFor(id){
+    if(actors.has(id)) return actors.get(id);
+    const owner=owners.get(id);
+    if(!actorColors.has(id)) actorColors.set(id,colors[actorColors.size%colors.length]);
+    const color=actorColors.get(id), link=document.createElement('a');
+    link.href='#directory/'+id;link.dataset.almanacLink='';link.dataset.actor=id;
+    link.style.setProperty('--actor',color);
+    const profile=people.has(id)?portraitURL(owner):assets[id];
+    const label=owner.name.split(' · ')[0];
+    link.title=label;
+    link.innerHTML=(profile?`<img alt="" src="${profile}">`:`<i aria-hidden="true">${safeText(label.slice(0,2))}</i>`)+
+      `<span><b>${safeText(label)}</b><small></small><em class="rv-parallel-label" hidden>并行任职</em></span>`;
+    actorList.append(link);
+    const actor={link,color,y:null,alpha:1,target:1,transition:null,seed:actorColors.size*.71,shapeBlend:1};
+    actors.set(id,actor);
+    return actor;
+  }
+  function setActors(represented){
+    const {actorTop,rowGap}=layout;
+    const continuing=new Set(roster.filter(id=>represented.has(id)&&actors.has(id)));
+    const hasDeparting=[...actors].some(([id,actor])=>actor.target&&!represented.has(id));
+    roster=[...represented.keys()];
+    const arrivals=roster.filter(id=>!continuing.has(id));
+    const usedColors=new Set([...continuing].map(id=>actors.get(id).color));
+    const activeIds=new Set(current?sceneActors(current):[]);
+    for(const [id,actor] of actors) actor.target=Number(represented.has(id));
+    roster.forEach((id,index)=>{
+      const actor=actorFor(id);
+      const node=represented.get(id);
+      if(!continuing.has(id)){
+        if(usedColors.has(actor.color)){
+          actor.color=colors.find(color=>!usedColors.has(color));
+          actorColors.set(id,actor.color);
+          actor.link.style.setProperty('--actor',actor.color);
+        }
+        usedColors.add(actor.color);
+        actor.y=motion.matches?actorTop+index*rowGap:layout.axis+48;
+        actor.alpha=1;
+        actor.entering=true;
+        actor.entryDelay=hasDeparting?260:arrivals.indexOf(id)*90;
+        actor.transition=null;
+        actor.link.dataset.motion='enter';
+      }
+      actor.target=1;
+      actor.targetY=actorTop+index*rowGap;
+      actor.highlight=activeIds.has(id);
+      actor.link.toggleAttribute('data-current',actor.highlight);
+      const change=node?.change?.person===id?node.change:null;
+      actor.rowDelay=hasDeparting?260:0;
+      const role=scope.tracks.find(track=>track.person===id)?.placement(time);
+      const parallel=change?.kind==='parallel';
+      const label=change?`${orgs.get(change.from).label}${parallel?' + ':' → '}${orgs.get(change.to).label}`:orgs.get(role)?.label||'';
+      actor.link.querySelector('.rv-parallel-label').hidden=!parallel;
+      if(actor.node&&actor.node!==node){
+        actor.previousNode=actor.node;
+        actor.shapeBlend=0;
+      }
+      actor.node=node;
+      const caption=actor.link.querySelector('small');
+      if(caption.textContent!==label){
+        caption.textContent=label;
+        caption.title=label;
+      }
+      actor.link.classList.add('rv-scene-active');
+      actor.link.removeAttribute('inert');
+    });
+    for(const actor of actors.values()){
+      if(actor.target) continue;
+      if(actor.transition?.kind!=='exit') {
+        actor.transition={kind:'exit',from:actor.y,to:layout.axis+48,delay:0,duration:260,elapsed:0};
+        actor.link.dataset.motion='exit';
+      }
+      actor.highlight=false;
+      actor.link.removeAttribute('data-current');
+      actor.link.classList.remove('rv-scene-active');
+      actor.link.setAttribute('inert','');
+    }
+  }
+  function layoutEvents(){
+    const {narrow,density}=layout;
+    const width=44;
+    if(eventLayout?.scope===scope&&eventLayout.projection===projection&&
+      eventLayout.width===width&&eventLayout.density===density&&eventLayout.narrow===narrow) return eventLayout;
+    // Each visible marker receives a matching, independently clickable caption.
+    const entries=scope.nodes.map(node=>({
+      node,ids:sceneActors(node),position:eventPosition(node)
+    })).sort((a,b)=>a.position-b.position);
+    eventLayout={scope,projection,width,density,narrow,entries};
+    return eventLayout;
+  }
+  function positionCards(events){
+    const {left,right}=layout;
+    const half=events.width/2;
+    const pins=[],visibleIds=new Set();
+    for(const entry of events.entries){
+      const x=positionX(entry.position);
+      if(x-half<left) continue;
+      if(x+half>right) break;
+      const {node,ids}=entry;
+      if(!ids.some(id=>actors.get(id)?.target)) continue;
+      const id=node.record.id;
+      const overlap=Math.min(right,x+half)-Math.max(left,x-half);
+      const opacity=riverEase(riverClamp(overlap/32,0,1));
+      let card=cards.get(id);
+      if(!card){
+        card=document.createElement('button');
+        card.type='button';
+        card.className='rv-scene-event';
+        card.dataset.event=id;
+        const label=node.record.date+' · '+eventDisplayTitle(node.record,people);
+        card.setAttribute('aria-label',label);
+        card.title=label;
+        card.innerHTML='<i aria-hidden="true"></i>';
+        card.addEventListener('click',()=>onSelect(node,true));
+        cards.set(id,card);
+        cardList.append(card);
+        const caption=document.createElement('button');
+        caption.type='button';caption.className='rv-scene-caption';caption.dataset.event=id;
+        caption.innerHTML='<time></time><b></b><span></span>';
+        const {record,change}=node;
+        const when=caption.querySelector('time');
+        when.dateTime=record.date;when.textContent=record.date;
+        caption.querySelector('b').textContent=record.paper?record.short+' · 共同研究':eventDisplayTitle(record,people);
+        const summary=change?orgs.get(change.from).label+(change.kind==='parallel'?' + ':' → ')+orgs.get(change.to).label:
+          record.summary.split(/[。；]/)[0];
+        caption.querySelector('span').textContent=summary.length>52?summary.slice(0,52)+'…':summary;
+        caption.setAttribute('aria-label',label+'，查看详情');
+        caption.addEventListener('click',()=>onSelect(node,true));
+        captions.set(id,caption);cardList.append(caption);
+      }
+      const caption=captions.get(id), selected=node===current;
+      if(caption.hasAttribute('data-current')!==selected) captionHeights.delete(id);
+      card.toggleAttribute('data-current',selected);
+      caption.toggleAttribute('data-current',selected);
+      const color=actors.get(ids.find(id=>actors.get(id)?.target))?.color||'#8edcff';
+      card.style.setProperty('--event-color',color);
+      caption.style.setProperty('--event-color',color);
+      card.style.translate=(x-half)+'px 0';
+      card.style.opacity=opacity;
+      card.inert=false;
+      visibleIds.add(id);
+      const actorId=ids.find(id=>actors.get(id)?.target&&actors.get(id).node===node)||ids.find(id=>actors.get(id)?.target);
+      pins.push({node,ids,actorId,x,card,opacity});
+    }
+    for(const [id,card] of cards){
+      if(visibleIds.has(id)) continue;
+      card.remove();
+      cards.delete(id);
+      captions.get(id)?.remove();captions.delete(id);captionHeights.delete(id);captionRects.delete(id);captionLefts.delete(id);
+    }
+    return pins;
+  }
+
+  function currentActors(events){
+    actorHistory??=buildRiverActorHistory(scope.nodes,scope.pinnedActors,sceneActors,capacity);
+    // Promote each incoming event as soon as its marker enters the right edge.
+    // Crossing the reading position later must not trigger another row change.
+    const rightPosition=(projection?flowOffset:time)+(layout.right-events.width/2-layout.anchor)/layout.density;
+    return riverActorFrameAtEdge(actorHistory,events.entries,rightPosition);
+  }
+  function updateCaptions(){
+    const groups=new Map(roster.map(id=>[id,[]])), reserves=new Map();
+    for(const pin of layout.pins) groups.get(pin.actorId)?.push({id:pin.node.record.id,x:pin.x});
+    for(const [id,points] of groups){
+      const specs=layoutRiverEventCaptions(points,layout.left,layout.right), heights=[];
+      for(const spec of specs){
+        const caption=captions.get(spec.id),width=spec.width+'px';
+        if(caption.style.width!==width){caption.style.width=width;captionHeights.delete(spec.id);}
+        captionLefts.set(spec.id,spec.left);
+      }
+      for(const spec of specs){
+        if(!captionHeights.has(spec.id)) captionHeights.set(spec.id,captions.get(spec.id).offsetHeight);
+        heights[spec.row]=Math.max(heights[spec.row]||0,captionHeights.get(spec.id));
+      }
+      reserves.set(id,heights.length?heights.reduce((sum,height)=>sum+height+8,16):0);
+    }
+    captionBand=Math.max(132,(reserves.get(roster[0])||0)+16);
+    layout.actorTop=captionBand;
+    let rowY=captionBand;
+    roster.forEach((id,index)=>{
+      if(index) rowY+=Math.max(layout.rowGap,(reserves.get(id)||0)+24);
+      const actor=actors.get(id),target=rowY;
+      actor.targetY=target;
+      if(actor.entering){
+        actor.transition={kind:'enter',from:actor.y,to:target,delay:actor.entryDelay,duration:900,elapsed:0};
+        actor.entering=false;
+      }else if(actor.transition?.kind==='enter') actor.transition.to=target;
+      else if(Math.abs((actor.transition?.to??actor.y)-target)>.1){
+        actor.transition={kind:'shift',from:actor.y,to:target,delay:actor.rowDelay,duration:520,elapsed:0};
+        actor.link.dataset.motion='shift';
+      }
+    });
+    const minHeight=rowY+107+'px';
+    if(stage.style.minHeight!==minHeight) stage.style.minHeight=minHeight;
+  }
+  function draw(elapsed=32){
+    if(!ctx||!layout?.pins) return;
+    const {width,height,left,right,axis,pins}=layout;
+    animateActors(elapsed);
+    ctx.clearRect(0,0,width,height);
+    axisTicks();
+    const groups=new Map();
+    function getGroup(node){
+      if(!groups.has(node)){
+        const ids=sceneActors(node).filter(id=>actors.has(id));
+        const participants=ids.map(id=>actors.get(id));
+        const shared=!node.change&&ids.filter(id=>people.has(id)).length>1;
+        const center=participants.length?participants.reduce((sum,actor)=>sum+actor.y,0)/participants.length:axis*.62;
+        groups.set(node,{node,ids,shared,center,marker:positionX(eventPosition(node))});
+      }
+      return groups.get(node);
+    }
+    function bendAt(actor,id,group,x){
+      const y=actor.y;
+      if(group.shared&&group.ids.includes(id)){
+        return (group.center-y)*riverEase(riverClamp(1-Math.abs(x-group.marker)/132,0,1));
+      }
+      const change=group?.node.change;
+      if(change?.person===id&&(change.kind==='move'||change.kind==='resume')){
+        const departure=change.left?timeX(careerDate(change.left)):group.marker-88;
+        return layout.bend*riverEase(riverClamp((x-departure)/Math.max(1,group.marker-departure),0,1));
+      }
+      return 0;
+    }
+    const splits=node=>node.change?.kind==='parallel'||node.change?.kind==='join';
+    function drawFork(actor,id,group,opacity){
+      const {marker,node}=group;
+      if(opacity<.012||node.change?.person!==id||!splits(node)||marker>=right) return;
+      const from=Math.max(left,marker-64);
+      const y=actor.y;
+      const center=x=>y+layout.bend*riverEase(riverClamp((x-from)/Math.max(1,marker-from),0,1));
+      const amplitude=x=>riverClamp(Math.min((x-from)/24,Math.abs(x-marker)/32),0,1)*.4;
+      paintRibbon({from,to:right,center,amplitude,color:actor.color,alpha:opacity*.88,seed:actor.seed+.92,strands:9});
+    }
+
+    const quiet=1-Math.max(0,...[...actors.values()].map(actor=>actor.alpha));
+    if(quiet>.012) paintRibbon({from:left,to:right,center:()=>axis*.65,amplitude:()=>.65,color:'#5d9adb',alpha:.22*quiet,seed:0,strands:6});
+    const ribbons=new Map();
+    for(const [id,actor] of actors){
+      const group=actor.node?getGroup(actor.node):null;
+      const previous=actor.previousNode?getGroup(actor.previousNode):null;
+      const mix=actor.shapeBlend??1;
+      const y=actor.y;
+      const center=x=>y+(group?bendAt(actor,id,group,x)*mix:0)+(previous?bendAt(actor,id,previous,x)*(1-mix):0);
+      ribbons.set(id,{center,node:actor.node,mix,color:actor.color});
+      if(actor.alpha<.008) continue;
+      const amplitude=x=>riverClamp(Math.min((x-left)/30,group?Math.abs(x-group.marker)/42+.54*(1-mix):1),0,1)*(layout.narrow ? .33 : .45);
+      const nearAxis=y>axis-65;
+      if(nearAxis){
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0,0,width,axis-2);
+        ctx.clip();
+      }
+      const emphasis=actor.alpha*(actor.highlight?1:.35);
+      paintRibbon({from:left,to:right,center,amplitude,color:actor.color,alpha:emphasis,seed:actor.seed});
+      if(previous) drawFork(actor,id,previous,emphasis*(1-mix));
+      if(group) drawFork(actor,id,group,emphasis*mix);
+      if(nearAxis) ctx.restore();
+
+    }
+
+    const pointViews=pins.map(pin=>{
+      const ribbon=ribbons.get(pin.actorId)||pin.ids.map(id=>ribbons.get(id)).find(Boolean);
+      const y=ribbon?ribbon.center(pin.x)+(ribbon.node===pin.node&&splits(pin.node)?layout.bend*ribbon.mix:0):axis-13;
+      pin.card.style.top=(y-22)+'px';
+      pin.card.style.visibility=y>axis-16?'hidden':'visible';
+      return {...pin,y,ribbon};
+    });
+    const placements=placeRiverCaptionsNearPoints(pointViews.map(pin=>({
+      id:pin.node.record.id,x:pin.x,y:pin.y,current:pin.node===current,
+      width:parseFloat(captions.get(pin.node.record.id).style.width),height:captionHeights.get(pin.node.record.id),
+      preferredLeft:captionLefts.get(pin.node.record.id),
+    })),left,right);
+    captionRects.clear();
+    for(const rect of placements){
+      captionRects.set(rect.id,rect);
+      const caption=captions.get(rect.id);
+      caption.style.left=rect.left+'px';caption.style.top=rect.top+'px';
+      caption.style.visibility=rect.top>axis-8?'hidden':'visible';
+    }
+
+    ctx.globalCompositeOperation='source-over';
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(Math.max(0,left-12),0,right-left+12,axis-2);
+    ctx.clip();
+    for(const {node,x,y,ribbon,opacity} of pointViews){
+      if(x<left-4||x>right+4) continue;
+      if(y>axis-16) continue;
+      const selected=node===current;
+      const caption=captionRects.get(node.record.id);
+      if(caption&&y>=captionBand-2){
+        const arrow=riverEventArrow(caption,{x,y},[...captionRects.values()]);
+        ctx.strokeStyle=ribbon?.color||'#a9c7e5';
+        ctx.lineWidth=selected?1.3:1;
+        ctx.globalAlpha=selected ? .65 : .38;
+        ctx.setLineDash([3,4]);
+        ctx.beginPath();ctx.moveTo(arrow.start.x,arrow.start.y);
+        if(arrow.rail){
+          ctx.lineTo(arrow.rail.x,arrow.start.y);ctx.lineTo(arrow.rail.x,arrow.rail.bottom);
+          ctx.bezierCurveTo(arrow.rail.x,arrow.end.y-8,arrow.end.x,arrow.end.y-8,arrow.end.x,arrow.end.y);
+        }else ctx.bezierCurveTo(arrow.c1.x,arrow.c1.y,arrow.c2.x,arrow.c2.y,arrow.end.x,arrow.end.y);
+        ctx.stroke();ctx.setLineDash([]);
+        ctx.globalAlpha=selected ? .95 : .7;
+        const length=Math.hypot(x-arrow.end.x,y-arrow.end.y)||1;
+        const ux=(x-arrow.end.x)/length,uy=(y-arrow.end.y)/length;
+        ctx.beginPath();ctx.moveTo(arrow.end.x-ux*6-uy*4,arrow.end.y-uy*6+ux*4);
+        ctx.lineTo(arrow.end.x,arrow.end.y);ctx.lineTo(arrow.end.x-ux*6+uy*4,arrow.end.y-uy*6-ux*4);ctx.stroke();
+      }
+      ctx.globalAlpha=opacity;
+      ctx.fillStyle=selected?'#ffdfab':ribbon?.color||'#bcddff';
+      ctx.beginPath();
+      ctx.arc(x,y,4,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha=1;
+  }
+
+  function update(drawNow=true){
+    if(!layout||!scope||time===undefined||stage.hidden||root.hidden) return;
+    const {left,right}=layout;
+    layout.anchor=left+(right-left)*.42;
+    layout.density=rate();
+    const events=layoutEvents();
+    setActors(currentActors(events));
+    layout.pins=positionCards(events);
+    updateCaptions();
+    if(stage.clientHeight!==layout.height){measure();return;}
+    if(drawNow&&!frame) draw();
+  }
+  function calendarTicks(start,end){
+    const first=new Date(start);
+    const ticks=[];
+    const startYear=first.getUTCFullYear(),startMonth=first.getUTCMonth();
+    if(zoom==='day'){
+      for(let date=Math.ceil(start/riverDay)*riverDay;date<=end;date+=riverDay){
+        ticks.push({date,label:new Date(date).toISOString().slice(5,10),primary:true});
+      }
+    }else{
+      const days=zoom==='month'&&projection?[1,8,15,22]:[1];
+      const step=zoom==='year'&&!projection?12:1;
+      const firstMonth=zoom==='year'&&!projection?0:startMonth;
+      for(let month=firstMonth;Date.UTC(startYear,month,1)<=end;month+=step){
+        for(const day of days){
+          const date=Date.UTC(startYear,month,day);
+          if(date<start||date>end) continue;
+          const iso=new Date(date).toISOString();
+          const primary=zoom==='year'?month%12===0:day===1;
+          const label=zoom==='year'&&primary?iso.slice(0,4):day===1?iso.slice(0,7):iso.slice(5,10);
+          ticks.push({date,label,primary});
+        }
+      }
+    }
+    return ticks;
+  }
+  function projectedTicks(density){
+    if(tickCache?.projection===projection&&tickCache.zoom===zoom&&tickCache.density===density) return tickCache.ticks;
+    const candidates=calendarTicks(projection.start,projection.end);
+    const primary=[],ticks=[];
+    const gap=zoom==='day'?56:76;
+    let last=-Infinity;
+    for(const tick of candidates){
+      tick.offset=projection.offsetAtDate(tick.date);
+      if(tick.primary&&(tick.offset-last)*density>=gap){
+        primary.push(tick);
+        last=tick.offset;
+      }
+    }
+    let nextPrimary=0;
+    last=-Infinity;
+    for(const tick of candidates){
+      if(tick===primary[nextPrimary]){
+        nextPrimary++;
+      }else if(tick.primary||(tick.offset-last)*density<gap||
+        ((primary[nextPrimary]?.offset??Infinity)-tick.offset)*density<gap){
+        continue;
+      }
+      ticks.push(tick);
+      last=tick.offset;
+    }
+    tickCache={projection,zoom,density,ticks};
+    return ticks;
+  }
+  function axisTicks(){
+    const {left,right,axis,anchor,density}=layout;
+    ctx.textAlign='center';
+    ctx.font='11px Menlo, monospace';
+    ctx.strokeStyle='#829ec155';ctx.fillStyle='#a3bad6';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(left,axis);ctx.lineTo(right,axis);ctx.stroke();
+    const start=(left-anchor)/density,end=(right-anchor)/density;
+    const ticks=projection?projectedTicks(density):calendarTicks(time+start,time+end);
+    for(const tick of ticks){
+      const x=projection?anchor+(tick.offset-flowOffset)*density:timeX(tick.date);
+      if(x<left+22) continue;
+      if(x>right-22) break;
+      ctx.globalAlpha=riverClamp((Math.min(x-left,right-x)-22)/28,0,1);
+      ctx.beginPath();ctx.moveTo(x,axis-3);ctx.lineTo(x,axis+4);ctx.stroke();
+      ctx.fillText(tick.label,x,axis+20);
+    }
+    ctx.globalAlpha=1;
+  }
+  function paintRibbon({from,to,center,amplitude,color,alpha,seed,strands=12}){
+    const waveAt=x=>{
+      const angle=x*.024+phase*2.4+seed;
+      return {angle,swell:Math.sin(angle*.56)*12,spread:amplitude(x)};
+    };
+    const samples=[];
+    for(let x=from;x<to+4;x+=4){
+      const at=Math.min(x,to);
+      samples.push({x:at,y:center(at),...waveAt(at)});
+    }
+    ctx.globalCompositeOperation='lighter';
+    for(let strand=0;strand<strands;strand++){
+      ctx.beginPath();
+      for(const {x,y,angle,swell,spread} of samples){
+        ctx.lineTo(x,y+spread*(swell+Math.sin(angle+strand*.47)*8));
+      }
+      ctx.globalAlpha=alpha*(strand%4===0?.74:.34);
+      ctx.strokeStyle=color;
+      ctx.lineWidth=strand%4===0?1.55:.85;
+      ctx.stroke();
+    }
+    const spacing=142, offset=(spacing-(from+phase*45)%spacing)%spacing;
+    for(let x=from+offset;x<to;x+=spacing){
+      const {swell,spread}=waveAt(x);
+      const y=center(x)+swell*spread;
+      const glow=ctx.createRadialGradient(x,y,0,x,y,9);
+      glow.addColorStop(0,'#fff');glow.addColorStop(.25,color);glow.addColorStop(1,'transparent');
+      const envelope=riverEase(riverClamp(Math.min(x-from,to-x)/32,0,1));
+      ctx.globalAlpha=alpha*envelope;ctx.fillStyle=glow;ctx.fillRect(x-9,y-9,18,18);
+    }
+  }
+  function animateActors(elapsed){
+    const easing=motion.matches?1:1-Math.exp(-elapsed/248);
+    for(const [id,actor] of actors){
+      actor.shapeBlend+=(1-actor.shapeBlend)*easing;
+      if(actor.shapeBlend>.989) actor.previousNode=null;
+      if(actor.transition){
+        actor.transition.elapsed+=elapsed;
+        const pose=riverActorMotionAt(actor.transition,actor.transition.elapsed,motion.matches);
+        actor.y=pose.y;actor.alpha=pose.alpha;
+        if(pose.done){
+          if(!actor.target){actor.link.remove();actors.delete(id);continue;}
+          actor.transition=null;actor.link.dataset.motion='settled';
+        }
+      }else if(motion.matches) actor.y=actor.targetY;
+      actor.link.style.opacity=actor.alpha*(actor.highlight?1:.6);
+      actor.link.style.transform=`translateY(calc(${actor.y}px - 50%))`;
+    }
+  }
+  function sync(nextScope,date,node,scale,nextProjection=null,offset=0){
+    if(nextScope!==scope){
+      for(const card of cards.values()) card.remove();
+      cards.clear();
+      for(const caption of captions.values()) caption.remove();
+      captions.clear();captionHeights.clear();captionRects.clear();captionLefts.clear();
+      for(const actor of actors.values()) actor.link.remove();
+      actors.clear();roster=[];actorHistory=null;
+    }
+    scope=nextScope;time=date;current=node;zoom=scale;
+    projection=nextProjection;flowOffset=offset;
+    if(frame) pendingScene=true;
+    else update();
+  }
+  stage.addEventListener('pointerdown',event=>{
+    if(event.button!==0||event.target.closest('button,a')||!layout) return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,time,projection,flowOffset,density:layout.density,started:false};
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(drag?.id!==event.pointerId) return;
+    const delta=event.clientX-drag.x;
+    if(!drag.started){
+      if(Math.abs(delta)<6) return;
+      if(Math.abs(event.clientY-drag.y)>Math.abs(delta)){drag=null;return;}
+      drag.started=true;stage.setPointerCapture(event.pointerId);
+    }
+    const distance=delta/drag.density;
+    onSeek(drag.projection?drag.projection.dateAtOffset(drag.flowOffset-distance):drag.time-distance,true);
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) stage.addEventListener(name,()=>{drag=null;});
+  new ResizeObserver(measure).observe(stage);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();}).observe(stage);
+  document.addEventListener('visibilitychange',schedule);
+  root.closest('.rv-app').addEventListener('almanac:view',()=>{schedule();if(!root.hidden) measure();});
+  motion.addEventListener('change',()=>{schedule();draw();});
+  return {sync,measure};
+}

@@ -4,14 +4,13 @@
   <header class="rv-nav">
     <div class="rv-brand"><span class="rv-glyph" aria-hidden="true">≋</span>同一时代</div>
     <nav class="rv-views" aria-label="浏览视图">
-      <a href="#parallel" data-view="parallel" aria-current="page">按年看</a>
-      <a href="#time-river" data-view="time-river">时间之河</a>
+      <a href="#timeline" data-view="timeline" aria-current="page">时间轴</a>
       <a href="#directory" data-view="directory">人物与机构</a>
     </nav>
     <div class="rv-nav-actions">
       <a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↗</span></a>
       <div class="rv-music-controls">
-        <button class="rv-music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span>背景音乐</button>
+        <button class="rv-music-toggle" type="button" aria-label="背景音乐" aria-pressed="false"><span aria-hidden="true">♫</span><span class="rv-music-label">播放音乐</span></button>
         <select class="rv-music-style" aria-label="背景音乐风格">__MUSIC_OPTIONS__</select>
       </div>
     </div>
@@ -19,24 +18,38 @@
   <div class="rv-music-status" role="status"></div>
   <audio class="rv-music" preload="none" loop></audio>
 </div>
-__PARALLEL_VIEW__
-__DIRECTORY_VIEW__
-<section id="time-river" aria-labelledby="river-title" hidden>
-  <div class="rv-shell">
-    <div class="rv-head">
-      <div><p class="rv-kicker">时间之河</p><h1 id="river-title">时间之河</h1><a id="river-subject-profile" data-almanac-link href="#directory" hidden>查看完整时间线 ↗</a></div>
-      <div class="rv-controls"><button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
+<main id="timeline">
+  <div class="rv-timeline-transport">
+    <div class="rv-shell rv-head">
+      <div><h1 id="river-title">时间轴</h1></div>
+      <div class="rv-controls"><a class="rv-almanac-link" data-almanac-link href="#parallel">对照年表 ↓</a>
+        <button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
         <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
       </div>
     </div>
-    <nav class="rv-filters" aria-label="时间河导航">
-      <div class="rv-field"><label for="river-subject" id="river-subject-label">人物与机构</label><select id="river-subject"></select></div>
+  </div>
+<section id="time-river" aria-labelledby="river-heading">
+  <div class="rv-shell">
+    <nav class="rv-filters" id="timeline-filters" aria-label="时间轴筛选和定位">
+      <div class="rv-field"><span class="rv-filter-label">河面与年表</span><button id="aa-subject-toggle" type="button" aria-expanded="false" aria-controls="aa-subject-panel">筛选人物与机构</button></div>
       <div class="rv-field"><label for="river-period" id="river-period-label">时间定位</label><select id="river-period"></select></div>
-      <div class="rv-step"><button type="button" id="river-prev" aria-label="上一件事件">‹</button><button type="button" id="river-next" aria-label="下一件事件">›</button></div>
     </nav>
+        <div class="aa-subject-selection" hidden>
+          <div id="aa-subject-tags" aria-label="已选人物与机构"></div>
+          <button id="aa-subject-clear" type="button">清空</button>
+        </div>
+        <div id="aa-subject-panel" hidden>
+          <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
+          <div id="aa-subject-results"></div>
+          <p id="aa-subject-empty" hidden>没有找到匹配的人物或机构。</p>
+        </div>
     <section class="rv-route" id="river-events" aria-labelledby="river-route-title">
       <header class="rv-route-head">
-        <div class="rv-route-heading"><img id="river-scope-avatar" alt="" hidden><h2 id="river-route-title">人物路线</h2></div>
+        <div class="rv-route-heading"><img id="river-scope-avatar" alt="" hidden><div><p id="river-heading" class="rv-eyebrow">时间之河</p><h2 id="river-route-title">全部事件</h2></div><a id="river-subject-profile" data-almanac-link href="#directory" hidden>完整履历 ↗</a></div>
+        <div class="rv-presentation" role="group" aria-label="时间之河视图">
+          <button type="button" data-presentation="scene" aria-pressed="true">河面</button>
+          <button type="button" data-presentation="route" aria-pressed="false">履历路线</button>
+        </div>
         <div class="rv-route-scale" role="group" aria-label="时间之河刻度">
           <button type="button" data-river-scale="year" aria-pressed="false">年</button>
           <button type="button" data-river-scale="month" aria-pressed="true">月</button>
@@ -44,8 +57,23 @@ __DIRECTORY_VIEW__
         </div>
         <div class="rv-route-key"><span data-focus hidden>当前主体</span><span data-key="person">人物轨迹</span><span data-key="org">机构履历</span></div>
       </header>
-      <div class="rv-route-roster"></div>
-      <div class="rv-route-window">
+      <div class="rv-route-body">
+        <aside class="rv-current" aria-label="当前事件">
+          <header class="rv-current-head"><span class="rv-eyebrow">当前事件</span><div class="rv-step"><button type="button" id="river-prev" aria-label="上一件事件">‹</button><button type="button" id="river-next" aria-label="下一件事件">›</button></div></header>
+          <article class="rv-route-card" hidden>
+            <img class="rv-current-art" alt="">
+            <div class="rv-current-copy"><time></time><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
+          </article>
+          <p class="rv-current-empty">这里还没有发生事件。向后浏览，或选择下一件事件。</p>
+        </aside>
+        <div class="rv-visual">
+      <div class="rv-scene" aria-label="人物与事件河面，可左右拖动日期，点光点查看事件">
+        <canvas aria-hidden="true"></canvas>
+        <div class="rv-scene-actors"></div>
+        <div class="rv-scene-events"></div>
+      </div>
+      <div class="rv-route-roster" hidden></div>
+      <div class="rv-route-window" hidden>
         <div class="rv-route-map" tabindex="0" aria-label="连续时间河，可左右滚动查看路线">
           <div class="rv-route-world">
             <svg class="rv-route-drawing" aria-hidden="true"><g class="rv-route-guides"></g><g class="rv-route-lines"></g><g class="rv-route-labels"></g></svg>
@@ -60,8 +88,8 @@ __DIRECTORY_VIEW__
         <output id="river-date" for="river-scrub"></output>
         <input id="river-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="时间河日期">
       </div>
-      <div class="rv-current">
-        <button class="rv-route-card" type="button" hidden><img alt=""><span><time></time><b></b><small></small></span><i aria-hidden="true">↗</i></button>
+          <p class="rv-gesture-hint">左右拖动浏览时间 · 点光点看事件 · 点姓名看履历</p>
+        </div>
       </div>
       <details class="rv-route-records">
         <summary>路线事件 <span></span></summary>
@@ -88,4 +116,7 @@ __DIRECTORY_VIEW__
     <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
   </dialog>
 </section>
+__PARALLEL_VIEW__
+</main>
+__DIRECTORY_VIEW__
 </div>

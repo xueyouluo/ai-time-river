@@ -2,6 +2,12 @@
 const almanacLabels = {
   'andrew-mooc':['开设','在线课程'],
   'alex-msc':['完成','硕士论文'],
+  'lecun-esiee-degree':['获','工程师文凭'],
+  'silver-cambridge-ma':['获','剑桥 MA'],
+  'jumper-cambridge-mphil':['获','MPhil 学位'],
+  'noam-duke-prize':['获','本科数学奖'],
+  'greg-mit-project':['参与','校园软件项目'],
+  'dario-hertz-fellow':['获','Hertz 奖学金'],
   'zisserman-early-research':['转向','计算机视觉'],
   'alphago':['战胜','李世石'],
   'alphafold':['突破','蛋白质结构预测'],
@@ -66,11 +72,16 @@ function almanacRecordLabel(record,change,owner,orgs,destinationRole) {
     case 'award': return ['获',short];
     case 'founding': return ['创办',short==='创办'?owner.label:short];
     case 'product': return ['发布',short];
-    case 'education':
-      if(/开始|进入/.test(record.title)) return ['入读',short];
-      if(/博士学位|博士毕业|完成.*博士阶段/.test(record.title)) return ['获','博士学位'];
+    case 'education': {
+      const school=record.relatedOrganizations?.map(id=>orgs.get(id)?.label).find(Boolean);
+      if(/博士论文/.test(record.title)) return [/提交/.test(record.title)?'提交':'完成','博士论文'];
+      if(/毕业论文/.test(record.title)) return ['完成','毕业论文'];
+      if(/博士学位|获.*博士|博士毕业|完成.*博士阶段/.test(record.title)) return ['获','博士学位'];
       if(/硕士学位/.test(record.title)) return ['获','硕士学位'];
-      return ['毕业于',short.replace(/毕业$/,'')];
+      if(/学士学位|本科毕业/.test(record.title)) return ['获','学士学位'];
+      if(/入读|考入|开始|进入|攻读/.test(record.title)) return ['入读',school||short.replace(/^(入读|考入|进入)/,'')];
+      return ['毕业于',school||short.replace(/毕业$/,'')];
+    }
     case 'work':
       if(/加入|创始成员/.test(record.title)) return ['加入',short];
       return ['公布',short];

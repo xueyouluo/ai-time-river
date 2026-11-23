@@ -3,7 +3,7 @@
   const find=selector=>root.querySelector(selector);
   const visible=JSON.parse(document.getElementById('aa-data').textContent);
   const history=JSON.parse(document.getElementById('ad-history').textContent);
-  const visibleEvents=new Set(visible.events.filter(record=>!isBirthRecord(record)).map(record=>record.id));
+  const visibleEvents=new Set(visible.events.map(record=>record.id));
   const data={...visible,
     events:[...new Map([...visible.events,...history.events].map(record=>[record.id,record])).values()],
     positions:[...visible.positions.filter(role=>!role.continuesAtStart),...history.positions],
@@ -88,7 +88,17 @@
     riverLink.href='#time-river/'+subject.id;
     riverLink.hidden=!peopleById.has(subject.id)&&!riverInstitutions.has(subject.id);
     const records=distinctRecords(recordsForOwner(data.events,subject.id,branches));
-    find('.ad-birth-status').hidden=!peopleById.has(subject.id)||records.some(record=>record.lane===subject.id&&isBirthRecord(record));
+    const pending=[];
+    if(peopleById.has(subject.id)) {
+      if(!records.some(record=>record.lane===subject.id&&isBirthRecord(record))) pending.push('出生日期');
+      if(!records.some(record=>record.lane===subject.id&&record.type==='education'&&!record.branch?.includes('education'))) pending.push('求学日期');
+    }
+    const status=find('.ad-data-status');
+    status.hidden=!pending.length;
+    status.textContent=pending.length?'＊ '+pending.join('、')+'待核实；已有资料照常展示。':'';
+    const educationNotes=find('.ad-education-notes');
+    educationNotes.hidden=!subject.educationNotes?.length;
+    educationNotes.innerHTML=(subject.educationNotes||[]).map(note=>`<p>${safeText(note.text)}</p>${sourceList(note.sourceIds)}`).join('');
     const spans=spansFor(subject.id);
     const timeline=[...records.map(record=>({date:record.date,record})),...spans.map(span=>({date:span.start,span}))];
     timeline.sort((a,b)=>a.date.localeCompare(b.date));

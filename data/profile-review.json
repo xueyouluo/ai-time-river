@@ -1,0 +1,4107 @@
+{
+  "reviewedOn": "2026-11-23",
+  "summary": {
+    "people": 69,
+    "newlyAddedEvents": 57,
+    "peopleWithNewEvents": 32,
+    "newBirthEvents": 5,
+    "profilesWithBirth": 29,
+    "profilesWithDatedEducation": 65,
+    "profilesWithUndatedEducation": 3,
+    "birthDatesPending": 40,
+    "datedEducationPending": 4,
+    "duplicateSamePersonEvents": 0
+  },
+  "profiles": [
+    {
+      "id": "hinton",
+      "name": "Geoffrey Hinton",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1947",
+        "precision": "year",
+        "sourceIds": [
+          "hintonNobel",
+          "hintonUCL"
+        ]
+      },
+      "education": [
+        {
+          "id": "hinton-cambridge-entry",
+          "date": "1967",
+          "title": "Geoffrey Hinton 入读剑桥大学",
+          "sourceIds": [
+            "hintonCV"
+          ]
+        },
+        {
+          "id": "hinton-cambridge-degree",
+          "date": "1970",
+          "title": "Geoffrey Hinton 获剑桥大学实验心理学学士学位",
+          "sourceIds": [
+            "hintonCV"
+          ]
+        },
+        {
+          "id": "hinton-edinburgh-entry",
+          "date": "1972",
+          "title": "Geoffrey Hinton 开始在爱丁堡大学攻读人工智能博士",
+          "sourceIds": [
+            "hintonCV"
+          ]
+        },
+        {
+          "id": "hinton-edinburgh-degree",
+          "date": "1978",
+          "title": "Geoffrey Hinton 获爱丁堡大学人工智能博士学位",
+          "sourceIds": [
+            "hintonCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "hinton-cambridge-entry",
+        "hinton-cambridge-degree",
+        "hinton-edinburgh-entry",
+        "hinton-edinburgh-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 15,
+      "sources": [
+        {
+          "id": "hintonNobel",
+          "title": "The Nobel Prize in Physics 2024 — Geoffrey Hinton biographical note",
+          "url": "https://www.nobelprize.org/uploads/2024/11/press-physicsprize2024-2.pdf",
+          "publisher": "Nobel Prize",
+          "access": "page"
+        },
+        {
+          "id": "hintonUCL",
+          "title": "Intelligent futures: Geoffrey Hinton",
+          "url": "https://www.ucl.ac.uk/about/search-faces-ucl/intelligent-futures-geoffrey-hinton-godfather-turned-critic-ai",
+          "publisher": "UCL",
+          "access": "page"
+        },
+        {
+          "id": "hintonCV",
+          "title": "Geoffrey Hinton — full academic CV, 2024",
+          "url": "https://www.cs.utoronto.ca/~hinton/fullcv2024.pdf",
+          "publisher": "Geoffrey Hinton",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "lecun",
+      "name": "Yann LeCun",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1960-07-08",
+        "precision": "day",
+        "sourceIds": [
+          "pioneersAward"
+        ]
+      },
+      "education": [
+        {
+          "id": "lecun-phd",
+          "date": "1987-06",
+          "title": "获巴黎第六大学计算机科学博士学位",
+          "sourceIds": [
+            "lecunTestimony",
+            "lecunThesis"
+          ]
+        },
+        {
+          "id": "lecun-esiee-degree",
+          "date": "1983",
+          "title": "Yann LeCun 从 ESIEE Paris 毕业",
+          "sourceIds": [
+            "earlyLeCunESIEE"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 8,
+      "sources": [
+        {
+          "id": "pioneersAward",
+          "title": "Geoffrey Hinton, Yann LeCun, Yoshua Bengio and Demis Hassabis — laureate biographies",
+          "url": "https://www.fpa.es/en/princess-of-asturias-awards/laureates/2022-geoffrey-hinton-yann-lecun-yoshua-bengio-and-demis-hassabis/?texto=trayectoria",
+          "publisher": "Princess of Asturias Foundation",
+          "access": "page"
+        },
+        {
+          "id": "lecunTestimony",
+          "title": "Yann LeCun — biographical remarks in Senate testimony",
+          "url": "https://www.intelligence.senate.gov/sites/default/files/documents/os-ylecun-091923.pdf",
+          "publisher": "Yann LeCun / 美国参议院",
+          "access": "page"
+        },
+        {
+          "id": "lecunThesis",
+          "title": "Gradient-Based Learning Applied to Document Recognition — doctoral thesis cited in references",
+          "url": "https://cs.nyu.edu/~yann/2010f-G22-2565-001/diglib/lecun-98.pdf",
+          "publisher": "Yann LeCun 等 / IEEE",
+          "access": "paper"
+        },
+        {
+          "id": "earlyLeCunESIEE",
+          "title": "Yann Le Cun — ESIEE Paris promotion 1983",
+          "url": "https://www.esiee.fr/actualites/esiee-paris-remet-a-yann-le-cun-le-titre-de-professeur-honoris-causa",
+          "publisher": "ESIEE Paris",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "bengio",
+      "name": "Yoshua Bengio",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1964-03-05",
+        "precision": "day",
+        "sourceIds": [
+          "pioneersAward"
+        ]
+      },
+      "education": [
+        {
+          "id": "bengio-masters",
+          "date": "1988",
+          "title": "获麦吉尔大学计算机科学硕士学位",
+          "sourceIds": [
+            "bengioMcGill",
+            "bengioDegrees"
+          ]
+        },
+        {
+          "id": "bengio-mcgill-entry",
+          "date": "1982",
+          "title": "Yoshua Bengio 入读麦吉尔大学",
+          "sourceIds": [
+            "bengioCV"
+          ]
+        },
+        {
+          "id": "bengio-beng",
+          "date": "1986",
+          "title": "Yoshua Bengio 获麦吉尔大学工学学士学位",
+          "sourceIds": [
+            "earlyMcGill",
+            "bengioMcGill"
+          ]
+        },
+        {
+          "id": "bengio-phd-degree",
+          "date": "1991",
+          "title": "Yoshua Bengio 获麦吉尔大学计算机科学博士学位",
+          "sourceIds": [
+            "earlyMcGill",
+            "bengioDegrees"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "pioneersAward",
+          "title": "Geoffrey Hinton, Yann LeCun, Yoshua Bengio and Demis Hassabis — laureate biographies",
+          "url": "https://www.fpa.es/en/princess-of-asturias-awards/laureates/2022-geoffrey-hinton-yann-lecun-yoshua-bengio-and-demis-hassabis/?texto=trayectoria",
+          "publisher": "Princess of Asturias Foundation",
+          "access": "page"
+        },
+        {
+          "id": "bengioMcGill",
+          "title": "Convolutional Networks for Images, Speech, and Time Series — author biography",
+          "url": "https://www.iro.umontreal.ca/~lisa/pointeurs/lecun-01a.pdf",
+          "publisher": "Yann LeCun 与 Yoshua Bengio",
+          "access": "paper"
+        },
+        {
+          "id": "bengioDegrees",
+          "title": "Yoshua Bengio — academic profile and degrees",
+          "url": "https://diro.umontreal.ca/repertoire-departement/professeurs/professeur/in/in13599/",
+          "publisher": "蒙特利尔大学",
+          "access": "page"
+        },
+        {
+          "id": "bengioCV",
+          "title": "Yoshua Bengio — parcours (1993 UdeM)",
+          "url": "https://www.scientifique-en-chef.gouv.qc.ca/app/uploads/2023/04/yoshua-bengio_assemblee-nationale-5juin2019.pdf",
+          "publisher": "Québec Chief Scientist",
+          "access": "index"
+        },
+        {
+          "id": "earlyMcGill",
+          "title": "Bengio co-recipient of A.M. Turing Award — BEng 1986, MSc 1988, PhD 1991",
+          "url": "https://www.mcgill.ca/newsroom/channels/news/bengio-co-recipient-am-turing-award-295735",
+          "publisher": "McGill University",
+          "access": "index"
+        }
+      ]
+    },
+    {
+      "id": "altman",
+      "name": "Sam Altman",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1985-04-22",
+        "precision": "day",
+        "sourceIds": [
+          "altmanEarly"
+        ]
+      },
+      "education": [
+        {
+          "id": "altman-school-degree",
+          "date": "2003",
+          "title": "Sam Altman 从约翰·伯勒斯学校毕业",
+          "sourceIds": [
+            "altmanSchool"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "altman-school-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 8,
+      "sources": [
+        {
+          "id": "altmanEarly",
+          "title": "Sam Altman — early life and education",
+          "url": "https://www.biography.com/business-leaders/a65810455/sam-altman",
+          "publisher": "Biography.com",
+          "access": "page"
+        },
+        {
+          "id": "altmanSchool",
+          "title": "Alumni Awards: Sam Altman ’03",
+          "url": "https://www.jburroughs.org/news/news-details/~board/latest-news/post/alumni-awards-sam-altman-03",
+          "publisher": "John Burroughs School",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "ilya",
+      "name": "Ilya Sutskever",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1986",
+        "precision": "year",
+        "sourceIds": [
+          "ilyaBirth",
+          "ilyaAlumni",
+          "ilyaEarlyStudy"
+        ]
+      },
+      "education": [
+        {
+          "id": "ilya-phd",
+          "date": "2013",
+          "title": "Ilya Sutskever 获多伦多大学计算机科学博士学位",
+          "sourceIds": [
+            "ilyaAlumni",
+            "ilyaPhd",
+            "reviewIlyaSGS"
+          ]
+        },
+        {
+          "id": "ilya-toronto-bachelor",
+          "date": "2005",
+          "title": "Ilya Sutskever 获多伦多大学数学学士学位",
+          "sourceIds": [
+            "ilyaAlumni"
+          ]
+        },
+        {
+          "id": "ilya-toronto-master",
+          "date": "2007",
+          "title": "Ilya Sutskever 获多伦多大学计算机科学硕士学位",
+          "sourceIds": [
+            "ilyaAlumni"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [
+        "ilya-phd"
+      ],
+      "reviewNote": "博士年份由 2012 改为 2013，采用论文封面与研究生院学位档案；2012 年短期研究经历另列，不倒推为毕业。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "ilyaBirth",
+          "title": "Nature’s 10 — Ilya Sutskever",
+          "url": "https://media.nature.com/original/magazine-assets/d41586-023-03925-3/d41586-023-03925-3.pdf",
+          "publisher": "Nature",
+          "access": "page"
+        },
+        {
+          "id": "ilyaAlumni",
+          "title": "Heard It Through the AI",
+          "url": "https://magazine.utoronto.ca/people/alumni-donors/heard-it-through-the-ai-openai-ilya-sutskever/",
+          "publisher": "University of Toronto",
+          "access": "page"
+        },
+        {
+          "id": "ilyaEarlyStudy",
+          "title": "Ilya Sutskever, developer of ChatGPT and OUI alumnus",
+          "url": "https://www.openu.ac.il/en/internationalacademic/news/pages/chatgpt.aspx",
+          "publisher": "以色列开放大学",
+          "access": "page"
+        },
+        {
+          "id": "ilyaPhd",
+          "title": "Training Recurrent Neural Networks — PhD thesis",
+          "url": "https://www.cs.toronto.edu/~ilya/pubs/ilya_sutskever_phd_thesis.pdf",
+          "publisher": "University of Toronto",
+          "access": "index"
+        },
+        {
+          "id": "reviewIlyaSGS",
+          "title": "Ilya Sutskever — PhD (2013)",
+          "url": "https://www.sgs.utoronto.ca/profile/ilya-sutskever/",
+          "publisher": "University of Toronto, School of Graduate Studies",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "karpathy",
+      "name": "Andrej Karpathy",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1986",
+        "precision": "year",
+        "sourceIds": [
+          "karpathyEarly"
+        ]
+      },
+      "education": [
+        {
+          "id": "karpathy-undergrad",
+          "date": "2005",
+          "title": "开始多伦多大学本科阶段",
+          "sourceIds": [
+            "karpathy"
+          ]
+        },
+        {
+          "id": "karpathy-master",
+          "date": "2009",
+          "title": "开始不列颠哥伦比亚大学硕士阶段",
+          "sourceIds": [
+            "karpathy"
+          ]
+        },
+        {
+          "id": "karpathy-phd",
+          "date": "2011",
+          "title": "开始斯坦福博士研究",
+          "sourceIds": [
+            "karpathy"
+          ]
+        },
+        {
+          "id": "karpathy-toronto-degree",
+          "date": "2009",
+          "title": "Andrej Karpathy 从多伦多大学本科毕业",
+          "sourceIds": [
+            "karpathy"
+          ]
+        },
+        {
+          "id": "karpathy-ubc-degree",
+          "date": "2011",
+          "title": "Andrej Karpathy 完成不列颠哥伦比亚大学硕士阶段",
+          "sourceIds": [
+            "karpathy"
+          ]
+        },
+        {
+          "id": "karpathy-thesis",
+          "date": "2016-08",
+          "title": "Andrej Karpathy 提交斯坦福博士论文",
+          "sourceIds": [
+            "reviewKarpathyThesis",
+            "karpathy"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "karpathy-toronto-degree",
+        "karpathy-ubc-degree",
+        "karpathy-thesis"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "个人主页 2011–2015 年研究区间与 2016 年 8 月论文提交分别说明。",
+      "pending": [],
+      "careerIntervalCount": 8,
+      "sources": [
+        {
+          "id": "karpathyEarly",
+          "title": "Andrej Karpathy — Slovak biography and childhood",
+          "url": "https://www.startitup.sk/slovak-pracoval-roky-s-elonom-muskom-bez-nasej-vedeckej-spicky-by-tesla-nebola-teslou/",
+          "publisher": "Startitup",
+          "access": "page"
+        },
+        {
+          "id": "karpathy",
+          "title": "Andrej Karpathy — personal timeline",
+          "url": "https://karpathy.ai/",
+          "publisher": "Andrej Karpathy",
+          "access": "page"
+        },
+        {
+          "id": "reviewKarpathyThesis",
+          "title": "Connecting Images and Natural Language — dissertation, August 2016",
+          "url": "https://cs.stanford.edu/people/karpathy/main.pdf",
+          "publisher": "Stanford University / Andrej Karpathy",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "demis",
+      "name": "Demis Hassabis",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1976-07-27",
+        "precision": "day",
+        "sourceIds": [
+          "pioneersAward"
+        ]
+      },
+      "education": [
+        {
+          "id": "demis-phd",
+          "date": "2009",
+          "title": "获伦敦大学学院认知神经科学博士学位",
+          "sourceIds": [
+            "demisCV"
+          ]
+        },
+        {
+          "id": "demis-qe-entry",
+          "date": "1988",
+          "title": "Demis Hassabis 开始在伊丽莎白女王学校就读",
+          "sourceIds": [
+            "demisSchool"
+          ]
+        },
+        {
+          "id": "demis-cambridge-entry",
+          "date": "1994",
+          "title": "Demis Hassabis 入读剑桥大学",
+          "sourceIds": [
+            "earlyDemisCambridge",
+            "demisCV"
+          ]
+        },
+        {
+          "id": "demis-cambridge-degree",
+          "date": "1997",
+          "title": "Demis Hassabis 从剑桥大学计算机科学专业毕业",
+          "sourceIds": [
+            "demisCV",
+            "demisCareer"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 13,
+      "sources": [
+        {
+          "id": "pioneersAward",
+          "title": "Geoffrey Hinton, Yann LeCun, Yoshua Bengio and Demis Hassabis — laureate biographies",
+          "url": "https://www.fpa.es/en/princess-of-asturias-awards/laureates/2022-geoffrey-hinton-yann-lecun-yoshua-bengio-and-demis-hassabis/?texto=trayectoria",
+          "publisher": "Princess of Asturias Foundation",
+          "access": "page"
+        },
+        {
+          "id": "demisCV",
+          "title": "Demis Hassabis — Curriculum Vitae (Sep 2023)",
+          "url": "https://www.pas.va/content/dam/casinapioiv/pas/pdf-vari/cv_accademici/Demis-Hassabis-CV-2023.pdf",
+          "publisher": "Pontifical Academy of Sciences / Hassabis",
+          "access": "index"
+        },
+        {
+          "id": "demisSchool",
+          "title": "Demis Hassabis on Desert Island Discs — school years",
+          "url": "https://www.qebarnet.co.uk/life-is-so-rich-demis-hassabis-on-desert-island-discs/",
+          "publisher": "Queen Elizabeth’s School, Barnet",
+          "access": "page"
+        },
+        {
+          "id": "earlyDemisCambridge",
+          "title": "Demis Hassabis — matriculating at Queens’ in 1994",
+          "url": "https://www.queens.cam.ac.uk/about-us/news-events/the-future-of-ai-and-scientific-discovery-an-interview-with-sir-demis-hassabis-1994-honorary-fellow-fellow-benefactor/",
+          "publisher": "Queens’ College, Cambridge",
+          "access": "page"
+        },
+        {
+          "id": "demisCareer",
+          "title": "Demis Hassabis — Curriculum Vitae",
+          "url": "https://www.ae-info.org/ae/Member/Hassabis_Demis/CV",
+          "publisher": "Academia Europaea",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "dario",
+      "name": "Dario Amodei",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1983",
+        "precision": "year",
+        "sourceIds": [
+          "darioEarly"
+        ]
+      },
+      "education": [
+        {
+          "id": "dario-phd",
+          "date": "2011",
+          "title": "普林斯顿大学博士毕业",
+          "sourceIds": [
+            "darioPhd"
+          ]
+        },
+        {
+          "id": "dario-hertz-fellow",
+          "date": "2007",
+          "title": "Dario Amodei 获 Hertz 博士奖学金",
+          "sourceIds": [
+            "darioHertz"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "dario-hertz-fellow"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 9,
+      "sources": [
+        {
+          "id": "darioEarly",
+          "title": "The Making of Dario Amodei — early years",
+          "url": "https://www.bigtechnology.com/p/the-making-of-dario-amodei",
+          "publisher": "Big Technology",
+          "access": "page"
+        },
+        {
+          "id": "darioPhd",
+          "title": "TIME100 AI honors six Princetonians",
+          "url": "https://www.princeton.edu/news/2023/09/12/time-magazines-time100-artificial-intelligence-list-honors-six-princetonians",
+          "publisher": "Princeton University",
+          "access": "page"
+        },
+        {
+          "id": "darioHertz",
+          "title": "Dario Amodei — education, Hertz Fellowship and career",
+          "url": "https://www.hertzfoundation.org/people/dario-amodei/",
+          "publisher": "Hertz Foundation",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "daniela",
+      "name": "Daniela Amodei",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "daniela-degree",
+          "date": "2009",
+          "title": "Daniela Amodei 本科毕业",
+          "sourceIds": [
+            "danielaCollege"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "danielaCollege",
+          "title": "Alumna and Anthropic co-founder Daniela Amodei",
+          "url": "https://news.ucsc.edu/2026/04/alumna-and-anthropic-co-founder-daniela-amodei-and-civil-rights-activist-dolores-huerta-named-in-times-100-most-influential-people-of-2026/",
+          "publisher": "UC Santa Cruz",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "feifei",
+      "name": "李飞飞 · Fei-Fei Li",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1976",
+        "precision": "year",
+        "sourceIds": [
+          "feifeiEarly"
+        ]
+      },
+      "education": [
+        {
+          "id": "feifei-princeton",
+          "date": "1999",
+          "title": "普林斯顿大学物理学本科毕业",
+          "sourceIds": [
+            "feifei"
+          ]
+        },
+        {
+          "id": "feifei-phd",
+          "date": "2005",
+          "title": "加州理工学院电气工程博士毕业",
+          "sourceIds": [
+            "feifei"
+          ]
+        },
+        {
+          "id": "feifei-princeton-entry",
+          "date": "1995",
+          "title": "李飞飞入读普林斯顿大学物理专业",
+          "sourceIds": [
+            "feifeiCV"
+          ]
+        },
+        {
+          "id": "feifei-caltech-master",
+          "date": "2003",
+          "title": "李飞飞获加州理工学院电气工程硕士学位",
+          "sourceIds": [
+            "feifeiCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "feifei-princeton-entry",
+        "feifei-caltech-master"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "硕士区间采用 2020 年版本人简历的 2001–2003 年，与博士阶段重叠。",
+      "pending": [],
+      "careerIntervalCount": 10,
+      "sources": [
+        {
+          "id": "feifeiEarly",
+          "title": "Fei-Fei Li — biographical profile",
+          "url": "https://interfaces.che.wisc.edu/fei-fei-li/",
+          "publisher": "University of Wisconsin–Madison",
+          "access": "page"
+        },
+        {
+          "id": "feifei",
+          "title": "Fei-Fei Li — Stanford profile",
+          "url": "https://profiles.stanford.edu/fei-fei-li",
+          "publisher": "Stanford University",
+          "access": "page"
+        },
+        {
+          "id": "feifeiCV",
+          "title": "Fei-Fei Li — Curriculum Vitae",
+          "url": "https://cap.stanford.edu/profiles/viewCV?facultyId=15052&name=Fei",
+          "publisher": "Fei-Fei Li / Stanford University",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "andrew",
+      "name": "吴恩达 · Andrew Ng",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "andrew-mooc",
+          "date": "2011",
+          "title": "开设大规模在线机器学习课程",
+          "sourceIds": [
+            "andrew"
+          ]
+        },
+        {
+          "id": "andrew-cmu-degree",
+          "date": "1997",
+          "title": "吴恩达从卡内基梅隆大学本科毕业",
+          "sourceIds": [
+            "andrewStanford"
+          ]
+        },
+        {
+          "id": "andrew-mit-master",
+          "date": "1998",
+          "title": "吴恩达获 MIT 电气工程与计算机科学硕士学位",
+          "sourceIds": [
+            "andrewStanford"
+          ]
+        },
+        {
+          "id": "andrew-berkeley-phd",
+          "date": "2003",
+          "title": "吴恩达获伯克利计算机科学博士学位",
+          "sourceIds": [
+            "andrewStanford"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 12,
+      "sources": [
+        {
+          "id": "andrew",
+          "title": "Courses — Andrew Ng",
+          "url": "https://www.andrewng.org/courses",
+          "publisher": "Andrew Ng",
+          "access": "page"
+        },
+        {
+          "id": "andrewStanford",
+          "title": "Andrew Ng — Curriculum Vitae",
+          "url": "https://ai.stanford.edu/~ang/curriculum-vitae.pdf",
+          "publisher": "Andrew Ng / Stanford University",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "tangxiaoou",
+      "name": "汤晓鸥 · Xiaoou Tang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1968",
+        "precision": "year",
+        "sourceIds": [
+          "tang",
+          "tangMemorial"
+        ]
+      },
+      "education": [
+        {
+          "id": "tang-ustc-entry",
+          "date": "1985",
+          "title": "汤晓鸥入读中国科学技术大学",
+          "sourceIds": [
+            "tangUSTC"
+          ]
+        },
+        {
+          "id": "tang-ustc-degree",
+          "date": "1990",
+          "title": "汤晓鸥获中国科学技术大学学士学位",
+          "sourceIds": [
+            "tangIEEE",
+            "tangUSTC"
+          ]
+        },
+        {
+          "id": "tang-rochester-master",
+          "date": "1991",
+          "title": "汤晓鸥获罗切斯特大学硕士学位",
+          "sourceIds": [
+            "tangIEEE"
+          ]
+        },
+        {
+          "id": "tang-mit-phd",
+          "date": "1996",
+          "title": "汤晓鸥获 MIT 博士学位",
+          "sourceIds": [
+            "tangIEEE"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "tang",
+          "title": "Xiaoou Tang — CUHK research profile",
+          "url": "https://research.cuhk.edu.hk/en/persons/xiaoou-tang/",
+          "publisher": "CUHK",
+          "access": "index"
+        },
+        {
+          "id": "tangMemorial",
+          "title": "Obituary — Professor Tang Xiaoou",
+          "url": "https://www.ccc.cuhk.edu.hk/en/news_detail.php?cid=27&id=1149",
+          "publisher": "CUHK Chung Chi College",
+          "access": "page"
+        },
+        {
+          "id": "tangUSTC",
+          "title": "起底 AI 与大数据之中国科大系：汤晓鸥为 85 级 9 系校友",
+          "url": "https://www.ustcif.org.cn/default.php/content/3323/",
+          "publisher": "中国科大校友新创基金会",
+          "access": "page"
+        },
+        {
+          "id": "tangIEEE",
+          "title": "Xiaoou Tang — author biography",
+          "url": "https://mmlab.ie.cuhk.edu.hk/pdf/tangLCWWtpami11.pdf",
+          "publisher": "IEEE / authors",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "jia",
+      "name": "贾扬清 · Yangqing Jia",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1984",
+        "precision": "year",
+        "sourceIds": [
+          "jiaEducation"
+        ]
+      },
+      "education": [
+        {
+          "id": "jia-phd",
+          "date": "2014",
+          "title": "贾扬清完成伯克利博士论文",
+          "sourceIds": [
+            "jiaPhd",
+            "reviewJiaThesis"
+          ]
+        },
+        {
+          "id": "jia-tsinghua-entry",
+          "date": "2002",
+          "title": "贾扬清考入清华大学自动化系",
+          "sourceIds": [
+            "reviewJiaTsinghua"
+          ]
+        },
+        {
+          "id": "jia-tsinghua-bachelor",
+          "date": "2006",
+          "title": "贾扬清从清华大学本科毕业",
+          "sourceIds": [
+            "reviewJiaTsinghua"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "jia-tsinghua-entry",
+        "jia-tsinghua-bachelor"
+      ],
+      "correctedEventIds": [
+        "jia-phd"
+      ],
+      "reviewNote": "原 2013 年毕业说法改为 2014 年完成博士论文，以伯克利原始档案为依据。",
+      "pending": [],
+      "careerIntervalCount": 9,
+      "sources": [
+        {
+          "id": "jiaEducation",
+          "title": "贾扬清开源 AI 框架 Caffe｜开源英雄",
+          "url": "https://www.sohu.com/a/670834056_115128",
+          "publisher": "CSDN / 受访者访谈",
+          "access": "page"
+        },
+        {
+          "id": "jiaPhd",
+          "title": "Yangqing Jia — Berkeley talk 2025",
+          "url": "https://rdi.berkeley.edu/agentic-ai/slides/Yangqing.pdf",
+          "publisher": "UC Berkeley / Yangqing Jia",
+          "access": "index"
+        },
+        {
+          "id": "reviewJiaThesis",
+          "title": "Learning Semantic Image Representations at a Large Scale — Spring 2014 dissertation",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2014/EECS-2014-93.html",
+          "publisher": "UC Berkeley",
+          "access": "page"
+        },
+        {
+          "id": "reviewJiaTsinghua",
+          "title": "贾扬清 — 2002 级校友、2006 届本科毕业生",
+          "url": "https://www.tsinghua.org.cn/info/1953/13888.htm",
+          "publisher": "清华校友总会",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "tangjie",
+      "name": "唐杰 · Jie Tang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1977",
+        "precision": "year",
+        "sourceIds": [
+          "foundersCNA"
+        ]
+      },
+      "education": [
+        {
+          "id": "jietang-phd",
+          "date": "2006",
+          "title": "清华大学计算机博士毕业",
+          "sourceIds": [
+            "jietang"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "foundersCNA",
+          "title": "The faces behind China’s AI rise: DeepSeek, Z.ai and Moonshot AI",
+          "url": "https://www.channelnewsasia.com/east-asia/china-deepseek-zhipu-ai-moonshot-liang-wenfeng-yang-zhilin-tang-jie-6269866",
+          "publisher": "CNA",
+          "access": "page"
+        },
+        {
+          "id": "jietang",
+          "title": "唐杰 — 清华大学计算机系",
+          "url": "https://www.cs.tsinghua.edu.cn/info/1111/3486.htm",
+          "publisher": "清华大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "wang",
+      "name": "王小川 · Xiaochuan Wang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1978",
+        "precision": "year",
+        "sourceIds": [
+          "wangEarly",
+          "wangChengdu"
+        ]
+      },
+      "education": [
+        {
+          "id": "wang-tsinghua",
+          "date": "1996",
+          "title": "从成都七中进入清华大学",
+          "sourceIds": [
+            "wangChengdu",
+            "wangEarly",
+            "wang"
+          ]
+        },
+        {
+          "id": "wang-master",
+          "date": "2000",
+          "title": "进入清华大学硕士阶段",
+          "sourceIds": [
+            "wang"
+          ]
+        },
+        {
+          "id": "wang-bachelor-degree",
+          "date": "2000",
+          "title": "王小川获清华大学计算机科学与技术学士学位",
+          "sourceIds": [
+            "reviewWangDegrees",
+            "wang"
+          ]
+        },
+        {
+          "id": "wang-master-degree",
+          "date": "2003",
+          "title": "王小川获清华大学计算机科学与技术硕士学位",
+          "sourceIds": [
+            "reviewWangDegrees"
+          ]
+        },
+        {
+          "id": "wang-emba-degree",
+          "date": "2010",
+          "title": "王小川获清华大学 EMBA 学位",
+          "sourceIds": [
+            "reviewWangDegrees"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "wang-bachelor-degree",
+        "wang-master-degree",
+        "wang-emba-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "硕士区间结束年由 2002 改为 2003，补齐学士、硕士与 EMBA 节点。",
+      "pending": [],
+      "careerIntervalCount": 7,
+      "sources": [
+        {
+          "id": "wangEarly",
+          "title": "有信仰才有未来——记 1996 级系友王小川",
+          "url": "https://www.tsinghua.org.cn/upload/file/1460527152734.pdf",
+          "publisher": "清华校友总会",
+          "access": "index"
+        },
+        {
+          "id": "wangChengdu",
+          "title": "对话七中校友｜王小川",
+          "url": "https://www.sohu.com/a/883313317_355475",
+          "publisher": "成都商报 / 红星新闻",
+          "access": "page"
+        },
+        {
+          "id": "wang",
+          "title": "校友王小川在研究生毕业典礼上的发言",
+          "url": "https://www.tsinghua.edu.cn/info/1662/56916.htm",
+          "publisher": "清华大学 / 王小川",
+          "access": "page"
+        },
+        {
+          "id": "reviewWangDegrees",
+          "title": "王小川 — 学士 2000、硕士 2003、EMBA 2010",
+          "url": "https://www.cs.tsinghua.edu.cn/fujian/AlumniExpress0010.pdf",
+          "publisher": "清华大学计算机系",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "liang",
+      "name": "梁文锋 · Wenfeng Liang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1985",
+        "precision": "year",
+        "sourceIds": [
+          "liangBirth",
+          "liang2026"
+        ]
+      },
+      "education": [
+        {
+          "id": "liang-bachelor",
+          "date": "2007",
+          "title": "浙江大学电子信息工程本科毕业",
+          "sourceIds": [
+            "liangEdu"
+          ]
+        },
+        {
+          "id": "liang-master",
+          "date": "2010",
+          "title": "浙江大学信息与通信工程硕士毕业",
+          "sourceIds": [
+            "liangEdu"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "liangBirth",
+          "title": "AI Trends in the Asia-Pacific Region and Major Countries — Liang Wenfeng biography",
+          "url": "https://spap.jst.go.jp/investigation/downloads/2024_rr_06_en.pdf",
+          "publisher": "日本科学技术振兴机构",
+          "access": "page"
+        },
+        {
+          "id": "liang2026",
+          "title": "DeepSeek 创始人的老家，正计划让 AI 渗透城市",
+          "url": "https://www.zhanjiang.gov.cn/gzw/gkmlpt/content/2/2145/mpost_2145701.html",
+          "publisher": "湛江市国资委",
+          "access": "page"
+        },
+        {
+          "id": "liangEdu",
+          "title": "浙大校友梁文锋 — 教育经历",
+          "url": "https://www.zjuce.com/zdnews/page_27003.html",
+          "publisher": "浙大培训中心",
+          "access": "index"
+        }
+      ]
+    },
+    {
+      "id": "yang",
+      "name": "杨植麟 · Zhilin Yang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1992-11",
+        "precision": "month",
+        "sourceIds": [
+          "yangForumBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "yang-phd",
+          "date": "2019",
+          "title": "卡内基梅隆大学博士毕业",
+          "sourceIds": [
+            "yang"
+          ]
+        },
+        {
+          "id": "yang-tsinghua-degree",
+          "date": "2015",
+          "title": "杨植麟获清华大学学士学位",
+          "sourceIds": [
+            "yang"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "yang-tsinghua-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "yangForumBirth",
+          "title": "中关村论坛·嘉宾介绍：杨植麟",
+          "url": "https://www.zgcforum.com.cn/guest/t23805/962859",
+          "publisher": "中关村论坛",
+          "access": "page"
+        },
+        {
+          "id": "yang",
+          "title": "Zhilin Yang — personal academic biography",
+          "url": "https://kimiyoung.github.io/",
+          "publisher": "杨植麟",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "alex",
+      "name": "Alex Krizhevsky",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "alex-msc",
+          "date": "2009",
+          "title": "完成多伦多大学硕士论文",
+          "sourceIds": [
+            "alexBio"
+          ]
+        },
+        {
+          "id": "alex-toronto-bachelor",
+          "date": "2007",
+          "title": "Alex Krizhevsky 获多伦多大学学士学位",
+          "sourceIds": [
+            "reviewAlexDegree"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "alex-toronto-bachelor"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "alexBio",
+          "title": "Alex Krizhevsky — personal homepage",
+          "url": "https://cave.cs.toronto.edu/kriz/index.html",
+          "publisher": "Alex Krizhevsky",
+          "access": "page"
+        },
+        {
+          "id": "reviewAlexDegree",
+          "title": "Toronto computer science alumni — Alex Krizhevsky HBSc 2007",
+          "url": "https://www.cs.toronto.edu/dcs/enews/vol1/December_18_2015.html",
+          "publisher": "University of Toronto",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jiadeng",
+      "name": "Jia Deng",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "jia-deng-phd",
+          "date": "2012",
+          "title": "完成普林斯顿大学博士阶段",
+          "sourceIds": [
+            "jiaDengAlumni",
+            "jiaDengBio"
+          ]
+        },
+        {
+          "id": "jiadeng-tsinghua-degree",
+          "date": "2006",
+          "title": "Jia Deng 获清华大学计算机科学工学学士学位",
+          "sourceIds": [
+            "jiaDengCV"
+          ]
+        },
+        {
+          "id": "jiadeng-princeton-master",
+          "date": "2008",
+          "title": "Jia Deng 获普林斯顿大学计算机科学硕士学位",
+          "sourceIds": [
+            "jiaDengCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "jiadeng-tsinghua-degree",
+        "jiadeng-princeton-master"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "jiaDengAlumni",
+          "title": "Computer Science Ph.D. Graduates On the Move",
+          "url": "https://www.cs.princeton.edu/news/computer-science-phd-graduates-move",
+          "publisher": "Princeton University",
+          "access": "page"
+        },
+        {
+          "id": "jiaDengBio",
+          "title": "Jia Deng — academic biography",
+          "url": "https://www.cs.princeton.edu/~jiadeng/",
+          "publisher": "Jia Deng / Princeton University",
+          "access": "page"
+        },
+        {
+          "id": "jiaDengCV",
+          "title": "Jia Deng — CV with dated appointments",
+          "url": "https://www.cs.princeton.edu/~jiadeng/cv.pdf",
+          "publisher": "Jia Deng / Princeton University",
+          "access": "index"
+        }
+      ]
+    },
+    {
+      "id": "jeff",
+      "name": "Jeff Dean",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "jeff-umn-degree",
+          "date": "1990",
+          "title": "Jeff Dean 从明尼苏达大学本科毕业",
+          "sourceIds": [
+            "jeffUMN",
+            "jeffCareer"
+          ]
+        },
+        {
+          "id": "jeff-uw-phd",
+          "date": "1996",
+          "title": "Jeff Dean 获华盛顿大学计算机科学博士学位",
+          "sourceIds": [
+            "jeffUW"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "jeffUMN",
+          "title": "Silicon Valley “Rock Star” and CS&E Alumnus Jeff Dean",
+          "url": "https://cse.umn.edu/college/feature-stories/silicon-valley-rock-star-and-cse-alumnus-jeff-dean-makes-cover-wired",
+          "publisher": "明尼苏达大学",
+          "access": "page"
+        },
+        {
+          "id": "jeffCareer",
+          "title": "Jeff Dean: Google’s Unsung Hero",
+          "url": "https://cse.umn.edu/college/feature-stories/jeff-dean-googles-unsung-hero",
+          "publisher": "明尼苏达大学",
+          "access": "page"
+        },
+        {
+          "id": "jeffUW",
+          "title": "Jeff Dean, PhD ’96 — Allen School",
+          "url": "https://news.cs.washington.edu/2015/02/26/sro-for-uw-cse-ph-d-alum-and-google-senior-fellow-jeff-dean/",
+          "publisher": "University of Washington",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "quoc",
+      "name": "Quoc V. Le",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [],
+      "undatedEducation": [
+        {
+          "text": "在澳大利亚国立大学获得软件工程本科学位，在斯坦福大学获得计算机科学博士学位；本轮核对的学校简介未列授予年份。",
+          "sourceIds": [
+            "reviewQuocDegrees",
+            "quocBio"
+          ]
+        }
+      ],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "移除来源无法支持的 ANU 2007 年区间点，已确认的学历改作无日期档案说明；继续核对学位年份。",
+      "pending": [
+        "出生日期尚未核实",
+        "学历可确认，授予年份待核实"
+      ],
+      "careerIntervalCount": 2,
+      "sources": [
+        {
+          "id": "reviewQuocDegrees",
+          "title": "Quoc Le — Stanford PhD and ANU software engineering degree",
+          "url": "https://fulbright.edu.vn/our-team/le-viet-quoc",
+          "publisher": "Fulbright University Vietnam",
+          "access": "page"
+        },
+        {
+          "id": "quocBio",
+          "title": "Quoc Viet Le — academic and professional history",
+          "url": "https://ai.stanford.edu/~quocle/",
+          "publisher": "Quoc V. Le",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "oriol",
+      "name": "Oriol Vinyals",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1983",
+        "precision": "year",
+        "sourceIds": [
+          "oriolHonorary"
+        ]
+      },
+      "education": [
+        {
+          "id": "oriol-cmu-thesis",
+          "date": "2006",
+          "title": "Oriol Vinyals 赴卡内基梅隆大学完成毕业论文",
+          "sourceIds": [
+            "oriolHonorary"
+          ]
+        },
+        {
+          "id": "oriol-berkeley-phd",
+          "date": "2013",
+          "title": "Oriol Vinyals 完成伯克利博士阶段",
+          "sourceIds": [
+            "oriolPhD",
+            "oriolHonorary"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "oriolHonorary",
+          "title": "Oriol Vinyals — honorary doctorate citation and educational history",
+          "url": "https://www.upc.edu/en/press-room/news/oriol-vinyals-honorary-doctoral-degree-upc-ai-allows-us-to-focus-on-asking-the-right-questions-to-advance-science",
+          "publisher": "Universitat Politècnica de Catalunya",
+          "access": "page"
+        },
+        {
+          "id": "oriolPhD",
+          "title": "Beyond Deep Learning: Scalable Methods and Models for Learning",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2013/EECS-2013-202.html",
+          "publisher": "UC Berkeley / Oriol Vinyals",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "ian",
+      "name": "Ian Goodfellow",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "ian-udem-phd",
+          "date": "2014",
+          "title": "Ian Goodfellow 完成蒙特利尔大学博士阶段",
+          "sourceIds": [
+            "reviewIanAlumni",
+            "ianMila"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "ian-udem-phd"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "校方年报写作 2014 届毕业生，部分导师论文目录写作 2015 年；新增节点采用年报完成阶段，保留差异说明。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 7,
+      "sources": [
+        {
+          "id": "reviewIanAlumni",
+          "title": "Ian Goodfellow — 2014 alumnus in the 2015 Rector’s Report",
+          "url": "https://secretariatgeneral.umontreal.ca/public/secretariatgeneral/documents/doc_officiels/documents-institutionnels/rapport-annuel/Rapport-du-Recteur-2015-Fr.pdf",
+          "publisher": "Université de Montréal",
+          "access": "page"
+        },
+        {
+          "id": "ianMila",
+          "title": "Spotlight on our Alumni: Ian Goodfellow",
+          "url": "https://mila.quebec/en/news/spotlight-on-our-alumni-ian-goodfellow",
+          "publisher": "Mila / Ian Goodfellow",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "karen",
+      "name": "Karen Simonyan",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "karen-oxford-thesis",
+          "date": "2013",
+          "title": "Karen Simonyan 完成牛津大学博士论文",
+          "sourceIds": [
+            "karenOxford"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "karen-oxford-thesis"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "karenOxford",
+          "title": "Karén Simonyan — Oxford research and doctoral thesis",
+          "url": "https://www.robots.ox.ac.uk/~karen/",
+          "publisher": "Karén Simonyan / University of Oxford",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "zisserman",
+      "name": "Andrew Zisserman",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "zisserman-early-research",
+          "date": "1984",
+          "title": "完成物理博士研究后转向计算机视觉",
+          "sourceIds": [
+            "zissermanEarly"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 2,
+      "sources": [
+        {
+          "id": "zissermanEarly",
+          "title": "BMVA Distinguished Fellow: Andrew Zisserman",
+          "url": "https://www.bmva.org/fellowship/2008-zisserman.html",
+          "publisher": "British Machine Vision Association",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "kaiming",
+      "name": "何恺明 · Kaiming He",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1984",
+        "precision": "year",
+        "sourceIds": [
+          "kaimingEducation"
+        ]
+      },
+      "education": [
+        {
+          "id": "kaiming-tsinghua-degree",
+          "date": "2007",
+          "title": "何恺明从清华大学本科毕业",
+          "sourceIds": [
+            "kaimingBio",
+            "kaimingEducation"
+          ]
+        },
+        {
+          "id": "kaiming-cuhk-phd",
+          "date": "2011",
+          "title": "何恺明获香港中文大学博士学位",
+          "sourceIds": [
+            "kaimingBio"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 7,
+      "sources": [
+        {
+          "id": "kaimingEducation",
+          "title": "物理系校友何恺明获未来科学大奖",
+          "url": "https://www.phys.tsinghua.edu.cn/info/1230/5673.htm",
+          "publisher": "清华大学物理系",
+          "access": "page"
+        },
+        {
+          "id": "kaimingBio",
+          "title": "Kaiming He — research and positions",
+          "url": "https://people.csail.mit.edu/kaiming/index.html",
+          "publisher": "Kaiming He / MIT",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "xiangyu",
+      "name": "张祥雨 · Xiangyu Zhang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "xiangyu-xjtu-bachelor",
+          "date": "2012",
+          "title": "张祥雨获西安交通大学软件工程学士学位",
+          "sourceIds": [
+            "xiangyuXJTU2023"
+          ]
+        },
+        {
+          "id": "xiangyu-xjtu-phd",
+          "date": "2017",
+          "title": "张祥雨获西安交通大学控制科学与工程博士学位",
+          "sourceIds": [
+            "xiangyuXJTU2023"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "xiangyu-xjtu-bachelor",
+        "xiangyu-xjtu-phd"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "xiangyuXJTU2023",
+          "title": "张祥雨校友获奖与任职资料",
+          "url": "https://alumni.xjtu.edu.cn/info/1139/7675.htm",
+          "publisher": "西安交通大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "shaoqing",
+      "name": "任少卿 · Shaoqing Ren",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1988",
+        "precision": "year",
+        "sourceIds": [
+          "shaoqingEarly"
+        ]
+      },
+      "education": [
+        {
+          "id": "shaoqing-ustc-entry",
+          "date": "2007-09",
+          "title": "任少卿入读中国科学技术大学信息安全专业",
+          "sourceIds": [
+            "shaoqingUSTC"
+          ]
+        },
+        {
+          "id": "shaoqing-ustc-bachelor",
+          "date": "2011-06",
+          "title": "任少卿获中国科学技术大学信息安全学士学位",
+          "sourceIds": [
+            "shaoqingUSTC"
+          ]
+        },
+        {
+          "id": "shaoqing-ustc-phd-entry",
+          "date": "2011-09",
+          "title": "任少卿开始中国科大与微软亚研联合培养博士阶段",
+          "sourceIds": [
+            "shaoqingUSTC"
+          ]
+        },
+        {
+          "id": "shaoqing-ustc-phd-degree",
+          "date": "2016-06",
+          "title": "任少卿完成中国科大与微软亚研联合培养博士阶段",
+          "sourceIds": [
+            "shaoqingUSTC"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "shaoqing-ustc-entry",
+        "shaoqing-ustc-bachelor",
+        "shaoqing-ustc-phd-entry",
+        "shaoqing-ustc-phd-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "shaoqingEarly",
+          "title": "任少卿校友受聘母校中国科大",
+          "url": "https://aga.ustc.edu.cn/info/1197/35781.htm",
+          "publisher": "中国科学技术大学校友总会",
+          "access": "page"
+        },
+        {
+          "id": "shaoqingUSTC",
+          "title": "Shaoqing Ren — education and professional history",
+          "url": "https://faculty.ustc.edu.cn/sqren/en/index/1023334/list/index.htm",
+          "publisher": "任少卿 / 中国科学技术大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jiansun",
+      "name": "孙剑 · Jian Sun",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1976-10",
+        "precision": "month",
+        "sourceIds": [
+          "jiansunFiling",
+          "jiansunBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "jiansun-xjtu-entry",
+          "date": "1993",
+          "title": "孙剑考入西安交通大学",
+          "sourceIds": [
+            "jiansunXJTU"
+          ]
+        },
+        {
+          "id": "jiansun-xjtu-phd",
+          "date": "2003",
+          "title": "孙剑从西安交通大学博士毕业",
+          "sourceIds": [
+            "jiansunXJTU"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "jiansunFiling",
+          "title": "旷视科技科创板招股说明书（注册稿）",
+          "url": "https://static.cninfo.com.cn/finalpage/2021-09-30/1211501466.PDF",
+          "publisher": "旷视科技 / 巨潮资讯",
+          "access": "page"
+        },
+        {
+          "id": "jiansunBirth",
+          "title": "旷视首席科学家孙剑逝世，招股书载其出生年月",
+          "url": "https://www.jwview.com/jingwei/06-14/487967.shtml",
+          "publisher": "中新经纬",
+          "access": "page"
+        },
+        {
+          "id": "jiansunXJTU",
+          "title": "孙剑：博观而约取，厚积而薄发",
+          "url": "https://news.xjtu.edu.cn/info/1219/143753.htm",
+          "publisher": "西安交通大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "ashish",
+      "name": "Ashish Vaswani",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "ashish-bit-entry",
+          "date": "1998",
+          "title": "Ashish Vaswani 入读 BIT Mesra",
+          "sourceIds": [
+            "ashishBIT"
+          ]
+        },
+        {
+          "id": "ashish-bit-degree",
+          "date": "2002",
+          "title": "Ashish Vaswani 完成 BIT Mesra 计算机科学与工程本科",
+          "sourceIds": [
+            "ashishBIT"
+          ]
+        },
+        {
+          "id": "ashish-usc-entry",
+          "date": "2004",
+          "title": "Ashish Vaswani 赴南加州大学攻读计算机博士",
+          "sourceIds": [
+            "ashishUSC"
+          ]
+        },
+        {
+          "id": "ashish-usc-phd",
+          "date": "2014",
+          "title": "Ashish Vaswani 获南加州大学计算机科学博士学位",
+          "sourceIds": [
+            "ashishUSC"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "ashish-bit-entry",
+        "ashish-bit-degree",
+        "ashish-usc-entry",
+        "ashish-usc-phd"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "ashishBIT",
+          "title": "Distinguished alumni — Ashish Vaswani, B.E. 1998–2002",
+          "url": "https://www.alumni.bitmesra.ac.in/",
+          "publisher": "BIT Mesra Alumni Association",
+          "access": "page"
+        },
+        {
+          "id": "ashishUSC",
+          "title": "USC Alumni Paved Path for ChatGPT",
+          "url": "https://viterbischool.usc.edu/news/2023/03/attention-is-all-you-need-usc-alumni-paved-path-for-chatgpt/",
+          "publisher": "USC Viterbi",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "noam",
+      "name": "Noam Shazeer",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "noam-duke-prize",
+          "date": "1998",
+          "title": "Noam Shazeer 获杜克大学本科数学奖",
+          "sourceIds": [
+            "noamDuke"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "noam-duke-prize"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "noamDuke",
+          "title": "Duke Math News — undergraduate mathematics prizes and Putnam teams",
+          "url": "https://sites.math.duke.edu/math_news/April98/April98.html",
+          "publisher": "Duke University",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jakob",
+      "name": "Jakob Uszkoreit",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "jakob-tuberlin-master",
+          "date": "2007",
+          "title": "Jakob Uszkoreit 获柏林工业大学计算机科学与数学硕士学位",
+          "sourceIds": [
+            "jakobDegree"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "jakob-tuberlin-master"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "jakobDegree",
+          "title": "Hans Uszkoreit and German Language Technology — Jakob’s education",
+          "url": "https://www.geschichte-der-informatik.de/articles/hans_uszkoreit_and_german_language_technology/",
+          "publisher": "CompHist",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "gomez",
+      "name": "Aidan Gomez",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1996-07",
+        "precision": "month",
+        "sourceIds": [
+          "reviewGomezBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "gomez-toronto-degree",
+          "date": "2018",
+          "title": "Aidan Gomez 从多伦多大学本科毕业",
+          "sourceIds": [
+            "gomezEducation",
+            "gomezOxford"
+          ]
+        },
+        {
+          "id": "gomez-oxford-entry",
+          "date": "2018",
+          "title": "Aidan Gomez 开始在牛津大学开展博士研究",
+          "sourceIds": [
+            "gomezEducation",
+            "gomezOxford"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "gomez-toronto-degree",
+        "gomez-oxford-entry",
+        "gomez-birth"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "出生年月采用 Cohere UK 董事档案的 1996-07；牛津组内博士阶段结束不写作学位授予。",
+      "pending": [],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "reviewGomezBirth",
+          "title": "Aidan Gomez — Cohere UK director, born July 1996",
+          "url": "https://find-and-update.company-information.service.gov.uk/officers/1D4kYu2vl7cyI0HvPQfvFhKp5Hs/appointments",
+          "publisher": "UK Companies House",
+          "access": "page"
+        },
+        {
+          "id": "gomezEducation",
+          "title": "Aidan Gomez — CV, University of Toronto Class of 2018",
+          "url": "https://aidangomez.ca/resume-w.pdf",
+          "publisher": "Aidan Gomez",
+          "access": "page"
+        },
+        {
+          "id": "gomezOxford",
+          "title": "Aidan Gomez — Oxford Applied and Theoretical Machine Learning group",
+          "url": "https://oatml.cs.ox.ac.uk/members/aidan_gomez/",
+          "publisher": "University of Oxford",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "devlin",
+      "name": "Jacob Devlin",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "devlin-umd-master",
+          "date": "2009",
+          "title": "Jacob Devlin 获马里兰大学计算机科学硕士学位",
+          "sourceIds": [
+            "devlinUMD"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "devlin-umd-master"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "devlinUMD",
+          "title": "Odyssey — Jacob Devlin alumni profile",
+          "url": "https://cmns.umd.edu/sites/default/files/uploads/docs/odyssey/odyssey-fall-2014-web.pdf",
+          "publisher": "University of Maryland",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "greg",
+      "name": "Greg Brockman",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "greg-mit-project",
+          "date": "2009-12",
+          "title": "Greg Brockman 在 MIT 参与校园软件项目",
+          "sourceIds": [
+            "reviewGregCampus"
+          ]
+        }
+      ],
+      "undatedEducation": [
+        {
+          "text": "曾在哈佛大学和 MIT 学习，随后离校加入 Stripe；本人回顾没有将这些学习经历记作已获学位。",
+          "sourceIds": [
+            "gregPath",
+            "gregInterview"
+          ]
+        }
+      ],
+      "newEventIds": [
+        "greg-mit-project"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "reviewGregCampus",
+          "title": "Greg Brockman — contribution to MIT campus software in December 2009",
+          "url": "https://scripts.mit.edu/~scripts/trac/trac.fcgi/changeset/1396",
+          "publisher": "MIT Scripts",
+          "access": "page"
+        },
+        {
+          "id": "gregPath",
+          "title": "My path to OpenAI",
+          "url": "https://blog.gregbrockman.com/my-path-to-openai",
+          "publisher": "Greg Brockman",
+          "access": "page"
+        },
+        {
+          "id": "gregInterview",
+          "title": "Interview with Greg Brockman, September 2026",
+          "url": "https://stratechery.com/2026/an-interview-with-openai-president-greg-brockman-about-astra-and-alignment/",
+          "publisher": "Stratechery · Greg Brockman",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "elon",
+      "name": "Elon Musk",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1971-06-28",
+        "precision": "day",
+        "sourceIds": [
+          "muskBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "elon-penn-degree",
+          "date": "1997",
+          "title": "Elon Musk 获宾大物理和经济学学位",
+          "sourceIds": [
+            "whartonMusk",
+            "teslaMusk"
+          ]
+        },
+        {
+          "id": "elon-queens-entry",
+          "date": "1989",
+          "title": "Elon Musk 入读加拿大女王大学",
+          "sourceIds": [
+            "earlyElonQueens"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 9,
+      "sources": [
+        {
+          "id": "muskBirth",
+          "title": "Elon Musk · Biography",
+          "url": "https://www.ebsco.com/research-starters/biography/elon-musk/",
+          "publisher": "EBSCO Research Starters",
+          "access": "page"
+        },
+        {
+          "id": "whartonMusk",
+          "title": "Elon Musk on his education and entrepreneurship",
+          "url": "https://knowledge.wharton.upenn.edu/article/harnessing-the-sun-and-outer-space-elon-musks-sky-high-vision/",
+          "publisher": "Wharton",
+          "access": "page"
+        },
+        {
+          "id": "teslaMusk",
+          "title": "Elon Musk — executive biography",
+          "url": "https://ir.tesla.com/corporate/elon-musk",
+          "publisher": "Tesla Investor Relations",
+          "access": "page"
+        },
+        {
+          "id": "earlyElonQueens",
+          "title": "Elon Musk — Queen’s undergraduate years, 1989–1991",
+          "url": "https://www.queensu.ca/alumnireview/articles/2013-02-01/elon-musk",
+          "publisher": "Queen’s University",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "schulman",
+      "name": "John Schulman",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "schulman-phd",
+          "date": "2016",
+          "title": "John Schulman 完成伯克利计算机科学博士学位",
+          "sourceIds": [
+            "schulmanBerkeley",
+            "schulmanTranscript"
+          ]
+        },
+        {
+          "id": "schulman-caltech-degree",
+          "date": "2010",
+          "title": "John Schulman 获加州理工学院物理学学士学位",
+          "sourceIds": [
+            "reviewSchulmanBS"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "schulman-caltech-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "schulmanBerkeley",
+          "title": "ChatGPT architect and Berkeley alum John Schulman on his journey with AI",
+          "url": "https://news.berkeley.edu/2023/04/20/chatgpt-architect-berkeley-alum-john-schulman-on-his-journey-with-ai/",
+          "publisher": "UC Berkeley",
+          "access": "page"
+        },
+        {
+          "id": "schulmanTranscript",
+          "title": "Berkeley Talks transcript: ChatGPT developer John Schulman",
+          "url": "https://news.berkeley.edu/2023/04/24/berkeley-talks-transcript-chatgpt-developer-john-schulman/",
+          "publisher": "UC Berkeley",
+          "access": "page"
+        },
+        {
+          "id": "reviewSchulmanBS",
+          "title": "John Schulman — Caltech physics degree, 2010",
+          "url": "https://rll.berkeley.edu/SBRS2013/bios.html",
+          "publisher": "UC Berkeley Robot Learning Lab",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jensen",
+      "name": "黄仁勋 · Jensen Huang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1963",
+        "precision": "year",
+        "sourceIds": [
+          "huangBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "jensen-osu",
+          "date": "1984",
+          "title": "黄仁勋获得俄勒冈州立大学电气工程学士学位",
+          "sourceIds": [
+            "osuHuang",
+            "stanfordHuang"
+          ]
+        },
+        {
+          "id": "jensen-stanford",
+          "date": "1992",
+          "title": "黄仁勋获斯坦福大学电气工程硕士学位",
+          "sourceIds": [
+            "stanfordHuang",
+            "nvidiaHuang"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "huangBirth",
+          "title": "Jensen Huang — Hall of Fellows biography",
+          "url": "https://computerhistory.org/profile/jensen-huang/",
+          "publisher": "计算机历史博物馆",
+          "access": "page"
+        },
+        {
+          "id": "osuHuang",
+          "title": "Oregon State University graduate Jensen Huang",
+          "url": "https://news.oregonstate.edu/all-stories/osu-alum-named-fortune-businessperson-year",
+          "publisher": "Oregon State University",
+          "access": "page"
+        },
+        {
+          "id": "stanfordHuang",
+          "title": "Jensen Huang — Stanford Engineering Hero",
+          "url": "https://engineering.stanford.edu/about/history/heroes/2018-heroes/jensen-huang",
+          "publisher": "Stanford Engineering",
+          "access": "page"
+        },
+        {
+          "id": "nvidiaHuang",
+          "title": "Jensen Huang — board biography",
+          "url": "https://www.nvidia.com/en-us/about-nvidia/board-of-directors/jensen-huang/",
+          "publisher": "NVIDIA",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "mira",
+      "name": "Mira Murati",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "mira-dartmouth",
+          "date": "2012",
+          "title": "Mira Murati 从达特茅斯完成工程学学业",
+          "sourceIds": [
+            "muratiDartmouth"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "muratiDartmouth",
+          "title": "Mira Murati, Thayer ’12",
+          "url": "https://ai.dartmouth.edu/people/mira-murati-thayer-12",
+          "publisher": "Dartmouth",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "mustafa",
+      "name": "Mustafa Suleyman",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1984-08",
+        "precision": "month",
+        "sourceIds": [
+          "reviewDeepMindBirths"
+        ]
+      },
+      "education": [],
+      "undatedEducation": [],
+      "newEventIds": [
+        "mustafa-birth"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "出生采用 DeepMind 公司登记的 1984-08，排除同名其他董事；未补造求学日期或学历。",
+      "pending": [
+        "带日期的求学经历尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "reviewDeepMindBirths",
+          "title": "DeepMind Technologies — former directors’ birth month and year",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/07386350/officers",
+          "publisher": "UK Companies House",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "shane",
+      "name": "Shane Legg",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1973-11",
+        "precision": "month",
+        "sourceIds": [
+          "reviewDeepMindBirths"
+        ]
+      },
+      "education": [
+        {
+          "id": "shane-msc",
+          "date": "1997",
+          "title": "Shane Legg 完成奥克兰大学硕士论文",
+          "sourceIds": [
+            "shanePubs"
+          ]
+        },
+        {
+          "id": "shane-waikato-degree",
+          "date": "1996",
+          "title": "Shane Legg 完成怀卡托大学本科阶段",
+          "sourceIds": [
+            "reviewShaneUSI"
+          ]
+        },
+        {
+          "id": "shane-usi-phd",
+          "date": "2008",
+          "title": "Shane Legg 获瑞士意大利语区大学博士学位",
+          "sourceIds": [
+            "reviewShaneUSI",
+            "reviewShaneThesis"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "shane-waikato-degree",
+        "shane-usi-phd",
+        "shane-birth"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "USI 博士学位与 IDSIA 研究机构分开；硕士论文目录 1997 年与 USI 回顾中 1996 年硕士说法有差异，暂保留「完成论文」语义。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "reviewDeepMindBirths",
+          "title": "DeepMind Technologies — former directors’ birth month and year",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/07386350/officers",
+          "publisher": "UK Companies House",
+          "access": "page"
+        },
+        {
+          "id": "shanePubs",
+          "title": "Publications and theses",
+          "url": "https://www.vetta.org/publications/",
+          "publisher": "Shane Legg",
+          "access": "page"
+        },
+        {
+          "id": "reviewShaneUSI",
+          "title": "Shane Legg — undergraduate studies and PhD awarded in 2008",
+          "url": "https://www.usi.ch/en/feeds/28245",
+          "publisher": "Università della Svizzera italiana",
+          "access": "page"
+        },
+        {
+          "id": "reviewShaneThesis",
+          "title": "Machine Super Intelligence — doctoral thesis, June 2008",
+          "url": "https://sonar.ch/documents/317954/files/2008INFO002.pdf",
+          "publisher": "USI / Shane Legg",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "lisa",
+      "name": "苏姿丰 · Lisa Su",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1969",
+        "precision": "year",
+        "sourceIds": [
+          "suBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "lisa-mit-phd",
+          "date": "1994",
+          "title": "苏姿丰获 MIT 电气工程博士学位",
+          "sourceIds": [
+            "lisaMIT"
+          ]
+        },
+        {
+          "id": "lisa-mit-entry",
+          "date": "1986",
+          "title": "苏姿丰入读 MIT",
+          "sourceIds": [
+            "earlySuMIT"
+          ]
+        },
+        {
+          "id": "lisa-mit-bachelor",
+          "date": "1990",
+          "title": "苏姿丰获 MIT 电气工程学士学位",
+          "sourceIds": [
+            "lisaMIT"
+          ]
+        },
+        {
+          "id": "lisa-mit-master",
+          "date": "1991",
+          "title": "苏姿丰获 MIT 电气工程硕士学位",
+          "sourceIds": [
+            "lisaMIT"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "suBirth",
+          "title": "Conversations with Maya: Lisa Su",
+          "url": "https://www.societyforscience.org/blog/conversations-with-maya-lisa-su/",
+          "publisher": "Society for Science / 本人访谈",
+          "access": "page"
+        },
+        {
+          "id": "lisaMIT",
+          "title": "Lisa Su to deliver MIT’s 2026 Commencement address",
+          "url": "https://news.mit.edu/2025/lisa-su-mit-2026-commencement-address-1211",
+          "publisher": "MIT",
+          "access": "page"
+        },
+        {
+          "id": "earlySuMIT",
+          "title": "Lisa Su — 2026 Commencement address, entering MIT in fall 1986",
+          "url": "https://news.mit.edu/2026/commencement-address-lisa-su-0528",
+          "publisher": "MIT / Lisa Su",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "arthur",
+      "name": "Arthur Mensch",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "arthur-phd",
+          "date": "2018",
+          "title": "Arthur Mensch 完成机器学习博士研究",
+          "sourceIds": [
+            "arthurInria",
+            "arthurPulse"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "arthurInria",
+          "title": "Three questions for Arthur Mensch, Mistral AI cofounder",
+          "url": "https://www.inria-alumni.fr/en/article/3-questions-a-arthur-mensch-cofondateur-de-mistral-ai/27/02/2025/143",
+          "publisher": "Inria Alumni",
+          "access": "page"
+        },
+        {
+          "id": "arthurPulse",
+          "title": "Arthur Mensch — speaker biography",
+          "url": "https://2023.ai-pulse.eu/speakers/arthur-mensch/",
+          "publisher": "ai-PULSE",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jared",
+      "name": "Jared Kaplan",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "jared-stanford-entry",
+          "date": "2001",
+          "title": "Jared Kaplan 入读斯坦福大学",
+          "sourceIds": [
+            "jaredCV"
+          ]
+        },
+        {
+          "id": "jared-stanford-degree",
+          "date": "2005",
+          "title": "Jared Kaplan 获斯坦福大学物理与数学学士学位",
+          "sourceIds": [
+            "jaredCV"
+          ]
+        },
+        {
+          "id": "jared-harvard-phd",
+          "date": "2009",
+          "title": "Jared Kaplan 获哈佛大学物理博士学位",
+          "sourceIds": [
+            "jaredCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "本人简历的本科学位是物理与数学，修正原来仅写物理的区间说明。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "jaredCV",
+          "title": "Jared Kaplan’s academic CV",
+          "url": "https://krieger.jhu.edu/physics/wp-content/uploads/sites/11/2013/05/JaredKaplanCVFall2018.pdf",
+          "publisher": "Jared Kaplan · Johns Hopkins",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "linjunyang",
+      "name": "林俊旸 · Junyang Lin",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "linjunyang-pku",
+          "date": "2019",
+          "title": "林俊旸在北京大学攻读硕士",
+          "sourceIds": [
+            "linPku2019",
+            "pkuLanco"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "2018 年论文与 2019 年毕业生名单支持硕士阶段，未从论文署名倒推本科或硕士入学日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "linPku2019",
+          "title": "2019 年北京市普通高等学校优秀毕业生推荐名单",
+          "url": "https://xgb.pku.edu.cn/docs/2019-06/20190605154936649497.pdf#page=8",
+          "publisher": "北京大学",
+          "access": "page"
+        },
+        {
+          "id": "pkuLanco",
+          "title": "语言计算与机器学习组 · 校友名单",
+          "url": "https://lancopku.github.io/team/",
+          "publisher": "北京大学研究组",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "zhoujingren",
+      "name": "周靖人 · Jingren Zhou",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "zhou-columbia-master",
+          "date": "2001",
+          "title": "周靖人获哥伦比亚大学硕士学位",
+          "sourceIds": [
+            "reviewZhouDegrees"
+          ]
+        },
+        {
+          "id": "zhou-columbia-phd",
+          "date": "2004",
+          "title": "周靖人获哥伦比亚大学计算机科学博士学位",
+          "sourceIds": [
+            "reviewZhouDegrees",
+            "zhouBio"
+          ]
+        }
+      ],
+      "undatedEducation": [
+        {
+          "text": "本人主页记载在中国科学技术大学取得本科学位，尚未核实授予年份；哥伦比亚大学的硕士与博士年份已另列。",
+          "sourceIds": [
+            "zhouBio",
+            "reviewZhouDegrees"
+          ]
+        }
+      ],
+      "newEventIds": [
+        "zhou-columbia-master",
+        "zhou-columbia-phd"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "reviewZhouDegrees",
+          "title": "Jingren Zhou MS 2001, PhD 2004",
+          "url": "https://www.engineering.columbia.edu/about/news/what-we-miss-when-we-talk-about-ai",
+          "publisher": "Columbia Engineering",
+          "access": "page"
+        },
+        {
+          "id": "zhouBio",
+          "title": "Research and academic biography",
+          "url": "https://www.cs.columbia.edu/~jrzhou/",
+          "publisher": "周靖人",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "zhangpeng",
+      "name": "张鹏 · Peng Zhang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "zhangpeng-tsinghua-bachelor",
+          "date": "2002-07",
+          "title": "张鹏获清华大学计算机学士学位",
+          "sourceIds": [
+            "zhipuDirectors"
+          ]
+        },
+        {
+          "id": "zhangpeng-tsinghua-master",
+          "date": "2005-07",
+          "title": "张鹏获清华大学计算机硕士学位",
+          "sourceIds": [
+            "zhipuDirectors"
+          ]
+        },
+        {
+          "id": "zhangpeng-tsinghua-phd",
+          "date": "2025-06",
+          "title": "张鹏获清华大学电子信息博士学位",
+          "sourceIds": [
+            "zhipuDirectors"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "zhipuDirectors",
+          "title": "智谱招股书 · 董事及高级管理层履历",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1230/2025123000017.pdf#page=234",
+          "publisher": "智谱 / 港交所",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "leijun",
+      "name": "雷军 · Lei Jun",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1969-12",
+        "precision": "month",
+        "sourceIds": [
+          "leiOfficial"
+        ]
+      },
+      "education": [
+        {
+          "id": "lei-graduation",
+          "date": "1991-07",
+          "title": "雷军获武汉大学计算机科学学士学位",
+          "sourceIds": [
+            "leiOfficial"
+          ]
+        },
+        {
+          "id": "lei-whu-entry",
+          "date": "1987",
+          "title": "雷军考入武汉大学计算机系",
+          "sourceIds": [
+            "earlyLeiWHU"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "leiOfficial",
+          "title": "Lei Jun — executive biography",
+          "url": "https://ir.mi.com/board-member-management/lei-jun",
+          "publisher": "小米集团",
+          "access": "page"
+        },
+        {
+          "id": "earlyLeiWHU",
+          "title": "雷军：成长的经历和感悟 — 1987 年入学",
+          "url": "https://news.whu.edu.cn/info/1008/441517.htm",
+          "publisher": "武汉大学 / 雷军",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "luofuli",
+      "name": "罗福莉 · Fuli Luo",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "luofuli-pku",
+          "date": "2020",
+          "title": "罗福莉在北京大学攻读硕士",
+          "sourceIds": [
+            "luoPku2020",
+            "luoPku",
+            "pkuLanco"
+          ]
+        },
+        {
+          "id": "luofuli-bnu",
+          "date": "2016",
+          "title": "罗福莉在北京师范大学信息科学与技术学院求学",
+          "sourceIds": [
+            "luoBNU"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "学生表彰公告与硕士毕业生名单是阶段证据，未据此补造生日或入学日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "luoPku2020",
+          "title": "2020 年北京市普通高等学校优秀毕业生初评名单",
+          "url": "https://xgb.pku.edu.cn/docs/2020-06/20200608092649601426.pdf#page=11",
+          "publisher": "北京大学",
+          "access": "page"
+        },
+        {
+          "id": "luoPku",
+          "title": "How Luo Fuli Keeps an Earthy Touch as she Soars Through the AI World",
+          "url": "https://newsen.pku.edu.cn/news_events/news/people/15385.html",
+          "publisher": "北京大学",
+          "access": "page"
+        },
+        {
+          "id": "pkuLanco",
+          "title": "语言计算与机器学习组 · 校友名单",
+          "url": "https://lancopku.github.io/team/",
+          "publisher": "北京大学研究组",
+          "access": "page"
+        },
+        {
+          "id": "luoBNU",
+          "title": "2016 年学生表彰：罗福莉",
+          "url": "https://youth.bnu.edu.cn/docs/20161207172435974123.pdf#page=54",
+          "publisher": "北京师范大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "yaoshunyu-tencent",
+      "name": "姚顺雨 · Shunyu Yao",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "yao-rain-tsinghua",
+          "date": "2015",
+          "title": "姚顺雨入读清华姚班",
+          "sourceIds": [
+            "yaoAgentTencent",
+            "yaoYaoClass"
+          ]
+        },
+        {
+          "id": "yao-rain-princeton",
+          "date": "2019",
+          "title": "姚顺雨赴普林斯顿攻读计算机博士",
+          "sourceIds": [
+            "yaoAgentTencent",
+            "yaoAgentDefense"
+          ]
+        },
+        {
+          "id": "yao-rain-defense",
+          "date": "2024-05-02",
+          "title": "姚顺雨完成语言智能体博士答辩",
+          "sourceIds": [
+            "yaoAgentDefense"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "姚顺雨（语言智能体、清华姚班、普林斯顿）与姚顺宇分开记录。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "yaoAgentTencent",
+          "title": "姚顺雨出任腾讯首席 AI 科学家：腾讯确认任命",
+          "url": "https://news.sciencenet.cn/htmlnews/2025/12/557483.shtm",
+          "publisher": "科学网",
+          "access": "page"
+        },
+        {
+          "id": "yaoYaoClass",
+          "title": "清华求学及两个 Shunyu Yao 的经历",
+          "url": "https://www.aitntnews.com/newDetail.html?newId=24941",
+          "publisher": "姚顺宇访谈",
+          "access": "page"
+        },
+        {
+          "id": "yaoAgentDefense",
+          "title": "Shunyu Yao FPO: Language Agents, 2 May 2024",
+          "url": "https://www.cs.princeton.edu/events/26645",
+          "publisher": "普林斯顿大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "yaoshunyu-deepmind",
+      "name": "姚顺宇 · Shunyu Yao",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "yao-physics-tsinghua",
+          "date": "2015",
+          "title": "姚顺宇入读清华物理方向",
+          "sourceIds": [
+            "yaoPhysCV",
+            "yaoYaoClass"
+          ]
+        },
+        {
+          "id": "yao-physics-stanford",
+          "date": "2019",
+          "title": "姚顺宇赴斯坦福攻读理论物理博士",
+          "sourceIds": [
+            "yaoPhysCV",
+            "yaoPhysBio"
+          ]
+        },
+        {
+          "id": "yao-physics-phd",
+          "date": "2024",
+          "title": "姚顺宇获斯坦福理论物理博士学位",
+          "sourceIds": [
+            "yaoPhysCV"
+          ]
+        },
+        {
+          "id": "yao-physics-tsinghua-degree",
+          "date": "2019",
+          "title": "姚顺宇获清华大学物理学士学位",
+          "sourceIds": [
+            "yaoPhysCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "yao-physics-tsinghua-degree"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "姚顺宇（物理、斯坦福、DeepMind）与姚顺雨分开记录。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "yaoPhysCV",
+          "title": "Shunyu Yao academic and employment CV",
+          "url": "https://alfredyao.github.io/Shunyu_Yao_CV.pdf",
+          "publisher": "姚顺宇",
+          "access": "page"
+        },
+        {
+          "id": "yaoYaoClass",
+          "title": "清华求学及两个 Shunyu Yao 的经历",
+          "url": "https://www.aitntnews.com/newDetail.html?newId=24941",
+          "publisher": "姚顺宇访谈",
+          "access": "page"
+        },
+        {
+          "id": "yaoPhysBio",
+          "title": "Career trajectory and Claude contributions",
+          "url": "https://alfredyao.github.io/",
+          "publisher": "姚顺宇",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "yanjunjie",
+      "name": "闫俊杰 · Junjie Yan",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "yan-seu",
+          "date": "2010-06",
+          "title": "闫俊杰获东南大学数学学士学位",
+          "sourceIds": [
+            "minimaxYan"
+          ]
+        },
+        {
+          "id": "yan-phd",
+          "date": "2015-07",
+          "title": "闫俊杰获中科院自动化所博士学位",
+          "sourceIds": [
+            "minimaxYan"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "minimaxYan",
+          "title": "闫俊杰董事履历",
+          "url": "https://ir.minimax.io/zh-HK/corporate-information/management",
+          "publisher": "MiniMax",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "xiesaining",
+      "name": "谢赛宁 · Saining Xie",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "xie-sjtu",
+          "date": "2009-09",
+          "title": "谢赛宁入读上海交大计算机 ACM 班",
+          "sourceIds": [
+            "xieCV"
+          ]
+        },
+        {
+          "id": "xie-nus",
+          "date": "2012-07",
+          "title": "谢赛宁到新加坡国立大学交流与实习",
+          "sourceIds": [
+            "xieCV"
+          ]
+        },
+        {
+          "id": "xie-ucla",
+          "date": "2013-09",
+          "title": "谢赛宁赴 UCLA 攻读计算机科学博士",
+          "sourceIds": [
+            "xieCV"
+          ]
+        },
+        {
+          "id": "xie-sjtu-degree",
+          "date": "2013-06",
+          "title": "谢赛宁获上海交通大学计算机科学学士学位",
+          "sourceIds": [
+            "xieCV"
+          ]
+        },
+        {
+          "id": "xie-ucsd-phd",
+          "date": "2018",
+          "title": "谢赛宁在加州大学圣迭戈分校完成博士阶段",
+          "sourceIds": [
+            "xiePhD",
+            "xieCMU"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "xie-sjtu-degree",
+        "xie-ucsd-phd"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "区分早期 UCLA 博士入学与最终 UCSD 博士阶段，不把入学学校直接当作授予学校。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 8,
+      "sources": [
+        {
+          "id": "xieCV",
+          "title": "早期教育与研究经历",
+          "url": "https://bcmi.sjtu.edu.cn/~xiesaining/pdf/New_saining_xie.pdf",
+          "publisher": "谢赛宁 / 上海交大",
+          "access": "page"
+        },
+        {
+          "id": "xiePhD",
+          "title": "Deep Representation Learning with Induced Structural Priors",
+          "url": "https://escholarship.org/uc/item/4t2045b6",
+          "publisher": "加州大学圣迭戈分校",
+          "access": "page"
+        },
+        {
+          "id": "xieCMU",
+          "title": "Faculty seminar biography",
+          "url": "https://www.cs.cmu.edu/afs/.cs.cmu.edu/Web/Posters/VASC-SainingXie24.pdf",
+          "publisher": "卡内基梅隆大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "zhaoshengjia",
+      "name": "赵晟佳 · Shengjia Zhao",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "zhao-tsinghua",
+          "date": "2016",
+          "title": "赵晟佳从清华本科毕业",
+          "sourceIds": [
+            "zhaoTsinghua",
+            "zhaoProfile"
+          ]
+        },
+        {
+          "id": "zhao-stanford-phd",
+          "date": "2022",
+          "title": "赵晟佳获斯坦福计算机科学博士学位",
+          "sourceIds": [
+            "zhaoStanford",
+            "zhaoJHU",
+            "zhaoProfile"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "zhaoTsinghua",
+          "title": "清华大学朱军研究组成员记录",
+          "url": "https://ml.cs.tsinghua.edu.cn/~jun/people.shtml",
+          "publisher": "清华大学",
+          "access": "page"
+        },
+        {
+          "id": "zhaoProfile",
+          "title": "Shengjia Zhao public career history",
+          "url": "https://www.linkedin.com/in/shengjia-zhao",
+          "publisher": "赵晟佳",
+          "access": "index"
+        },
+        {
+          "id": "zhaoStanford",
+          "title": "Shengjia Zhao lab alumni",
+          "url": "https://cs.stanford.edu/~ermon/website/people.html",
+          "publisher": "斯坦福大学 Ermon 研究组",
+          "access": "page"
+        },
+        {
+          "id": "zhaoJHU",
+          "title": "Uncertainty and information for ML-driven decision making",
+          "url": "https://www.cs.jhu.edu/seminars/2022/spring/march3/shengjia-zhao/",
+          "publisher": "约翰斯·霍普金斯大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "jasonwei",
+      "name": "Jason Wei",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "wei-dartmouth-grad",
+          "date": "2020",
+          "title": "Jason Wei 从达特茅斯学院毕业",
+          "sourceIds": [
+            "weiDartmouth"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "weiDartmouth",
+          "title": "Recent alumnus lectures on advances in AI",
+          "url": "https://home.dartmouth.edu/news/2023/05/recent-alumnus-lectures-advances-ai",
+          "publisher": "达特茅斯学院",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "limu",
+      "name": "李沐 · Mu Li",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "limu-sjtu",
+          "date": "2004-09",
+          "title": "李沐入读上海交通大学计算机 ACM 班",
+          "sourceIds": [
+            "liEarlyCV"
+          ]
+        },
+        {
+          "id": "limu-hkust",
+          "date": "2009-08",
+          "title": "李沐赴香港科技大学访学",
+          "sourceIds": [
+            "liEarlyCV"
+          ]
+        },
+        {
+          "id": "limu-cmu-phd",
+          "date": "2017-01",
+          "title": "李沐完成卡内基梅隆大学博士论文",
+          "sourceIds": [
+            "liCMU",
+            "liThesis"
+          ]
+        },
+        {
+          "id": "mu-sjtu-bachelor",
+          "date": "2008-06",
+          "title": "李沐获上海交通大学计算机科学与工程学士学位",
+          "sourceIds": [
+            "liEarlyCV"
+          ]
+        },
+        {
+          "id": "mu-sjtu-master-entry",
+          "date": "2008-09",
+          "title": "李沐开始在上海交通大学攻读计算机科学与工程硕士",
+          "sourceIds": [
+            "liEarlyCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "mu-sjtu-bachelor",
+        "mu-sjtu-master-entry"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 8,
+      "sources": [
+        {
+          "id": "liEarlyCV",
+          "title": "Early CV: SJTU, HKUST and Microsoft Research Asia",
+          "url": "https://bcmi.sjtu.edu.cn/home/limu/file/mu_cv.pdf",
+          "publisher": "李沐 / 上海交大",
+          "access": "page"
+        },
+        {
+          "id": "liCMU",
+          "title": "Doctoral degrees conferred: Mu Li",
+          "url": "https://csd.cmu.edu/academics/doctoral/degrees-conferred/mu-li",
+          "publisher": "卡内基梅隆大学",
+          "access": "page"
+        },
+        {
+          "id": "liThesis",
+          "title": "Scaling Distributed Machine Learning with System and Algorithm Co-design",
+          "url": "https://www.cs.cmu.edu/~muli/file/mu-thesis.pdf",
+          "publisher": "原始论文",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "radford",
+      "name": "Alec Radford",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "radford-olin",
+          "date": "2011",
+          "title": "Alec Radford 从中学毕业后入读欧林工程学院",
+          "sourceIds": [
+            "radfordCistercian",
+            "radfordOlin"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "radfordCistercian",
+          "title": "Cistercian alumni profile: Alec Radford and Indico",
+          "url": "https://www.cistercian.org/school/publications/continuum_pdfs/2016FallContinuum.pdf#page=12",
+          "publisher": "Cistercian / 本人访谈",
+          "access": "page"
+        },
+        {
+          "id": "radfordOlin",
+          "title": "Olin students, Indico and GPT development",
+          "url": "https://www.olin.edu/sites/default/files/2023-06/How%20a%20couple%20of%20Olin%20College%20students%20h...%20chatbot%20revolution%20-%20The%20Boston%20Globe.pdf",
+          "publisher": "欧林工程学院 / Boston Globe",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "pachocki",
+      "name": "Jakub Pachocki",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "jakub-warsaw",
+          "date": "2011",
+          "title": "Jakub Pachocki 在华沙大学学习计算机",
+          "sourceIds": [
+            "jakubSchool",
+            "jakubPolish"
+          ]
+        },
+        {
+          "id": "jakub-cmu-phd",
+          "date": "2016-05",
+          "title": "Jakub Pachocki 完成卡内基梅隆大学博士论文",
+          "sourceIds": [
+            "jakubCMU",
+            "jakubThesis"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 4,
+      "sources": [
+        {
+          "id": "jakubSchool",
+          "title": "Gdynia school alumnus appointed chief scientist",
+          "url": "https://edukacja.gdynia.pl/absolwent-iii-lo-nowym-glownym-naukowcem-openai/",
+          "publisher": "格丁尼亚市教育门户",
+          "access": "page"
+        },
+        {
+          "id": "jakubPolish",
+          "title": "Jakub Pachocki：学校、科研经历与 OpenAI 任命",
+          "url": "https://scienceinpoland.pap.pl/aktualnosci/news%2C102764%2Cpolak-glownym-naukowcem-w-openai.html",
+          "publisher": "波兰科学通讯社",
+          "access": "page"
+        },
+        {
+          "id": "jakubCMU",
+          "title": "Doctoral degrees conferred: Jakub Pachocki",
+          "url": "https://csd.cmu.edu/academics/doctoral/degrees-conferred/jakub-pachocki",
+          "publisher": "卡内基梅隆大学",
+          "access": "page"
+        },
+        {
+          "id": "jakubThesis",
+          "title": "Graphs and Beyond: Faster Algorithms for High Dimensional Convex Optimization",
+          "url": "https://www.csd.cmu.edu/sites/default/files/phd-thesis/CMU-CS-16-107.pdf",
+          "publisher": "原始论文",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tombrown",
+      "name": "Tom Brown",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "已公开职业资料中未核实带日期的学历，本轮没有添加推断的学校或学位。",
+      "pending": [
+        "出生日期尚未核实",
+        "带日期的求学经历尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": []
+    },
+    {
+      "id": "dsilver",
+      "name": "David Silver",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "silver-cambridge",
+          "date": "1997",
+          "title": "David Silver 获剑桥大学本科学位",
+          "sourceIds": [
+            "silverUCL"
+          ]
+        },
+        {
+          "id": "silver-alberta",
+          "date": "2009",
+          "title": "David Silver 获阿尔伯塔大学博士学位",
+          "sourceIds": [
+            "silverUCL",
+            "silverThesis"
+          ]
+        },
+        {
+          "id": "silver-cambridge-ma",
+          "date": "2000",
+          "title": "David Silver 获剑桥大学 MA 学位",
+          "sourceIds": [
+            "silverUCL"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "silver-cambridge-ma"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "剑桥 MA 2000 单列为学位，不解释成另外三年的授课型硕士。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "silverUCL",
+          "title": "David Silver profile and qualifications",
+          "url": "https://profiles.ucl.ac.uk/15149-david-silver",
+          "publisher": "伦敦大学学院",
+          "access": "page"
+        },
+        {
+          "id": "silverThesis",
+          "title": "Reinforcement Learning and Simulation-Based Search in Computer Go",
+          "url": "https://ics.uci.edu/~dechter/courses/ics-295/fall-2019/papers/2009-silver-paper_thesis.pdf",
+          "publisher": "原始论文",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "jumper",
+      "name": "John Jumper",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1985",
+        "precision": "year",
+        "sourceIds": [
+          "jumperNobel"
+        ]
+      },
+      "education": [
+        {
+          "id": "jumper-vanderbilt",
+          "date": "2007",
+          "title": "John Jumper 获范德堡大学物理与数学学位",
+          "sourceIds": [
+            "jumperVandy",
+            "jumperCV"
+          ]
+        },
+        {
+          "id": "jumper-phd",
+          "date": "2017",
+          "title": "John Jumper 获芝加哥大学化学博士学位",
+          "sourceIds": [
+            "jumperChicago",
+            "jumperCV"
+          ]
+        },
+        {
+          "id": "jumper-cambridge-mphil",
+          "date": "2008",
+          "title": "John Jumper 获剑桥大学理论凝聚态物理 MPhil 学位",
+          "sourceIds": [
+            "jumperCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "jumper-cambridge-mphil"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "jumperNobel",
+          "title": "John Jumper – Facts",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2024/jumper/facts/",
+          "publisher": "诺贝尔奖官网",
+          "access": "page"
+        },
+        {
+          "id": "jumperVandy",
+          "title": "Boundary-Spanning Genius: John Jumper",
+          "url": "https://news.vanderbilt.edu/2024/10/30/boundary-spanning-genius/",
+          "publisher": "范德堡大学",
+          "access": "page"
+        },
+        {
+          "id": "jumperCV",
+          "title": "John Jumper · Career biography",
+          "url": "https://mediatheque.lindau-nobel.org/laureates/jumper/cv",
+          "publisher": "林道诺奖得主大会",
+          "access": "page"
+        },
+        {
+          "id": "jumperChicago",
+          "title": "John Jumper’s education and career",
+          "url": "https://news.uchicago.edu/story/how-accidental-chemist-honed-his-approach-uchicago-way-nobel-prize",
+          "publisher": "芝加哥大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "robinli",
+      "name": "李彦宏 · Robin Li",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1968-11",
+        "precision": "month",
+        "sourceIds": [
+          "reviewRobinBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "robin-pku",
+          "date": "1991",
+          "title": "李彦宏获得北京大学学士学位",
+          "sourceIds": [
+            "robinPKU",
+            "robinBuffalo"
+          ]
+        },
+        {
+          "id": "robin-buffalo",
+          "date": "1991",
+          "title": "李彦宏到布法罗大学读计算机科学",
+          "sourceIds": [
+            "robinBuffalo",
+            "robinPKU"
+          ]
+        },
+        {
+          "id": "robin-pku-entry",
+          "date": "1987",
+          "title": "李彦宏入读北京大学",
+          "sourceIds": [
+            "earlyRobinPKU",
+            "robinPKU"
+          ]
+        },
+        {
+          "id": "robin-buffalo-master",
+          "date": "1994",
+          "title": "李彦宏获布法罗大学计算机科学硕士学位",
+          "sourceIds": [
+            "robinBuffalo",
+            "robinPKU"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "robin-birth"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "reviewRobinBirth",
+          "title": "改革开放杰出贡献拟表彰对象公示 — 李彦宏出生年月",
+          "url": "https://hbmj.gov.cn/a/6383.html",
+          "publisher": "中国民主建国会湖北省委员会",
+          "access": "page"
+        },
+        {
+          "id": "robinPKU",
+          "title": "Robin Li Yanhong — educational and career background",
+          "url": "https://pku-jri.ucla.edu/ssp/aboutssp/robinliyanhong",
+          "publisher": "北大与 UCLA 联合研究机构",
+          "access": "page"
+        },
+        {
+          "id": "robinBuffalo",
+          "title": "Robin Li, MS ’94",
+          "url": "https://www.buffalo.edu/news/releases/2012/03/13280.html",
+          "publisher": "布法罗大学",
+          "access": "page"
+        },
+        {
+          "id": "earlyRobinPKU",
+          "title": "北京大学 1987 级校友李彦宏",
+          "url": "https://news.pku.edu.cn/xwzh/129-189070.htm",
+          "publisher": "北京大学教育基金会",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "wanghaifeng",
+      "name": "王海峰 · Haifeng Wang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "haifeng-hit-entrance",
+          "date": "1989",
+          "title": "王海峰入读哈工大计算机系",
+          "sourceIds": [
+            "haifengSchoolYears",
+            "haifengHIT"
+          ]
+        },
+        {
+          "id": "haifeng-hit-phd",
+          "date": "1999-03",
+          "title": "王海峰在哈工大取得计算机专业博士学位",
+          "sourceIds": [
+            "haifengHIT",
+            "haifengEarly"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 5,
+      "sources": [
+        {
+          "id": "haifengSchoolYears",
+          "title": "王海峰：让 AI 造福人类",
+          "url": "https://www.isefc.org/index.php/en/2021-04-21-12-41-39/2021-08-13-04-19-43/33-2021-01-11-01-07-41/2021-01-11-05-29-33/440-ai",
+          "publisher": "中华国际科学交流基金会",
+          "access": "page"
+        },
+        {
+          "id": "haifengHIT",
+          "title": "哈工大校友王海峰的求学经历",
+          "url": "https://cs.hit.edu.cn/2024/0123/c11270a338100/page.htm",
+          "publisher": "哈尔滨工业大学",
+          "access": "page"
+        },
+        {
+          "id": "haifengEarly",
+          "title": "王海峰 · 教育和任职履历",
+          "url": "https://ir.hit.edu.cn/2024/1021/c19599a356041/page.htm",
+          "publisher": "哈尔滨工业大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "huawu",
+      "name": "吴华 · Hua Wu",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "huawu-phd",
+          "date": "2001",
+          "title": "吴华在中国科学院自动化研究所获博士学位",
+          "sourceIds": [
+            "huawuCAS",
+            "huawuMSRA"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "huawuCAS",
+          "title": "吴华与王海峰访问中科院模式识别国家重点实验室",
+          "url": "https://nlpr.ia.ac.cn/cip/cqzongAcademicActsBefore.htm",
+          "publisher": "中科院自动化所",
+          "access": "page"
+        },
+        {
+          "id": "huawuMSRA",
+          "title": "Hua Wu · academic and professional biography",
+          "url": "https://aclanthology.org/anthology-files/anthology-files/pdf/bppf/2021.bppf-1.pdf",
+          "publisher": "ACL / 作者简介",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "zhangyiming",
+      "name": "张一鸣 · Yiming Zhang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": {
+        "date": "1983",
+        "precision": "year",
+        "sourceIds": [
+          "reviewZhangBirth"
+        ]
+      },
+      "education": [
+        {
+          "id": "zhang-nankai",
+          "date": "2001",
+          "title": "张一鸣入读南开大学",
+          "sourceIds": [
+            "zhangNankai",
+            "zhangCaixin"
+          ]
+        },
+        {
+          "id": "zhang-nankai-gift",
+          "date": "2024-08-20",
+          "title": "张一鸣与梁汝波支持南开大学数学研究",
+          "sourceIds": [
+            "zhangNankaiGift"
+          ]
+        },
+        {
+          "id": "zhang-nankai-degree",
+          "date": "2005",
+          "title": "张一鸣从南开大学毕业",
+          "sourceIds": [
+            "zhangNankai",
+            "zhangCaixin"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "zhang-nankai-degree",
+        "zhangyiming-birth"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "reviewZhangBirth",
+          "title": "2016 全国大众创业万众创新活动周展览手册 — 张一鸣",
+          "url": "https://fgw.beijing.gov.cn/fzggzl/2022schdz/scdag/zxgl/202206/P020220610561461485613.pdf",
+          "publisher": "北京市发展和改革委员会",
+          "access": "page"
+        },
+        {
+          "id": "zhangNankai",
+          "title": "张一鸣在南开大学软件学院新生开学典礼上的讲话",
+          "url": "https://cs.nankai.edu.cn/info/1079/1292.htm",
+          "publisher": "南开大学 / 张一鸣",
+          "access": "page"
+        },
+        {
+          "id": "zhangCaixin",
+          "title": "CGI People Profile: Zhang Yiming",
+          "url": "https://www.caixinglobal.com/upload/People-Profile-Zhang-Yiming.pdf",
+          "publisher": "财新国际",
+          "access": "page"
+        },
+        {
+          "id": "zhangNankaiGift",
+          "title": "南开校友张一鸣、梁汝波支持数学研究和人才培养",
+          "url": "https://news.nankai.edu.cn/ywsd/system/2024/08/20/030062959.shtml",
+          "publisher": "南开大学",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "wuyonghui",
+      "name": "吴永辉 · Yonghui Wu",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "wu-nju",
+          "date": "2001-07",
+          "title": "吴永辉获南京大学计算机科学与工程学士学位",
+          "sourceIds": [
+            "wuEarly"
+          ]
+        },
+        {
+          "id": "wu-ucr-phd",
+          "date": "2008-08",
+          "title": "吴永辉在加州大学河滨分校获博士学位",
+          "sourceIds": [
+            "wuPhD"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "2004 年博士阶段起点为「2001 年本科后任职三年」的区间推断，未另外制造精确入学事件。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 6,
+      "sources": [
+        {
+          "id": "wuEarly",
+          "title": "南京大学本科、微软任职与河滨分校博士阶段 · 作者简介",
+          "url": "https://www.cs.ucr.edu/~stelo/papers/jbcb08.pdf#page=19",
+          "publisher": "原始论文作者简介",
+          "access": "paper"
+        },
+        {
+          "id": "wuPhD",
+          "title": "2008 年博士毕业及早期 Google 任职 · 作者简介",
+          "url": "https://www.cs.ucr.edu/~stelo/papers/tcbb2010.pdf#page=14",
+          "publisher": "IEEE / 合著论文作者简介",
+          "access": "paper"
+        }
+      ]
+    },
+    {
+      "id": "zhuwenjia",
+      "name": "朱文佳 · Wenjia Zhu",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "未获得足够可靠的求学日期证据，不因同名记录或职业年份补造学历。",
+      "pending": [
+        "出生日期尚未核实",
+        "带日期的求学经历尚未核实"
+      ],
+      "careerIntervalCount": 2,
+      "sources": []
+    },
+    {
+      "id": "yangzhenyuan",
+      "name": "杨震原 · Zhenyuan Yang",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "yang-beihang",
+          "date": "2005",
+          "title": "杨震原从北航计算机系毕业",
+          "sourceIds": [
+            "yangBaiduCareer",
+            "yangScience"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [],
+      "correctedEventIds": [],
+      "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 3,
+      "sources": [
+        {
+          "id": "yangBaiduCareer",
+          "title": "杨震原在北航和百度的履历",
+          "url": "https://tech.ifeng.com/c/7lefqHuOQxk",
+          "publisher": "同期人物报道 / 凤凰网转载",
+          "access": "page"
+        },
+        {
+          "id": "yangScience",
+          "title": "杨震原负责字节 Seed 旗下 AI4S 团队",
+          "url": "https://www.nbd.com.cn/articles/2026-05-29/4412589.html",
+          "publisher": "每日经济新闻",
+          "access": "page"
+        }
+      ]
+    },
+    {
+      "id": "leili",
+      "name": "李磊 · Lei Li",
+      "reviewedOn": "2026-11-23",
+      "reviewScope": "出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计",
+      "birth": null,
+      "education": [
+        {
+          "id": "leili-sjtu",
+          "date": "2002-09",
+          "title": "李磊入读上海交大计算机系 ACM 班",
+          "sourceIds": [
+            "leiliCV",
+            "leiliCMU"
+          ]
+        },
+        {
+          "id": "leili-cmu-phd",
+          "date": "2011-09",
+          "title": "李磊在卡内基梅隆大学获博士学位",
+          "sourceIds": [
+            "leiliCV"
+          ]
+        },
+        {
+          "id": "leili-sjtu-bachelor",
+          "date": "2006-06",
+          "title": "李磊获上海交通大学计算机科学学士学位",
+          "sourceIds": [
+            "leiliCV"
+          ]
+        }
+      ],
+      "undatedEducation": [],
+      "newEventIds": [
+        "leili-sjtu-bachelor"
+      ],
+      "correctedEventIds": [],
+      "reviewNote": "已补充有来源的阶段节点，未按通常学制倒推出未公开日期。",
+      "pending": [
+        "出生日期尚未核实"
+      ],
+      "careerIntervalCount": 7,
+      "sources": [
+        {
+          "id": "leiliCV",
+          "title": "Lei Li · curriculum vitae",
+          "url": "https://www.cs.cmu.edu/~leili/lilei-cv.pdf",
+          "publisher": "李磊 / 卡内基梅隆大学",
+          "access": "page"
+        },
+        {
+          "id": "leiliCMU",
+          "title": "Lei Li · faculty biography",
+          "url": "https://www.lti.cs.cmu.edu/people/faculty/li-lei.html",
+          "publisher": "卡内基梅隆大学",
+          "access": "page"
+        }
+      ]
+    }
+  ]
+}

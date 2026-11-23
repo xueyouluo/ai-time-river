@@ -2,7 +2,7 @@
   <style>__ALMANAC_STYLES__</style>
   <div class="rv-shell aa-shell">
     <header class="aa-heading">
-      <div><h1 id="parallel-title">AI 年表</h1><p id="aa-coverage">__ALMANAC_RANGE__</p></div>
+      <div><h2 id="parallel-title">AI 年表</h2><p id="aa-coverage">__ALMANAC_RANGE__</p></div>
       <div class="aa-row-kind" role="group" aria-label="筛选年表行">
         <button type="button" data-row-kind="people" aria-pressed="true">人物</button>
         <button type="button" data-row-kind="organizations" aria-pressed="false">机构</button>
@@ -17,33 +17,26 @@
           <input id="aa-year" type="range" step="0.001" aria-label="同年对照的年份" aria-describedby="aa-scale-description">
           <div class="aa-tick-labels" aria-hidden="true"></div>
         </div>
-        <div class="aa-arrows"><button type="button" id="aa-play" aria-pressed="false">播放</button><button type="button" id="aa-prev" aria-label="上一年">←</button><button type="button" id="aa-next" aria-label="下一年">→</button></div>
+        <div class="aa-arrows"><button type="button" id="aa-prev" aria-label="上一年">←</button><button type="button" id="aa-next" aria-label="下一年">→</button></div>
       </div>
       <div class="aa-workspace">
         <section class="aa-matrix">
           <header class="aa-panel-head"><h2 id="aa-chart-title">人物</h2>
             <div class="aa-chart-tools">
               <div class="aa-view-kind" role="group" aria-label="时间轴尺度">
-                <button type="button" data-chart-scale="detail" aria-pressed="true">近看</button>
+                <button type="button" data-chart-scale="year" aria-pressed="true">按年</button>
+                <button type="button" data-chart-scale="month" aria-pressed="false">按月</button>
                 <button type="button" data-chart-scale="overview" aria-pressed="false">全局</button>
               </div>
               <div class="aa-chart-nav"><button type="button" id="aa-earlier" aria-label="查看更早的一段时间">‹</button><span id="aa-range-label"></span><button type="button" id="aa-later" aria-label="查看更近的一段时间">›</button></div>
             </div>
           </header>
           <div class="aa-chart-guide">
-            <button id="aa-subject-toggle" type="button" aria-expanded="false" aria-controls="aa-subject-panel">筛选人物与机构</button>
+            <div id="aa-filter-context" hidden><span></span><button id="aa-filter-reset" type="button">清空筛选</button></div>
+            <a class="rv-shared-filter-link" data-almanac-link href="#timeline-filters">筛选人物与机构 ↑</a>
             <label class="aa-row-filter" id="aa-institution-filter" hidden><input type="checkbox" id="aa-more-institutions" aria-controls="aa-chart-host">显示更多机构</label>
-            <span id="aa-scale-description">蓝框 · 当前窗口　柱高 · 有记录的主体数</span>
+            <span id="aa-scale-description">大刻度 · 年　小刻度 · 月　蓝框 · 当前窗口</span>
             <a class="aa-mobile-notes" href="#aa-detail-anchor">当前记录 ↓</a>
-          </div>
-          <div class="aa-subject-selection" hidden>
-            <div id="aa-subject-tags" aria-label="已选人物与机构"></div>
-            <button id="aa-subject-clear" type="button">清空</button>
-          </div>
-          <div id="aa-subject-panel" hidden>
-            <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
-            <div id="aa-subject-results"></div>
-            <p id="aa-subject-empty" hidden>没有找到匹配的人物或机构。</p>
           </div>
           <div id="aa-chart-host"></div>
           <p id="aa-no-rows" hidden>当前分类没有选中的人物或机构。</p>
@@ -68,7 +61,7 @@
     <summary class="cursor-interaction">资料与收录口径</summary>
     <div class="aa-method-body text-small">
       <div id="aa-scope"></div>
-      <div>每列代表一年。事件详情保留来源的年、月、日精度。履历阶段连接公开资料提供的起止年份，中间年份标记为「区间推断」。区间末尾是当前可核对的日期，也可能是最后一次有资料记录的日期。拖动年份时，人物和机构保留在原来的行上。</div>
+      <div>默认按年浏览，以年份为主刻度、月份为小刻度；也可切到「按月」细看或「全局」查看持续多年的履历线。事件详情保留来源的年、月、日精度。履历区间末尾有时是最后一次可核对的日期。</div>
       <div>分叉标记注明「转入」「并行」「回归」或「加入」。如果公开资料列出离任与开始新阶段的日期，详情会分别展示。</div>
       <div>优先使用机构公告、论文、本人及高校履历。部分网页正文无法直接访问，采用发布方搜索索引摘要并标注“索引核对”。SSI 创办日另参考其官方公告的公开镜像。</div>
       <div>相关项目和年鉴</div>

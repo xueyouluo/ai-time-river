@@ -7,11 +7,13 @@ import {eventParticipants} from './participants.mjs';
 import {chinaOrganizations,chinaPeople,chinaSources,chinaPositions,chinaEvents,chinaEventUpdates} from './china-models.mjs';
 import {notableOrganizations,notablePeople,notableSources,notablePositions,notableChanges,notableEvents,notableEventLinks} from './notable-people.mjs';
 import {platformOrganizations,platformPeople,platformSources,platformPositions,platformChanges,platformEvents} from './baidu-bytedance.mjs';
+import {earlyLifeSources,earlyLifeEvents,earlyPositionUpdates} from './early-life.mjs';
+import {completionSources,completionOrganizations,completionEvents,completionEventUpdates,completionChangeUpdates,completionPositionUpdates,completionExcludedPositions,completionPositions,completionEducationNotes} from './profile-completion.mjs';
 
 // Public milestone records. Dates retain source precision; no synthetic day/month.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-20', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
+  researchedOn: '2026-11-23', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
   scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
   chronologyPolicy: '事件按来源精度记录。阶段中间年份按公开履历区间展示；资料空白留空。',
@@ -25,10 +27,25 @@ export const resources = [
 ];
 
 const publicationVenues=new Set(['nature','science','mitpress']);
-export const groups = [...organizations,...researchOrganizations,...industryOrganizations,...chinaOrganizations,...notableOrganizations,...platformOrganizations].map(group=>
+export const groups = [...organizations,...researchOrganizations,...industryOrganizations,...chinaOrganizations,...notableOrganizations,...platformOrganizations,...completionOrganizations].map(group=>
   publicationVenues.has(group.id)?{...group,kind:'publication'}:group);
-export const positions = [...careerPositions,...researchPositions,...industryPositions,...chinaPositions,...notablePositions,...platformPositions];
-export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges,...platformChanges];
+export const positions = [...careerPositions,...researchPositions,...industryPositions,...chinaPositions,...notablePositions,...platformPositions,...completionPositions]
+.filter(role=>!completionExcludedPositions.some(excluded=>excluded.person===role.person&&excluded.org===role.org))
+.map(original=>{
+  let role=original;
+  const update=earlyPositionUpdates[role.person+'/'+role.org];
+  if(update) role={...role,...update,sourceIds:[...new Set([...role.sourceIds,...update.sourceIds])]};
+  for(const patch of completionPositionUpdates){
+    if(patch.person===role.person&&patch.org===role.org&&(!patch.roleIncludes||role.role.includes(patch.roleIncludes))){
+      role={...role,...patch.changes,sourceIds:[...new Set([...role.sourceIds,...patch.changes.sourceIds])]};
+    }
+  }
+  return role;
+});
+export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges,...platformChanges].map(change=>{
+  const patch=completionChangeUpdates[change.id];
+  return patch?{...change,...patch,sourceIds:[...new Set([...change.sourceIds,...patch.sourceIds])]}:change;
+});
 
 export const people = [
   {id:'hinton', name:'Geoffrey Hinton', label:'Hinton', description:'反向传播、深度学习、AlexNet；2024 年诺贝尔物理学奖得主。'},
@@ -53,10 +70,12 @@ export const people = [
   ...chinaPeople,
   ...notablePeople,
   ...platformPeople,
-];
+].map(person=>completionEducationNotes[person.id]?{...person,educationNotes:completionEducationNotes[person.id]}:person);
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
 export const sources = {
+  ...completionSources,
+  ...earlyLifeSources,
   ...careerSources,
   ...researcherSources,
   ...industrySources,
@@ -337,5 +356,20 @@ for(const [id,{participants,sourceIds}] of Object.entries(notableEventLinks)) {
   byEventId.set(id,{...current,participants:[...members.values()],
     people:[...new Set([...(current.people||[]),...participants.map(member=>member.person)])],
     sourceIds:[...new Set([...current.sourceIds,...sourceIds])]});
+}
+for(const fields of earlyLifeEvents){
+  if(byEventId.has(fields[0])) throw new Error('Duplicate early-life event: '+fields[0]);
+  byEventId.set(fields[0],event(...fields));
+}
+for(const fields of completionEvents){
+  if(byEventId.has(fields[0])) throw new Error('Duplicate profile completion event: '+fields[0]);
+  byEventId.set(fields[0],event(...fields));
+}
+for(const [id,patch] of Object.entries(completionEventUpdates)){
+  const previous=byEventId.get(id);
+  if(!previous) throw new Error('Unknown reviewed event: '+id);
+  const date=patch.date||previous.date;
+  byEventId.set(id,{...previous,...patch,date,precision:date.length===4?'year':date.length===7?'month':'day',
+    sourceIds:[...new Set([...previous.sourceIds,...patch.sourceIds])]});
 }
 export const events = [...byEventId.values()];

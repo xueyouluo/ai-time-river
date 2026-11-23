@@ -2,7 +2,7 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-20",
+    "researchedOn": "2026-11-23",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
@@ -1112,6 +1112,18 @@
       "name": "加州大学圣巴巴拉分校",
       "series": 1,
       "label": "UC Santa Barbara"
+    },
+    {
+      "id": "usi",
+      "name": "瑞士意大利语区大学",
+      "label": "USI",
+      "series": 4
+    },
+    {
+      "id": "waikato",
+      "name": "怀卡托大学",
+      "label": "怀卡托",
+      "series": 4
     }
   ],
   "people": [
@@ -1239,7 +1251,16 @@
       "id": "quoc",
       "name": "Quoc V. Le",
       "label": "Quoc Le",
-      "description": "Google 深度学习研究者，参与 DistBelief、Seq2Seq 和 PaLM。"
+      "description": "Google 深度学习研究者，参与 DistBelief、Seq2Seq 和 PaLM。",
+      "educationNotes": [
+        {
+          "text": "在澳大利亚国立大学获得软件工程本科学位，在斯坦福大学获得计算机科学博士学位；本轮核对的学校简介未列授予年份。",
+          "sourceIds": [
+            "reviewQuocDegrees",
+            "quocBio"
+          ]
+        }
+      ]
     },
     {
       "id": "oriol",
@@ -1323,7 +1344,16 @@
       "id": "greg",
       "name": "Greg Brockman",
       "label": "Brockman",
-      "description": "曾任 Stripe 技术负责人，联合创办 OpenAI，后任总裁。"
+      "description": "曾任 Stripe 技术负责人，联合创办 OpenAI，后任总裁。",
+      "educationNotes": [
+        {
+          "text": "曾在哈佛大学和 MIT 学习，随后离校加入 Stripe；本人回顾没有将这些学习经历记作已获学位。",
+          "sourceIds": [
+            "gregPath",
+            "gregInterview"
+          ]
+        }
+      ]
     },
     {
       "id": "elon",
@@ -1389,7 +1419,16 @@
       "id": "zhoujingren",
       "name": "周靖人 · Jingren Zhou",
       "label": "周靖人",
-      "description": "曾在中国科学技术大学和哥伦比亚大学求学，在微软从事研究与工程，后加入阿里巴巴。参与署名 M6 和 Qwen 技术报告。"
+      "description": "曾在中国科学技术大学和哥伦比亚大学求学，在微软从事研究与工程，后加入阿里巴巴。参与署名 M6 和 Qwen 技术报告。",
+      "educationNotes": [
+        {
+          "text": "本人主页记载在中国科学技术大学取得本科学位，尚未核实授予年份；哥伦比亚大学的硕士与博士年份已另列。",
+          "sourceIds": [
+            "zhouBio",
+            "reviewZhouDegrees"
+          ]
+        }
+      ]
     },
     {
       "id": "zhangpeng",
@@ -1531,6 +1570,150 @@
     }
   ],
   "sources": {
+    "reviewIlyaSGS": {
+      "title": "Ilya Sutskever — PhD (2013)",
+      "url": "https://www.sgs.utoronto.ca/profile/ilya-sutskever/",
+      "publisher": "University of Toronto, School of Graduate Studies",
+      "access": "page"
+    },
+    "reviewKarpathyThesis": {
+      "title": "Connecting Images and Natural Language — dissertation, August 2016",
+      "url": "https://cs.stanford.edu/people/karpathy/main.pdf",
+      "publisher": "Stanford University / Andrej Karpathy",
+      "access": "paper"
+    },
+    "reviewJiaThesis": {
+      "title": "Learning Semantic Image Representations at a Large Scale — Spring 2014 dissertation",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2014/EECS-2014-93.html",
+      "publisher": "UC Berkeley",
+      "access": "page"
+    },
+    "reviewJiaTsinghua": {
+      "title": "贾扬清 — 2002 级校友、2006 届本科毕业生",
+      "url": "https://www.tsinghua.org.cn/info/1953/13888.htm",
+      "publisher": "清华校友总会",
+      "access": "page"
+    },
+    "reviewWangDegrees": {
+      "title": "王小川 — 学士 2000、硕士 2003、EMBA 2010",
+      "url": "https://www.cs.tsinghua.edu.cn/fujian/AlumniExpress0010.pdf",
+      "publisher": "清华大学计算机系",
+      "access": "page"
+    },
+    "reviewZhouDegrees": {
+      "title": "Jingren Zhou MS 2001, PhD 2004",
+      "url": "https://www.engineering.columbia.edu/about/news/what-we-miss-when-we-talk-about-ai",
+      "publisher": "Columbia Engineering",
+      "access": "page"
+    },
+    "reviewShaneUSI": {
+      "title": "Shane Legg — undergraduate studies and PhD awarded in 2008",
+      "url": "https://www.usi.ch/en/feeds/28245",
+      "publisher": "Università della Svizzera italiana",
+      "access": "page"
+    },
+    "reviewShaneThesis": {
+      "title": "Machine Super Intelligence — doctoral thesis, June 2008",
+      "url": "https://sonar.ch/documents/317954/files/2008INFO002.pdf",
+      "publisher": "USI / Shane Legg",
+      "access": "paper"
+    },
+    "reviewGregCampus": {
+      "title": "Greg Brockman — contribution to MIT campus software in December 2009",
+      "url": "https://scripts.mit.edu/~scripts/trac/trac.fcgi/changeset/1396",
+      "publisher": "MIT Scripts",
+      "access": "page"
+    },
+    "reviewQuocDegrees": {
+      "title": "Quoc Le — Stanford PhD and ANU software engineering degree",
+      "url": "https://fulbright.edu.vn/our-team/le-viet-quoc",
+      "publisher": "Fulbright University Vietnam",
+      "access": "page"
+    },
+    "reviewAlexDegree": {
+      "title": "Toronto computer science alumni — Alex Krizhevsky HBSc 2007",
+      "url": "https://www.cs.toronto.edu/dcs/enews/vol1/December_18_2015.html",
+      "publisher": "University of Toronto",
+      "access": "page"
+    },
+    "reviewSchulmanBS": {
+      "title": "John Schulman — Caltech physics degree, 2010",
+      "url": "https://rll.berkeley.edu/SBRS2013/bios.html",
+      "publisher": "UC Berkeley Robot Learning Lab",
+      "access": "page"
+    },
+    "reviewIanAlumni": {
+      "title": "Ian Goodfellow — 2014 alumnus in the 2015 Rector’s Report",
+      "url": "https://secretariatgeneral.umontreal.ca/public/secretariatgeneral/documents/doc_officiels/documents-institutionnels/rapport-annuel/Rapport-du-Recteur-2015-Fr.pdf",
+      "publisher": "Université de Montréal",
+      "access": "page"
+    },
+    "reviewDeepMindBirths": {
+      "title": "DeepMind Technologies — former directors’ birth month and year",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/07386350/officers",
+      "publisher": "UK Companies House",
+      "access": "page"
+    },
+    "reviewGomezBirth": {
+      "title": "Aidan Gomez — Cohere UK director, born July 1996",
+      "url": "https://find-and-update.company-information.service.gov.uk/officers/1D4kYu2vl7cyI0HvPQfvFhKp5Hs/appointments",
+      "publisher": "UK Companies House",
+      "access": "page"
+    },
+    "reviewRobinBirth": {
+      "title": "改革开放杰出贡献拟表彰对象公示 — 李彦宏出生年月",
+      "url": "https://hbmj.gov.cn/a/6383.html",
+      "publisher": "中国民主建国会湖北省委员会",
+      "access": "page"
+    },
+    "reviewZhangBirth": {
+      "title": "2016 全国大众创业万众创新活动周展览手册 — 张一鸣",
+      "url": "https://fgw.beijing.gov.cn/fzggzl/2022schdz/scdag/zxgl/202206/P020220610561461485613.pdf",
+      "publisher": "北京市发展和改革委员会",
+      "access": "page"
+    },
+    "earlyMcGill": {
+      "title": "Bengio co-recipient of A.M. Turing Award — BEng 1986, MSc 1988, PhD 1991",
+      "url": "https://www.mcgill.ca/newsroom/channels/news/bengio-co-recipient-am-turing-award-295735",
+      "publisher": "McGill University",
+      "access": "index"
+    },
+    "earlyLeCunESIEE": {
+      "title": "Yann Le Cun — ESIEE Paris promotion 1983",
+      "url": "https://www.esiee.fr/actualites/esiee-paris-remet-a-yann-le-cun-le-titre-de-professeur-honoris-causa",
+      "publisher": "ESIEE Paris",
+      "access": "page"
+    },
+    "earlySuMIT": {
+      "title": "Lisa Su — 2026 Commencement address, entering MIT in fall 1986",
+      "url": "https://news.mit.edu/2026/commencement-address-lisa-su-0528",
+      "publisher": "MIT / Lisa Su",
+      "access": "page"
+    },
+    "earlyLeiWHU": {
+      "title": "雷军：成长的经历和感悟 — 1987 年入学",
+      "url": "https://news.whu.edu.cn/info/1008/441517.htm",
+      "publisher": "武汉大学 / 雷军",
+      "access": "page"
+    },
+    "earlyRobinPKU": {
+      "title": "北京大学 1987 级校友李彦宏",
+      "url": "https://news.pku.edu.cn/xwzh/129-189070.htm",
+      "publisher": "北京大学教育基金会",
+      "access": "page"
+    },
+    "earlyElonQueens": {
+      "title": "Elon Musk — Queen’s undergraduate years, 1989–1991",
+      "url": "https://www.queensu.ca/alumnireview/articles/2013-02-01/elon-musk",
+      "publisher": "Queen’s University",
+      "access": "page"
+    },
+    "earlyDemisCambridge": {
+      "title": "Demis Hassabis — matriculating at Queens’ in 1994",
+      "url": "https://www.queens.cam.ac.uk/about-us/news-events/the-future-of-ai-and-scientific-discovery-an-interview-with-sir-demis-hassabis-1994-honorary-fellow-fellow-benefactor/",
+      "publisher": "Queens’ College, Cambridge",
+      "access": "page"
+    },
     "hintonBio": {
       "title": "Geoffrey Hinton — Brief Biography",
       "url": "https://www.cs.toronto.edu/~hinton/",
@@ -6088,16 +6271,20 @@
     },
     {
       "id": "ilya-phd",
-      "date": "2012",
+      "date": "2013",
       "precision": "year",
       "lane": "ilya",
       "type": "education",
       "short": "多伦多博士",
-      "title": "多伦多大学计算机博士毕业",
-      "summary": "校友履历标为 2012 年。博士论文题为 Training Recurrent Neural Networks。",
+      "title": "Ilya Sutskever 获多伦多大学计算机科学博士学位",
+      "summary": "博士论文封面与多伦多大学研究生院学位档案均标为 2013 年；部分校友报道写作 2012 年，采用学位档案和原始论文。",
       "sourceIds": [
         "ilyaAlumni",
-        "ilyaPhd"
+        "ilyaPhd",
+        "reviewIlyaSGS"
+      ],
+      "relatedOrganizations": [
+        "toronto"
       ]
     },
     {
@@ -6149,17 +6336,21 @@
     },
     {
       "id": "jia-phd",
-      "date": "2013",
+      "date": "2014",
       "precision": "year",
       "lane": "jia",
       "type": "education",
-      "short": "Berkeley",
-      "title": "加州大学伯克利分校博士毕业",
-      "summary": "本人 2025 年演讲列出 Berkeley PhD 2009–2013。",
+      "short": "完成博士论文",
+      "title": "贾扬清完成伯克利博士论文",
+      "summary": "伯克利原始论文档案与封面标为 2014 年春季；本人演讲所述 2009–2013 年主要研究阶段不等同于论文归档或学位年份。",
       "sourceIds": [
-        "jiaPhd"
+        "jiaPhd",
+        "reviewJiaThesis"
       ],
-      "place": "美国 · 伯克利（机构地点）"
+      "place": "美国 · 伯克利（机构地点）",
+      "relatedOrganizations": [
+        "berkeley"
+      ]
     },
     {
       "id": "gan",
@@ -13761,11 +13952,12 @@
       "lane": "ilya",
       "type": "work",
       "short": "斯坦福",
-      "title": "博士毕业后赴斯坦福做博士后",
-      "summary": "短期加入吴恩达的研究团队，随后回多伦多参与创业。",
+      "title": "赴斯坦福开展短期研究",
+      "summary": "校友履历将吴恩达团队的这段短期研究记于 2012 年；多伦多正式博士学位档案为 2013 年，区分研究经历和学位日期。",
       "sourceIds": [
         "ilyaBio",
-        "ilyaAlumni"
+        "ilyaAlumni",
+        "reviewIlyaSGS"
       ],
       "branch": "ilya-stanford"
     },
@@ -13777,11 +13969,12 @@
       "type": "work",
       "short": "DNNresearch",
       "title": "回多伦多联合创办 DNNresearch",
-      "summary": "结束斯坦福博士后研究，回多伦多与 Hinton、Krizhevsky 创业。",
+      "summary": "结束斯坦福短期研究，回到多伦多与 Hinton、Krizhevsky 联合创业。",
       "sourceIds": [
         "ilyaBio",
         "dnn",
-        "alexCHM"
+        "alexCHM",
+        "reviewIlyaSGS"
       ],
       "branch": "ilya-dnn",
       "participants": [
@@ -18477,6 +18670,1466 @@
       "people": [
         "liang"
       ]
+    },
+    {
+      "id": "bengio-mcgill-entry",
+      "date": "1982",
+      "precision": "year",
+      "lane": "bengio",
+      "type": "education",
+      "short": "入读麦吉尔",
+      "title": "Yoshua Bengio 入读麦吉尔大学",
+      "summary": "开始本科求学，随后在麦吉尔继续完成计算机科学硕士与博士阶段。",
+      "sourceIds": [
+        "bengioCV"
+      ],
+      "relatedOrganizations": [
+        "mcgill"
+      ]
+    },
+    {
+      "id": "bengio-beng",
+      "date": "1986",
+      "precision": "year",
+      "lane": "bengio",
+      "type": "education",
+      "short": "获工学学士",
+      "title": "Yoshua Bengio 获麦吉尔大学工学学士学位",
+      "summary": "本科毕业后在同校继续读计算机科学硕士。",
+      "sourceIds": [
+        "earlyMcGill",
+        "bengioMcGill"
+      ],
+      "relatedOrganizations": [
+        "mcgill"
+      ]
+    },
+    {
+      "id": "bengio-phd-degree",
+      "date": "1991",
+      "precision": "year",
+      "lane": "bengio",
+      "type": "education",
+      "short": "获计算机博士",
+      "title": "Yoshua Bengio 获麦吉尔大学计算机科学博士学位",
+      "summary": "完成博士学业后赴 MIT 开展博士后研究。",
+      "sourceIds": [
+        "earlyMcGill",
+        "bengioDegrees"
+      ],
+      "relatedOrganizations": [
+        "mcgill"
+      ]
+    },
+    {
+      "id": "lecun-esiee-degree",
+      "date": "1983",
+      "precision": "year",
+      "lane": "lecun",
+      "type": "education",
+      "short": "获工程师文凭",
+      "title": "Yann LeCun 从 ESIEE Paris 毕业",
+      "summary": "取得工程师文凭，随后继续研究神经网络与计算机科学。",
+      "sourceIds": [
+        "earlyLeCunESIEE"
+      ],
+      "relatedOrganizations": [
+        "esiee"
+      ]
+    },
+    {
+      "id": "lisa-mit-entry",
+      "date": "1986",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "education",
+      "short": "入读 MIT",
+      "title": "苏姿丰入读 MIT",
+      "summary": "1986 年秋进入 MIT，之后在电气工程领域完成本科、硕士与博士学业。",
+      "sourceIds": [
+        "earlySuMIT"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "lisa-mit-bachelor",
+      "date": "1990",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "education",
+      "short": "获电气工程学士",
+      "title": "苏姿丰获 MIT 电气工程学士学位",
+      "summary": "本科毕业后继续在 MIT 攻读电气工程研究生学位。",
+      "sourceIds": [
+        "lisaMIT"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "lisa-mit-master",
+      "date": "1991",
+      "precision": "year",
+      "lane": "lisa",
+      "type": "education",
+      "short": "获电气工程硕士",
+      "title": "苏姿丰获 MIT 电气工程硕士学位",
+      "summary": "之后继续开展半导体相关博士研究，1994 年取得博士学位。",
+      "sourceIds": [
+        "lisaMIT"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "lei-whu-entry",
+      "date": "1987",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "education",
+      "short": "入读武汉大学",
+      "title": "雷军考入武汉大学计算机系",
+      "summary": "求学期间阅读《硅谷之火》，开始形成创办科技公司的愿望。",
+      "sourceIds": [
+        "earlyLeiWHU"
+      ],
+      "relatedOrganizations": [
+        "whu"
+      ]
+    },
+    {
+      "id": "robin-pku-entry",
+      "date": "1987",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "入读北京大学",
+      "title": "李彦宏入读北京大学",
+      "summary": "在北京大学信息管理相关专业学习，1991 年获得学士学位。",
+      "sourceIds": [
+        "earlyRobinPKU",
+        "robinPKU"
+      ],
+      "relatedOrganizations": [
+        "pku"
+      ]
+    },
+    {
+      "id": "robin-buffalo-master",
+      "date": "1994",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "获计算机硕士",
+      "title": "李彦宏获布法罗大学计算机科学硕士学位",
+      "summary": "完成赴美研究生阶段，随后进入信息服务与检索行业工作。",
+      "sourceIds": [
+        "robinBuffalo",
+        "robinPKU"
+      ],
+      "relatedOrganizations": [
+        "buffalo"
+      ]
+    },
+    {
+      "id": "tang-ustc-entry",
+      "date": "1985",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "入读中国科大",
+      "title": "汤晓鸥入读中国科学技术大学",
+      "summary": "从辽宁鞍山一中进入中国科大，开始本科求学。",
+      "sourceIds": [
+        "tangUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "tang-ustc-degree",
+      "date": "1990",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "获科大学士",
+      "title": "汤晓鸥获中国科学技术大学学士学位",
+      "summary": "本科毕业后赴美国继续学习，随后在罗切斯特大学取得硕士学位。",
+      "sourceIds": [
+        "tangIEEE",
+        "tangUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "tang-rochester-master",
+      "date": "1991",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "获罗切斯特硕士",
+      "title": "汤晓鸥获罗切斯特大学硕士学位",
+      "summary": "之后继续在 MIT 攻读博士。",
+      "sourceIds": [
+        "tangIEEE"
+      ],
+      "relatedOrganizations": [
+        "rochester"
+      ]
+    },
+    {
+      "id": "tang-mit-phd",
+      "date": "1996",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "获 MIT 博士",
+      "title": "汤晓鸥获 MIT 博士学位",
+      "summary": "完成博士阶段，之后从事计算机视觉研究与教学。",
+      "sourceIds": [
+        "tangIEEE"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "demis-qe-entry",
+      "date": "1988",
+      "precision": "year",
+      "lane": "demis",
+      "type": "education",
+      "short": "在 QE 就读",
+      "title": "Demis Hassabis 开始在伊丽莎白女王学校就读",
+      "summary": "校方记载其在 1988–1990 年间就读，同时参与国际象棋比赛。",
+      "sourceIds": [
+        "demisSchool"
+      ],
+      "relatedOrganizations": [
+        "qebarnet"
+      ]
+    },
+    {
+      "id": "demis-cambridge-entry",
+      "date": "1994",
+      "precision": "year",
+      "lane": "demis",
+      "type": "education",
+      "short": "入读剑桥",
+      "title": "Demis Hassabis 入读剑桥大学",
+      "summary": "在剑桥大学王后学院学习计算机科学。",
+      "sourceIds": [
+        "earlyDemisCambridge",
+        "demisCV"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "demis-cambridge-degree",
+      "date": "1997",
+      "precision": "year",
+      "lane": "demis",
+      "type": "education",
+      "short": "获剑桥本科",
+      "title": "Demis Hassabis 从剑桥大学计算机科学专业毕业",
+      "summary": "以双一等成绩完成本科学业，随后继续从事电子游戏开发。",
+      "sourceIds": [
+        "demisCV",
+        "demisCareer"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "elon-queens-entry",
+      "date": "1989",
+      "precision": "year",
+      "lane": "elon",
+      "type": "education",
+      "short": "入读女王大学",
+      "title": "Elon Musk 入读加拿大女王大学",
+      "summary": "在安大略省金斯顿开始大学阶段的学习。",
+      "sourceIds": [
+        "earlyElonQueens"
+      ],
+      "relatedOrganizations": [
+        "queens"
+      ]
+    },
+    {
+      "id": "jeff-umn-degree",
+      "date": "1990",
+      "precision": "year",
+      "lane": "jeff",
+      "type": "education",
+      "short": "获明尼苏达学士",
+      "title": "Jeff Dean 从明尼苏达大学本科毕业",
+      "summary": "本科学习计算机科学与经济学，毕业论文研究神经网络。",
+      "sourceIds": [
+        "jeffUMN",
+        "jeffCareer"
+      ],
+      "relatedOrganizations": [
+        "umn"
+      ]
+    },
+    {
+      "id": "jeff-uw-phd",
+      "date": "1996",
+      "precision": "year",
+      "lane": "jeff",
+      "type": "education",
+      "short": "获 UW 博士",
+      "title": "Jeff Dean 获华盛顿大学计算机科学博士学位",
+      "summary": "博士阶段研究程序性能分析与编译系统。",
+      "sourceIds": [
+        "jeffUW"
+      ],
+      "relatedOrganizations": [
+        "washington"
+      ]
+    },
+    {
+      "id": "andrew-cmu-degree",
+      "date": "1997",
+      "precision": "year",
+      "lane": "andrew",
+      "type": "education",
+      "short": "从 CMU 毕业",
+      "title": "吴恩达从卡内基梅隆大学本科毕业",
+      "summary": "取得数学与计算机科学、统计学学位，并修读经济学专业。",
+      "sourceIds": [
+        "andrewStanford"
+      ],
+      "relatedOrganizations": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "andrew-mit-master",
+      "date": "1998",
+      "precision": "year",
+      "lane": "andrew",
+      "type": "education",
+      "short": "获 MIT 硕士",
+      "title": "吴恩达获 MIT 电气工程与计算机科学硕士学位",
+      "summary": "硕士论文研究高维无关特征条件下的特征选择。",
+      "sourceIds": [
+        "andrewStanford"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "andrew-berkeley-phd",
+      "date": "2003",
+      "precision": "year",
+      "lane": "andrew",
+      "type": "education",
+      "short": "获伯克利博士",
+      "title": "吴恩达获伯克利计算机科学博士学位",
+      "summary": "博士论文研究强化学习中的塑形与策略搜索；学位年份以本人简历及论文为准。",
+      "sourceIds": [
+        "andrewStanford"
+      ],
+      "relatedOrganizations": [
+        "berkeley"
+      ]
+    },
+    {
+      "id": "kaiming-tsinghua-degree",
+      "date": "2007",
+      "precision": "year",
+      "lane": "kaiming",
+      "type": "education",
+      "short": "获清华学士",
+      "title": "何恺明从清华大学本科毕业",
+      "summary": "在清华大学物理系基础科学班完成本科阶段，之后赴香港中文大学读博。",
+      "sourceIds": [
+        "kaimingBio",
+        "kaimingEducation"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "kaiming-cuhk-phd",
+      "date": "2011",
+      "precision": "year",
+      "lane": "kaiming",
+      "type": "education",
+      "short": "获港中文博士",
+      "title": "何恺明获香港中文大学博士学位",
+      "summary": "博士期间研究计算机视觉，随后加入微软亚洲研究院。",
+      "sourceIds": [
+        "kaimingBio"
+      ],
+      "relatedOrganizations": [
+        "cuhk"
+      ]
+    },
+    {
+      "id": "jiansun-xjtu-entry",
+      "date": "1993",
+      "precision": "year",
+      "lane": "jiansun",
+      "type": "education",
+      "short": "入读西安交大",
+      "title": "孙剑考入西安交通大学",
+      "summary": "在西安交大先后完成本科、硕士和博士学业。",
+      "sourceIds": [
+        "jiansunXJTU"
+      ],
+      "relatedOrganizations": [
+        "xjtu"
+      ]
+    },
+    {
+      "id": "jiansun-xjtu-phd",
+      "date": "2003",
+      "precision": "year",
+      "lane": "jiansun",
+      "type": "education",
+      "short": "获西安交大博士",
+      "title": "孙剑从西安交通大学博士毕业",
+      "summary": "完成在人工智能与机器人研究所的博士研究，之后加入微软亚洲研究院。",
+      "sourceIds": [
+        "jiansunXJTU"
+      ],
+      "relatedOrganizations": [
+        "xjtu"
+      ]
+    },
+    {
+      "id": "jared-stanford-entry",
+      "date": "2001",
+      "precision": "year",
+      "lane": "jared",
+      "type": "education",
+      "short": "入读斯坦福",
+      "title": "Jared Kaplan 入读斯坦福大学",
+      "summary": "本科阶段学习物理与数学。",
+      "sourceIds": [
+        "jaredCV"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "jared-stanford-degree",
+      "date": "2005",
+      "precision": "year",
+      "lane": "jared",
+      "type": "education",
+      "short": "获物理与数学学士",
+      "title": "Jared Kaplan 获斯坦福大学物理与数学学士学位",
+      "summary": "本科毕业后赴哈佛大学攻读物理博士。",
+      "sourceIds": [
+        "jaredCV"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "jared-harvard-phd",
+      "date": "2009",
+      "precision": "year",
+      "lane": "jared",
+      "type": "education",
+      "short": "获哈佛物理博士",
+      "title": "Jared Kaplan 获哈佛大学物理博士学位",
+      "summary": "导师为 Nima Arkani-Hamed，随后在 SLAC 从事博士后研究。",
+      "sourceIds": [
+        "jaredCV"
+      ],
+      "relatedOrganizations": [
+        "harvard"
+      ]
+    },
+    {
+      "id": "oriol-cmu-thesis",
+      "date": "2006",
+      "precision": "year",
+      "lane": "oriol",
+      "type": "education",
+      "short": "赴 CMU 做毕业论文",
+      "title": "Oriol Vinyals 赴卡内基梅隆大学完成毕业论文",
+      "summary": "在加泰罗尼亚理工大学求学后赴美完成毕业论文，此后继续攻读研究生学位。",
+      "sourceIds": [
+        "oriolHonorary"
+      ],
+      "relatedOrganizations": [
+        "cmu"
+      ]
+    },
+    {
+      "id": "oriol-berkeley-phd",
+      "date": "2013",
+      "precision": "year",
+      "lane": "oriol",
+      "type": "education",
+      "short": "完成伯克利博士",
+      "title": "Oriol Vinyals 完成伯克利博士阶段",
+      "summary": "博士论文研究可扩展的深度学习方法与模型。",
+      "sourceIds": [
+        "oriolPhD",
+        "oriolHonorary"
+      ],
+      "relatedOrganizations": [
+        "berkeley"
+      ]
+    },
+    {
+      "id": "ilya-toronto-bachelor",
+      "date": "2005",
+      "precision": "year",
+      "lane": "ilya",
+      "type": "education",
+      "short": "获多伦多学士",
+      "title": "Ilya Sutskever 获多伦多大学数学学士学位",
+      "summary": "之后继续在多伦多大学学习计算机科学。",
+      "sourceIds": [
+        "ilyaAlumni"
+      ],
+      "relatedOrganizations": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "ilya-toronto-master",
+      "date": "2007",
+      "precision": "year",
+      "lane": "ilya",
+      "type": "education",
+      "short": "获多伦多硕士",
+      "title": "Ilya Sutskever 获多伦多大学计算机科学硕士学位",
+      "summary": "随后继续在 Geoffrey Hinton 的团队开展博士研究。",
+      "sourceIds": [
+        "ilyaAlumni"
+      ],
+      "relatedOrganizations": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "hinton-cambridge-entry",
+      "date": "1967",
+      "precision": "year",
+      "lane": "hinton",
+      "type": "education",
+      "short": "入读剑桥",
+      "title": "Geoffrey Hinton 入读剑桥大学",
+      "summary": "在剑桥学习实验心理学，1970 年取得学士学位。",
+      "sourceIds": [
+        "hintonCV"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "hinton-cambridge-degree",
+      "date": "1970",
+      "precision": "year",
+      "lane": "hinton",
+      "type": "education",
+      "short": "获剑桥学士",
+      "title": "Geoffrey Hinton 获剑桥大学实验心理学学士学位",
+      "summary": "此后转向人工智能领域研究。",
+      "sourceIds": [
+        "hintonCV"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "hinton-edinburgh-entry",
+      "date": "1972",
+      "precision": "year",
+      "lane": "hinton",
+      "type": "education",
+      "short": "入读爱丁堡",
+      "title": "Geoffrey Hinton 开始在爱丁堡大学攻读人工智能博士",
+      "summary": "本人简历列出 1972–1975 年的博士研究阶段，并注明学位于 1978 年授予。",
+      "sourceIds": [
+        "hintonCV"
+      ],
+      "relatedOrganizations": [
+        "edinburgh"
+      ]
+    },
+    {
+      "id": "hinton-edinburgh-degree",
+      "date": "1978",
+      "precision": "year",
+      "lane": "hinton",
+      "type": "education",
+      "short": "获人工智能博士",
+      "title": "Geoffrey Hinton 获爱丁堡大学人工智能博士学位",
+      "summary": "学位授予年份与主要博士研究阶段结束年份不同。",
+      "sourceIds": [
+        "hintonCV"
+      ],
+      "relatedOrganizations": [
+        "edinburgh"
+      ]
+    },
+    {
+      "id": "altman-school-degree",
+      "date": "2003",
+      "precision": "year",
+      "lane": "altman",
+      "type": "education",
+      "short": "中学毕业",
+      "title": "Sam Altman 从约翰·伯勒斯学校毕业",
+      "summary": "校方将其列为 2003 届校友。",
+      "sourceIds": [
+        "altmanSchool"
+      ],
+      "relatedOrganizations": [
+        "burroughs"
+      ]
+    },
+    {
+      "id": "karpathy-toronto-degree",
+      "date": "2009",
+      "precision": "year",
+      "lane": "karpathy",
+      "type": "education",
+      "short": "获多伦多学士",
+      "title": "Andrej Karpathy 从多伦多大学本科毕业",
+      "summary": "本科主修计算机科学和物理，辅修数学，之后赴 UBC 读硕士。",
+      "sourceIds": [
+        "karpathy"
+      ],
+      "relatedOrganizations": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "karpathy-ubc-degree",
+      "date": "2011",
+      "precision": "year",
+      "lane": "karpathy",
+      "type": "education",
+      "short": "完成 UBC 硕士",
+      "title": "Andrej Karpathy 完成不列颠哥伦比亚大学硕士阶段",
+      "summary": "研究物理仿真环境中的控制学习，之后在斯坦福开展博士研究。",
+      "sourceIds": [
+        "karpathy"
+      ],
+      "relatedOrganizations": [
+        "ubc"
+      ]
+    },
+    {
+      "id": "karpathy-thesis",
+      "date": "2016-08",
+      "precision": "month",
+      "lane": "karpathy",
+      "type": "education",
+      "short": "提交博士论文",
+      "title": "Andrej Karpathy 提交斯坦福博士论文",
+      "summary": "论文《Connecting Images and Natural Language》封面注明 2016 年 8 月；个人主页的 2011–2015 年区间描述主要研究阶段。",
+      "sourceIds": [
+        "reviewKarpathyThesis",
+        "karpathy"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ]
+    },
+    {
+      "id": "feifei-princeton-entry",
+      "date": "1995",
+      "precision": "year",
+      "lane": "feifei",
+      "type": "education",
+      "short": "入读普林斯顿",
+      "title": "李飞飞入读普林斯顿大学物理专业",
+      "summary": "本科阶段延续至 1999 年，之后转向视觉与机器学习研究。",
+      "sourceIds": [
+        "feifeiCV"
+      ],
+      "relatedOrganizations": [
+        "princeton"
+      ]
+    },
+    {
+      "id": "feifei-caltech-master",
+      "date": "2003",
+      "precision": "year",
+      "lane": "feifei",
+      "type": "education",
+      "short": "获电气工程硕士",
+      "title": "李飞飞获加州理工学院电气工程硕士学位",
+      "summary": "采用斯坦福公开的 2020 年版本人简历所列学位年份；同时继续开展博士研究。",
+      "sourceIds": [
+        "feifeiCV"
+      ],
+      "relatedOrganizations": [
+        "caltech"
+      ]
+    },
+    {
+      "id": "jia-tsinghua-entry",
+      "date": "2002",
+      "precision": "year",
+      "lane": "jia",
+      "type": "education",
+      "short": "入读清华",
+      "title": "贾扬清考入清华大学自动化系",
+      "summary": "随后在清华先后完成本科和硕士阶段。",
+      "sourceIds": [
+        "reviewJiaTsinghua"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "jia-tsinghua-bachelor",
+      "date": "2006",
+      "precision": "year",
+      "lane": "jia",
+      "type": "education",
+      "short": "获清华学士",
+      "title": "贾扬清从清华大学本科毕业",
+      "summary": "校友资料将其列为 2006 届优秀本科毕业生。",
+      "sourceIds": [
+        "reviewJiaTsinghua"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "wang-bachelor-degree",
+      "date": "2000",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "获清华学士",
+      "title": "王小川获清华大学计算机科学与技术学士学位",
+      "summary": "同年进入清华计算机系高性能所读硕士。",
+      "sourceIds": [
+        "reviewWangDegrees",
+        "wang"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "wang-master-degree",
+      "date": "2003",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "获清华硕士",
+      "title": "王小川获清华大学计算机科学与技术硕士学位",
+      "summary": "以清华计算机系系友刊物列出的学位年份为准。",
+      "sourceIds": [
+        "reviewWangDegrees"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "wang-emba-degree",
+      "date": "2010",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "获清华 EMBA",
+      "title": "王小川获清华大学 EMBA 学位",
+      "summary": "在从事互联网与搜索业务期间完成经管学院的 EMBA 阶段。",
+      "sourceIds": [
+        "reviewWangDegrees"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "yang-tsinghua-degree",
+      "date": "2015",
+      "precision": "year",
+      "lane": "yang",
+      "type": "education",
+      "short": "获清华学士",
+      "title": "杨植麟获清华大学学士学位",
+      "summary": "本科导师为唐杰，之后赴卡内基梅隆大学读博。",
+      "sourceIds": [
+        "yang"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "alex-toronto-bachelor",
+      "date": "2007",
+      "precision": "year",
+      "lane": "alex",
+      "type": "education",
+      "short": "获多伦多学士",
+      "title": "Alex Krizhevsky 获多伦多大学学士学位",
+      "summary": "之后继续在多伦多大学攻读硕士，并参与视觉与神经网络研究。",
+      "sourceIds": [
+        "reviewAlexDegree"
+      ],
+      "relatedOrganizations": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "jiadeng-tsinghua-degree",
+      "date": "2006",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "获清华工学学士",
+      "title": "Jia Deng 获清华大学计算机科学工学学士学位",
+      "summary": "学位和年份来自本人公开简历。",
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "jiadeng-princeton-master",
+      "date": "2008",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "获普林斯顿硕士",
+      "title": "Jia Deng 获普林斯顿大学计算机科学硕士学位",
+      "summary": "之后继续博士阶段并参与创建 ImageNet。",
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "relatedOrganizations": [
+        "princeton"
+      ]
+    },
+    {
+      "id": "karen-oxford-thesis",
+      "date": "2013",
+      "precision": "year",
+      "lane": "karen",
+      "type": "education",
+      "short": "完成牛津博士论文",
+      "title": "Karen Simonyan 完成牛津大学博士论文",
+      "summary": "论文题为《Large-Scale Learning of Discriminative Image Representations》，本人研究主页列为 2013 年。",
+      "sourceIds": [
+        "karenOxford"
+      ],
+      "relatedOrganizations": [
+        "oxford"
+      ]
+    },
+    {
+      "id": "xiangyu-xjtu-bachelor",
+      "date": "2012",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "获西安交大学士",
+      "title": "张祥雨获西安交通大学软件工程学士学位",
+      "summary": "本科毕业后继续攻读控制科学与工程博士。",
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "relatedOrganizations": [
+        "xjtu"
+      ]
+    },
+    {
+      "id": "xiangyu-xjtu-phd",
+      "date": "2017",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "获西安交大博士",
+      "title": "张祥雨获西安交通大学控制科学与工程博士学位",
+      "summary": "校友资料明确列出 2012 年本科和 2017 年博士学位。",
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "relatedOrganizations": [
+        "xjtu"
+      ]
+    },
+    {
+      "id": "shaoqing-ustc-entry",
+      "date": "2007-09",
+      "precision": "month",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "入读中国科大",
+      "title": "任少卿入读中国科学技术大学信息安全专业",
+      "summary": "学校本人主页列出本科学习起止年月。",
+      "sourceIds": [
+        "shaoqingUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "shaoqing-ustc-bachelor",
+      "date": "2011-06",
+      "precision": "month",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "获中国科大学士",
+      "title": "任少卿获中国科学技术大学信息安全学士学位",
+      "summary": "本科阶段为 2007 年 9 月至 2011 年 6 月。",
+      "sourceIds": [
+        "shaoqingUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "shaoqing-ustc-phd-entry",
+      "date": "2011-09",
+      "precision": "month",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "进入联合培养博士",
+      "title": "任少卿开始中国科大与微软亚研联合培养博士阶段",
+      "summary": "研究电子科学与技术，博士阶段延续至 2016 年 6 月。",
+      "sourceIds": [
+        "shaoqingUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "shaoqing-ustc-phd-degree",
+      "date": "2016-06",
+      "precision": "month",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "获工学博士",
+      "title": "任少卿完成中国科大与微软亚研联合培养博士阶段",
+      "summary": "获得电子科学与技术工学博士学位，参与 Faster R-CNN 与 ResNet 研究。",
+      "sourceIds": [
+        "shaoqingUSTC"
+      ],
+      "relatedOrganizations": [
+        "ustc"
+      ]
+    },
+    {
+      "id": "ashish-bit-entry",
+      "date": "1998",
+      "precision": "year",
+      "lane": "ashish",
+      "type": "education",
+      "short": "入读 BIT Mesra",
+      "title": "Ashish Vaswani 入读 BIT Mesra",
+      "summary": "在梅斯拉校区学习计算机科学与工程。",
+      "sourceIds": [
+        "ashishBIT"
+      ],
+      "relatedOrganizations": [
+        "bitmesra"
+      ]
+    },
+    {
+      "id": "ashish-bit-degree",
+      "date": "2002",
+      "precision": "year",
+      "lane": "ashish",
+      "type": "education",
+      "short": "获工程学士",
+      "title": "Ashish Vaswani 完成 BIT Mesra 计算机科学与工程本科",
+      "summary": "学校校友名录列出 1998–2002 年的本科阶段。",
+      "sourceIds": [
+        "ashishBIT"
+      ],
+      "relatedOrganizations": [
+        "bitmesra"
+      ]
+    },
+    {
+      "id": "ashish-usc-entry",
+      "date": "2004",
+      "precision": "year",
+      "lane": "ashish",
+      "type": "education",
+      "short": "入读 USC 博士",
+      "title": "Ashish Vaswani 赴南加州大学攻读计算机博士",
+      "summary": "在 David Chiang 等人的指导下研究自然语言处理。",
+      "sourceIds": [
+        "ashishUSC"
+      ],
+      "relatedOrganizations": [
+        "usc"
+      ]
+    },
+    {
+      "id": "ashish-usc-phd",
+      "date": "2014",
+      "precision": "year",
+      "lane": "ashish",
+      "type": "education",
+      "short": "获 USC 博士",
+      "title": "Ashish Vaswani 获南加州大学计算机科学博士学位",
+      "summary": "校方回顾 Transformer 工作时将其列为 2014 届博士校友。",
+      "sourceIds": [
+        "ashishUSC"
+      ],
+      "relatedOrganizations": [
+        "usc"
+      ]
+    },
+    {
+      "id": "noam-duke-prize",
+      "date": "1998",
+      "precision": "year",
+      "lane": "noam",
+      "type": "education",
+      "short": "获本科数学奖",
+      "title": "Noam Shazeer 获杜克大学本科数学奖",
+      "summary": "校方数学系刊物记录其获 Julia Dale Prize 二等奖，并将其列为 1998 届学生；不据此补造入学月份。",
+      "sourceIds": [
+        "noamDuke"
+      ],
+      "relatedOrganizations": [
+        "duke"
+      ]
+    },
+    {
+      "id": "jakob-tuberlin-master",
+      "date": "2007",
+      "precision": "year",
+      "lane": "jakob",
+      "type": "education",
+      "short": "获柏林工大硕士",
+      "title": "Jakob Uszkoreit 获柏林工业大学计算机科学与数学硕士学位",
+      "summary": "学位年份来自计算机史作者对其家庭与学术经历的记述。",
+      "sourceIds": [
+        "jakobDegree"
+      ],
+      "relatedOrganizations": [
+        "tuberlin"
+      ]
+    },
+    {
+      "id": "gomez-toronto-degree",
+      "date": "2018",
+      "precision": "year",
+      "lane": "gomez",
+      "type": "education",
+      "short": "获多伦多学士",
+      "title": "Aidan Gomez 从多伦多大学本科毕业",
+      "summary": "在多伦多学习计算机科学和数学，本科期间参与 Transformer 研究。",
+      "sourceIds": [
+        "gomezEducation",
+        "gomezOxford"
+      ],
+      "relatedOrganizations": [
+        "toronto"
+      ]
+    },
+    {
+      "id": "gomez-oxford-entry",
+      "date": "2018",
+      "precision": "year",
+      "lane": "gomez",
+      "type": "education",
+      "short": "开始牛津博士研究",
+      "title": "Aidan Gomez 开始在牛津大学开展博士研究",
+      "summary": "OATML 研究组列出的博士阶段为 2018–2023 年，未将组内阶段结束直接写成学位授予。",
+      "sourceIds": [
+        "gomezEducation",
+        "gomezOxford"
+      ],
+      "relatedOrganizations": [
+        "oxford"
+      ]
+    },
+    {
+      "id": "devlin-umd-master",
+      "date": "2009",
+      "precision": "year",
+      "lane": "devlin",
+      "type": "education",
+      "short": "获 UMD 硕士",
+      "title": "Jacob Devlin 获马里兰大学计算机科学硕士学位",
+      "summary": "学校校友刊物记载其为 2009 届计算机科学硕士，导师为 Bonnie Dorr。",
+      "sourceIds": [
+        "devlinUMD"
+      ],
+      "relatedOrganizations": [
+        "umd"
+      ]
+    },
+    {
+      "id": "greg-mit-project",
+      "date": "2009-12",
+      "precision": "month",
+      "lane": "greg",
+      "type": "education",
+      "short": "参与 MIT 校园软件",
+      "title": "Greg Brockman 在 MIT 参与校园软件项目",
+      "summary": "MIT 的公开开发记录保留了其在 2009 年 12 月的软件贡献；这条记录不代表学位授予。",
+      "sourceIds": [
+        "reviewGregCampus"
+      ],
+      "relatedOrganizations": [
+        "mit"
+      ]
+    },
+    {
+      "id": "shane-waikato-degree",
+      "date": "1996",
+      "precision": "year",
+      "lane": "shane",
+      "type": "education",
+      "short": "完成怀卡托本科",
+      "title": "Shane Legg 完成怀卡托大学本科阶段",
+      "summary": "USI 的学术活动介绍记载这一年完成本科；硕士论文另按本人目录记录为 1997 年。",
+      "sourceIds": [
+        "reviewShaneUSI"
+      ],
+      "relatedOrganizations": [
+        "waikato"
+      ]
+    },
+    {
+      "id": "shane-usi-phd",
+      "date": "2008",
+      "precision": "year",
+      "lane": "shane",
+      "type": "education",
+      "short": "获 USI 博士",
+      "title": "Shane Legg 获瑞士意大利语区大学博士学位",
+      "summary": "博士论文为《Machine Super Intelligence》，由信息学院授予学位。",
+      "sourceIds": [
+        "reviewShaneUSI",
+        "reviewShaneThesis"
+      ],
+      "relatedOrganizations": [
+        "usi"
+      ]
+    },
+    {
+      "id": "zhou-columbia-master",
+      "date": "2001",
+      "precision": "year",
+      "lane": "zhoujingren",
+      "type": "education",
+      "short": "获哥大硕士",
+      "title": "周靖人获哥伦比亚大学硕士学位",
+      "summary": "学校工程学院校友资料列为 MS 2001。",
+      "sourceIds": [
+        "reviewZhouDegrees"
+      ],
+      "relatedOrganizations": [
+        "columbia"
+      ]
+    },
+    {
+      "id": "zhou-columbia-phd",
+      "date": "2004",
+      "precision": "year",
+      "lane": "zhoujingren",
+      "type": "education",
+      "short": "获哥大博士",
+      "title": "周靖人获哥伦比亚大学计算机科学博士学位",
+      "summary": "学校工程学院校友资料列为 PhD 2004；本人主页确认其研究领域为计算机科学。",
+      "sourceIds": [
+        "reviewZhouDegrees",
+        "zhouBio"
+      ],
+      "relatedOrganizations": [
+        "columbia"
+      ]
+    },
+    {
+      "id": "xie-sjtu-degree",
+      "date": "2013-06",
+      "precision": "month",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "获交大学士",
+      "title": "谢赛宁获上海交通大学计算机科学学士学位",
+      "summary": "本科就读于计算机 ACM 班，毕业年月来自早期本人简历。",
+      "sourceIds": [
+        "xieCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "xie-ucsd-phd",
+      "date": "2018",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "完成 UCSD 博士",
+      "title": "谢赛宁在加州大学圣迭戈分校完成博士阶段",
+      "summary": "博士研究方向为计算机视觉；早期曾在 UCLA 随朱卓文开始研究，不能将 UCLA 的入学记录当作最终授予学校。",
+      "sourceIds": [
+        "xiePhD",
+        "xieCMU"
+      ],
+      "relatedOrganizations": [
+        "ucsd"
+      ]
+    },
+    {
+      "id": "mu-sjtu-bachelor",
+      "date": "2008-06",
+      "precision": "month",
+      "lane": "limu",
+      "type": "education",
+      "short": "获交大学士",
+      "title": "李沐获上海交通大学计算机科学与工程学士学位",
+      "summary": "就读 ACM 班，本科阶段为 2004 年 9 月至 2008 年 6 月。",
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "mu-sjtu-master-entry",
+      "date": "2008-09",
+      "precision": "month",
+      "lane": "limu",
+      "type": "education",
+      "short": "开始交大硕士阶段",
+      "title": "李沐开始在上海交通大学攻读计算机科学与工程硕士",
+      "summary": "早期简历记载自 2008 年 9 月起在读；未从在读资料推断学位授予年份。",
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "leili-sjtu-bachelor",
+      "date": "2006-06",
+      "precision": "month",
+      "lane": "leili",
+      "type": "education",
+      "short": "获交大学士",
+      "title": "李磊获上海交通大学计算机科学学士学位",
+      "summary": "本科为 ACM 荣誉班，之后赴卡内基梅隆大学继续研究。",
+      "sourceIds": [
+        "leiliCV"
+      ],
+      "relatedOrganizations": [
+        "sjtu"
+      ]
+    },
+    {
+      "id": "silver-cambridge-ma",
+      "date": "2000",
+      "precision": "year",
+      "lane": "dsilver",
+      "type": "education",
+      "short": "获剑桥 MA",
+      "title": "David Silver 获剑桥大学 MA 学位",
+      "summary": "UCL 公开学位列表单列 Cambridge MA 2000；不据此推断另有三年的授课型硕士学习。",
+      "sourceIds": [
+        "silverUCL"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "jumper-cambridge-mphil",
+      "date": "2008",
+      "precision": "year",
+      "lane": "jumper",
+      "type": "education",
+      "short": "获剑桥 MPhil",
+      "title": "John Jumper 获剑桥大学理论凝聚态物理 MPhil 学位",
+      "summary": "在卡文迪许实验室开展研究，之后进入 D. E. Shaw 从事蛋白质计算模拟。",
+      "sourceIds": [
+        "jumperCV"
+      ],
+      "relatedOrganizations": [
+        "cambridge"
+      ]
+    },
+    {
+      "id": "yao-physics-tsinghua-degree",
+      "date": "2019",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "获清华物理学士",
+      "title": "姚顺宇获清华大学物理学士学位",
+      "summary": "在基础科学实验班研究非厄米系统，随后赴斯坦福攻读理论物理博士。",
+      "sourceIds": [
+        "yaoPhysCV"
+      ],
+      "relatedOrganizations": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "zhang-nankai-degree",
+      "date": "2005",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "从南开毕业",
+      "title": "张一鸣从南开大学毕业",
+      "summary": "在南开完成软件工程相关本科学业；校方收录的 2016 年本人演讲回顾了 2001 年入学和毕业 11 年的经历。",
+      "sourceIds": [
+        "zhangNankai",
+        "zhangCaixin"
+      ],
+      "relatedOrganizations": [
+        "nankai"
+      ]
+    },
+    {
+      "id": "schulman-caltech-degree",
+      "date": "2010",
+      "precision": "year",
+      "lane": "schulman",
+      "type": "education",
+      "short": "获物理学士",
+      "title": "John Schulman 获加州理工学院物理学学士学位",
+      "summary": "伯克利机器人学习实验室的 2013 年本人简介明确列出 2010 年本科毕业。",
+      "sourceIds": [
+        "reviewSchulmanBS"
+      ],
+      "relatedOrganizations": [
+        "caltech"
+      ]
+    },
+    {
+      "id": "ian-udem-phd",
+      "date": "2014",
+      "precision": "year",
+      "lane": "ian",
+      "type": "education",
+      "short": "完成蒙特利尔博士",
+      "title": "Ian Goodfellow 完成蒙特利尔大学博士阶段",
+      "summary": "校方 2015 年年报将其列为计算机科学与运筹学 2014 届毕业生，之后加入 Google；论文在部分校方目录中的归档年份另列为 2015 年。",
+      "sourceIds": [
+        "reviewIanAlumni",
+        "ianMila"
+      ],
+      "relatedOrganizations": [
+        "udem"
+      ]
+    },
+    {
+      "id": "dario-hertz-fellow",
+      "date": "2007",
+      "precision": "year",
+      "lane": "dario",
+      "type": "education",
+      "short": "获 Hertz 奖学金",
+      "title": "Dario Amodei 获 Hertz 博士奖学金",
+      "summary": "Hertz Foundation 将其列为 2007 届奖学金获得者，资助其博士阶段研究。",
+      "sourceIds": [
+        "darioHertz"
+      ],
+      "relatedOrganizations": [
+        "princeton"
+      ]
+    },
+    {
+      "id": "shane-birth",
+      "date": "1973-11",
+      "precision": "month",
+      "lane": "shane",
+      "type": "life",
+      "short": "出生",
+      "title": "Shane Legg 出生",
+      "summary": "英国公司登记资料记录这位 DeepMind 联合创办人的出生年月。",
+      "sourceIds": [
+        "reviewDeepMindBirths"
+      ]
+    },
+    {
+      "id": "mustafa-birth",
+      "date": "1984-08",
+      "precision": "month",
+      "lane": "mustafa",
+      "type": "life",
+      "short": "出生",
+      "title": "Mustafa Suleyman 出生",
+      "summary": "采用 DeepMind Technologies 董事档案中的出生年月，排除同名的其他公司董事。",
+      "sourceIds": [
+        "reviewDeepMindBirths"
+      ]
+    },
+    {
+      "id": "gomez-birth",
+      "date": "1996-07",
+      "precision": "month",
+      "lane": "gomez",
+      "type": "life",
+      "short": "出生",
+      "title": "Aidan Gomez 出生",
+      "summary": "采用 Cohere UK 董事档案中公开的出生年月。",
+      "sourceIds": [
+        "reviewGomezBirth"
+      ]
+    },
+    {
+      "id": "robin-birth",
+      "date": "1968-11",
+      "precision": "month",
+      "lane": "robinli",
+      "type": "life",
+      "short": "出生",
+      "title": "李彦宏出生",
+      "summary": "官方改革开放杰出贡献拟表彰对象公示记录其出生年月。",
+      "sourceIds": [
+        "reviewRobinBirth"
+      ]
+    },
+    {
+      "id": "zhangyiming-birth",
+      "date": "1983",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "life",
+      "short": "出生",
+      "title": "张一鸣出生",
+      "summary": "全国双创活动周展览手册的参展企业简介记载其出生年份。",
+      "sourceIds": [
+        "reviewZhangBirth"
+      ]
     }
   ],
   "positions": [
@@ -18895,12 +20548,14 @@
       "person": "ilya",
       "org": "toronto",
       "start": "2004",
-      "end": "2012",
-      "role": "2004 年已参加校内本科数学竞赛，先后完成数学本科、计算机硕士和博士。此前在以色列开放大学修读计算机科学。",
+      "end": "2013",
+      "role": "完成数学本科、计算机科学硕士和博士学位；博士年份采用研究生院及原始论文的 2013 年。",
       "sourceIds": [
         "ilyaUndergrad",
         "ilyaAlumni",
-        "ilyaEarlyStudy"
+        "ilyaEarlyStudy",
+        "reviewIlyaSGS",
+        "ilyaPhd"
       ]
     },
     {
@@ -18908,7 +20563,7 @@
       "org": "stanford",
       "start": "2012",
       "end": "2012",
-      "role": "博士毕业后在吴恩达团队做过短期博士后",
+      "role": "2012 年的公开履历记录有吴恩达团队短期研究经历；与多伦多正式博士学位的 2013 年记录并列保留，不据此倒推毕业日。",
       "sourceIds": [
         "ilyaBio",
         "ilyaAlumni"
@@ -18985,11 +20640,12 @@
       "person": "karpathy",
       "org": "stanford",
       "start": "2011",
-      "end": "2015",
-      "role": "在斯坦福攻读博士，设计 CS231n 课程",
+      "end": "2016-08",
+      "role": "2011–2015 年为个人主页所列主要博士研究阶段；博士论文于 2016 年 8 月提交。",
       "sourceIds": [
         "karpathyTimeline",
-        "karpathy"
+        "karpathy",
+        "reviewKarpathyThesis"
       ]
     },
     {
@@ -19359,11 +21015,12 @@
     {
       "person": "feifei",
       "org": "caltech",
-      "start": "2000",
-      "end": "2001",
-      "role": "攻读电气工程硕士",
+      "start": "2001",
+      "end": "2003",
+      "role": "攻读电气工程硕士；采用 2020 年版本人简历所列 2001–2003 年阶段，与博士研究重叠。",
       "sourceIds": [
-        "feifeiCaltech"
+        "feifeiCaltech",
+        "feifeiCV"
       ]
     },
     {
@@ -19476,7 +21133,7 @@
       "person": "andrew",
       "org": "berkeley",
       "start": "1998",
-      "end": "2002",
+      "end": "2003",
       "role": "攻读计算机博士，研究强化学习",
       "sourceIds": [
         "andrewStanford"
@@ -19658,11 +21315,12 @@
       "person": "jia",
       "org": "berkeley",
       "start": "2009",
-      "end": "2013",
-      "role": "攻读计算机博士，开展机器学习和视觉研究",
+      "end": "2014",
+      "role": "攻读计算机博士，开展机器学习与视觉研究；博士论文校方档案为 2014 年。",
       "sourceIds": [
         "jiaPhd",
-        "jiaBio"
+        "jiaBio",
+        "reviewJiaThesis"
       ]
     },
     {
@@ -19804,11 +21462,12 @@
       "person": "wang",
       "org": "tsinghua",
       "start": "2000",
-      "end": "2002",
-      "role": "攻读计算机硕士；校友资料对毕业年份记载有差异",
+      "end": "2003",
+      "role": "2000 年进入计算机系高性能所攻读硕士，2003 年获工学硕士学位。",
       "sourceIds": [
         "wang",
-        "wangSohu"
+        "wangSohu",
+        "reviewWangDegrees"
       ]
     },
     {
@@ -20119,17 +21778,6 @@
       "sourceIds": [
         "jeffBio",
         "jeff2026"
-      ]
-    },
-    {
-      "person": "quoc",
-      "org": "anu",
-      "start": "2007",
-      "end": "2007",
-      "role": "在澳大利亚国立大学和 NICTA 完成本科阶段，师从 Alex Smola",
-      "sourceIds": [
-        "quocBio",
-        "quocEducation"
       ]
     },
     {
@@ -21205,11 +22853,12 @@
     {
       "person": "lisa",
       "org": "mit",
-      "start": "1990",
+      "start": "1986",
       "end": "1994",
       "role": "分别于 1990、1991 和 1994 年获电气工程学士、硕士和博士学位。",
       "sourceIds": [
-        "lisaMIT"
+        "lisaMIT",
+        "earlySuMIT"
       ]
     },
     {
@@ -21307,7 +22956,7 @@
       "org": "stanford",
       "start": "2001",
       "end": "2005",
-      "role": "攻读物理学本科。",
+      "role": "攻读物理与数学本科。",
       "sourceIds": [
         "jaredCV"
       ]
@@ -21478,11 +23127,12 @@
     {
       "person": "leijun",
       "org": "whu",
-      "start": "1991-07",
+      "start": "1987",
       "end": "1991-07",
       "role": "获武汉大学计算机科学学士学位。",
       "sourceIds": [
-        "leiOfficial"
+        "leiOfficial",
+        "earlyLeiWHU"
       ]
     },
     {
@@ -22272,11 +23922,12 @@
     {
       "person": "robinli",
       "org": "pku",
-      "start": "1991",
+      "start": "1987",
       "end": "1991",
       "role": "获得北京大学信息管理学士学位。",
       "sourceIds": [
-        "robinPKU"
+        "robinPKU",
+        "earlyRobinPKU"
       ]
     },
     {
@@ -22670,6 +24321,48 @@
       "sourceIds": [
         "leiliCV",
         "leiliCMU"
+      ]
+    },
+    {
+      "person": "zhoujingren",
+      "org": "columbia",
+      "start": "2001",
+      "end": "2001",
+      "role": "获得哥伦比亚大学硕士学位。",
+      "sourceIds": [
+        "reviewZhouDegrees"
+      ]
+    },
+    {
+      "person": "zhoujingren",
+      "org": "columbia",
+      "start": "2004",
+      "end": "2004",
+      "role": "获得哥伦比亚大学计算机科学博士学位。",
+      "sourceIds": [
+        "reviewZhouDegrees",
+        "zhouBio"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "waikato",
+      "start": "1996",
+      "end": "1996",
+      "role": "完成怀卡托大学本科阶段。",
+      "sourceIds": [
+        "reviewShaneUSI"
+      ]
+    },
+    {
+      "person": "shane",
+      "org": "usi",
+      "start": "2008",
+      "end": "2008",
+      "role": "获得信息学院博士学位，论文为 Machine Super Intelligence。",
+      "sourceIds": [
+        "reviewShaneUSI",
+        "reviewShaneThesis"
       ]
     }
   ],
@@ -23075,11 +24768,12 @@
       "to": "stanford",
       "kind": "move",
       "short": "斯坦福",
-      "title": "博士毕业后赴斯坦福做博士后",
-      "summary": "短期加入吴恩达的研究团队，随后回多伦多参与创业。",
+      "title": "赴斯坦福开展短期研究",
+      "summary": "校友履历将吴恩达团队的这段短期研究记于 2012 年；多伦多正式博士学位档案为 2013 年，区分研究经历和学位日期。",
       "sourceIds": [
         "ilyaBio",
-        "ilyaAlumni"
+        "ilyaAlumni",
+        "reviewIlyaSGS"
       ]
     },
     {
@@ -23091,11 +24785,12 @@
       "kind": "move",
       "short": "DNNresearch",
       "title": "回多伦多联合创办 DNNresearch",
-      "summary": "结束斯坦福博士后研究，回多伦多与 Hinton、Krizhevsky 创业。",
+      "summary": "结束斯坦福短期研究，回到多伦多与 Hinton、Krizhevsky 联合创业。",
       "sourceIds": [
         "ilyaBio",
         "dnn",
-        "alexCHM"
+        "alexCHM",
+        "reviewIlyaSGS"
       ]
     },
     {

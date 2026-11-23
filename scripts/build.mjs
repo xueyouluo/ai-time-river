@@ -64,12 +64,13 @@ for (const source of Object.values(sources)) {
 for (const person of people) {
   assert(events.some(e=>e.lane===person.id||e.people?.includes(person.id)),`Empty person: ${person.id}`);
   assert(positions.some(role=>role.person===person.id),`Missing career intervals: ${person.id}`);
+  for(const note of person.educationNotes||[]){assert(note.text?.trim());checkSources(note.sourceIds);}
 }
 const firstYear=String(meta.displayStart);
 const inView=date=>date>=firstYear;
 const visibleChanges=careerChanges.filter(change=>inView(change.date) && (!change.left || inView(change.left)));
 const visibleBranchIds=new Set(visibleChanges.map(change=>change.id));
-const visibleEvent=event=>inView(event.date)&&!event.bioOnly;
+const visibleEvent=event=>inView(event.date)&&(!event.bioOnly||event.type==='life'&&event.short==='出生');
 const directoryHistory={
   events:events.filter(event=>!visibleEvent(event)||event.branch&&!visibleBranchIds.has(event.branch)),
   positions:positions.filter(role=>!inView(role.start)),
@@ -99,17 +100,15 @@ const [directoryTemplate,directoryStyles,directoryApp]=await Promise.all(
 const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directoryStyles)
   .replace('__DIRECTORY_HISTORY__',()=>scriptJSON(directoryHistory));
 const riverDir=resolve(project,'src/river');
-const [riverTemplate,riverStyles,riverRoutes,riverLibrary,riverPicker,riverApp]=await Promise.all(
-  ['river.html','river.css','routes.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
+const [riverTemplate,riverStyles,riverRoutes,riverScene,riverLibrary,riverPicker,riverApp]=await Promise.all(
+  ['river.html','river.css','routes.js','scene.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
 const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
 const logoCredits=JSON.parse(await readFile(resolve(riverDir,'assets/organizations.json'),'utf8'));
 const artworkThemes=['birth','study','graduation','joining','leaving','appointment','founding','collaboration',
   'merger','finance','publication','research','release','preview','open-release','award','remembrance'];
-const images=Object.fromEntries(await Promise.all(artworkThemes.map(async id=>{
-  const bytes=await readFile(resolve(riverDir,'assets/paintings',id+'.webp'));
-  return [id,'data:image/webp;base64,'+bytes.toString('base64')];
-})));
+const artworkFiles=artworkThemes.map(id=>'paintings/'+id+'.webp');
+const images=Object.fromEntries(artworkThemes.map((id,index)=>[id,'./assets/'+artworkFiles[index]]));
 const avatarGroups=[['people',portraitCredits,personIds],['organizations',logoCredits,organizationIds]];
 const avatarFiles=avatarGroups.flatMap(([folder,records,validIds])=>Object.entries(records).map(([id,credit])=>{
   assert(validIds.has(id) && /^[a-z0-9-]+$/.test(id) && credit.author && new URL(credit.url).protocol==='https:',`Invalid avatar credit: ${id}`);
@@ -137,6 +136,7 @@ ${almanacLabels}
 ${almanacApp}
 ${directoryApp}
 ${riverRoutes}
+${riverScene}
 ${riverLibrary}
 ${riverPicker}
 ${riverApp}
@@ -160,8 +160,8 @@ const document=standalone?`<!doctype html>
 <body>${fragment}</body>
 </html>`:fragment;
 const assetDir=resolve(dirname(target),'assets');
-await Promise.all(avatarGroups.map(([folder])=>mkdir(resolve(assetDir,folder),{recursive:true})));
-await Promise.all(avatarFiles.map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
+await Promise.all(['paintings',...avatarGroups.map(([folder])=>folder)].map(folder=>mkdir(resolve(assetDir,folder),{recursive:true})));
+await Promise.all([...artworkFiles,...avatarFiles].map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
 await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
