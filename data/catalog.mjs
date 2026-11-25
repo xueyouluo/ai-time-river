@@ -9,14 +9,15 @@ import {notableOrganizations,notablePeople,notableSources,notablePositions,notab
 import {platformOrganizations,platformPeople,platformSources,platformPositions,platformChanges,platformEvents} from './baidu-bytedance.mjs';
 import {earlyLifeSources,earlyLifeEvents,earlyPositionUpdates} from './early-life.mjs';
 import {completionSources,completionOrganizations,completionEvents,completionEventUpdates,completionChangeUpdates,completionPositionUpdates,completionExcludedPositions,completionPositions,completionEducationNotes} from './profile-completion.mjs';
+import {dateSources,dateEventUpdates,refineEventDate,refinePositionDates} from './date-refinements.mjs';
 
-// Public milestone records. Dates retain source precision; no synthetic day/month.
+// Dates retain source precision; individually reviewed estimates carry provenance.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-23', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
+  researchedOn: '2026-11-24', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
   scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
-  chronologyPolicy: '事件按来源精度记录。阶段中间年份按公开履历区间展示；资料空白留空。',
+  chronologyPolicy: '事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。',
 };
 
 export const resources = [
@@ -40,11 +41,15 @@ export const positions = [...careerPositions,...researchPositions,...industryPos
       role={...role,...patch.changes,sourceIds:[...new Set([...role.sourceIds,...patch.changes.sourceIds])]};
     }
   }
-  return role;
+  return refinePositionDates(role);
 });
 export const careerChanges = [...originalChanges,...researchChanges,...industryChanges,...notableChanges,...platformChanges].map(change=>{
   const patch=completionChangeUpdates[change.id];
-  return patch?{...change,...patch,sourceIds:[...new Set([...change.sourceIds,...patch.sourceIds])]}:change;
+  const updated=patch?{...change,...patch,sourceIds:[...new Set([...change.sourceIds,...patch.sourceIds])]}:change;
+  const reviewed=refineEventDate(updated);
+  // Career changes use the same date/provenance as their generated event.
+  const {precision,...result}=reviewed;
+  return result;
 });
 
 export const people = [
@@ -74,6 +79,7 @@ export const people = [
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
 export const sources = {
+  ...dateSources,
   ...completionSources,
   ...earlyLifeSources,
   ...careerSources,
@@ -305,6 +311,7 @@ const byEventId = new Map(milestones.map(item=>[item.id,item]));
 for (const change of careerChanges) {
   const existing = byEventId.get(change.id);
   const extra=existing?.place?{branch:change.id,place:existing.place}:{branch:change.id};
+  if(change.dateEvidence) extra.dateEvidence=change.dateEvidence;
   byEventId.set(change.id,event(change.id,change.date,change.person,existing?.type ?? 'work',change.short,change.title,change.summary,change.sourceIds,extra));
 }
 for(const [id,date,lane,name,stage,summary,,participants] of modelReleases) {
@@ -372,4 +379,7 @@ for(const [id,patch] of Object.entries(completionEventUpdates)){
   byEventId.set(id,{...previous,...patch,date,precision:date.length===4?'year':date.length===7?'month':'day',
     sourceIds:[...new Set([...previous.sourceIds,...patch.sourceIds])]});
 }
-export const events = [...byEventId.values()];
+for(const id of Object.keys(dateEventUpdates)){
+  if(!byEventId.has(id)) throw new Error('Unknown date-refined event: '+id);
+}
+export const events = [...byEventId.values()].map(refineEventDate);

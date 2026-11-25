@@ -74,8 +74,9 @@
       id!==subject.id&&orgs.has(id)&&subjects.has(id));
     const institutions=related.length?`<div class="ad-related"><span>相关机构</span>${related.map(id=>
       `<a href="#directory/${id}" data-almanac-link>${safeText(orgs.get(id).name)} ↗</a>`).join('')}</div>`:'';
-    return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(record.date)}</time></div>
-      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
+    const dateLabel=eventDateLabel(record);
+    return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(dateLabel.text)}</time>${dateLabel.note?' · '+dateLabel.note:''}</div>
+      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${record.dateEvidence?`<p>${safeText(eventDateEvidenceText(record))}</p>`:''}${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
   }
 
   function renderProfile(subject) {

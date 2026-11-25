@@ -14,7 +14,6 @@
   const scrub=find('#river-scrub'), date=find('#river-date'), status=find('#river-status');
   const period=find('#river-period'), speedSelect=document.getElementById('river-speed'), dialog=find('dialog');
   const card=find('.rv-route-card'), eventList=find('#river-event-list');
-  const precisionText={year:'精确到年',month:'精确到月',day:'精确到日'};
   const ownerName=owner=>owner.name.split(' · ')[0];
   const titleFor=record=>eventDisplayTitle(record,peopleById);
   const artworkFor=record=>{
@@ -29,7 +28,7 @@
     onSelect:node=>selectNode(node,true),
     onSeek:setDate,
   });
-  const scene=createRiverScene({root,people:peopleById,owners,orgs,
+  const scene=createRiverScene({root,people:peopleById,owners,orgs,artworkFor,
     onSelect:node=>selectNode(node,true),onSeek:setDate,
   });
   const riverTitle=document.getElementById('river-title');
@@ -81,7 +80,8 @@
     for(const node of scope.nodes){
       const year=node.record.date.slice(0,4);
       if(!options.has(year)){const group=document.createElement('optgroup');group.label=year;options.set(year,group);}
-      options.get(year).append(new Option(`${node.record.date} · ${titleFor(node.record)}`,node.record.id));
+      const dateLabel=eventDateLabel(node.record);
+      options.get(year).append(new Option(`${dateLabel.text}${dateLabel.note?' '+dateLabel.note:''} · ${titleFor(node.record)}`,node.record.id));
     }
     const startOption=new Option('路线起点','start');
     period.replaceChildren(startOption,...options.values());
@@ -93,7 +93,8 @@
     eventList.replaceChildren(...scope.nodes.map(node=>{
       const item=document.createElement('li'),button=document.createElement('button');
       button.type='button';button.dataset.sceneEvent=node.record.id;
-      button.innerHTML=`<time datetime="${node.record.date}">${node.record.date}</time><b>${safeText(titleFor(node.record))}</b>`;
+      const dateLabel=eventDateLabel(node.record);
+      button.innerHTML=`<time datetime="${node.record.date}">${safeText(dateLabel.text)}${dateLabel.note?' '+dateLabel.note:''}</time><b>${safeText(titleFor(node.record))}</b>`;
       button.addEventListener('click',()=>selectNode(node,true));
       item.append(button);
       return item;
@@ -118,7 +119,8 @@
       card.querySelector('img').src=assets[artworkFor(record)];
       const when=card.querySelector('time');
       when.dateTime=record.date;
-      when.textContent=record.date+(record.precision==='day'?'':' · '+precisionText[record.precision]);
+      when.textContent=eventDateLabel(record).text+(record.precision==='day'?'':' · '+eventDatePrecisionLabel(record));
+      when.title=eventDateEvidenceText(record);
       card.querySelector('.rv-current-title').textContent=titleFor(record);
       card.querySelector('.rv-current-summary').textContent=record.summary;
       card.querySelector('.rv-current-people').innerHTML=eventParticipantsHTML(record,peopleById);
@@ -147,7 +149,7 @@
       riverTitle.dataset.month=iso.slice(0,7);
       riverTitle.innerHTML=`${iso.slice(0,4)}<small>年</small>${iso.slice(5,7)}<small>月</small>`;
     }
-    const label=current?.time===position?current.record.date:iso;
+    const label=current?.time===position?eventDateLabel(current.record).text:iso;
     if(date.value!==label) date.value=label;
     if(scrub.getAttribute('aria-valuetext')!==label) scrub.setAttribute('aria-valuetext',label);
     previous.disabled=!adjacent(-1);
@@ -172,11 +174,12 @@
     const artwork=artworkFor(record);
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
-    find('.rv-detail-meta').textContent=record.date+'　/　'+ownerName(owners.get(record.lane))+' · '+precisionText[record.precision];
+    find('.rv-detail-meta').textContent=eventDateLabel(record).text+'　/　'+ownerName(owners.get(record.lane))+' · '+eventDatePrecisionLabel(record);
     find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
     const branch=branches.get(record.branch);
     find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
-    find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'');
+    find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'')+
+      (record.dateEvidence?'　'+eventDateEvidenceText(record):'');
     const creditBlock=find('.rv-record-credit');
     creditBlock.replaceChildren();
     const participants=record.paper?'':eventParticipantsHTML(record,peopleById);

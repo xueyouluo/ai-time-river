@@ -81,11 +81,19 @@ function riverActorMotionAt(transition,elapsed,reduced=false) {
     alpha:transition.kind==='exit'?1-progress:1,done:progress===1};
 }
 
-function riverEventDateLabel(date) {
-  const [year,month,day]=date.split('-');
-  return {text:`${year}-${month||'??'}-${day||'??'}`,
-    note:!month?'＊月日待核实':!day?'＊日待核实':''};
+function riverEventDateLabel(record) {
+  return eventDateLabel(record);
 }
+
+const riverEventIcons = {
+  publication:['📄','论文发表'],research:['🔬','科学研究'],
+  study:['📚','求学与学习'],graduation:['🎓','毕业与学位'],
+  joining:['💼','加入机构'],leaving:['🚪','离开机构'],appointment:['👔','任命与任职'],
+  founding:['🚀','创办机构'],collaboration:['🤝','合作'],merger:['🧩','合并与收购'],
+  finance:['💰','融资与上市'],award:['🏆','获奖'],
+  release:['📦','产品发布'],preview:['👀','预览与测试'],'open-release':['🔓','开源发布'],
+  birth:['👶','出生'],remembrance:['🕯️','纪念'],
+};
 
 function placeRiverCaptionsNearPoints(points,left,right,{pointGap=24,top=8}={}) {
   return points.map(point=>{
@@ -126,7 +134,7 @@ function riverActorsForEvent(node,scope,people,owners,capacity=5) {
   return ids.slice(0,capacity);
 }
 
-function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
+function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) {
   const stage=root.querySelector('.rv-scene');
   const canvas=stage.querySelector('canvas'), ctx=canvas.getContext('2d');
   const actorList=stage.querySelector('.rv-scene-actors'), cardList=stage.querySelector('.rv-scene-events');
@@ -314,7 +322,7 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
         card.type='button';
         card.className='rv-scene-event';
         card.dataset.event=id;
-        const label=node.record.date+' · '+eventDisplayTitle(node.record,people);
+        const label=riverEventDateLabel(node.record).text+' · '+eventDisplayTitle(node.record,people);
         card.setAttribute('aria-label',label);
         card.title=label;
         card.innerHTML='<i aria-hidden="true"></i>';
@@ -323,20 +331,30 @@ function createRiverScene({root,people,owners,orgs,onSelect,onSeek}) {
         cardList.append(card);
         const caption=document.createElement('button');
         caption.type='button';caption.className='rv-scene-caption';caption.dataset.event=id;
-        caption.innerHTML='<time></time><b></b><span></span>';
+        caption.innerHTML='<time></time><img class="rv-scene-artwork" alt="" aria-hidden="true"><b></b><span></span>';
         const {record,change}=node;
+        const artwork=artworkFor(record),thumbnail=caption.querySelector('img');
+        thumbnail.src=assets[artwork];thumbnail.dataset.artwork=artwork;
+        thumbnail.width=44;thumbnail.height=44;thumbnail.decoding='async';
+        thumbnail.title='事件示意图';
         const when=caption.querySelector('time');
-        const dateLabel=riverEventDateLabel(record.date);
+        const dateLabel=riverEventDateLabel(record);
         when.dateTime=record.date;when.textContent=dateLabel.text;
+        if(record.dateEvidence) when.title=eventDateEvidenceText(record);
         if(dateLabel.note){
           const note=document.createElement('small');
           note.className='rv-date-precision';note.textContent=dateLabel.note;when.append(note);
         }
         caption.querySelector('b').textContent=record.paper?record.short+' · 共同研究':eventDisplayTitle(record,people);
+        const [symbol,kind]=riverEventIcons[artwork]||riverEventIcons.research;
+        const titleIcon=document.createElement('i');
+        titleIcon.className='rv-scene-title-icon';titleIcon.textContent=symbol;
+        titleIcon.title=kind;titleIcon.setAttribute('aria-hidden','true');
+        caption.querySelector('b').prepend(titleIcon);
         const summary=change?orgs.get(change.from).label+(change.kind==='parallel'?' + ':' → ')+orgs.get(change.to).label:
           record.summary.split(/[。；]/)[0];
         caption.querySelector('span').textContent=summary.length>52?summary.slice(0,52)+'…':summary;
-        caption.setAttribute('aria-label',label+(dateLabel.note?'，'+dateLabel.note:'')+'，查看详情');
+        caption.setAttribute('aria-label',kind+'，'+label+(dateLabel.note?'，'+dateLabel.note:'')+'，查看详情');
         caption.addEventListener('click',()=>onSelect(node,true));
         captions.set(id,caption);cardList.append(caption);
       }

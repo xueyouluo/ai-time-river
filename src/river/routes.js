@@ -349,7 +349,8 @@ function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {
       button.style.cssText=`left:${x}px;top:${markerY}px`;
       const color=trail?.color??railColors.get(record.lane)??railColors.get(scope.org);
       if(color&&kind!=='shared') button.style.setProperty('--trail-color',color);
-      button.title=`${record.date} · ${eventDisplayTitle(record,people)}`;
+      const dateLabel=eventDateLabel(record);
+      button.title=`${dateLabel.text}${dateLabel.note?' '+dateLabel.note:''} · ${eventDisplayTitle(record,people)}`;
       button.setAttribute('aria-label',button.title);
       button.append(document.createElement('i'));
       button.addEventListener('click',()=>onSelect(node,true));

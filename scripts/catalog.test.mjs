@@ -6,7 +6,8 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
-import {events,positions,meta,groups,people,careerChanges} from '../data/catalog.mjs';
+import {events,positions,meta,groups,people,careerChanges,sources} from '../data/catalog.mjs';
+import {dateEventUpdates,datePositionUpdates,refineEventDate} from '../data/date-refinements.mjs';
 import {completionEvents} from '../data/profile-completion.mjs';
 
 const project=fileURLToPath(new URL('..',import.meta.url));
@@ -39,23 +40,26 @@ test('births before 1980 stay available in profiles with their original dates',(
 test('early education milestones reach the page with sourced dates and school links',()=>{
   for(const [id,date,org] of [
     ['bengio-mcgill-entry','1982','mcgill'],['lecun-esiee-degree','1983','esiee'],
-    ['lisa-mit-entry','1986','mit'],['lei-whu-entry','1987','whu'],
-    ['robin-pku-entry','1987','pku'],['demis-qe-entry','1988','qebarnet'],
-    ['tang-ustc-entry','1985','ustc'],['elon-queens-entry','1989','queens'],
+    ['lisa-mit-entry','1986-09','mit'],['lei-whu-entry','1987-09','whu'],
+    ['robin-pku-entry','1987-09','pku'],['demis-qe-entry','1988','qebarnet'],
+    ['tang-ustc-entry','1985-09','ustc'],['elon-queens-entry','1989','queens'],
     ['andrew-berkeley-phd','2003','berkeley'],
   ]){
     const record=main.events.find(item=>item.id===id);
     assert(record,id+' missing');
-    assert.equal(record.date,date);assert.equal(record.precision,'year');
+    assert.equal(record.date,date);assert.equal(record.precision,date.length===4?'year':'month');
     assert.equal(record.type,'education');assert(record.relatedOrganizations.includes(org));
     assert(record.sourceIds.every(key=>main.sources[key]?.url.startsWith('https://')));
   }
 });
 
-test('new entry events and existing profile intervals agree',()=>{
+test('approximate admissions preserve the original year-wide career interval',()=>{
   for(const [person,org,start] of [['lisa','mit','1986'],['leijun','whu','1987'],['robinli','pku','1987']]){
     const interval=positions.find(role=>role.person===person&&role.org===org);
     assert.equal(interval.start,start);
+    const entry=events.find(record=>record.lane===person&&record.dateEvidence?.originalDate===start&&record.type==='education');
+    assert.equal(entry.dateEvidence.kind,'inferred');
+    assert.equal(entry.date.slice(0,4),interval.start);
   }
   assert.equal(positions.find(role=>role.person==='andrew'&&role.org==='berkeley').end,'2003');
 });
@@ -80,7 +84,7 @@ test('formal thesis and degree records override abbreviated career summaries',()
   const ilya=main.events.find(record=>record.id==='ilya-phd');
   assert.equal(ilya.date,'2013');assert(ilya.sourceIds.includes('reviewIlyaSGS'));
   const jia=main.events.find(record=>record.id==='jia-phd');
-  assert.equal(jia.date,'2014');assert(jia.sourceIds.includes('reviewJiaThesis'));
+  assert.equal(jia.date,'2014-05');assert(jia.sourceIds.includes('reviewJiaThesis'));
   const karpathy=main.events.find(record=>record.id==='karpathy-thesis');
   assert.equal(karpathy.date,'2016-08');assert.equal(karpathy.precision,'month');
   assert.deepEqual([...educationLabel(karpathy,null,null,schools)],['提交','博士论文']);
@@ -92,7 +96,52 @@ test('reviewed degree dates and all versions of the profile intervals agree',()=
   const doctorate=positions.find(role=>role.person==='feifei'&&role.role.startsWith('攻读电气工程博士'));
   assert.equal(doctorate.end,'2005');
   assert.equal(positions.find(role=>role.person==='wang'&&role.role.includes('硕士')).end,'2003');
-  assert.equal(positions.find(role=>role.person==='jia'&&role.org==='berkeley').end,'2014');
+  assert.equal(positions.find(role=>role.person==='jia'&&role.org==='berkeley').end,'2014-05');
+});
+
+test('refined dates retain original precision, provenance and their published source links',()=>{
+  for(const [id,patch] of Object.entries(dateEventUpdates)){
+    const record=events.find(record=>record.id===id);
+    assert.equal(record.date,patch.date,id);
+    assert.equal(record.dateEvidence.originalDate,patch.date.slice(0,4),id);
+    assert.equal(record.dateEvidence.kind,patch.kind,id);
+    assert.deepEqual(refineEventDate(record),record,id+' lost original date on repeat application');
+    assert(record.dateEvidence.basis.length>10,id);
+    assert(record.dateEvidence.sourceIds.length>0,id);
+    for(const ref of record.dateEvidence.sourceIds){
+      assert(record.sourceIds.includes(ref),id);assert(sources[ref]?.url.startsWith('https://'),id);
+    }
+    const built=main.events.find(item=>item.id===id)||history.events.find(item=>item.id===id);
+    assert.deepEqual(built.dateEvidence,record.dateEvidence,id+' dropped provenance during build');
+    if(patch.kind==='inferred') assert.equal(record.precision,'month',id+' invented an exact day');
+  }
+  assert.equal(events.find(record=>record.id==='jia-deng-phd').date,'2012-06');
+  assert.equal(events.find(record=>record.id==='jia-caffe').date,'2014-06-20');
+});
+
+test('reviewed branch dates and source-confirmed career endpoints stay synchronized',()=>{
+  for(const change of careerChanges.filter(change=>change.dateEvidence)){
+    const event=events.find(record=>record.branch===change.id);
+    assert.equal(change.date,event.date,change.id);
+    assert.deepEqual(change.dateEvidence,event.dateEvidence,change.id);
+  }
+  for(const patch of datePositionUpdates){
+    const target=events.find(record=>record.id===patch.event).date;
+    assert(positions.some(role=>role.person===patch.person&&role.org===patch.org&&role[patch.edge]===target),patch.event);
+  }
+  assert(events.filter(record=>record.type==='life').every(record=>!record.dateEvidence),'Do not estimate birthdays');
+});
+
+test('inferred months are distinguishable in shared date formatting and evidence text',()=>{
+  const dates=vm.runInNewContext(readFileSync(join(project,'src/event-dates.js'),'utf8')+'\n({eventDateLabel,eventDatePrecisionLabel,eventDateEvidenceText})');
+  const inferred=events.find(record=>record.id==='lei-whu-entry');
+  assert.equal(dates.eventDateLabel(inferred).text,'约 1987-09');
+  assert.equal(dates.eventDatePrecisionLabel(inferred),'＊月份推断');
+  assert.match(dates.eventDateEvidenceText(inferred),/实际报到月份未公开/);
+  const confirmed=events.find(record=>record.id==='jia-deng-phd');
+  assert.equal(dates.eventDateLabel(confirmed).text,'2012-06');
+  assert.equal(dates.eventDatePrecisionLabel(confirmed),'精确到月');
+  assert.match(dates.eventDateEvidenceText(confirmed),/June 2012/);
 });
 
 test('short research visits do not falsely imply an earlier doctoral degree',()=>{

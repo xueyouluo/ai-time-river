@@ -268,7 +268,8 @@
     const description=escape(`${lead} · ${action}：${descriptions.join('；')}`);
     const canArrive=record || !orgRow && startsHere(span);
     const date=record?.date || span?.start;
-    const stamp=date?.length===7?Number(date.slice(5))+'月':date?.length===10?date.slice(5).replace('-','.') : '';
+    const knownStamp=date?.length===7?Number(date.slice(5))+'月':date?.length===10?date.slice(5).replace('-','.') : '';
+    const stamp=knownStamp&&record?.dateEvidence?.kind==='inferred'?'约'+knownStamp+'＊':knownStamp;
     const more=rows.length>1?`+${rows.length-1}`:'';
     const caption=cell>=103?[stamp,more].filter(Boolean).join(' · '):more||stamp;
     const meta=verb.length*11+caption.length*7+24<=cell?caption:'';
@@ -916,13 +917,13 @@
     }).join('');
   }
   function eventHTML(event) {
-    const precision={year:'精确到年',month:'精确到月',day:'精确到日'}[event.precision];
+    const precision=eventDatePrecisionLabel(event);
     const change=branches.get(event.branch);
     const context=eventParticipantsHTML(event,peopleById);
     const kind=event.model?event.model.name+' · '+event.model.stage:(kinds[event.type]||'公开事件');
     const artwork=eventArtwork(event,change,change?rolesFor(change.person):[]);
     const owner=isPublication(event)?'':`<div class="aa-owner">${escape(name(event.lane))}</div>`;
-    return `<article class="aa-record" data-event="${event.id}"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(event.date)}</time> · ${precision}</div><h3>${escape(eventDisplayTitle(event,peopleById))}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
+    return `<article class="aa-record" data-event="${event.id}"><div class="aa-record-head"><div><div class="aa-date"><time datetime="${escape(event.date)}">${escape(eventDateLabel(event).text)}</time> · ${precision}</div><h3>${escape(eventDisplayTitle(event,peopleById))}</h3>${owner}</div><img alt="" loading="lazy" src="${assets[artwork]}"></div>${change?branchDiagram(change,groupById):''}<p>${escape(event.summary)}</p>${event.dateEvidence?`<p class="aa-meta">${escape(eventDateEvidenceText(event))}</p>`:''}${context}<div class="aa-meta">${escape(kind)}${event.place?' · '+escape(event.place):''}</div><div class="aa-sources">${sourceLinks(event.sourceIds)}</div></article>`;
   }
   function positionsHTML(roles,owner,selectedYear,heading='求学与任职阶段') {
     if(!roles.length) return '';

@@ -48,7 +48,9 @@ const profiles=people.map(person=>{
   return {id:person.id,name:person.name,reviewedOn:'2026-11-23',
     reviewScope:'出生与求学覆盖、已有来源对照、日期语义、身份归属；不等于所有职业及研究事实的全文来源审计',
     birth:births[0]?{date:births[0].date,precision:births[0].precision,sourceIds:births[0].sourceIds}:null,
-    education:education.map(record=>({id:record.id,date:record.date,title:record.title,sourceIds:record.sourceIds})),
+    education:education.map(record=>({id:record.id,date:record.date,title:record.title,sourceIds:record.sourceIds,
+      ...(record.dateEvidence?{dateEvidence:record.dateEvidence}:{})})),
+    dateRefinements:records.filter(record=>record.dateEvidence).map(record=>({id:record.id,date:record.date,...record.dateEvidence})),
     undatedEducation:person.educationNotes||[],newEventIds:newRecords.map(record=>record.id),
     correctedEventIds:records.filter(record=>correctedIds.has(record.id)).map(record=>record.id),
     reviewNote:issues[person.id]|| (newRecords.length?'已补充有来源的阶段节点，未按通常学制倒推出未公开日期。':'复查现有节点及关联履历，未为增加数量而重复已有事实；没有依据的日期留空。'),
@@ -62,7 +64,11 @@ for(const record of events){
   const key=JSON.stringify([record.lane,record.date,record.type,record.title]);
   assert(!seen.has(key),'Duplicate same-person event: '+record.id);seen.add(key);
 }
-const report={reviewedOn:'2026-11-23',summary:{people:people.length,
+const refinedDates=events.filter(record=>record.dateEvidence);
+const report={reviewedOn:'2026-11-23',dateReview:{reviewedOn:'2026-11-24',
+  refinedEvents:refinedDates.length,verified:refinedDates.filter(record=>record.dateEvidence.kind==='verified').length,
+  inferred:refinedDates.filter(record=>record.dateEvidence.kind==='inferred').length,
+  remainingYearOnly:events.filter(record=>record.precision==='year').length},summary:{people:people.length,
   newlyAddedEvents:completionEvents.length,peopleWithNewEvents:profiles.filter(profile=>profile.newEventIds.length).length,
   newBirthEvents:completionEvents.filter(fields=>fields[3]==='life').length,
   profilesWithBirth:profiles.filter(profile=>profile.birth).length,
@@ -79,7 +85,7 @@ const htmlArgument=process.argv.indexOf('--html');
 if(htmlArgument!==-1){
   const path=resolve(process.argv[htmlArgument+1]);
   const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const rows=profiles.map(profile=>`<tr><th><a href="./index.html#directory/${profile.id}">${escape(profile.name)}</a></th><td>${profile.birth?.date||'＊ 待核实'}</td><td>${profile.education.length} 条${profile.education.length?'':' ＊'}</td><td>${profile.newEventIds.length}</td><td>${escape(profile.reviewNote)}${profile.pending.length?'<p class="pending">'+profile.pending.map(note=>'＊ '+escape(note)).join('；')+'</p>':''}<details><summary>查看求学节点与来源</summary>${profile.education.map(record=>`<p>${escape(record.date)} · ${escape(record.title)}</p>`).join('')}${profile.sources.map(source=>`<a target="_blank" rel="noopener" href="${escape(source.url)}">${escape(source.publisher)} · ${escape(source.title)}</a>`).join('<br>')}</details></td></tr>`).join('');
+  const rows=profiles.map(profile=>`<tr><th><a href="./index.html#directory/${profile.id}">${escape(profile.name)}</a></th><td>${profile.birth?.date||'＊ 待核实'}</td><td>${profile.education.length} 条${profile.education.length?'':' ＊'}</td><td>${profile.newEventIds.length}</td><td>${escape(profile.reviewNote)}${profile.pending.length?'<p class="pending">'+profile.pending.map(note=>'＊ '+escape(note)).join('；')+'</p>':''}<details><summary>查看求学节点与来源</summary>${profile.education.map(record=>`<p>${record.dateEvidence?.kind==='inferred'?'约 ':''}${escape(record.date)}${record.dateEvidence?.kind==='inferred'?' ＊月份推断':''} · ${escape(record.title)}</p>${record.dateEvidence?'<p>'+escape(record.dateEvidence.basis)+'</p>':''}`).join('')}${profile.sources.map(source=>`<a target="_blank" rel="noopener" href="${escape(source.url)}">${escape(source.publisher)} · ${escape(source.title)}</a>`).join('<br>')}</details></td></tr>`).join('');
   await mkdir(dirname(path),{recursive:true});
   await writeFile(path,`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人物资料复查 · 69 人</title><style>body{margin:0 auto;padding:24px;max-width:1400px;background:#081321;color:#dce6f4;font:14px/1.65 system-ui}h1{font-size:26px}a{color:#8ed9ff}input{padding:10px 12px;width:min(380px,90%);background:#14243a;color:inherit;border:1px solid #536984;border-radius:8px}table{border-collapse:collapse;width:100%;margin-top:18px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #35485e}th{min-width:120px}td:last-child{min-width:220px}.pending{color:#ffd38d;margin-bottom:0}summary{cursor:pointer}details{margin-top:8px}details a{font-size:12px}@media(max-width:650px){body{padding:14px}.scroll{overflow:auto}table{min-width:720px}}</style><h1>人物资料复查 · ${report.summary.people} 人</h1><p>本轮新增 ${report.summary.newlyAddedEvents} 条事件，涉及 ${report.summary.peopleWithNewEvents} 位人物。${report.summary.profilesWithDatedEducation} 人已有带日期的求学节点。仍有 ${report.summary.birthDatesPending} 人的出生日期、${report.summary.datedEducationPending} 人的求学日期待核实。</p><p>范围：出生与求学记录、日期语义及人物归属。本表列出已收录出处与尚存空缺，不能视为全部职业与研究事实的来源审计。只确认学校、尚未确认年份的学历保留在人物档案。</p><p class="pending">＊ 表示该项日期待核实；已有资料照常展示。</p><label>筛选人物或待核实项 <input id="filter" placeholder="姓名、待核实、论文……"></label><div class="scroll"><table><thead><tr><th>人物</th><th>出生</th><th>求学节点</th><th>本轮新增</th><th>复查说明</th></tr></thead><tbody>${rows}</tbody></table></div><script>document.querySelector('input').addEventListener('input',event=>{const term=event.target.value.toLowerCase();for(const row of document.querySelectorAll('tbody tr'))row.hidden=!row.textContent.toLowerCase().includes(term);});</script></html>`);
 }

@@ -202,11 +202,15 @@
 .rv-scene-actors a[data-current] b {color:#fff4d7;text-shadow:0 0 12px #ffcf7744}
 .rv-scene-actors a[data-current] :is(img,i) {border-color:var(--rv-gold);box-shadow:0 0 0 2px #ffd38b40,0 0 20px #ffd38b38}
 .rv-scene-actors a[data-current] small {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#time-river .rv-scene-caption {position:absolute;z-index:4;display:grid;gap:2px;padding:6px 8px;border:1px solid #e7bd72ad;border-radius:9px;background:#17253bf5;box-shadow:0 6px 20px #0006;text-align:left;color:#fff2d9;pointer-events:auto;overflow:hidden}
-.rv-scene-caption time {display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding-left:6px;border-left:3px solid var(--event-color);color:var(--rv-gold);font:12px/1.3 var(--rv-mono)}
+#time-river .rv-scene-caption {position:absolute;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"date date" "title artwork" "summary artwork";gap:2px 8px;padding:6px 8px;border:1px solid #e7bd72ad;border-radius:9px;background:#17253bf5;box-shadow:0 6px 20px #0006;text-align:left;color:#fff2d9;pointer-events:auto;overflow:hidden}
+.rv-scene-caption time {grid-area:date;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding-left:6px;border-left:3px solid var(--event-color);color:var(--rv-gold);font:12px/1.3 var(--rv-mono)}
 .rv-scene-caption .rv-date-precision {font:10px/1.3 system-ui;color:#bfcee3;white-space:nowrap}
-.rv-scene-caption b {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.4;font-weight:650}
-.rv-scene-caption span {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.4;color:#bfcee3}
+.rv-scene-caption .rv-scene-artwork {grid-area:artwork;align-self:center;width:44px;height:44px;box-sizing:border-box;border:1px solid #ffffff24;border-radius:6px;object-fit:cover;pointer-events:none}
+.rv-scene-caption b {grid-area:title;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px;line-height:1.4;font-weight:650}
+.rv-scene-caption .rv-scene-title-icon {display:inline-block;width:16px;margin-right:4px;font:15px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;vertical-align:-1px}
+.rv-scene-caption span {grid-area:summary;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.4;color:#bfcee3}
+#time-river .rv-scene[data-narrow] .rv-scene-caption {grid-template-columns:minmax(0,1fr) 36px;column-gap:6px}
+.rv-scene[data-narrow] .rv-scene-artwork {width:36px;height:36px}
 .rv-scene-caption:hover {border-color:var(--rv-gold)!important;background:#1a2d46!important}
 .rv-scene-event:is(:hover,:focus-visible)+.rv-scene-caption {outline:1px solid var(--rv-gold);outline-offset:2px}
 .rv-parallel-label {

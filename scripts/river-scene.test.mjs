@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
-const source=readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
+const source=readFileSync(new URL('../src/event-dates.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
 const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
   vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
 const event=(...ids)=>({ids});
@@ -76,10 +76,12 @@ test('bulk person selection does not add institution-only actors',()=>{
   assert.deepEqual([...actorsForEvent(unrelated,scope,people,owners)],[]);
 });
 
-test('event dates show year-month-day slots without inventing unknown months or days',()=>{
-  assert.deepEqual({...dateLabel('1983')},{text:'1983-??-??',note:'＊月日待核实'});
-  assert.deepEqual({...dateLabel('1980-10')},{text:'1980-10-??',note:'＊日待核实'});
+test('event dates stop at the known precision without unknown slots',()=>{
+  assert.deepEqual({...dateLabel('1983')},{text:'1983',note:''});
+  assert.deepEqual({...dateLabel('1980-10')},{text:'1980-10',note:''});
   assert.deepEqual({...dateLabel('2023-05-01')},{text:'2023-05-01',note:''});
+  assert.deepEqual({...dateLabel({date:'2012-06',dateEvidence:{kind:'verified'}})},{text:'2012-06',note:''});
+  assert.deepEqual({...dateLabel({date:'1987-09',dateEvidence:{kind:'inferred'}})},{text:'约 1987-09',note:'＊月份推断'});
 });
 
 test('incoming actors rise when their event enters the right edge, before reaching the center',()=>{

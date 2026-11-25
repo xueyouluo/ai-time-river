@@ -28,6 +28,15 @@ for (const event of events) {
   const expected=event.date.length===4?'year':event.date.length===7?'month':'day';
   assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
   checkSources(event.sourceIds);
+  if(event.dateEvidence){
+    const evidence=event.dateEvidence;
+    assert(['verified','inferred'].includes(evidence.kind),`Unknown date evidence: ${event.id}`);
+    checkDate(evidence.originalDate);checkSources(evidence.sourceIds);
+    assert.equal(evidence.originalDate.slice(0,4),event.date.slice(0,4),`Changed year without review: ${event.id}`);
+    assert(evidence.basis?.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(evidence.reviewedOn),`Missing date provenance: ${event.id}`);
+    assert(evidence.sourceIds.every(id=>event.sourceIds.includes(id)),`Detached date source: ${event.id}`);
+    if(evidence.kind==='inferred') assert.equal(event.precision,'month',`Estimated exact day: ${event.id}`);
+  }
   for(const id of event.people||[]) assert(personIds.has(id),`Unknown person: ${id}`);
   for(const id of event.relatedOrganizations||[]) assert(organizationIds.has(id),`Unknown related organization: ${id}`);
   for(const member of event.participants||[]) {
@@ -52,6 +61,7 @@ for(const change of careerChanges) {
   assert(personIds.has(change.person) && organizationIds.has(change.from) && organizationIds.has(change.to));
   assert(change.from!==change.to && ['move','parallel','resume','join'].includes(change.kind));
   assert(events.some(event=>event.branch===change.id && event.lane===change.person),`Missing branch event: ${change.id}`);
+  assert.equal(events.find(event=>event.branch===change.id).date,change.date,`Branch date mismatch: ${change.id}`);
   if(change.left) {
     checkDate(change.left);
     assert(change.left<=change.date || change.left.startsWith(change.date+'-'));
@@ -90,7 +100,7 @@ const viewData={
 };
 const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
 assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
-const [styles,almanacApp,almanacLabels,sharedVisuals,navigation]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
+const [styles,almanacApp,almanacLabels,sharedVisuals,navigation,eventDates]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js','event-dates.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
   .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
@@ -130,6 +140,7 @@ const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).repla
 <script>{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON({...portraitCredits,...logoCredits})};
+${eventDates}
 ${sharedVisuals}
 ${navigation}
 ${almanacLabels}

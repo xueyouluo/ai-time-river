@@ -24,7 +24,8 @@ function createRecordLibrary(root,records,owners,openRecord) {
       const item=document.createElement('li');
       const button=document.createElement('button');
       button.type='button';button.dataset.record=record.id;
-      button.innerHTML=`<time datetime="${record.date}">${record.date}</time><span><b>${safeText(title)}</b><small>${safeText(description)}</small></span><span class="rv-library-owner">${safeText(owner)}</span>`;
+      const dateLabel=eventDateLabel(record);
+      button.innerHTML=`<time datetime="${record.date}">${safeText(dateLabel.text)}${dateLabel.note?' '+dateLabel.note:''}</time><span><b>${safeText(title)}</b><small>${safeText(description)}</small></span><span class="rv-library-owner">${safeText(owner)}</span>`;
       button.addEventListener('click',()=>openRecord(record));
       item.append(button);
       rows.push(item);

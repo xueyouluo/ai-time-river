@@ -2,14 +2,14 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-23",
+    "researchedOn": "2026-11-24",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
     "asOf": "2026-11-19",
     "scope": "主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。",
     "geographyPolicy": "地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。",
-    "chronologyPolicy": "事件按来源精度记录。阶段中间年份按公开履历区间展示；资料空白留空。"
+    "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。"
   },
   "groups": [
     {
@@ -1570,6 +1570,54 @@
     }
   ],
   "sources": {
+    "dateDengThesis": {
+      "title": "Large Scale Visual Recognition — Jia Deng, thesis cover: June 2012",
+      "url": "https://www.cs.princeton.edu/techreports/2012/923.pdf",
+      "publisher": "Princeton University",
+      "access": "paper"
+    },
+    "dateSuThesis": {
+      "title": "Lisa T. Su doctoral thesis — cover: September 1994; submitted August 19",
+      "url": "https://dspace.mit.edu/entities/publication/a10e4339-0304-4e18-8183-c14b5ba8c424",
+      "publisher": "MIT Libraries",
+      "access": "paper"
+    },
+    "dateNgThesis": {
+      "title": "Andrew Y. Ng master thesis — cover: September 1998; submitted August 20",
+      "url": "https://dspace.mit.edu/entities/publication/c0000aeb-afa5-4193-90e4-6e9b02edf4a9",
+      "publisher": "MIT Libraries",
+      "access": "paper"
+    },
+    "dateTangThesis": {
+      "title": "Transform Texture Classification — thesis submitted May 28, 1996",
+      "url": "https://dspace.mit.edu/entities/publication/780a4dbd-6227-429d-b457-861f9ea306c5",
+      "publisher": "MIT Libraries / WHOI",
+      "access": "paper"
+    },
+    "dateLeNet": {
+      "title": "Gradient-based Learning Applied to Document Recognition — November 1998",
+      "url": "https://proceedingsoftheieee.ieee.org/gradient-based-learning-applied-to-document-recognition/",
+      "publisher": "IEEE",
+      "access": "page"
+    },
+    "dateMoE": {
+      "title": "Adaptive Mixtures of Local Experts — Neural Computation 3(1), March 1991",
+      "url": "https://ieeexplore.ieee.org/document/6797059",
+      "publisher": "MIT Press / IEEE Xplore",
+      "access": "index"
+    },
+    "dateKaimingMIT": {
+      "title": "School of Engineering welcomes new faculty — Kaiming He joined in February 2024",
+      "url": "https://news.mit.edu/2024/school-engineering-welcomes-new-faculty-0523",
+      "publisher": "MIT News",
+      "access": "page"
+    },
+    "dateXiaomi": {
+      "title": "About Xiaomi — founded April 6, 2010",
+      "url": "https://www.mi.com/global/about/",
+      "publisher": "Xiaomi",
+      "access": "page"
+    },
     "reviewIlyaSGS": {
       "title": "Ilya Sutskever — PhD (2013)",
       "url": "https://www.sgs.utoronto.ca/profile/ilya-sutskever/",
@@ -5647,8 +5695,8 @@
     },
     {
       "id": "wang-tsinghua",
-      "date": "1996",
-      "precision": "year",
+      "date": "1996-09",
+      "precision": "month",
       "lane": "wang",
       "type": "education",
       "short": "清华",
@@ -5660,19 +5708,31 @@
         "wang"
       ],
       "branch": "wang-tsinghua",
-      "place": "中国 · 北京（机构地点）"
+      "place": "中国 · 北京（机构地点）",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1996",
+        "basis": "原始履历确认 1996 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "wangChengdu",
+          "wangEarly",
+          "wang"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "lenet",
-      "date": "1998",
-      "precision": "year",
+      "date": "1998-11",
+      "precision": "month",
       "lane": "att",
       "type": "research",
       "short": "LeNet",
       "title": "LeNet · Gradient-Based Learning Applied to Document Recognition",
       "summary": "展示卷积网络在手写数字与文档识别中的应用。",
       "sourceIds": [
-        "lenet"
+        "lenet",
+        "dateLeNet"
       ],
       "paper": {
         "title": "Gradient-Based Learning Applied to Document Recognition",
@@ -5697,33 +5757,62 @@
       "people": [
         "lecun",
         "bengio"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1998",
+        "basis": "IEEE 期刊官网明确列出论文发表于 November 1998。",
+        "sourceIds": [
+          "dateLeNet"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "lecun-lenet",
-      "date": "1998",
-      "precision": "year",
+      "date": "1998-11",
+      "precision": "month",
       "lane": "lecun",
       "type": "research",
       "short": "LeNet",
       "title": "共同发表 LeNet 相关论文",
       "summary": "卷积神经网络在文档与手写数字识别中的代表性工作。",
       "sourceIds": [
-        "lenet"
-      ]
+        "lenet",
+        "dateLeNet"
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1998",
+        "basis": "与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。",
+        "sourceIds": [
+          "dateLeNet"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "bengio-lenet",
-      "date": "1998",
-      "precision": "year",
+      "date": "1998-11",
+      "precision": "month",
       "lane": "bengio",
       "type": "research",
       "short": "LeNet",
       "title": "共同发表文档识别论文",
       "summary": "论文作者之一；与 LeCun 等人合作。",
       "sourceIds": [
-        "lenet"
-      ]
+        "lenet",
+        "dateLeNet"
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1998",
+        "basis": "与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。",
+        "sourceIds": [
+          "dateLeNet"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tang-cuhk",
@@ -5755,8 +5844,8 @@
     },
     {
       "id": "wang-master",
-      "date": "2000",
-      "precision": "year",
+      "date": "2000-09",
+      "precision": "month",
       "lane": "wang",
       "type": "education",
       "short": "清华硕士",
@@ -5764,7 +5853,16 @@
       "summary": "清华资料列为 2000 级硕士校友；不将入学年误作毕业年。",
       "sourceIds": [
         "wang"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2000",
+        "basis": "原始履历确认 2000 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "wang"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tang-mmlab",
@@ -5798,8 +5896,8 @@
     },
     {
       "id": "nlm",
-      "date": "2003",
-      "precision": "year",
+      "date": "2003-02",
+      "precision": "month",
       "lane": "udem",
       "type": "research",
       "short": "神经语言模型",
@@ -5829,12 +5927,21 @@
       },
       "people": [
         "bengio"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2003",
+        "basis": "JMLR 原始论文目录标注 3(Feb):1137–1155, 2003。",
+        "sourceIds": [
+          "nlm"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "bengio-nlm",
-      "date": "2003",
-      "precision": "year",
+      "date": "2003-02",
+      "precision": "month",
       "lane": "bengio",
       "type": "research",
       "short": "语言模型",
@@ -5842,7 +5949,16 @@
       "summary": "学习词表示与概率语言模型的重要早期工作。",
       "sourceIds": [
         "nlm"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2003",
+        "basis": "与机构节点相同的论文，JMLR 原始目录标注 2003 年 2 月。",
+        "sourceIds": [
+          "nlm"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "feifei-phd",
@@ -6336,8 +6452,8 @@
     },
     {
       "id": "jia-phd",
-      "date": "2014",
-      "precision": "year",
+      "date": "2014-05",
+      "precision": "month",
       "lane": "jia",
       "type": "education",
       "short": "完成博士论文",
@@ -6350,7 +6466,16 @@
       "place": "美国 · 伯克利（机构地点）",
       "relatedOrganizations": [
         "berkeley"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2014",
+        "basis": "伯克利博士论文档案及 BibTeX 标注 May 2014；日期指论文归档月份。",
+        "sourceIds": [
+          "reviewJiaThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "gan",
@@ -6478,16 +6603,25 @@
     },
     {
       "id": "jia-caffe",
-      "date": "2014",
-      "precision": "year",
+      "date": "2014-06-20",
+      "precision": "day",
       "lane": "jia",
       "type": "research",
       "short": "Caffe",
       "title": "Caffe 论文公开",
-      "summary": "Caffe 作者之一；本节点是论文年份，不是框架最早开源日期。",
+      "summary": "Caffe 论文于 2014 年 6 月 20 日提交 arXiv；本节点记录论文公开，不是框架最早开源日期。",
       "sourceIds": [
         "caffe"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2014",
+        "basis": "arXiv 原始记录的 v1 提交日期为 20 Jun 2014；此处是论文公开日期，不是框架首次开源日期。",
+        "sourceIds": [
+          "caffe"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tang-sensetime",
@@ -9124,8 +9258,8 @@
     },
     {
       "id": "jia-deng-phd",
-      "date": "2012",
-      "precision": "year",
+      "date": "2012-06",
+      "precision": "month",
       "lane": "jiadeng",
       "type": "education",
       "short": "博士",
@@ -9133,8 +9267,18 @@
       "summary": "在博士阶段参与创建 ImageNet。",
       "sourceIds": [
         "jiaDengAlumni",
-        "jiaDengBio"
-      ]
+        "jiaDengBio",
+        "dateDengThesis"
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2012",
+        "basis": "普林斯顿博士论文封面明确标注 June 2012；按论文完成阶段记录，不补造学位授予日。",
+        "sourceIds": [
+          "dateDengThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "jeff-google",
@@ -9512,16 +9656,26 @@
     },
     {
       "id": "lisa-mit-phd",
-      "date": "1994",
-      "precision": "year",
+      "date": "1994-09",
+      "precision": "month",
       "lane": "lisa",
       "type": "education",
       "short": "取得博士学位",
       "title": "苏姿丰获 MIT 电气工程博士学位",
       "summary": "此前已在 MIT 获得电气工程学士和硕士学位。",
       "sourceIds": [
-        "lisaMIT"
-      ]
+        "lisaMIT",
+        "dateSuThesis"
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1994",
+        "basis": "MIT 博士学位论文封面标注 September 1994；8 月 19 日是论文提交日，不作为学位授予日。",
+        "sourceIds": [
+          "dateSuThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "lisa-amd-ceo",
@@ -9767,8 +9921,8 @@
     },
     {
       "id": "zhou-apollo",
-      "date": "2014",
-      "precision": "year",
+      "date": "2014-10",
+      "precision": "month",
       "lane": "zhoujingren",
       "type": "research",
       "short": "发表 Apollo",
@@ -9780,7 +9934,16 @@
       ],
       "relatedOrganizations": [
         "microsoft"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2014",
+        "basis": "USENIX 出版引文明确为 October 2014，页面另载论文 10 月 6 日开放；不用页面上与会期冲突的 8 月录入时间。",
+        "sourceIds": [
+          "zhouOSDI"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "zhou-alibaba",
@@ -10058,15 +10221,16 @@
     },
     {
       "id": "xiaomi-founding",
-      "date": "2010",
-      "precision": "year",
+      "date": "2010-04-06",
+      "precision": "day",
       "lane": "xiaomi",
       "type": "founding",
       "short": "小米成立",
       "title": "小米集团成立",
       "summary": "雷军是公司联合创始人。",
       "sourceIds": [
-        "leiOfficial"
+        "leiOfficial",
+        "dateXiaomi"
       ],
       "people": [
         "leijun"
@@ -10077,7 +10241,16 @@
           "role": "公司联合创办人",
           "person": "leijun"
         }
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2010",
+        "basis": "小米官网明确写明公司创办于 April 6, 2010。",
+        "sourceIds": [
+          "dateXiaomi"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "xiaomi-llm-team",
@@ -10290,8 +10463,8 @@
     },
     {
       "id": "yao-rain-tsinghua",
-      "date": "2015",
-      "precision": "year",
+      "date": "2015-09",
+      "precision": "month",
       "lane": "yaoshunyu-tencent",
       "type": "education",
       "short": "入读清华",
@@ -10303,7 +10476,17 @@
       ],
       "relatedOrganizations": [
         "tsinghua"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2015",
+        "basis": "原始履历确认 2015 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "yaoAgentTencent",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "yao-rain-princeton",
@@ -10617,8 +10800,8 @@
     },
     {
       "id": "yao-physics-tsinghua",
-      "date": "2015",
-      "precision": "year",
+      "date": "2015-09",
+      "precision": "month",
       "lane": "yaoshunyu-deepmind",
       "type": "education",
       "short": "入读清华",
@@ -10630,7 +10813,17 @@
       ],
       "relatedOrganizations": [
         "tsinghua"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2015",
+        "basis": "原始履历确认 2015 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "yaoPhysCV",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "yao-nonhermitian",
@@ -11393,8 +11586,8 @@
     },
     {
       "id": "limu-parameter-server",
-      "date": "2014",
-      "precision": "year",
+      "date": "2014-10",
+      "precision": "month",
       "lane": "limu",
       "type": "research",
       "short": "发表参数服务器研究",
@@ -11407,7 +11600,16 @@
       "relatedOrganizations": [
         "baidu",
         "cmu"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2014",
+        "basis": "USENIX 正式论文 BibTeX 的 month = oct；采用论文出版月份，不使用页面的 8 月录入时间。",
+        "sourceIds": [
+          "liBaidu"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "limu-cmu-phd",
@@ -12434,8 +12636,8 @@
     },
     {
       "id": "haifeng-hit-entrance",
-      "date": "1989",
-      "precision": "year",
+      "date": "1989-09",
+      "precision": "month",
       "lane": "wanghaifeng",
       "type": "education",
       "short": "入读哈工大",
@@ -12447,7 +12649,17 @@
       ],
       "relatedOrganizations": [
         "hit"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1989",
+        "basis": "原始履历确认 1989 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "haifengSchoolYears",
+          "haifengHIT"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "haifeng-hit-phd",
@@ -13006,8 +13218,8 @@
     },
     {
       "id": "zhang-nankai",
-      "date": "2001",
-      "precision": "year",
+      "date": "2001-09",
+      "precision": "month",
       "lane": "zhangyiming",
       "type": "education",
       "short": "入读南开",
@@ -13019,7 +13231,17 @@
       ],
       "relatedOrganizations": [
         "nankai"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2001",
+        "basis": "原始履历确认 2001 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "zhangNankai",
+          "zhangCaixin"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "bytedance-founded",
@@ -14191,8 +14413,8 @@
     },
     {
       "id": "jia-tsinghua",
-      "date": "2002",
-      "precision": "year",
+      "date": "2002-09",
+      "precision": "month",
       "lane": "jia",
       "type": "work",
       "short": "清华",
@@ -14201,12 +14423,21 @@
       "sourceIds": [
         "jiaEducation"
       ],
-      "branch": "jia-tsinghua"
+      "branch": "jia-tsinghua",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "jiaEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tangjie-tsinghua",
-      "date": "2002",
-      "precision": "year",
+      "date": "2002-09",
+      "precision": "month",
       "lane": "tangjie",
       "type": "work",
       "short": "清华",
@@ -14217,7 +14448,18 @@
         "tangJieEducation",
         "jietang"
       ],
-      "branch": "tangjie-tsinghua"
+      "branch": "tangjie-tsinghua",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "tangJieYsu",
+          "tangJieEducation",
+          "jietang"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tangjie-zhipu",
@@ -14266,8 +14508,8 @@
     },
     {
       "id": "liang-zju",
-      "date": "2002",
-      "precision": "year",
+      "date": "2002-09",
+      "precision": "month",
       "lane": "liang",
       "type": "work",
       "short": "浙大",
@@ -14277,7 +14519,17 @@
         "liangSchool",
         "liangEdu"
       ],
-      "branch": "liang-zju"
+      "branch": "liang-zju",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "liangSchool",
+          "liangEdu"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "yang-recurrent",
@@ -14311,8 +14563,8 @@
     },
     {
       "id": "yang-tsinghua",
-      "date": "2011",
-      "precision": "year",
+      "date": "2011-09",
+      "precision": "month",
       "lane": "yang",
       "type": "work",
       "short": "清华",
@@ -14322,7 +14574,17 @@
         "yangHighSchool",
         "yangEducation"
       ],
-      "branch": "yang-tsinghua"
+      "branch": "yang-tsinghua",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2011",
+        "basis": "原始履历确认 2011 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "yangHighSchool",
+          "yangEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "alex-dnn",
@@ -14628,8 +14890,8 @@
     },
     {
       "id": "kaiming-tsinghua",
-      "date": "2003",
-      "precision": "year",
+      "date": "2003-09",
+      "precision": "month",
       "lane": "kaiming",
       "type": "work",
       "short": "从执信中学进入清华大学",
@@ -14639,21 +14901,41 @@
         "kaimingHighSchool",
         "kaimingEducation"
       ],
-      "branch": "kaiming-tsinghua"
+      "branch": "kaiming-tsinghua",
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2003",
+        "basis": "原始履历确认 2003 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "kaimingHighSchool",
+          "kaimingEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "kaiming-mit",
-      "date": "2024",
-      "precision": "year",
+      "date": "2024-02",
+      "precision": "month",
       "lane": "kaiming",
       "type": "work",
       "short": "从 Meta FAIR 加入 MIT",
       "title": "从 Meta FAIR 加入 MIT",
       "summary": "在 MIT 任教，继续开展机器学习研究。",
       "sourceIds": [
-        "kaimingBio"
+        "kaimingBio",
+        "dateKaimingMIT"
       ],
-      "branch": "kaiming-mit"
+      "branch": "kaiming-mit",
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2024",
+        "basis": "MIT 2024 年新教师公告明确写明 Kaiming He 于 February 加入 EECS。",
+        "sourceIds": [
+          "dateKaimingMIT"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "jiansun-megvii",
@@ -17425,15 +17707,16 @@
     },
     {
       "id": "adaptive-moe",
-      "date": "1991",
-      "precision": "year",
+      "date": "1991-03",
+      "precision": "month",
       "lane": "mitpress",
       "type": "research",
       "short": "早期混合专家",
       "title": "早期混合专家 · Adaptive Mixtures of Local Experts",
       "summary": "用门控网络协调多个专门处理不同输入的子网络，是混合专家（MoE）的一项早期工作。",
       "sourceIds": [
-        "paper-adaptive-moe"
+        "paper-adaptive-moe",
+        "dateMoE"
       ],
       "paper": {
         "title": "Adaptive Mixtures of Local Experts",
@@ -17456,7 +17739,16 @@
       },
       "people": [
         "hinton"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1991",
+        "basis": "出版方期刊记录为 Neural Computation 3(1), March 1991。",
+        "sourceIds": [
+          "dateMoE"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "wake-sleep",
@@ -18739,8 +19031,8 @@
     },
     {
       "id": "lisa-mit-entry",
-      "date": "1986",
-      "precision": "year",
+      "date": "1986-09",
+      "precision": "month",
       "lane": "lisa",
       "type": "education",
       "short": "入读 MIT",
@@ -18751,7 +19043,16 @@
       ],
       "relatedOrganizations": [
         "mit"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1986",
+        "basis": "本人 MIT 毕业演讲明确为 1986 年秋入学；按秋季学期约定位到 9 月，个人报到月份未明确公布。",
+        "sourceIds": [
+          "earlySuMIT"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "lisa-mit-bachelor",
@@ -18787,8 +19088,8 @@
     },
     {
       "id": "lei-whu-entry",
-      "date": "1987",
-      "precision": "year",
+      "date": "1987-09",
+      "precision": "month",
       "lane": "leijun",
       "type": "education",
       "short": "入读武汉大学",
@@ -18799,12 +19100,21 @@
       ],
       "relatedOrganizations": [
         "whu"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1987",
+        "basis": "原始履历确认 1987 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "earlyLeiWHU"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "robin-pku-entry",
-      "date": "1987",
-      "precision": "year",
+      "date": "1987-09",
+      "precision": "month",
       "lane": "robinli",
       "type": "education",
       "short": "入读北京大学",
@@ -18816,7 +19126,17 @@
       ],
       "relatedOrganizations": [
         "pku"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1987",
+        "basis": "原始履历确认 1987 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "earlyRobinPKU",
+          "robinPKU"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "robin-buffalo-master",
@@ -18837,8 +19157,8 @@
     },
     {
       "id": "tang-ustc-entry",
-      "date": "1985",
-      "precision": "year",
+      "date": "1985-09",
+      "precision": "month",
       "lane": "tangxiaoou",
       "type": "education",
       "short": "入读中国科大",
@@ -18849,7 +19169,16 @@
       ],
       "relatedOrganizations": [
         "ustc"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1985",
+        "basis": "原始履历确认 1985 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "tangUSTC"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tang-ustc-degree",
@@ -18886,19 +19215,29 @@
     },
     {
       "id": "tang-mit-phd",
-      "date": "1996",
-      "precision": "year",
+      "date": "1996-05",
+      "precision": "month",
       "lane": "tangxiaoou",
       "type": "education",
       "short": "获 MIT 博士",
       "title": "汤晓鸥获 MIT 博士学位",
       "summary": "完成博士阶段，之后从事计算机视觉研究与教学。",
       "sourceIds": [
-        "tangIEEE"
+        "tangIEEE",
+        "dateTangThesis"
       ],
       "relatedOrganizations": [
         "mit"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1996",
+        "basis": "MIT / WHOI 博士论文封面标注 May 1996、提交日为 5 月 28 日；用论文完成月份约定位博士毕业阶段，学位实际授予月份未确认。",
+        "sourceIds": [
+          "dateTangThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "demis-qe-entry",
@@ -19017,19 +19356,29 @@
     },
     {
       "id": "andrew-mit-master",
-      "date": "1998",
-      "precision": "year",
+      "date": "1998-09",
+      "precision": "month",
       "lane": "andrew",
       "type": "education",
       "short": "获 MIT 硕士",
       "title": "吴恩达获 MIT 电气工程与计算机科学硕士学位",
       "summary": "硕士论文研究高维无关特征条件下的特征选择。",
       "sourceIds": [
-        "andrewStanford"
+        "andrewStanford",
+        "dateNgThesis"
       ],
       "relatedOrganizations": [
         "mit"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "1998",
+        "basis": "MIT 硕士学位论文封面标注 September 1998；8 月 20 日是论文提交日，不作为学位授予日。",
+        "sourceIds": [
+          "dateNgThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "andrew-berkeley-phd",
@@ -19082,8 +19431,8 @@
     },
     {
       "id": "jiansun-xjtu-entry",
-      "date": "1993",
-      "precision": "year",
+      "date": "1993-09",
+      "precision": "month",
       "lane": "jiansun",
       "type": "education",
       "short": "入读西安交大",
@@ -19094,7 +19443,16 @@
       ],
       "relatedOrganizations": [
         "xjtu"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1993",
+        "basis": "原始履历确认 1993 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "jiansunXJTU"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "jiansun-xjtu-phd",
@@ -19388,8 +19746,8 @@
     },
     {
       "id": "jia-tsinghua-entry",
-      "date": "2002",
-      "precision": "year",
+      "date": "2002-09",
+      "precision": "month",
       "lane": "jia",
       "type": "education",
       "short": "入读清华",
@@ -19400,7 +19758,16 @@
       ],
       "relatedOrganizations": [
         "tsinghua"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "reviewJiaTsinghua"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "jia-tsinghua-bachelor",
@@ -19823,8 +20190,8 @@
     },
     {
       "id": "shane-usi-phd",
-      "date": "2008",
-      "precision": "year",
+      "date": "2008-06",
+      "precision": "month",
       "lane": "shane",
       "type": "education",
       "short": "获 USI 博士",
@@ -19836,7 +20203,16 @@
       ],
       "relatedOrganizations": [
         "usi"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2008",
+        "basis": "博士论文封面为 June 2008，签署页载论文于 2008 年 6 月 17 日获接受；保留到月，不将接受日等同于授予日。",
+        "sourceIds": [
+          "reviewShaneThesis"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "zhou-columbia-master",
@@ -21123,10 +21499,11 @@
       "person": "andrew",
       "org": "mit",
       "start": "1997",
-      "end": "1998",
+      "end": "1998-09",
       "role": "攻读电气工程与计算机科学硕士",
       "sourceIds": [
-        "andrewStanford"
+        "andrewStanford",
+        "dateNgThesis"
       ]
     },
     {
@@ -21315,7 +21692,7 @@
       "person": "jia",
       "org": "berkeley",
       "start": "2009",
-      "end": "2014",
+      "end": "2014-05",
       "role": "攻读计算机博士，开展机器学习与视觉研究；博士论文校方档案为 2014 年。",
       "sourceIds": [
         "jiaPhd",
@@ -21685,12 +22062,13 @@
       "person": "jiadeng",
       "org": "princeton",
       "start": "2007-09",
-      "end": "2012",
+      "end": "2012-06",
       "role": "就读计算机硕士和博士，参与创建 ImageNet",
       "sourceIds": [
         "jiaDengCV",
         "feifeiCaltech",
-        "imagenet"
+        "imagenet",
+        "dateDengThesis"
       ]
     },
     {
@@ -22063,11 +22441,12 @@
     {
       "person": "kaiming",
       "org": "mit",
-      "start": "2024",
+      "start": "2024-02",
       "end": "2026-11",
       "role": "加入 MIT 任教并研究机器学习",
       "sourceIds": [
-        "kaimingBio"
+        "kaimingBio",
+        "dateKaimingMIT"
       ]
     },
     {
@@ -22821,11 +23200,12 @@
       "person": "shane",
       "org": "idsia",
       "start": "2003",
-      "end": "2008",
+      "end": "2008-06",
       "role": "在 IDSIA 与卢加诺大学开展通用人工智能博士研究。",
       "sourceIds": [
         "shaneBio",
-        "shanePubs"
+        "shanePubs",
+        "reviewShaneThesis"
       ]
     },
     {
@@ -22854,11 +23234,12 @@
       "person": "lisa",
       "org": "mit",
       "start": "1986",
-      "end": "1994",
+      "end": "1994-09",
       "role": "分别于 1990、1991 和 1994 年获电气工程学士、硕士和博士学位。",
       "sourceIds": [
         "lisaMIT",
-        "earlySuMIT"
+        "earlySuMIT",
+        "dateSuThesis"
       ]
     },
     {
@@ -24358,7 +24739,7 @@
       "person": "shane",
       "org": "usi",
       "start": "2008",
-      "end": "2008",
+      "end": "2008-06",
       "role": "获得信息学院博士学位，论文为 Machine Super Intelligence。",
       "sourceIds": [
         "reviewShaneUSI",
@@ -25204,7 +25585,7 @@
     },
     {
       "id": "jia-tsinghua",
-      "date": "2002",
+      "date": "2002-09",
       "person": "jia",
       "from": "chunhui",
       "to": "tsinghua",
@@ -25214,11 +25595,20 @@
       "summary": "高考后进入清华自动化系。",
       "sourceIds": [
         "jiaEducation"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "jiaEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tangjie-tsinghua",
-      "date": "2002",
+      "date": "2002-09",
       "person": "tangjie",
       "from": "ysu",
       "to": "tsinghua",
@@ -25230,7 +25620,18 @@
         "tangJieYsu",
         "tangJieEducation",
         "jietang"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "tangJieYsu",
+          "tangJieEducation",
+          "jietang"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "tangjie-zhipu",
@@ -25249,7 +25650,7 @@
     },
     {
       "id": "wang-tsinghua",
-      "date": "1996",
+      "date": "1996-09",
       "person": "wang",
       "from": "chengdu7",
       "to": "tsinghua",
@@ -25261,7 +25662,18 @@
         "wangChengdu",
         "wangEarly",
         "wang"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "1996",
+        "basis": "原始履历确认 1996 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "wangChengdu",
+          "wangEarly",
+          "wang"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "wang-sohu",
@@ -25328,7 +25740,7 @@
     },
     {
       "id": "liang-zju",
-      "date": "2002",
+      "date": "2002-09",
       "person": "liang",
       "from": "wuchuan1",
       "to": "zju",
@@ -25339,7 +25751,17 @@
       "sourceIds": [
         "liangSchool",
         "liangEdu"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2002",
+        "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "liangSchool",
+          "liangEdu"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "yang-recurrent",
@@ -25373,7 +25795,7 @@
     },
     {
       "id": "yang-tsinghua",
-      "date": "2011",
+      "date": "2011-09",
       "person": "yang",
       "from": "stjinshan",
       "to": "tsinghua",
@@ -25384,7 +25806,17 @@
       "sourceIds": [
         "yangHighSchool",
         "yangEducation"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2011",
+        "basis": "原始履历确认 2011 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "yangHighSchool",
+          "yangEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "alex-dnn",
@@ -25671,7 +26103,7 @@
     },
     {
       "id": "kaiming-tsinghua",
-      "date": "2003",
+      "date": "2003-09",
       "person": "kaiming",
       "from": "zhixin",
       "to": "tsinghua",
@@ -25682,11 +26114,21 @@
       "sourceIds": [
         "kaimingHighSchool",
         "kaimingEducation"
-      ]
+      ],
+      "dateEvidence": {
+        "kind": "inferred",
+        "originalDate": "2003",
+        "basis": "原始履历确认 2003 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
+        "sourceIds": [
+          "kaimingHighSchool",
+          "kaimingEducation"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "kaiming-mit",
-      "date": "2024",
+      "date": "2024-02",
       "person": "kaiming",
       "from": "meta",
       "to": "mit",
@@ -25695,8 +26137,18 @@
       "title": "从 Meta FAIR 加入 MIT",
       "summary": "在 MIT 任教，继续开展机器学习研究。",
       "sourceIds": [
-        "kaimingBio"
-      ]
+        "kaimingBio",
+        "dateKaimingMIT"
+      ],
+      "dateEvidence": {
+        "kind": "verified",
+        "originalDate": "2024",
+        "basis": "MIT 2024 年新教师公告明确写明 Kaiming He 于 February 加入 EECS。",
+        "sourceIds": [
+          "dateKaimingMIT"
+        ],
+        "reviewedOn": "2026-11-24"
+      }
     },
     {
       "id": "jiansun-megvii",
