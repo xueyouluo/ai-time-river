@@ -63,15 +63,21 @@ function stackRiverEventCaptions(entries,density,width=240,available=width) {
   return entries.map(entry=>assignment.get(entry));
 }
 
-function riverActorFrameAtEdge(history,entries,rightPosition) {
-  let low=0,high=entries.length;
-  while(low<high){
-    const middle=(low+high)>>>1;
-    if(entries[middle].position<=rightPosition) low=middle+1;
-    else high=middle;
-  }
-  if(!low) return history.initial;
-  return history.frames[history.indexByNode.get(entries[low-1].node)];
+function riverActorFrameAtEdge(history,entries,rightPosition,readingPosition) {
+  const countAt=position=>{
+    let low=0,high=entries.length;
+    while(low<high){
+      const middle=(low+high)>>>1;
+      if(entries[middle].position<=position) low=middle+1;
+      else high=middle;
+    }
+    return low;
+  };
+  // Admit only the first unread event at the right edge. Its successor must wait
+  // until this event's own marker crosses the reading position, even on wide screens.
+  const arrived=Math.min(countAt(rightPosition),countAt(readingPosition)+1);
+  if(!arrived) return history.initial;
+  return history.frames[history.indexByNode.get(entries[arrived-1].node)];
 }
 
 function riverActorMotionAt(transition,elapsed,reduced=false) {
@@ -385,10 +391,9 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
 
   function currentActors(events){
     actorHistory??=buildRiverActorHistory(scope.nodes,scope.pinnedActors,sceneActors,capacity);
-    // Promote each incoming event as soon as its marker enters the right edge.
-    // Crossing the reading position later must not trigger another row change.
-    const rightPosition=(projection?flowOffset:time)+(layout.right-events.width/2-layout.anchor)/layout.density;
-    return riverActorFrameAtEdge(actorHistory,events.entries,rightPosition);
+    const readingPosition=projection?flowOffset:time;
+    const rightPosition=readingPosition+(layout.right-events.width/2-layout.anchor)/layout.density;
+    return riverActorFrameAtEdge(actorHistory,events.entries,rightPosition,readingPosition);
   }
   function updateCaptions(){
     const groups=new Map(roster.map(id=>[id,[]])), reserves=new Map(),requiredRows=new Map();

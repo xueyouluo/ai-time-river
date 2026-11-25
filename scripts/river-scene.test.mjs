@@ -84,22 +84,48 @@ test('event dates stop at the known precision without unknown slots',()=>{
   assert.deepEqual({...dateLabel({date:'1987-09',dateEvidence:{kind:'inferred'}})},{text:'约 1987-09',note:'＊月份推断'});
 });
 
-test('incoming actors rise when their event enters the right edge, before reaching the center',()=>{
+test('only the next unread event can rise before reaching the center',()=>{
   const nodes=[event('a'),event('b'),event('c')];
   const entries=nodes.map((node,i)=>({node,position:i*300}));
   const frames=history(nodes);
-  assert.deepEqual(names(frameAtEdge(frames,entries,-1)),[]);
-  assert.deepEqual(names(frameAtEdge(frames,entries,299)),['a']);
-  assert.deepEqual(names(frameAtEdge(frames,entries,300)),['b','a']);
-  assert.equal(frameAtEdge(frames,entries,300),frameAtEdge(frames,entries,580));
-  assert.deepEqual(names(frameAtEdge(frames,entries,600)),['c','b','a']);
-  assert.deepEqual(names(frameAtEdge(frames,entries,299)),['a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,-1,-300)),[]);
+  assert.deepEqual(names(frameAtEdge(frames,entries,600,-1)),['a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,600,0)),['b','a']);
+  assert.equal(frameAtEdge(frames,entries,600,0),frameAtEdge(frames,entries,900,299));
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,300)),['c','b','a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,600,-1)),['a']);
 });
 
-test('right-edge arrivals keep the five-person limit and pinned actors',()=>{
+test('the next event still waits for its marker to enter the viewport',()=>{
+  const nodes=[event('a'),event('b')],frames=history(nodes);
+  const entries=nodes.map((node,i)=>({node,position:i*1000}));
+  assert.deepEqual(names(frameAtEdge(frames,entries,800,200)),['a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,1000,200)),['b','a']);
+});
+
+test('same-date events use their individual projected reading positions',()=>{
+  const nodes=[event('a'),event('b'),event('c')].map(node=>({...node,time:123}));
+  const entries=nodes.map((node,i)=>({node,position:500+i*100})),frames=history(nodes);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,499)),['a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,500)),['b','a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,599)),['b','a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,600)),['c','b','a']);
+});
+
+test('sequential arrivals preserve the five-person limit and pinned actors',()=>{
   const nodes=['a','b','c','d','e','f'].map(id=>event(id));
   const entries=nodes.map((node,i)=>({node,position:i*300}));
-  assert.deepEqual(names(frameAtEdge(history(nodes,['selected']),entries,1500)),['f','e','d','c','selected']);
+  assert.deepEqual(names(frameAtEdge(history(nodes,['selected']),entries,1800,1199)),['e','d','c','b','selected']);
+  assert.deepEqual(names(frameAtEdge(history(nodes,['selected']),entries,1800,1200)),['f','e','d','c','selected']);
+});
+
+test('returning actors cannot take the top row before their predecessor is read',()=>{
+  const nodes=['a','b','a','c'].map(id=>event(id));
+  const entries=nodes.map((node,i)=>({node,position:i*100})),frames=history(nodes);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,99)),['b','a']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,100)),['a','b']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,199)),['a','b']);
+  assert.deepEqual(names(frameAtEdge(frames,entries,900,200)),['c','a','b']);
 });
 
 test('fills the five rows before removing anyone, without introducing future actors',()=>{
