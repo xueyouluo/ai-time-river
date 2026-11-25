@@ -2,14 +2,14 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-24",
+    "researchedOn": "2026-11-25",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
     "asOf": "2026-11-19",
-    "scope": "主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。",
+    "scope": "主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。",
     "geographyPolicy": "地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。",
-    "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。"
+    "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。"
   },
   "groups": [
     {
@@ -1760,6 +1760,96 @@
       "title": "Demis Hassabis — matriculating at Queens’ in 1994",
       "url": "https://www.queens.cam.ac.uk/about-us/news-events/the-future-of-ai-and-scientific-discovery-an-interview-with-sir-demis-hassabis-1994-honorary-fellow-fellow-benefactor/",
       "publisher": "Queens’ College, Cambridge",
+      "access": "page"
+    },
+    "birthHaifeng2023": {
+      "title": "2023 年院士增选有效候选人名单：百度王海峰，1971 年 11 月",
+      "url": "https://www.cae.cn/cae/html/main/col2260/2023-11/23/20231123090216638300449_1.html",
+      "publisher": "中国工程院",
+      "access": "page"
+    },
+    "birthJunyang2026": {
+      "title": "林俊旸个人背景：1993 年出生",
+      "url": "https://finance.sina.com.cn/tob/2026-06-15/doc-inicnyqp8173486.shtml",
+      "publisher": "新浪科技",
+      "access": "page"
+    },
+    "birthFuli2025": {
+      "title": "罗福莉成长履历：1995 年出生、2013 年入读北师大",
+      "url": "https://cbgc.scol.com.cn/news/6967044",
+      "publisher": "四川日报 / 川观新闻",
+      "access": "page"
+    },
+    "birthYaoRain2026": {
+      "title": "姚顺雨履历：1998 年出生、清华姚班与普林斯顿",
+      "url": "https://static.nfnews.com/content/202601/12/c12071070.html",
+      "publisher": "南方日报 / 南方+",
+      "access": "page"
+    },
+    "birthYaoPhysics2026": {
+      "title": "姚顺宇本人回应及履历：1997 年出生、清华物理系",
+      "url": "https://m.jiemian.com/article/15291162.html",
+      "publisher": "界面新闻",
+      "access": "page"
+    },
+    "birthYan2026": {
+      "title": "MiniMax 创始人闫俊杰：1989 年出生",
+      "url": "https://news.sciencenet.cn/dz/upload/2026/1/202611963358786.pdf",
+      "publisher": "中国科学报",
+      "access": "page"
+    },
+    "birthXieInterview": {
+      "title": "谢赛宁访谈：出生于 1990 年",
+      "url": "https://www.xiaoyuzhoufm.com/episode/69b77577f8b8079bfa8eb837",
+      "publisher": "张小珺商业访谈录 / 谢赛宁",
+      "access": "page"
+    },
+    "birthNg1976": {
+      "title": "吴恩达背景资料：出生于 1976 年",
+      "url": "https://gxkj.resource.edu.cn/news/15875.html",
+      "publisher": "中国教育和科研计算机网 / 高校科技",
+      "access": "page"
+    },
+    "birthJeffProfile": {
+      "title": "The Friendship That Made Google Huge — Jeff born in July 1968",
+      "url": "https://www.newyorker.com/magazine/2018/12/10/the-friendship-that-made-google-huge",
+      "publisher": "The New Yorker / James Somers",
+      "access": "page"
+    },
+    "birthQuocProfile": {
+      "title": "Lê Viết Quốc 访谈与履历：1982 年出生",
+      "url": "https://vnexpress.net/ts-le-viet-quoc-lam-ai-can-sang-tao-dung-voi-va-chay-theo-4862431.html",
+      "publisher": "VnExpress",
+      "access": "page"
+    },
+    "birthNoamPrize": {
+      "title": "2024 C&C Prize recipient biographies — Noam Shazeer born in 1976",
+      "url": "https://www.nec.com/en/press/202410/images/1501-01-02.pdf",
+      "publisher": "NEC / C&C Foundation",
+      "access": "page"
+    },
+    "birthArthurUK": {
+      "title": "Mistral AI UK director Arthur Hubert Jean Mensch — July 1992",
+      "url": "https://find-and-update.company-information.service.gov.uk/officers/vTDLhF6_12U3rQNCqckiNDCmPkw/appointments",
+      "publisher": "UK Companies House",
+      "access": "page"
+    },
+    "birthMiraProfile": {
+      "title": "Mira Murati: a trailblazer in AI goes it alone — born in 1988",
+      "url": "https://moneyweek.com/economy/people/mira-murati-ai-trailblazer-thinking-machines-lab",
+      "publisher": "MoneyWeek",
+      "access": "page"
+    },
+    "birthZissermanAuthority": {
+      "title": "Andrew Zisserman — author authority record, 1957",
+      "url": "https://entities.oclc.org/worldcat/entity/E39PBJxxht8wCQ4BtMMYD3CPcP.html",
+      "publisher": "OCLC WorldCat",
+      "access": "page"
+    },
+    "birthRadfordProfile": {
+      "title": "The People Are in the Computer, Part I — born in April 1993",
+      "url": "https://www.lerandom.art/editorial/the-people-are-in-the-computer--part-i",
+      "publisher": "Le Random / editorial research",
       "access": "page"
     },
     "hintonBio": {
@@ -20506,6 +20596,3393 @@
       "sourceIds": [
         "reviewZhangBirth"
       ]
+    },
+    {
+      "id": "wanghaifeng-birth",
+      "date": "1971-11",
+      "precision": "month",
+      "lane": "wanghaifeng",
+      "type": "life",
+      "short": "出生",
+      "title": "王海峰出生",
+      "summary": "公开资料明确记载出生年月；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthHaifeng2023"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "linjunyang-birth",
+      "date": "1993",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "life",
+      "short": "出生",
+      "title": "林俊旸出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthJunyang2026"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "luofuli-birth",
+      "date": "1995",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "life",
+      "short": "出生",
+      "title": "罗福莉出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthFuli2025"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "yaoshunyu-tencent-birth",
+      "date": "1998",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "life",
+      "short": "出生",
+      "title": "姚顺雨出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthYaoRain2026"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "yaoshunyu-deepmind-birth",
+      "date": "1997",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "life",
+      "short": "出生",
+      "title": "姚顺宇出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthYaoPhysics2026"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "yanjunjie-birth",
+      "date": "1989",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "life",
+      "short": "出生",
+      "title": "闫俊杰出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthYan2026"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "xiesaining-birth",
+      "date": "1990",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "life",
+      "short": "出生",
+      "title": "谢赛宁出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthXieInterview"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "andrew-birth",
+      "date": "1976",
+      "precision": "year",
+      "lane": "andrew",
+      "type": "life",
+      "short": "出生",
+      "title": "吴恩达出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthNg1976"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "jeff-birth",
+      "date": "1968-07",
+      "precision": "month",
+      "lane": "jeff",
+      "type": "life",
+      "short": "出生",
+      "title": "Jeff Dean出生",
+      "summary": "公开资料明确记载出生年月；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthJeffProfile"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "quoc-birth",
+      "date": "1982",
+      "precision": "year",
+      "lane": "quoc",
+      "type": "life",
+      "short": "出生",
+      "title": "Quoc V. Le出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthQuocProfile"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "noam-birth",
+      "date": "1976",
+      "precision": "year",
+      "lane": "noam",
+      "type": "life",
+      "short": "出生",
+      "title": "Noam Shazeer出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthNoamPrize"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "arthur-birth",
+      "date": "1992-07",
+      "precision": "month",
+      "lane": "arthur",
+      "type": "life",
+      "short": "出生",
+      "title": "Arthur Mensch出生",
+      "summary": "公开资料明确记载出生年月；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthArthurUK"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "mira-birth",
+      "date": "1988",
+      "precision": "year",
+      "lane": "mira",
+      "type": "life",
+      "short": "出生",
+      "title": "Mira Murati出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthMiraProfile"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "zisserman-birth",
+      "date": "1957",
+      "precision": "year",
+      "lane": "zisserman",
+      "type": "life",
+      "short": "出生",
+      "title": "Andrew Zisserman出生",
+      "summary": "公开资料明确记载出生年份；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthZissermanAuthority"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "radford-birth",
+      "date": "1993-04",
+      "precision": "month",
+      "lane": "radford",
+      "type": "life",
+      "short": "出生",
+      "title": "Alec Radford出生",
+      "summary": "公开资料明确记载出生年月；仅保留来源支持的日期精度。",
+      "sourceIds": [
+        "birthRadfordProfile"
+      ],
+      "bioOnly": true
+    },
+    {
+      "id": "fuli-bnu-entry",
+      "date": "2013",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "入读北京师范大学",
+      "title": "罗福莉入读北京师范大学",
+      "summary": "川观新闻的人物履历明确记载 2013 年考上北京师范大学。",
+      "sourceIds": [
+        "birthFuli2025"
+      ],
+      "people": [
+        "luofuli"
+      ],
+      "relatedOrganizations": [
+        "bnu"
+      ]
+    },
+    {
+      "id": "feifei-estimated-primary",
+      "date": "1982",
+      "precision": "year",
+      "lane": "feifei",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "李飞飞 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "feifei"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "feifeiEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1976 年出生，按约 6 岁小学入学的常见年龄估计，大致范围为 1980—1984 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1980",
+        "rangeEnd": "1984",
+        "anchorIds": [
+          "feifei-birth"
+        ],
+        "sourceIds": [
+          "feifeiEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "feifei-estimated-middle",
+      "date": "1988",
+      "precision": "year",
+      "lane": "feifei",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "李飞飞 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "feifei"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "feifeiEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1976 年出生，按约 12 岁初中入学的常见年龄估计，大致范围为 1986—1990 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1986",
+        "rangeEnd": "1990",
+        "anchorIds": [
+          "feifei-birth"
+        ],
+        "sourceIds": [
+          "feifeiEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangxiaoou-estimated-primary",
+      "date": "1973",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "汤晓鸥 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "tangxiaoou"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "tang",
+        "tangMemorial",
+        "tangUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1985 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1971—1975 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1971",
+        "rangeEnd": "1975",
+        "anchorIds": [
+          "tang-ustc-entry"
+        ],
+        "sourceIds": [
+          "tang",
+          "tangMemorial",
+          "tangUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangxiaoou-estimated-middle",
+      "date": "1979",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "汤晓鸥 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "tangxiaoou"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "tang",
+        "tangMemorial",
+        "tangUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1985 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1978—1980 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1978",
+        "rangeEnd": "1980",
+        "anchorIds": [
+          "tang-ustc-entry"
+        ],
+        "sourceIds": [
+          "tang",
+          "tangMemorial",
+          "tangUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangxiaoou-estimated-high",
+      "date": "1982",
+      "precision": "year",
+      "lane": "tangxiaoou",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "汤晓鸥 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "tangxiaoou"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "tang",
+        "tangMemorial",
+        "tangUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1985 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1981—1983 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1981",
+        "rangeEnd": "1983",
+        "anchorIds": [
+          "tang-ustc-entry"
+        ],
+        "sourceIds": [
+          "tang",
+          "tangMemorial",
+          "tangUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jia-estimated-primary",
+      "date": "1990",
+      "precision": "year",
+      "lane": "jia",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "贾扬清 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "jia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaEducation",
+        "reviewJiaTsinghua"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1988—1992 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1988",
+        "rangeEnd": "1992",
+        "anchorIds": [
+          "jia-tsinghua-entry"
+        ],
+        "sourceIds": [
+          "jiaEducation",
+          "reviewJiaTsinghua"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jia-estimated-middle",
+      "date": "1996",
+      "precision": "year",
+      "lane": "jia",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "贾扬清 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "jia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaEducation",
+        "reviewJiaTsinghua"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1995—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1995",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "jia-tsinghua-entry"
+        ],
+        "sourceIds": [
+          "jiaEducation",
+          "reviewJiaTsinghua"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jia-estimated-high",
+      "date": "1999",
+      "precision": "year",
+      "lane": "jia",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "贾扬清 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "jia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaEducation",
+        "reviewJiaTsinghua"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1998—2000 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1998",
+        "rangeEnd": "2000",
+        "anchorIds": [
+          "jia-tsinghua-entry"
+        ],
+        "sourceIds": [
+          "jiaEducation",
+          "reviewJiaTsinghua"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangjie-estimated-primary",
+      "date": "1983",
+      "precision": "year",
+      "lane": "tangjie",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "唐杰 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "tangjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "foundersCNA"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1977 年出生，按约 6 岁小学入学的常见年龄估计，大致范围为 1981—1985 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1981",
+        "rangeEnd": "1985",
+        "anchorIds": [
+          "tangjie-birth"
+        ],
+        "sourceIds": [
+          "foundersCNA"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangjie-estimated-middle",
+      "date": "1989",
+      "precision": "year",
+      "lane": "tangjie",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "唐杰 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "tangjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "foundersCNA"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1977 年出生，按约 12 岁初中入学的常见年龄估计，大致范围为 1987—1991 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1987",
+        "rangeEnd": "1991",
+        "anchorIds": [
+          "tangjie-birth"
+        ],
+        "sourceIds": [
+          "foundersCNA"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangjie-estimated-high",
+      "date": "1992",
+      "precision": "year",
+      "lane": "tangjie",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "唐杰 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "tangjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "foundersCNA"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1977 年出生，按约 15 岁高中入学的常见年龄估计，大致范围为 1990—1994 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1990",
+        "rangeEnd": "1994",
+        "anchorIds": [
+          "tangjie-birth"
+        ],
+        "sourceIds": [
+          "foundersCNA"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "tangjie-estimated-university",
+      "date": "1995",
+      "precision": "year",
+      "lane": "tangjie",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "唐杰 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "tangjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "foundersCNA"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1977 年出生，按约 18 岁大学入学的常见年龄估计，大致范围为 1993—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1993",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "tangjie-birth"
+        ],
+        "sourceIds": [
+          "foundersCNA"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wang-estimated-primary",
+      "date": "1984",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "王小川 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "wang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wangEarly",
+        "wangChengdu",
+        "wang"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1996 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1982—1986 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1982",
+        "rangeEnd": "1986",
+        "anchorIds": [
+          "wang-tsinghua"
+        ],
+        "sourceIds": [
+          "wangEarly",
+          "wangChengdu",
+          "wang"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wang-estimated-middle",
+      "date": "1990",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "王小川 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "wang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wangEarly",
+        "wangChengdu",
+        "wang"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1996 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1989—1991 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1989",
+        "rangeEnd": "1991",
+        "anchorIds": [
+          "wang-tsinghua"
+        ],
+        "sourceIds": [
+          "wangEarly",
+          "wangChengdu",
+          "wang"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wang-estimated-high",
+      "date": "1993",
+      "precision": "year",
+      "lane": "wang",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "王小川 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "wang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wangEarly",
+        "wangChengdu",
+        "wang"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1996 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1992—1994 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1992",
+        "rangeEnd": "1994",
+        "anchorIds": [
+          "wang-tsinghua"
+        ],
+        "sourceIds": [
+          "wangEarly",
+          "wangChengdu",
+          "wang"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "liang-estimated-primary",
+      "date": "1990",
+      "precision": "year",
+      "lane": "liang",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "梁文锋 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "liang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liangBirth",
+        "liang2026",
+        "liangSchool",
+        "liangEdu"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1988—1992 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1988",
+        "rangeEnd": "1992",
+        "anchorIds": [
+          "liang-zju"
+        ],
+        "sourceIds": [
+          "liangBirth",
+          "liang2026",
+          "liangSchool",
+          "liangEdu"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "liang-estimated-middle",
+      "date": "1996",
+      "precision": "year",
+      "lane": "liang",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "梁文锋 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "liang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liangBirth",
+        "liang2026",
+        "liangSchool",
+        "liangEdu"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1995—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1995",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "liang-zju"
+        ],
+        "sourceIds": [
+          "liangBirth",
+          "liang2026",
+          "liangSchool",
+          "liangEdu"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "liang-estimated-high",
+      "date": "1999",
+      "precision": "year",
+      "lane": "liang",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "梁文锋 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "liang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liangBirth",
+        "liang2026",
+        "liangSchool",
+        "liangEdu"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1998—2000 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1998",
+        "rangeEnd": "2000",
+        "anchorIds": [
+          "liang-zju"
+        ],
+        "sourceIds": [
+          "liangBirth",
+          "liang2026",
+          "liangSchool",
+          "liangEdu"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yang-estimated-primary",
+      "date": "1999",
+      "precision": "year",
+      "lane": "yang",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "杨植麟 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "yang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangForumBirth",
+        "yangHighSchool",
+        "yangEducation"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2011 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1997—2001 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1997",
+        "rangeEnd": "2001",
+        "anchorIds": [
+          "yang-tsinghua"
+        ],
+        "sourceIds": [
+          "yangForumBirth",
+          "yangHighSchool",
+          "yangEducation"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yang-estimated-middle",
+      "date": "2005",
+      "precision": "year",
+      "lane": "yang",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "杨植麟 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "yang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangForumBirth",
+        "yangHighSchool",
+        "yangEducation"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2011 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2004—2006 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2004",
+        "rangeEnd": "2006",
+        "anchorIds": [
+          "yang-tsinghua"
+        ],
+        "sourceIds": [
+          "yangForumBirth",
+          "yangHighSchool",
+          "yangEducation"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yang-estimated-high",
+      "date": "2008",
+      "precision": "year",
+      "lane": "yang",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "杨植麟 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "yang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangForumBirth",
+        "yangHighSchool",
+        "yangEducation"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2011 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2007—2009 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2007",
+        "rangeEnd": "2009",
+        "anchorIds": [
+          "yang-tsinghua"
+        ],
+        "sourceIds": [
+          "yangForumBirth",
+          "yangHighSchool",
+          "yangEducation"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiadeng-estimated-primary",
+      "date": "1990",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "Jia Deng · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "jiadeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2006 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1988—1992 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1988",
+        "rangeEnd": "1992",
+        "anchorIds": [
+          "jiadeng-tsinghua-degree"
+        ],
+        "ageAnchor": {
+          "eventId": "jiadeng-tsinghua-degree",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "jiaDengCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiadeng-estimated-middle",
+      "date": "1996",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "Jia Deng · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "jiadeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2006 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1994—1998 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1994",
+        "rangeEnd": "1998",
+        "anchorIds": [
+          "jiadeng-tsinghua-degree"
+        ],
+        "ageAnchor": {
+          "eventId": "jiadeng-tsinghua-degree",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "jiaDengCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiadeng-estimated-high",
+      "date": "1999",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "Jia Deng · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "jiadeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2006 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1997—2001 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1997",
+        "rangeEnd": "2001",
+        "anchorIds": [
+          "jiadeng-tsinghua-degree"
+        ],
+        "ageAnchor": {
+          "eventId": "jiadeng-tsinghua-degree",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "jiaDengCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiadeng-estimated-university",
+      "date": "2002",
+      "precision": "year",
+      "lane": "jiadeng",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "Jia Deng · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "jiadeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiaDengCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2006 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2000—2004 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2000",
+        "rangeEnd": "2004",
+        "anchorIds": [
+          "jiadeng-tsinghua-degree"
+        ],
+        "ageAnchor": {
+          "eventId": "jiadeng-tsinghua-degree",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "jiaDengCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "kaiming-estimated-primary",
+      "date": "1991",
+      "precision": "year",
+      "lane": "kaiming",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "何恺明 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "kaiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "kaimingEducation",
+        "kaimingHighSchool"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2003 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1989—1993 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1989",
+        "rangeEnd": "1993",
+        "anchorIds": [
+          "kaiming-tsinghua"
+        ],
+        "sourceIds": [
+          "kaimingEducation",
+          "kaimingHighSchool"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "kaiming-estimated-middle",
+      "date": "1997",
+      "precision": "year",
+      "lane": "kaiming",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "何恺明 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "kaiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "kaimingEducation",
+        "kaimingHighSchool"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2003 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1996—1998 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1996",
+        "rangeEnd": "1998",
+        "anchorIds": [
+          "kaiming-tsinghua"
+        ],
+        "sourceIds": [
+          "kaimingEducation",
+          "kaimingHighSchool"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "kaiming-estimated-high",
+      "date": "2000",
+      "precision": "year",
+      "lane": "kaiming",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "何恺明 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "kaiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "kaimingEducation",
+        "kaimingHighSchool"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2003 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1999—2001 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1999",
+        "rangeEnd": "2001",
+        "anchorIds": [
+          "kaiming-tsinghua"
+        ],
+        "sourceIds": [
+          "kaimingEducation",
+          "kaimingHighSchool"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiangyu-estimated-primary",
+      "date": "1996",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "张祥雨 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "xiangyu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2012 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1994—1998 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1994",
+        "rangeEnd": "1998",
+        "anchorIds": [
+          "xiangyu-xjtu-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "xiangyu-xjtu-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "xiangyuXJTU2023"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiangyu-estimated-middle",
+      "date": "2002",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "张祥雨 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "xiangyu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2012 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2000—2004 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2000",
+        "rangeEnd": "2004",
+        "anchorIds": [
+          "xiangyu-xjtu-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "xiangyu-xjtu-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "xiangyuXJTU2023"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiangyu-estimated-high",
+      "date": "2005",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "张祥雨 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "xiangyu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2012 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2003—2007 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2003",
+        "rangeEnd": "2007",
+        "anchorIds": [
+          "xiangyu-xjtu-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "xiangyu-xjtu-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "xiangyuXJTU2023"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiangyu-estimated-university",
+      "date": "2008",
+      "precision": "year",
+      "lane": "xiangyu",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "张祥雨 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "xiangyu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "xiangyuXJTU2023"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2012 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2006—2010 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2006",
+        "rangeEnd": "2010",
+        "anchorIds": [
+          "xiangyu-xjtu-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "xiangyu-xjtu-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "xiangyuXJTU2023"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "shaoqing-estimated-primary",
+      "date": "1995",
+      "precision": "year",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "任少卿 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "shaoqing"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "shaoqingEarly",
+        "shaoqingUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2007 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1993—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1993",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "shaoqing-ustc-entry"
+        ],
+        "sourceIds": [
+          "shaoqingEarly",
+          "shaoqingUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "shaoqing-estimated-middle",
+      "date": "2001",
+      "precision": "year",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "任少卿 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "shaoqing"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "shaoqingEarly",
+        "shaoqingUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2007 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2000—2002 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2000",
+        "rangeEnd": "2002",
+        "anchorIds": [
+          "shaoqing-ustc-entry"
+        ],
+        "sourceIds": [
+          "shaoqingEarly",
+          "shaoqingUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "shaoqing-estimated-high",
+      "date": "2004",
+      "precision": "year",
+      "lane": "shaoqing",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "任少卿 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "shaoqing"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "shaoqingEarly",
+        "shaoqingUSTC"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2007 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2003—2005 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2003",
+        "rangeEnd": "2005",
+        "anchorIds": [
+          "shaoqing-ustc-entry"
+        ],
+        "sourceIds": [
+          "shaoqingEarly",
+          "shaoqingUSTC"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiansun-estimated-primary",
+      "date": "1981",
+      "precision": "year",
+      "lane": "jiansun",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "孙剑 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "jiansun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiansunFiling",
+        "jiansunBirth",
+        "jiansunXJTU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1979—1983 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1979",
+        "rangeEnd": "1983",
+        "anchorIds": [
+          "jiansun-xjtu-entry"
+        ],
+        "sourceIds": [
+          "jiansunFiling",
+          "jiansunBirth",
+          "jiansunXJTU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiansun-estimated-middle",
+      "date": "1987",
+      "precision": "year",
+      "lane": "jiansun",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "孙剑 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "jiansun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiansunFiling",
+        "jiansunBirth",
+        "jiansunXJTU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1986—1988 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1986",
+        "rangeEnd": "1988",
+        "anchorIds": [
+          "jiansun-xjtu-entry"
+        ],
+        "sourceIds": [
+          "jiansunFiling",
+          "jiansunBirth",
+          "jiansunXJTU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "jiansun-estimated-high",
+      "date": "1990",
+      "precision": "year",
+      "lane": "jiansun",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "孙剑 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "jiansun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "jiansunFiling",
+        "jiansunBirth",
+        "jiansunXJTU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1989—1991 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1989",
+        "rangeEnd": "1991",
+        "anchorIds": [
+          "jiansun-xjtu-entry"
+        ],
+        "sourceIds": [
+          "jiansunFiling",
+          "jiansunBirth",
+          "jiansunXJTU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "linjunyang-estimated-primary",
+      "date": "1999",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "林俊旸 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "linjunyang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthJunyang2026"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年出生，按约 6 岁小学入学的常见年龄估计，大致范围为 1997—2001 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1997",
+        "rangeEnd": "2001",
+        "anchorIds": [
+          "linjunyang-birth"
+        ],
+        "sourceIds": [
+          "birthJunyang2026"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "linjunyang-estimated-middle",
+      "date": "2005",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "林俊旸 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "linjunyang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthJunyang2026"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年出生，按约 12 岁初中入学的常见年龄估计，大致范围为 2003—2007 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2003",
+        "rangeEnd": "2007",
+        "anchorIds": [
+          "linjunyang-birth"
+        ],
+        "sourceIds": [
+          "birthJunyang2026"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "linjunyang-estimated-high",
+      "date": "2008",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "林俊旸 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "linjunyang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthJunyang2026"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年出生，按约 15 岁高中入学的常见年龄估计，大致范围为 2006—2010 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2006",
+        "rangeEnd": "2010",
+        "anchorIds": [
+          "linjunyang-birth"
+        ],
+        "sourceIds": [
+          "birthJunyang2026"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "linjunyang-estimated-university",
+      "date": "2011",
+      "precision": "year",
+      "lane": "linjunyang",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "林俊旸 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "linjunyang"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthJunyang2026"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1993 年出生，按约 18 岁大学入学的常见年龄估计，大致范围为 2009—2013 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2009",
+        "rangeEnd": "2013",
+        "anchorIds": [
+          "linjunyang-birth"
+        ],
+        "sourceIds": [
+          "birthJunyang2026"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangpeng-estimated-primary",
+      "date": "1986",
+      "precision": "year",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "张鹏 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "zhangpeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1984—1988 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1984",
+        "rangeEnd": "1988",
+        "anchorIds": [
+          "zhangpeng-tsinghua-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "zhangpeng-tsinghua-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhipuDirectors"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangpeng-estimated-middle",
+      "date": "1992",
+      "precision": "year",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "张鹏 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "zhangpeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1990—1994 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1990",
+        "rangeEnd": "1994",
+        "anchorIds": [
+          "zhangpeng-tsinghua-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "zhangpeng-tsinghua-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhipuDirectors"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangpeng-estimated-high",
+      "date": "1995",
+      "precision": "year",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "张鹏 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "zhangpeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1993—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1993",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "zhangpeng-tsinghua-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "zhangpeng-tsinghua-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhipuDirectors"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangpeng-estimated-university",
+      "date": "1998",
+      "precision": "year",
+      "lane": "zhangpeng",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "张鹏 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "zhangpeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhipuDirectors"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1996—2000 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1996",
+        "rangeEnd": "2000",
+        "anchorIds": [
+          "zhangpeng-tsinghua-bachelor"
+        ],
+        "ageAnchor": {
+          "eventId": "zhangpeng-tsinghua-bachelor",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhipuDirectors"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leijun-estimated-primary",
+      "date": "1975",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "雷军 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "leijun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiOfficial",
+        "earlyLeiWHU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1973—1977 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1973",
+        "rangeEnd": "1977",
+        "anchorIds": [
+          "lei-whu-entry"
+        ],
+        "sourceIds": [
+          "leiOfficial",
+          "earlyLeiWHU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leijun-estimated-middle",
+      "date": "1981",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "雷军 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "leijun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiOfficial",
+        "earlyLeiWHU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1980—1982 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1980",
+        "rangeEnd": "1982",
+        "anchorIds": [
+          "lei-whu-entry"
+        ],
+        "sourceIds": [
+          "leiOfficial",
+          "earlyLeiWHU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leijun-estimated-high",
+      "date": "1984",
+      "precision": "year",
+      "lane": "leijun",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "雷军 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "leijun"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiOfficial",
+        "earlyLeiWHU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1983—1985 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1983",
+        "rangeEnd": "1985",
+        "anchorIds": [
+          "lei-whu-entry"
+        ],
+        "sourceIds": [
+          "leiOfficial",
+          "earlyLeiWHU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "luofuli-estimated-primary",
+      "date": "2001",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "罗福莉 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "luofuli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthFuli2025"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2013 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1999—2003 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1999",
+        "rangeEnd": "2003",
+        "anchorIds": [
+          "fuli-bnu-entry"
+        ],
+        "sourceIds": [
+          "birthFuli2025"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "luofuli-estimated-middle",
+      "date": "2007",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "罗福莉 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "luofuli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthFuli2025"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2013 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2006—2008 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2006",
+        "rangeEnd": "2008",
+        "anchorIds": [
+          "fuli-bnu-entry"
+        ],
+        "sourceIds": [
+          "birthFuli2025"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "luofuli-estimated-high",
+      "date": "2010",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "罗福莉 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "luofuli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthFuli2025"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2013 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2009—2011 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2009",
+        "rangeEnd": "2011",
+        "anchorIds": [
+          "fuli-bnu-entry"
+        ],
+        "sourceIds": [
+          "birthFuli2025"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-tencent-estimated-primary",
+      "date": "2003",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "姚顺雨 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoRain2026",
+        "yaoAgentTencent",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2001—2005 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2001",
+        "rangeEnd": "2005",
+        "anchorIds": [
+          "yao-rain-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoRain2026",
+          "yaoAgentTencent",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-tencent-estimated-middle",
+      "date": "2009",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "姚顺雨 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoRain2026",
+        "yaoAgentTencent",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2008—2010 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2008",
+        "rangeEnd": "2010",
+        "anchorIds": [
+          "yao-rain-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoRain2026",
+          "yaoAgentTencent",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-tencent-estimated-high",
+      "date": "2012",
+      "precision": "year",
+      "lane": "yaoshunyu-tencent",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "姚顺雨 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "yaoshunyu-tencent"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoRain2026",
+        "yaoAgentTencent",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2011—2013 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2011",
+        "rangeEnd": "2013",
+        "anchorIds": [
+          "yao-rain-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoRain2026",
+          "yaoAgentTencent",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-deepmind-estimated-primary",
+      "date": "2003",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "姚顺宇 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "yaoshunyu-deepmind"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoPhysics2026",
+        "yaoPhysCV",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2001—2005 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2001",
+        "rangeEnd": "2005",
+        "anchorIds": [
+          "yao-physics-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoPhysics2026",
+          "yaoPhysCV",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-deepmind-estimated-middle",
+      "date": "2009",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "姚顺宇 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "yaoshunyu-deepmind"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoPhysics2026",
+        "yaoPhysCV",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2008—2010 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2008",
+        "rangeEnd": "2010",
+        "anchorIds": [
+          "yao-physics-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoPhysics2026",
+          "yaoPhysCV",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yaoshunyu-deepmind-estimated-high",
+      "date": "2012",
+      "precision": "year",
+      "lane": "yaoshunyu-deepmind",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "姚顺宇 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "yaoshunyu-deepmind"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYaoPhysics2026",
+        "yaoPhysCV",
+        "yaoYaoClass"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2015 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2011—2013 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2011",
+        "rangeEnd": "2013",
+        "anchorIds": [
+          "yao-physics-tsinghua"
+        ],
+        "sourceIds": [
+          "birthYaoPhysics2026",
+          "yaoPhysCV",
+          "yaoYaoClass"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yanjunjie-estimated-primary",
+      "date": "1994",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "闫俊杰 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "yanjunjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYan2026",
+        "minimaxYan"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2010 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1992—1996 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1992",
+        "rangeEnd": "1996",
+        "anchorIds": [
+          "yan-seu"
+        ],
+        "sourceIds": [
+          "birthYan2026",
+          "minimaxYan"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yanjunjie-estimated-middle",
+      "date": "2000",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "闫俊杰 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "yanjunjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYan2026",
+        "minimaxYan"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2010 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1998—2002 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1998",
+        "rangeEnd": "2002",
+        "anchorIds": [
+          "yan-seu"
+        ],
+        "sourceIds": [
+          "birthYan2026",
+          "minimaxYan"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yanjunjie-estimated-high",
+      "date": "2003",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "闫俊杰 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "yanjunjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYan2026",
+        "minimaxYan"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2010 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2001—2005 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2001",
+        "rangeEnd": "2005",
+        "anchorIds": [
+          "yan-seu"
+        ],
+        "sourceIds": [
+          "birthYan2026",
+          "minimaxYan"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yanjunjie-estimated-university",
+      "date": "2006",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "闫俊杰 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "yanjunjie"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthYan2026",
+        "minimaxYan"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2010 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2004—2008 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2004",
+        "rangeEnd": "2008",
+        "anchorIds": [
+          "yan-seu"
+        ],
+        "sourceIds": [
+          "birthYan2026",
+          "minimaxYan"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiesaining-estimated-primary",
+      "date": "1997",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "谢赛宁 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthXieInterview",
+        "xieCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2009 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1995—1999 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1995",
+        "rangeEnd": "1999",
+        "anchorIds": [
+          "xie-sjtu"
+        ],
+        "sourceIds": [
+          "birthXieInterview",
+          "xieCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiesaining-estimated-middle",
+      "date": "2003",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "谢赛宁 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthXieInterview",
+        "xieCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2009 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2002—2004 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2002",
+        "rangeEnd": "2004",
+        "anchorIds": [
+          "xie-sjtu"
+        ],
+        "sourceIds": [
+          "birthXieInterview",
+          "xieCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "xiesaining-estimated-high",
+      "date": "2006",
+      "precision": "year",
+      "lane": "xiesaining",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "谢赛宁 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "xiesaining"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthXieInterview",
+        "xieCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2009 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2005—2007 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2005",
+        "rangeEnd": "2007",
+        "anchorIds": [
+          "xie-sjtu"
+        ],
+        "sourceIds": [
+          "birthXieInterview",
+          "xieCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhaoshengjia-estimated-primary",
+      "date": "2000",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "赵晟佳 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "zhaoshengjia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2016 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1998—2002 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1998",
+        "rangeEnd": "2002",
+        "anchorIds": [
+          "zhao-tsinghua"
+        ],
+        "ageAnchor": {
+          "eventId": "zhao-tsinghua",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhaoTsinghua",
+          "zhaoProfile"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhaoshengjia-estimated-middle",
+      "date": "2006",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "赵晟佳 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "zhaoshengjia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2016 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2004—2008 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2004",
+        "rangeEnd": "2008",
+        "anchorIds": [
+          "zhao-tsinghua"
+        ],
+        "ageAnchor": {
+          "eventId": "zhao-tsinghua",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhaoTsinghua",
+          "zhaoProfile"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhaoshengjia-estimated-high",
+      "date": "2009",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "赵晟佳 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "zhaoshengjia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2016 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2007—2011 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2007",
+        "rangeEnd": "2011",
+        "anchorIds": [
+          "zhao-tsinghua"
+        ],
+        "ageAnchor": {
+          "eventId": "zhao-tsinghua",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhaoTsinghua",
+          "zhaoProfile"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhaoshengjia-estimated-university",
+      "date": "2012",
+      "precision": "year",
+      "lane": "zhaoshengjia",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "赵晟佳 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "zhaoshengjia"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "zhaoTsinghua",
+        "zhaoProfile"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2016 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 2010—2014 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2010",
+        "rangeEnd": "2014",
+        "anchorIds": [
+          "zhao-tsinghua"
+        ],
+        "ageAnchor": {
+          "eventId": "zhao-tsinghua",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "zhaoTsinghua",
+          "zhaoProfile"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "limu-estimated-primary",
+      "date": "1992",
+      "precision": "year",
+      "lane": "limu",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "李沐 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "limu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2004 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1990—1994 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1990",
+        "rangeEnd": "1994",
+        "anchorIds": [
+          "limu-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "limu-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "liEarlyCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "limu-estimated-middle",
+      "date": "1998",
+      "precision": "year",
+      "lane": "limu",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "李沐 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "limu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2004 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1997—1999 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1997",
+        "rangeEnd": "1999",
+        "anchorIds": [
+          "limu-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "limu-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "liEarlyCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "limu-estimated-high",
+      "date": "2001",
+      "precision": "year",
+      "lane": "limu",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "李沐 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "limu"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "liEarlyCV"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2004 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 2000—2002 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "2000",
+        "rangeEnd": "2002",
+        "anchorIds": [
+          "limu-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "limu-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "liEarlyCV"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "robinli-estimated-primary",
+      "date": "1975",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "李彦宏 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "robinli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewRobinBirth",
+        "earlyRobinPKU",
+        "robinPKU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1973—1977 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1973",
+        "rangeEnd": "1977",
+        "anchorIds": [
+          "robin-pku-entry"
+        ],
+        "sourceIds": [
+          "reviewRobinBirth",
+          "earlyRobinPKU",
+          "robinPKU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "robinli-estimated-middle",
+      "date": "1981",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "李彦宏 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "robinli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewRobinBirth",
+        "earlyRobinPKU",
+        "robinPKU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1980—1982 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1980",
+        "rangeEnd": "1982",
+        "anchorIds": [
+          "robin-pku-entry"
+        ],
+        "sourceIds": [
+          "reviewRobinBirth",
+          "earlyRobinPKU",
+          "robinPKU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "robinli-estimated-high",
+      "date": "1984",
+      "precision": "year",
+      "lane": "robinli",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "李彦宏 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "robinli"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewRobinBirth",
+        "earlyRobinPKU",
+        "robinPKU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1987 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1983—1985 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1983",
+        "rangeEnd": "1985",
+        "anchorIds": [
+          "robin-pku-entry"
+        ],
+        "sourceIds": [
+          "reviewRobinBirth",
+          "earlyRobinPKU",
+          "robinPKU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wanghaifeng-estimated-primary",
+      "date": "1977",
+      "precision": "year",
+      "lane": "wanghaifeng",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "王海峰 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "wanghaifeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthHaifeng2023",
+        "haifengSchoolYears",
+        "haifengHIT"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1989 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1975—1979 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1975",
+        "rangeEnd": "1979",
+        "anchorIds": [
+          "haifeng-hit-entrance"
+        ],
+        "sourceIds": [
+          "birthHaifeng2023",
+          "haifengSchoolYears",
+          "haifengHIT"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wanghaifeng-estimated-middle",
+      "date": "1983",
+      "precision": "year",
+      "lane": "wanghaifeng",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "王海峰 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "wanghaifeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthHaifeng2023",
+        "haifengSchoolYears",
+        "haifengHIT"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1989 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1982—1984 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1982",
+        "rangeEnd": "1984",
+        "anchorIds": [
+          "haifeng-hit-entrance"
+        ],
+        "sourceIds": [
+          "birthHaifeng2023",
+          "haifengSchoolYears",
+          "haifengHIT"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wanghaifeng-estimated-high",
+      "date": "1986",
+      "precision": "year",
+      "lane": "wanghaifeng",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "王海峰 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "wanghaifeng"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "birthHaifeng2023",
+        "haifengSchoolYears",
+        "haifengHIT"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 1989 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1985—1987 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1985",
+        "rangeEnd": "1987",
+        "anchorIds": [
+          "haifeng-hit-entrance"
+        ],
+        "sourceIds": [
+          "birthHaifeng2023",
+          "haifengSchoolYears",
+          "haifengHIT"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangyiming-estimated-primary",
+      "date": "1989",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "张一鸣 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "zhangyiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewZhangBirth",
+        "zhangNankai",
+        "zhangCaixin"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1987—1991 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1987",
+        "rangeEnd": "1991",
+        "anchorIds": [
+          "zhang-nankai"
+        ],
+        "sourceIds": [
+          "reviewZhangBirth",
+          "zhangNankai",
+          "zhangCaixin"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangyiming-estimated-middle",
+      "date": "1995",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "张一鸣 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "zhangyiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewZhangBirth",
+        "zhangNankai",
+        "zhangCaixin"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1994—1996 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1994",
+        "rangeEnd": "1996",
+        "anchorIds": [
+          "zhang-nankai"
+        ],
+        "sourceIds": [
+          "reviewZhangBirth",
+          "zhangNankai",
+          "zhangCaixin"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "zhangyiming-estimated-high",
+      "date": "1998",
+      "precision": "year",
+      "lane": "zhangyiming",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "张一鸣 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "zhangyiming"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "reviewZhangBirth",
+        "zhangNankai",
+        "zhangCaixin"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1997—1999 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1997",
+        "rangeEnd": "1999",
+        "anchorIds": [
+          "zhang-nankai"
+        ],
+        "sourceIds": [
+          "reviewZhangBirth",
+          "zhangNankai",
+          "zhangCaixin"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wuyonghui-estimated-primary",
+      "date": "1985",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "吴永辉 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "wuyonghui"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1983—1987 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1983",
+        "rangeEnd": "1987",
+        "anchorIds": [
+          "wu-nju"
+        ],
+        "ageAnchor": {
+          "eventId": "wu-nju",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "wuEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wuyonghui-estimated-middle",
+      "date": "1991",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "吴永辉 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "wuyonghui"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1989—1993 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1989",
+        "rangeEnd": "1993",
+        "anchorIds": [
+          "wu-nju"
+        ],
+        "ageAnchor": {
+          "eventId": "wu-nju",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "wuEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wuyonghui-estimated-high",
+      "date": "1994",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "吴永辉 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "wuyonghui"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1992—1996 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1992",
+        "rangeEnd": "1996",
+        "anchorIds": [
+          "wu-nju"
+        ],
+        "ageAnchor": {
+          "eventId": "wu-nju",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "wuEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "wuyonghui-estimated-university",
+      "date": "1997",
+      "precision": "year",
+      "lane": "wuyonghui",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "吴永辉 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "wuyonghui"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "wuEarly"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2001 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1995—1999 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1995",
+        "rangeEnd": "1999",
+        "anchorIds": [
+          "wu-nju"
+        ],
+        "ageAnchor": {
+          "eventId": "wu-nju",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "wuEarly"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yangzhenyuan-estimated-primary",
+      "date": "1989",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "杨震原 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "yangzhenyuan"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2005 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1987—1991 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1987",
+        "rangeEnd": "1991",
+        "anchorIds": [
+          "yang-beihang"
+        ],
+        "ageAnchor": {
+          "eventId": "yang-beihang",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "yangBaiduCareer",
+          "yangScience"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yangzhenyuan-estimated-middle",
+      "date": "1995",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "杨震原 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "yangzhenyuan"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2005 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1993—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1993",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "yang-beihang"
+        ],
+        "ageAnchor": {
+          "eventId": "yang-beihang",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "yangBaiduCareer",
+          "yangScience"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yangzhenyuan-estimated-high",
+      "date": "1998",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "杨震原 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "yangzhenyuan"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2005 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1996—2000 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1996",
+        "rangeEnd": "2000",
+        "anchorIds": [
+          "yang-beihang"
+        ],
+        "ageAnchor": {
+          "eventId": "yang-beihang",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "yangBaiduCareer",
+          "yangScience"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "yangzhenyuan-estimated-university",
+      "date": "2001",
+      "precision": "year",
+      "lane": "yangzhenyuan",
+      "type": "education",
+      "short": "大学入学（估计）",
+      "title": "杨震原 · 大学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "university",
+      "people": [
+        "yangzhenyuan"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "yangBaiduCareer",
+        "yangScience"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2005 年本科学位，先按四年本科估计入学年份，再按常见六三三学制回推，大致范围为 1999—2003 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1999",
+        "rangeEnd": "2003",
+        "anchorIds": [
+          "yang-beihang"
+        ],
+        "ageAnchor": {
+          "eventId": "yang-beihang",
+          "typicalAge": 22
+        },
+        "sourceIds": [
+          "yangBaiduCareer",
+          "yangScience"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leili-estimated-primary",
+      "date": "1990",
+      "precision": "year",
+      "lane": "leili",
+      "type": "education",
+      "short": "小学入学（估计）",
+      "title": "李磊 · 小学入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "primary",
+      "people": [
+        "leili"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1988—1992 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1988",
+        "rangeEnd": "1992",
+        "anchorIds": [
+          "leili-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "leili-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "leiliCV",
+          "leiliCMU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leili-estimated-middle",
+      "date": "1996",
+      "precision": "year",
+      "lane": "leili",
+      "type": "education",
+      "short": "初中入学（估计）",
+      "title": "李磊 · 初中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "middle",
+      "people": [
+        "leili"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1995—1997 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1995",
+        "rangeEnd": "1997",
+        "anchorIds": [
+          "leili-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "leili-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "leiliCV",
+          "leiliCMU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
+    },
+    {
+      "id": "leili-estimated-high",
+      "date": "1999",
+      "precision": "year",
+      "lane": "leili",
+      "type": "education",
+      "short": "高中入学（估计）",
+      "title": "李磊 · 高中入学（估计）",
+      "summary": "按已知资料推算的成长阶段；具体入学年份与学校尚未核实。",
+      "educationStage": "high",
+      "people": [
+        "leili"
+      ],
+      "relatedOrganizations": [],
+      "sourceIds": [
+        "leiliCV",
+        "leiliCMU"
+      ],
+      "dateEvidence": {
+        "kind": "estimated",
+        "basis": "已知 2002 年大学入学，以小学六年、初中三年、高中三年的常见路径回推，大致范围为 1998—2000 年。未核实实际入学年份或具体学校；早入学、晚入学、跳级、留级及历史学制差异均可能改变结果。",
+        "rangeStart": "1998",
+        "rangeEnd": "2000",
+        "anchorIds": [
+          "leili-sjtu"
+        ],
+        "ageAnchor": {
+          "eventId": "leili-sjtu",
+          "typicalAge": 18
+        },
+        "sourceIds": [
+          "leiliCV",
+          "leiliCMU"
+        ],
+        "reviewedOn": "2026-11-25"
+      }
     }
   ],
   "positions": [

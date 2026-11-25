@@ -64,7 +64,7 @@
   const archive = root.closest('.rv-archive');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const calendarEnd=careerDate(data.meta.asOf);
-  let riverRecords=[], playbackPlan, receivingDate=false;
+  let riverRecords=[], playbackPlan, receivingDate=false, riverEventSpacing=0, cadenceFrame=0;
   function publishMonth(position,{recordId=null,reading=false,flowOffset=null}={}){
     const time=timeAtMonthPosition(position);
     timeline.publish(Math.min(calendarEnd,time),{recordId,reading,flowOffset});
@@ -1149,30 +1149,6 @@
     }
     return readings.sort((a,b)=>a.from-b.from);
   }
-  function playbackSegments(start,readings){
-    const segments=[];
-    let position=start, velocity=0;
-    for(const reading of readings){
-      if(reading.to<=position) continue;
-      const speed=(reading.to-reading.from)/reading.duration;
-      if(reading.from>position){
-        const distance=reading.from-position;
-        const duration=Math.min(7500,560+1500*Math.sqrt(distance),distance/Math.max(velocity,speed));
-        segments.push({from:position,to:reading.from,duration,
-          startSlope:velocity*duration/distance,endSlope:speed*duration/distance});
-        position=reading.from;
-      }
-      segments.push({...reading,from:position,duration:(reading.to-position)/speed,startSlope:1,endSlope:1});
-      position=reading.to;
-      velocity=speed;
-    }
-    let sum=0;
-    for(const segment of segments){
-      segment.start=sum;
-      sum+=segment.duration;
-    }
-    return segments;
-  }
   function playbackFraction(t,startSlope,endSlope){
     return t*(startSlope+t*t*(10-6*startSlope-4*endSlope+
       t*(-15+8*startSlope+7*endSlope+t*(6-3*startSlope-3*endSlope))));
@@ -1182,11 +1158,11 @@
     const first=min*12-.5, last=monthPositionAtTime(calendarEnd);
     const readings=playbackReadings();
     const previous=playbackPlan?.readings??[];
-    if(readings.length===previous.length&&readings.every((reading,index)=>{
+    if(playbackPlan?.spacing===riverEventSpacing&&readings.length===previous.length&&readings.every((reading,index)=>{
       const prior=previous[index];
-      return reading.recordId===prior.recordId&&reading.from===prior.from&&reading.to===prior.to;
+      return reading.recordId===prior.recordId&&reading.from===prior.from&&reading.to===prior.to&&reading.duration===prior.duration;
     })) return false;
-    const segments=playbackSegments(first,readings);
+    const segments=playbackSegments(first,readings,riverEventSpacing);
     const final=segments.at(-1);
     if(!final){
       playbackPlan=null;
@@ -1239,14 +1215,12 @@
     const projection={
       start:timeAtMonthPosition(first),end:timeAtMonthPosition(last),offsetAtDate,dateAtOffset,
       eventOffset:(id,time)=>{
-        const offset=offsetAtDate(time);
         const segment=eventSegments.get(id);
-        if(!segment||(offset>=segment.start&&offset<segment.start+segment.duration)) return offset;
-        return segment.start+segment.duration*.5;
+        return segment?riverPlaybackEventOffset(segment):offsetAtDate(time);
       },
       startAt:(time,id)=>eventSegments.get(id)?.start??offsetAtDate(time)
     };
-    playbackPlan={readings,segments,length,projection};
+    playbackPlan={readings,segments,length,projection,spacing:riverEventSpacing};
     timeline.flowOffset=null;
     timeline.emit('river-projection',projection);
     return true;
@@ -1309,6 +1283,24 @@
   playButton.addEventListener('click',togglePlayback);
   timeline.on('pause',stopMotion);
   timeline.on('river-records',records=>{riverRecords=records;refreshPlaybackPlan();});
+  timeline.on('river-cadence',spacing=>{
+    if(spacing===riverEventSpacing) return;
+    riverEventSpacing=spacing;
+    cancelAnimationFrame(cadenceFrame);
+    cadenceFrame=requestAnimationFrame(()=>{
+      const prior=playbackPlan,wasPlaying=playing;
+      const offset=timeline.flowOffset??prior?.projection.startAt(timeline.time,timeline.recordIsManual?timeline.recordId:null);
+      if(wasPlaying) stopMotion();
+      if(refreshPlaybackPlan()&&playbackPlan&&timeline.time!==null){
+        const nextOffset=prior?remapPlaybackOffset(prior.segments,playbackPlan.segments,offset):null;
+        const flowOffset=nextOffset??playbackPlan.projection.startAt(timeline.time,timeline.recordIsManual?timeline.recordId:null);
+        timeline.publish(playbackPlan.projection.dateAtOffset(flowOffset),{
+          recordId:timeline.recordId,manual:timeline.recordIsManual,reading:timeline.reading,flowOffset,follow:false
+        });
+      }
+      if(wasPlaying) playMonths();
+    });
+  });
   timeline.on('seek',({time,recordId,follow})=>{
     stopMotion();
     const date=new Date(time);

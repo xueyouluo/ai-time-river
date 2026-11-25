@@ -73,6 +73,9 @@ function almanacRecordLabel(record,change,owner,orgs,destinationRole) {
     case 'founding': return ['创办',short==='创办'?owner.label:short];
     case 'product': return ['发布',short];
     case 'education': {
+      if(record.dateEvidence?.kind==='estimated'&&record.educationStage){
+        return ['入学（估计）',{primary:'小学',middle:'初中',high:'高中',university:'大学'}[record.educationStage]];
+      }
       const school=record.relatedOrganizations?.map(id=>orgs.get(id)?.label).find(Boolean);
       if(/博士论文/.test(record.title)) return [/提交/.test(record.title)?'提交':'完成','博士论文'];
       if(/毕业论文/.test(record.title)) return ['完成','毕业论文'];

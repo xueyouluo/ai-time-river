@@ -30,9 +30,26 @@ for (const event of events) {
   checkSources(event.sourceIds);
   if(event.dateEvidence){
     const evidence=event.dateEvidence;
-    assert(['verified','inferred'].includes(evidence.kind),`Unknown date evidence: ${event.id}`);
-    checkDate(evidence.originalDate);checkSources(evidence.sourceIds);
-    assert.equal(evidence.originalDate.slice(0,4),event.date.slice(0,4),`Changed year without review: ${event.id}`);
+    assert(['verified','inferred','estimated'].includes(evidence.kind),`Unknown date evidence: ${event.id}`);
+    checkSources(evidence.sourceIds);
+    if(evidence.kind==='estimated'){
+      assert.equal(event.type,'education');assert.equal(event.precision,'year');
+      checkDate(evidence.rangeStart);checkDate(evidence.rangeEnd);
+      assert(evidence.rangeStart<=event.date&&event.date<=evidence.rangeEnd,`Invalid estimate range: ${event.id}`);
+      assert(evidence.anchorIds?.length,`Missing estimate anchors: ${event.id}`);
+      for(const id of evidence.anchorIds){
+        const anchor=events.find(record=>record.id===id);
+        assert(anchor&&anchor.lane===event.lane&&anchor.dateEvidence?.kind!=='estimated',`Invalid estimate anchor: ${id}`);
+      }
+      if(evidence.ageAnchor){
+        const anchor=events.find(record=>record.id===evidence.ageAnchor.eventId);
+        assert(evidence.anchorIds.includes(anchor?.id)&&anchor.type==='education',`Invalid age estimate anchor: ${event.id}`);
+        assert([18,22].includes(evidence.ageAnchor.typicalAge),`Invalid age assumption: ${event.id}`);
+      }
+    }else{
+      checkDate(evidence.originalDate);
+      assert.equal(evidence.originalDate.slice(0,4),event.date.slice(0,4),`Changed year without review: ${event.id}`);
+    }
     assert(evidence.basis?.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(evidence.reviewedOn),`Missing date provenance: ${event.id}`);
     assert(evidence.sourceIds.every(id=>event.sourceIds.includes(id)),`Detached date source: ${event.id}`);
     if(evidence.kind==='inferred') assert.equal(event.precision,'month',`Estimated exact day: ${event.id}`);
@@ -100,7 +117,7 @@ const viewData={
 };
 const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
 assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
-const [styles,almanacApp,almanacLabels,sharedVisuals,navigation,eventDates]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js','event-dates.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
+const [styles,almanacApp,almanacLabels,sharedVisuals,navigation,eventDates,playback,ages]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js','event-dates.js','playback.js','ages.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
   .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
@@ -131,17 +148,19 @@ const musicTracks=[
   {file:'pulsing-arpeggio.mp3',style:'动感',title:'Pulsing Arpeggio'},
   {file:'patient-cycles.mp3',style:'舒缓',title:'Patient Cycles'},
 ];
-const musicOptions=musicTracks.map(({file,style,title})=>
-  `<option value="./assets/${file}" data-title="${title}">${style}</option>`
+const musicSources=musicTracks.map(({file,style,title})=>
+  `<source src="./assets/${file}" type="audio/mpeg" data-style="${style}" data-title="${title}">`
 ).join('');
 const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
-  .replace('__MUSIC_OPTIONS__',()=>musicOptions)
+  .replace('__MUSIC_SOURCES__',()=>musicSources)
   .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON({...portraitCredits,...logoCredits})};
 ${eventDates}
+${playback}
 ${sharedVisuals}
+${ages}
 ${navigation}
 ${almanacLabels}
 ${almanacApp}

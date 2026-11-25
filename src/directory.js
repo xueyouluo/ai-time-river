@@ -92,11 +92,13 @@
     const pending=[];
     if(peopleById.has(subject.id)) {
       if(!records.some(record=>record.lane===subject.id&&isBirthRecord(record))) pending.push('出生日期');
-      if(!records.some(record=>record.lane===subject.id&&record.type==='education'&&!record.branch?.includes('education'))) pending.push('求学日期');
+      if(!records.some(record=>record.lane===subject.id&&record.type==='education'&&record.dateEvidence?.kind!=='estimated'&&!record.branch?.includes('education'))) pending.push('求学日期');
     }
     const status=find('.ad-data-status');
-    status.hidden=!pending.length;
-    status.textContent=pending.length?'＊ '+pending.join('、')+'待核实；已有资料照常展示。':'';
+    const estimates=records.some(record=>record.lane===subject.id&&record.dateEvidence?.kind==='estimated');
+    status.hidden=!pending.length&&!estimates;
+    status.textContent=(pending.length?'＊ '+pending.join('、')+'待核实；已有资料照常展示。':'')+
+      (estimates?' 标有“入学年份估计”的节点仅按出生资料或已知求学节点推算，具体入学年份和学校尚未核实。':'');
     const educationNotes=find('.ad-education-notes');
     educationNotes.hidden=!subject.educationNotes?.length;
     educationNotes.innerHTML=(subject.educationNotes||[]).map(note=>`<p>${safeText(note.text)}</p>${sourceList(note.sourceIds)}`).join('');

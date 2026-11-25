@@ -8,15 +8,11 @@
       <a href="#directory" data-view="directory">人物与机构</a>
     </nav>
     <div class="rv-nav-actions">
-      <a class="rv-library-link" href="#river-library">论文与模型 <span aria-hidden="true">↗</span></a>
-      <div class="rv-music-controls">
-        <button class="rv-music-toggle" type="button" aria-label="背景音乐" aria-pressed="false"><span aria-hidden="true">♫</span><span class="rv-music-label">播放音乐</span></button>
-        <select class="rv-music-style" aria-label="背景音乐风格">__MUSIC_OPTIONS__</select>
-      </div>
+      <button class="rv-music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" title="点击播放动感音乐"><span aria-hidden="true">♫</span><span class="rv-music-label">音乐：关</span></button>
     </div>
   </header>
   <div class="rv-music-status" role="status"></div>
-  <audio class="rv-music" preload="none" loop></audio>
+  <audio class="rv-music" preload="none" loop>__MUSIC_SOURCES__</audio>
 </div>
 <main id="timeline">
   <div class="rv-timeline-transport">
@@ -28,7 +24,7 @@
 <section id="time-river" aria-labelledby="river-heading">
   <div class="rv-shell">
     <nav class="rv-filters" id="timeline-filters" aria-label="时间轴筛选和定位">
-      <div class="rv-field"><span class="rv-filter-label">河面与年表</span><button id="aa-subject-toggle" type="button" aria-expanded="false" aria-controls="aa-subject-panel">筛选人物与机构</button></div>
+      <div class="rv-field"><span class="rv-filter-label">河面与年表</span><button id="aa-subject-toggle" class="rv-picker-button" type="button" aria-expanded="false" aria-controls="aa-subject-panel">筛选人物与机构</button></div>
       <div class="rv-field"><label for="river-period" id="river-period-label">时间定位</label><select id="river-period"></select></div>
     </nav>
         <div class="aa-subject-selection" hidden>
@@ -65,7 +61,7 @@
           <header class="rv-current-head"><span class="rv-eyebrow">当前事件</span><div class="rv-step"><button type="button" id="river-prev" aria-label="上一件事件">‹</button><button type="button" id="river-next" aria-label="下一件事件">›</button></div></header>
           <article class="rv-route-card" hidden>
             <img class="rv-current-art" alt="">
-            <div class="rv-current-copy"><time></time><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
+            <div class="rv-current-copy"><time></time><div class="rv-current-age" hidden></div><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
           </article>
           <p class="rv-current-empty">这里还没有发生事件。向后浏览，或选择下一件事件。</p>
         </aside>

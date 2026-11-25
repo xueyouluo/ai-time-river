@@ -22,6 +22,20 @@ const birth=record=>record.type==='life'&&record.short==='出生';
 const educationLabel=vm.runInNewContext(readFileSync(join(project,'src/almanac-labels.js'),'utf8')+'\nalmanacRecordLabel;');
 const schools=new Map(groups.map(org=>[org.id,org]));
 
+test('every person has a credited local photo bundled into the preview',()=>{
+  const credits=JSON.parse(readFileSync(join(project,'src/river/assets/portraits.json'),'utf8'));
+  for(const person of main.people){
+    const credit=credits[person.id];
+    assert(credit?.author?.trim(),`Missing portrait author: ${person.name}`);
+    assert.equal(new URL(credit.url).protocol,'https:');
+    assert(html.includes(`"${person.id}":"./assets/people/${person.id}.webp"`),`Fallback portrait: ${person.name}`);
+    const photo=readFileSync(join(folder,'assets/people',person.id+'.webp'));
+    assert.equal(photo.subarray(0,4).toString(),'RIFF',`Invalid photo: ${person.name}`);
+    assert.equal(photo.subarray(8,12).toString(),'WEBP',`Invalid photo: ${person.name}`);
+    assert(photo.length>500,`Empty portrait: ${person.name}`);
+  }
+});
+
 test('every sourced birth within the main date range survives the standalone build',()=>{
   const expected=events.filter(record=>birth(record)&&record.date>=String(meta.displayStart));
   assert(expected.length>=11);
@@ -34,6 +48,25 @@ test('births before 1980 stay available in profiles with their original dates',(
   for(const record of events.filter(record=>birth(record)&&record.date<String(meta.displayStart))){
     assert(!main.events.some(item=>item.id===record.id));
     assert(history.events.some(item=>item.id===record.id&&item.date===record.date));
+  }
+});
+
+test('estimated admissions remain qualified in timeline and profile data, separate from confirmed education',()=>{
+  const review=JSON.parse(readFileSync(join(project,'data/profile-review.json'),'utf8'));
+  const estimates=events.filter(record=>record.dateEvidence?.kind==='estimated');
+  assert.equal(review.biographyReview.estimatedAdmissionEvents,estimates.length);
+  for(const record of estimates){
+    const pool=record.date<String(meta.displayStart)?history.events:main.events;
+    const built=pool.find(item=>item.id===record.id);
+    assert(built,record.id+' missing from page');
+    assert.deepEqual(built.dateEvidence,record.dateEvidence);
+    const profile=review.profiles.find(item=>item.id===record.lane);
+    assert(profile.estimatedEducation.some(item=>item.id===record.id));
+    assert(!profile.education.some(item=>item.id===record.id));
+    assert(!profile.dateRefinements.some(item=>item.id===record.id));
+    const label=educationLabel(record,null,null,schools);
+    assert.equal(label[0],'入学（估计）');
+    assert(['小学','初中','高中','大学'].includes(label[1]));
   }
 });
 

@@ -4,11 +4,46 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../src/event-dates.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
-const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
-  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
+const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,riverEventAtEdge:eventAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverTopVisibleActor:topActor,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
+  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,riverEventAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverTopVisibleActor,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
 const event=(...ids)=>({ids});
 const history=(nodes,pinned=[])=>buildHistory(nodes,pinned,node=>node.ids);
 const names=frame=>[...frame.keys()];
+
+test('only the top visible wave is emphasized, independent of current event participants',()=>{
+  const actors=[
+    {id:'top',target:1,alpha:1,y:160,highlight:false},
+    {id:'current',target:1,alpha:1,y:220,highlight:true},
+    {id:'coauthor',target:1,alpha:1,y:280,highlight:true},
+  ];
+  assert.equal(topActor(actors).id,'top');
+  actors.reverse();
+  assert.equal(topActor(actors).id,'top');
+});
+
+test('an incoming wave takes emphasis only after rising above the previous top wave',()=>{
+  const incoming={target:1,alpha:1},previous={target:1,alpha:1};
+  const enter={kind:'enter',from:440,to:160,delay:0,duration:900};
+  const shift={kind:'shift',from:160,to:280,delay:0,duration:520};
+  incoming.y=actorMotion(enter,0).y;previous.y=actorMotion(shift,0).y;
+  assert.equal(topActor([incoming,previous],380),previous);
+  incoming.y=actorMotion(enter,300).y;previous.y=actorMotion(shift,300).y;
+  assert.equal(topActor([incoming,previous],380),previous);
+  incoming.y=actorMotion(enter,900).y;previous.y=actorMotion(shift,900).y;
+  assert.equal(topActor([incoming,previous],380),incoming);
+});
+
+test('hidden, offscreen and departing waves cannot take the top highlight',()=>{
+  const visible={target:1,alpha:1,y:200};
+  assert.equal(topActor([
+    {target:0,alpha:1,y:80},
+    {target:1,alpha:0,y:100},
+    {target:1,alpha:1,y:440},
+    visible,
+  ],380),visible);
+  assert.equal(topActor([],380),null);
+  assert.equal(topActor([{target:1,alpha:1,y:440}],380),null);
+});
 
 test('dense consecutive cards use separate columns and rows instead of covering each other',()=>{
   const entries=[0,100,200].map((position,i)=>({id:String(i),ids:['person'],position}));
@@ -101,6 +136,27 @@ test('the next event still waits for its marker to enter the viewport',()=>{
   const entries=nodes.map((node,i)=>({node,position:i*1000}));
   assert.deepEqual(names(frameAtEdge(frames,entries,800,200)),['a']);
   assert.deepEqual(names(frameAtEdge(frames,entries,1000,200)),['b','a']);
+});
+
+test('current details follow the admitted card at the right edge before its marker reaches center',()=>{
+  const nodes=[event('a'),event('b'),event('c')];
+  const entries=nodes.map((node,i)=>({node,position:i*1000}));
+  assert.equal(eventAtEdge(entries,-1,-500),null);
+  assert.equal(eventAtEdge(entries,999,400),nodes[0]);
+  assert.equal(eventAtEdge(entries,1000,400),nodes[1]);
+  assert.equal(eventAtEdge(entries,1400,800),nodes[1]);
+  assert.equal(eventAtEdge(entries,2000,1400),nodes[2]);
+  // Rewinding restores the card and details together.
+  assert.equal(eventAtEdge(entries,1400,800),nodes[1]);
+  assert.equal(eventAtEdge([],1000,400),null);
+});
+
+test('consecutive cards by the same person still update the current event individually',()=>{
+  const nodes=[event('a'),event('a'),event('a')].map(node=>({...node,time:123}));
+  const entries=nodes.map((node,i)=>({node,position:i*1000}));
+  assert.equal(eventAtEdge(entries,1000,400),nodes[1]);
+  assert.equal(eventAtEdge(entries,2000,1400),nodes[2]);
+  assert.equal(eventAtEdge(entries,3000,2500),nodes[2]);
 });
 
 test('same-date events use their individual projected reading positions',()=>{

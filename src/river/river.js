@@ -7,6 +7,8 @@
   const recordsById=new Map(events.map(record=>[record.id,record]));
   const alexnet=recordsById.get('alexnet-ilsvrc-win');
   const peopleById=new Map(people.map(person=>[person.id,person]));
+  const history=JSON.parse(document.getElementById('ad-history').textContent);
+  const lives=buildPersonLifeIndex([...events,...history.events],peopleById);
   const owners=new Map([...people,...groups].map(owner=>[owner.id,owner]));
   const {orgs,branches,rolesFor,spansFor}=careerIndex(data);
   const institutions=directoryInstitutions(data);
@@ -28,8 +30,10 @@
     onSelect:node=>selectNode(node,true),
     onSeek:setDate,
   });
-  const scene=createRiverScene({root,people:peopleById,owners,orgs,artworkFor,
+  const scene=createRiverScene({root,people:peopleById,owners,orgs,lives,artworkFor,
     onSelect:node=>selectNode(node,true),onSeek:setDate,
+    onCadence:spacing=>timeline.emit('river-cadence',spacing),
+    onCurrent:updateCard,
   });
   const riverTitle=document.getElementById('river-title');
   const presentations=[...root.querySelectorAll('[data-presentation]')];
@@ -121,6 +125,8 @@
       when.dateTime=record.date;
       when.textContent=eventDateLabel(record).text+(record.precision==='day'?'':' · '+eventDatePrecisionLabel(record));
       when.title=eventDateEvidenceText(record);
+      const age=eventAgeLabel(record,lives,peopleById),ageLabel=card.querySelector('.rv-current-age');
+      ageLabel.hidden=!age;ageLabel.textContent=age?.text||'';ageLabel.title=age?.title||'';
       card.querySelector('.rv-current-title').textContent=titleFor(record);
       card.querySelector('.rv-current-summary').textContent=record.summary;
       card.querySelector('.rv-current-people').innerHTML=eventParticipantsHTML(record,peopleById);
@@ -132,16 +138,17 @@
     }else delete card.dataset.event;
     period.value=node?.record.id||'start';
     periodPicker.update();
+    previous.disabled=!adjacent(-1);
+    next.disabled=!adjacent(1);
   }
   function updateTime(time,follow=true,preferred=null) {
     position=time;
     const current=preferred||scope.nodes.findLast(node=>node.time<=position)||null;
-    updateCard(current);
     if(presentation==='scene'){
       const origin=timeline.flowOffset??flowProjection?.startAt(position,timeline.recordIsManual?preferred?.record.id:null);
       scene.sync(scope,position,current,zoom,flowProjection,origin);
     }
-    else route.sync(position,current?.record.id,follow);
+    else {updateCard(current);route.sync(position,current?.record.id,follow);}
     const day=String(Math.max(0,Math.min(Number(scrub.max),Math.round((position-scope.start)/riverDay))));
     if(scrub.value!==day) scrub.value=day;
     const iso=new Date(position).toISOString().slice(0,10);
@@ -163,7 +170,7 @@
     if(details) showDetail(node.record);
   }
   function adjacent(direction){
-    if(active?.time===position) return scope.nodes[scope.nodes.indexOf(active)+direction];
+    if(active&&(presentation==='scene'||active.time===position)) return scope.nodes[scope.nodes.indexOf(active)+direction];
     return direction===1?scope.nodes.find(node=>node.time>position):scope.nodes.findLast(node=>node.time<position);
   }
   function linkTo(text,url) {
@@ -175,11 +182,17 @@
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
     find('.rv-detail-meta').textContent=eventDateLabel(record).text+'　/　'+ownerName(owners.get(record.lane))+' · '+eventDatePrecisionLabel(record);
+    const age=eventAgeLabel(record,lives,peopleById);
+    if(age){
+      const ageLabel=document.createElement('div');
+      ageLabel.className='rv-detail-age';ageLabel.textContent=age.text;ageLabel.title=age.title;
+      find('.rv-detail-meta').append(ageLabel);
+    }
     find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
     const branch=branches.get(record.branch);
     find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
     find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'')+
-      (record.dateEvidence?'　'+eventDateEvidenceText(record):'');
+      (record.dateEvidence?'　'+eventDateEvidenceText(record):'')+(age?.note?'　'+age.note:'');
     const creditBlock=find('.rv-record-credit');
     creditBlock.replaceChildren();
     const participants=record.paper?'':eventParticipantsHTML(record,peopleById);

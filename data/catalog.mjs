@@ -10,14 +10,15 @@ import {platformOrganizations,platformPeople,platformSources,platformPositions,p
 import {earlyLifeSources,earlyLifeEvents,earlyPositionUpdates} from './early-life.mjs';
 import {completionSources,completionOrganizations,completionEvents,completionEventUpdates,completionChangeUpdates,completionPositionUpdates,completionExcludedPositions,completionPositions,completionEducationNotes} from './profile-completion.mjs';
 import {dateSources,dateEventUpdates,refineEventDate,refinePositionDates} from './date-refinements.mjs';
+import {biographySources,biographyBirths,addEstimatedEducation} from './biography-estimates.mjs';
 
 // Dates retain source precision; individually reviewed estimates carry provenance.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-24', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
-  scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录。个人档案另收录有依据的早年经历。',
+  researchedOn: '2026-11-25', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
+  scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
-  chronologyPolicy: '事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。',
+  chronologyPolicy: '事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。',
 };
 
 export const resources = [
@@ -82,6 +83,7 @@ export const sources = {
   ...dateSources,
   ...completionSources,
   ...earlyLifeSources,
+  ...biographySources,
   ...careerSources,
   ...researcherSources,
   ...industrySources,
@@ -382,4 +384,12 @@ for(const [id,patch] of Object.entries(completionEventUpdates)){
 for(const id of Object.keys(dateEventUpdates)){
   if(!byEventId.has(id)) throw new Error('Unknown date-refined event: '+id);
 }
-export const events = [...byEventId.values()].map(refineEventDate);
+for(const [person,date,ref] of biographyBirths){
+  if([...byEventId.values()].some(record=>record.lane===person&&record.type==='life'&&record.short==='出生')) throw new Error('Duplicate birth: '+person);
+  const owner=people.find(owner=>owner.id===person);
+  byEventId.set(person+'-birth',event(person+'-birth',date,person,'life','出生',owner.name.split(' · ')[0]+'出生',
+    '公开资料明确记载出生'+(date.length===7?'年月':'年份')+'；仅保留来源支持的日期精度。',[ref],{bioOnly:true}));
+}
+byEventId.set('fuli-bnu-entry',event('fuli-bnu-entry','2013','luofuli','education','入读北京师范大学','罗福莉入读北京师范大学',
+  '川观新闻的人物履历明确记载 2013 年考上北京师范大学。',['birthFuli2025'],{people:['luofuli'],relatedOrganizations:['bnu']}));
+export const events = addEstimatedEducation([...byEventId.values()].map(refineEventDate),people);

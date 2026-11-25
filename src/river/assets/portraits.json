@@ -274,5 +274,112 @@
   "zisserman": {
     "author": "牛津大学工程科学系",
     "url": "https://eng.ox.ac.uk/people/andrew-zisserman"
+  },
+  "robinli": {
+    "author": "Kevin Krejci",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Robin_Li_at_the_Web_2.0_Summit_2010_(cropped).jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Robin_Li_at_the_Web_2.0_Summit_2010_%28cropped%29.jpg",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      95,
+      32,
+      413,
+      350
+    ]
+  },
+  "huawu": {
+    "author": "吴华个人主页",
+    "url": "https://wuhuanlp.github.io/index.html",
+    "imageUrl": "https://wuhuanlp.github.io/images/wuhua.jpg",
+    "reviewedOn": "2026-11-25"
+  },
+  "leili": {
+    "author": "李磊 / 卡内基梅隆大学",
+    "url": "https://www.cs.cmu.edu/~leili/",
+    "imageUrl": "https://www.cs.cmu.edu/~leili/leili-pic1.jpg",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      160,
+      15,
+      960,
+      815
+    ]
+  },
+  "wanghaifeng": {
+    "author": "哈尔滨工业大学计算学部",
+    "url": "https://cs.hit.edu.cn/2024/0123/c11270a338100/page.htm",
+    "imageUrl": "https://cs.hit.edu.cn/_upload/article/images/6f/47/48ddb9994f97a5460128d07691a5/3ead812e-05f8-4198-a0ff-eb72df96ad30.jpg",
+    "reviewedOn": "2026-11-25"
+  },
+  "zhangyiming": {
+    "author": "南开大学软件学院",
+    "url": "https://cs.nankai.edu.cn/info/1079/1292.htm",
+    "imageUrl": "https://cs.nankai.edu.cn/__local/2/51/AB/429F30DFA2F0791A065B2C359A2_89C26792_48DC0.png?e=.png",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      180,
+      65,
+      380,
+      265
+    ]
+  },
+  "yangzhenyuan": {
+    "author": "字节跳动 / 界面新闻",
+    "url": "https://m.jiemian.com/article/13681041.html",
+    "imageUrl": "https://img.jiemian.com/101/original/20251125/176406434641116800_a640x364.png",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      330,
+      68,
+      450,
+      188
+    ]
+  },
+  "zhuwenjia": {
+    "author": "钛媒体 / 2019 今日头条生机大会",
+    "url": "https://www.tmtpost.com/4192693.html",
+    "imageUrl": "https://images.tmtpost.com/uploads/images/2019/11/20191116085242746.jpeg",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      3180,
+      1900,
+      3630,
+      2350
+    ]
+  },
+  "devlin": {
+    "author": "Kaggle / Jacob Devlin 公开访谈",
+    "url": "https://www.youtube.com/watch?v=u91645MFytY",
+    "imageUrl": "https://i.ytimg.com/vi/u91645MFytY/maxresdefault.jpg",
+    "note": "Kaggle Coffee Chat: Jacob Devlin (Google Researcher, BERT author) 视频封面中的受访者。",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      680,
+      0,
+      1000,
+      320
+    ]
+  },
+  "karen": {
+    "author": "Soham De / Google DeepMind",
+    "url": "https://sohamde.github.io/docs/nfnets-talk.pdf#page=3",
+    "imageUrl": "https://sohamde.github.io/docs/nfnets-talk.pdf",
+    "note": "作者公开学术报告第 3 页，照片下方署名 Karen Simonyan。",
+    "reviewedOn": "2026-11-25"
+  },
+  "wuyonghui": {
+    "author": "Yonghui Wu / IEEE 作者简介",
+    "url": "https://www.cs.ucr.edu/~stelo/papers/tcbb2010.pdf#page=14",
+    "imageUrl": "https://www.cs.ucr.edu/~stelo/papers/tcbb2010.pdf",
+    "note": "论文末页作者简介中署名 Yonghui Wu 的照片。",
+    "reviewedOn": "2026-11-25",
+    "cropBox": [
+      0,
+      0,
+      300,
+      300
+    ]
   }
 }

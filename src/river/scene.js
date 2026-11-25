@@ -63,7 +63,7 @@ function stackRiverEventCaptions(entries,density,width=240,available=width) {
   return entries.map(entry=>assignment.get(entry));
 }
 
-function riverActorFrameAtEdge(history,entries,rightPosition,readingPosition) {
+function riverEventAtEdge(entries,rightPosition,readingPosition) {
   const countAt=position=>{
     let low=0,high=entries.length;
     while(low<high){
@@ -76,8 +76,12 @@ function riverActorFrameAtEdge(history,entries,rightPosition,readingPosition) {
   // Admit only the first unread event at the right edge. Its successor must wait
   // until this event's own marker crosses the reading position, even on wide screens.
   const arrived=Math.min(countAt(rightPosition),countAt(readingPosition)+1);
-  if(!arrived) return history.initial;
-  return history.frames[history.indexByNode.get(entries[arrived-1].node)];
+  return entries[arrived-1]?.node??null;
+}
+
+function riverActorFrameAtEdge(history,entries,rightPosition,readingPosition) {
+  const node=riverEventAtEdge(entries,rightPosition,readingPosition);
+  return node?history.frames[history.indexByNode.get(node)]:history.initial;
 }
 
 function riverActorMotionAt(transition,elapsed,reduced=false) {
@@ -85,6 +89,15 @@ function riverActorMotionAt(transition,elapsed,reduced=false) {
   const eased=progress*progress*(3-2*progress);
   return {y:transition.from+(transition.to-transition.from)*eased,
     alpha:transition.kind==='exit'?1-progress:1,done:progress===1};
+}
+
+function riverTopVisibleActor(actors,bottom=Infinity) {
+  let top=null;
+  for(const actor of actors){
+    if(!actor.target||actor.alpha<.008||!Number.isFinite(actor.y)||actor.y>bottom) continue;
+    if(!top||actor.y<top.y) top=actor;
+  }
+  return top;
 }
 
 function riverEventDateLabel(record) {
@@ -140,7 +153,7 @@ function riverActorsForEvent(node,scope,people,owners,capacity=5) {
   return ids.slice(0,capacity);
 }
 
-function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) {
+function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onSeek,onCadence,onCurrent}) {
   const stage=root.querySelector('.rv-scene');
   const canvas=stage.querySelector('canvas'), ctx=canvas.getContext('2d');
   const actorList=stage.querySelector('.rv-scene-actors'), cardList=stage.querySelector('.rv-scene-events');
@@ -153,7 +166,7 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
   const capacity=5;
   let pendingScene=false, roster=[];
   let scope,time,current,zoom='month',layout,frame=0,visible=false,phase=0,lastFrame=0,drag;
-  let projection=null,flowOffset=0,tickCache,eventLayout;
+  let projection=null,flowOffset=0,tickCache,eventLayout,lastCadence=0;
   let actorHistory=null,captionBand=112;
 
   function schedule(){
@@ -196,11 +209,7 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
   }
   function rate(){
     const {narrow}=layout;
-    if(projection){
-      if(zoom==='day') return narrow ? .055 : .14;
-      if(zoom==='month') return narrow ? .038 : .065;
-      return narrow ? .024 : .035;
-    }
+    if(projection) return riverSceneDensity(layout.width,zoom);
     return zoom==='day'?(narrow?64:162)/riverDay:
       zoom==='month'?(narrow?64:154)/(riverYear/12):(narrow?60:148)/riverYear;
   }
@@ -227,7 +236,7 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
     const label=owner.name.split(' · ')[0];
     link.title=label;
     link.innerHTML=(profile?`<img alt="" src="${profile}">`:`<i aria-hidden="true">${safeText(label.slice(0,2))}</i>`)+
-      `<span><b>${safeText(label)}</b><small></small><em class="rv-parallel-label" hidden>并行任职</em></span>`;
+      `<span><b>${safeText(label)}</b><span class="rv-scene-age" hidden></span><small></small><em class="rv-parallel-label" hidden>并行任职</em></span>`;
     actorList.append(link);
     const actor={link,color,y:null,alpha:1,target:1,transition:null,seed:actorColors.size*.71,shapeBlend:1};
     actors.set(id,actor);
@@ -240,10 +249,16 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
     roster=[...represented.keys()];
     const arrivals=roster.filter(id=>!continuing.has(id));
     const usedColors=new Set([...continuing].map(id=>actors.get(id).color));
-    const activeIds=new Set(current?sceneActors(current):[]);
     for(const [id,actor] of actors) actor.target=Number(represented.has(id));
     roster.forEach((id,index)=>{
       const actor=actorFor(id);
+      const age=people.has(id)?personAgeLabel(lives.get(id),new Date(time).toISOString().slice(0,10)):null;
+      const ageLabel=actor.link.querySelector('.rv-scene-age');
+      ageLabel.hidden=!age;
+      if(age){
+        if(ageLabel.textContent!==age.text) ageLabel.textContent=age.text;
+        if(ageLabel.title!==age.title) ageLabel.title=age.title;
+      }
       const node=represented.get(id);
       if(!continuing.has(id)){
         if(usedColors.has(actor.color)){
@@ -261,8 +276,6 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
       }
       actor.target=1;
       actor.targetY=actorTop+index*rowGap;
-      actor.highlight=activeIds.has(id);
-      actor.link.toggleAttribute('data-current',actor.highlight);
       const change=node?.change?.person===id?node.change:null;
       actor.rowDelay=hasDeparting?260:0;
       const role=scope.tracks.find(track=>track.person===id)?.placement(time);
@@ -351,6 +364,12 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
           const note=document.createElement('small');
           note.className='rv-date-precision';note.textContent=dateLabel.note;when.append(note);
         }
+        const age=eventAgeLabel(record,lives,people);
+        if(age){
+          const ageLabel=document.createElement('small');
+          ageLabel.className='rv-event-age';ageLabel.textContent=age.text;ageLabel.title=age.title;
+          when.append(ageLabel);
+        }
         caption.querySelector('b').textContent=record.paper?record.short+' · 共同研究':eventDisplayTitle(record,people);
         const [symbol,kind]=riverEventIcons[artwork]||riverEventIcons.research;
         const titleIcon=document.createElement('i');
@@ -360,7 +379,7 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
         const summary=change?orgs.get(change.from).label+(change.kind==='parallel'?' + ':' → ')+orgs.get(change.to).label:
           record.summary.split(/[。；]/)[0];
         caption.querySelector('span').textContent=summary.length>52?summary.slice(0,52)+'…':summary;
-        caption.setAttribute('aria-label',kind+'，'+label+(dateLabel.note?'，'+dateLabel.note:'')+'，查看详情');
+        caption.setAttribute('aria-label',kind+'，'+label+(dateLabel.note?'，'+dateLabel.note:'')+(age?'，'+age.text:'')+'，查看详情');
         caption.addEventListener('click',()=>onSelect(node,true));
         captions.set(id,caption);cardList.append(caption);
       }
@@ -393,7 +412,8 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
     actorHistory??=buildRiverActorHistory(scope.nodes,scope.pinnedActors,sceneActors,capacity);
     const readingPosition=projection?flowOffset:time;
     const rightPosition=readingPosition+(layout.right-events.width/2-layout.anchor)/layout.density;
-    return riverActorFrameAtEdge(actorHistory,events.entries,rightPosition,readingPosition);
+    current=riverEventAtEdge(events.entries,rightPosition,readingPosition);
+    return current?actorHistory.frames[actorHistory.indexByNode.get(current)]:actorHistory.initial;
   }
   function updateCaptions(){
     const groups=new Map(roster.map(id=>[id,[]])), reserves=new Map(),requiredRows=new Map();
@@ -562,10 +582,15 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
     const {left,right}=layout;
     layout.anchor=left+(right-left)*.42;
     layout.density=rate();
+    if(projection){
+      const cadence=riverEntrySpacing(left,right,layout.density);
+      if(cadence!==lastCadence){lastCadence=cadence;onCadence?.(cadence);}
+    }
     const events=layoutEvents();
     setActors(currentActors(events));
     layout.pins=positionCards(events);
     updateCaptions();
+    onCurrent?.(current);
     if(stage.clientHeight!==layout.height){measure();return;}
     if(drawNow&&!frame) draw();
   }
@@ -685,8 +710,14 @@ function createRiverScene({root,people,owners,orgs,artworkFor,onSelect,onSeek}) 
           actor.transition=null;actor.link.dataset.motion='settled';
         }
       }else if(motion.matches) actor.y=actor.targetY;
-      actor.link.style.opacity=actor.alpha*(actor.highlight?1:.6);
       actor.link.style.transform=`translateY(calc(${actor.y}px - 50%))`;
+    }
+    // Follow the visible top wave throughout entry and row-shift animations.
+    const top=riverTopVisibleActor(actors.values(),layout.axis-16);
+    for(const actor of actors.values()){
+      actor.highlight=actor===top;
+      actor.link.toggleAttribute('data-current',actor.highlight);
+      actor.link.style.opacity=actor.alpha*(actor.highlight?1:.6);
     }
   }
   function sync(nextScope,date,node,scale,nextProjection=null,offset=0){
