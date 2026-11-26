@@ -13,7 +13,7 @@
     "refinedEvents": 34,
     "verified": 16,
     "inferred": 18,
-    "remainingYearOnly": 282
+    "remainingYearOnly": 285
   },
   "summary": {
     "people": 69,
@@ -3805,7 +3805,7 @@
       "correctedEventIds": [],
       "reviewNote": "复查现有节点及关联履历，未为增加数量而重复已有事实。",
       "pending": [],
-      "careerIntervalCount": 5,
+      "careerIntervalCount": 6,
       "sources": [
         {
           "id": "huangBirth",

@@ -2,12 +2,12 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-25",
+    "researchedOn": "2026-11-26",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
-    "asOf": "2026-11-19",
-    "scope": "主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。",
+    "asOf": "2026-11-26",
+    "scope": "主时间轴展示 1980 年至 2026 年 11 月 26 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。",
     "geographyPolicy": "地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。",
     "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。"
   },
@@ -1371,7 +1371,7 @@
       "id": "jensen",
       "name": "黄仁勋 · Jensen Huang",
       "label": "黄仁勋",
-      "description": "联合创办 NVIDIA，任首席执行官至 2026 年 11 月。"
+      "description": "联合创办 NVIDIA；2026 年 11 月辞任总裁兼首席执行官及董事，随后获董事会重新任命。"
     },
     {
       "id": "mira",
@@ -3244,6 +3244,54 @@
       "publisher": "NVIDIA",
       "access": "page"
     },
+    "nvidiaHistory": {
+      "title": "NVIDIA history: CUDA and the AI era",
+      "url": "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "nvidia1995": {
+      "title": "NVIDIA corporate timeline — 1995",
+      "url": "https://www.nvidia.com/content/timeline/time_95.html",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "nvidia1997": {
+      "title": "NVIDIA corporate timeline — 1997",
+      "url": "https://www.nvidia.com/content/timeline/time_97.html",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "nvidia1999": {
+      "title": "NVIDIA corporate timeline — 1999",
+      "url": "https://www.nvidia.com/content/timeline/time_99.html",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "huangCrucible": {
+      "title": "Crucible Moments: Jensen Huang recounts NVIDIA’s early architecture crisis",
+      "url": "https://sequoiacap.com/podcast/crucible-moments-nvidia/",
+      "publisher": "Sequoia Capital · Jensen Huang",
+      "access": "page"
+    },
+    "huangNTU": {
+      "title": "NTU Commencement Ceremony 2023",
+      "url": "https://ntubeats.ntu.edu.tw/enews/002/13.html",
+      "publisher": "National Taiwan University",
+      "access": "page"
+    },
+    "huangCaltech": {
+      "title": "Caltech Honors Graduates at 130th Commencement Ceremony",
+      "url": "https://www.caltech.edu/about/news/caltech-commencement-2024",
+      "publisher": "Caltech",
+      "access": "page"
+    },
+    "huangBlackwell": {
+      "title": "GTC 2024: Jensen Huang unveils Blackwell",
+      "url": "https://blogs.nvidia.com/blog/2024-gtc-keynote/",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
     "osuHuang": {
       "title": "Oregon State University graduate Jensen Huang",
       "url": "https://news.oregonstate.edu/all-stories/osu-alum-named-fortune-businessperson-year",
@@ -3264,7 +3312,19 @@
     },
     "huangRelease": {
       "title": "NVIDIA Announces CEO Transition",
-      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "publisher": "NVIDIA",
+      "access": "page"
+    },
+    "huangReinstatement": {
+      "title": "NVIDIA Form 8-K, CEO reinstatement, November 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "publisher": "NVIDIA · SEC",
+      "access": "page"
+    },
+    "huangReturnRelease": {
+      "title": "NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director",
+      "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/default.aspx",
       "publisher": "NVIDIA Investor Relations",
       "access": "page"
     },
@@ -6855,7 +6915,12 @@
           "role": "共同主席",
           "person": "altman"
         }
-      ]
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "参与联合创办 OpenAI，作为重要职业节点。"
+      }
     },
     {
       "id": "ilya-openai",
@@ -7804,6 +7869,9 @@
       "sourceIds": [
         "return"
       ],
+      "relatedOrganizations": [
+        "openai"
+      ],
       "people": [
         "greg",
         "mira"
@@ -7824,7 +7892,12 @@
           "role": "担任首席技术官",
           "person": "mira"
         }
-      ]
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 3,
+        "reason": "回任 CEO 并恢复领导团队，作为明显回归节点。"
+      }
     },
     {
       "id": "karpathy-return",
@@ -8443,15 +8516,16 @@
       "lane": "hinton",
       "type": "award",
       "short": "VinFuture 大奖",
-      "title": "共同获 2024 VinFuture 大奖",
-      "summary": "与 Yoshua Bengio、Yann LeCun、Jensen Huang、李飞飞同获该奖，表彰他们对深度学习发展的贡献。",
+      "title": "黄仁勋、Hinton 等五人共同获 2024 VinFuture 大奖",
+      "summary": "Geoffrey Hinton、Yoshua Bengio、Yann LeCun、Jensen Huang、李飞飞同获该奖，表彰他们对深度学习发展的贡献。",
       "sourceIds": [
         "hintonVinFuture"
       ],
       "people": [
         "bengio",
         "lecun",
-        "feifei"
+        "feifei",
+        "jensen"
       ]
     },
     {
@@ -8817,7 +8891,15 @@
       "sourceIds": [
         "altmanRemoved",
         "return"
-      ]
+      ],
+      "relatedOrganizations": [
+        "openai"
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 3,
+        "reason": "董事会宣布其离任，造成领导与职业阶段中断。"
+      }
     },
     {
       "id": "tang-death",
@@ -8830,7 +8912,12 @@
       "summary": "香港中文大学发布讣告。履历在此结束。",
       "sourceIds": [
         "tangMemorial"
-      ]
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 3,
+        "reason": "逝世结束人物生平，作为沉重的生命转折。"
+      }
     },
     {
       "id": "ilya-openai-depart",
@@ -9598,7 +9685,12 @@
       "sourceIds": [
         "osuHuang",
         "stanfordHuang"
-      ]
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "完成本科学业，作为求学阶段的正面节点。"
+      }
     },
     {
       "id": "jensen-stanford",
@@ -9612,7 +9704,203 @@
       "sourceIds": [
         "stanfordHuang",
         "nvidiaHuang"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "在职取得硕士学位，作为求学进展。"
+      }
+    },
+    {
+      "id": "jensen-architecture-crisis",
+      "date": "1995",
+      "precision": "year",
+      "lane": "jensen",
+      "type": "work",
+      "short": "架构路线受挫",
+      "title": "黄仁勋面临早期图形架构路线危机",
+      "summary": "黄仁勋在访谈中回顾：1995 年 DirectX 路线兴起，公司原有架构与行业方向脱节，继续履行 Sega 项目与放弃项目都面临生存压力。来源未给出月份，保留年份精度。",
+      "sourceIds": [
+        "huangCrucible"
+      ],
+      "relatedOrganizations": [
+        "nvidia"
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 2,
+        "reason": "原有技术路线与行业方向脱节，面临生存压力。"
+      }
+    },
+    {
+      "id": "nvidia-nv1",
+      "date": "1995-05",
+      "precision": "month",
+      "lane": "nvidia",
+      "type": "product",
+      "short": "推出 NV1",
+      "title": "NVIDIA 推出首款多媒体处理器 NV1",
+      "summary": "公司官方年表记录 NV1 于 1995 年 5 月推出，集成音频、二维及三维图形等功能。",
+      "sourceIds": [
+        "nvidia1995"
       ]
+    },
+    {
+      "id": "nvidia-riva128",
+      "date": "1997-04",
+      "precision": "month",
+      "lane": "nvidia",
+      "type": "product",
+      "short": "推出 RIVA 128",
+      "title": "NVIDIA 推出 RIVA 128",
+      "summary": "公司年表记录其于 1997 年 4 月推出。黄仁勋在访谈中回顾团队重做架构、改进芯片开发流程，带领公司渡过早期危机。",
+      "sourceIds": [
+        "nvidia1997",
+        "huangCrucible"
+      ],
+      "people": [
+        "jensen"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "重新设计架构并推出产品，是渡过早期危机的重要进展。"
+      }
+    },
+    {
+      "id": "nvidia-ipo",
+      "date": "1999-01",
+      "precision": "month",
+      "lane": "nvidia",
+      "type": "work",
+      "short": "首次公开募股",
+      "title": "NVIDIA 宣布首次公开募股",
+      "summary": "公司官方年表记录于 1999 年 1 月宣布首次公开募股，发行 350 万股普通股。",
+      "sourceIds": [
+        "nvidia1999"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "进入公开资本市场，是公司发展中的重要节点。"
+      }
+    },
+    {
+      "id": "jensen-ey-award",
+      "date": "1999-06",
+      "precision": "month",
+      "lane": "jensen",
+      "type": "award",
+      "short": "获科技创业奖",
+      "title": "黄仁勋获安永高科技年度企业家奖",
+      "summary": "NVIDIA 官方年表记录其于 1999 年 6 月获该奖项。",
+      "sourceIds": [
+        "nvidia1999"
+      ],
+      "relatedOrganizations": [
+        "nvidia"
+      ]
+    },
+    {
+      "id": "nvidia-geforce256",
+      "date": "1999-08",
+      "precision": "month",
+      "lane": "nvidia",
+      "type": "product",
+      "short": "推出 GeForce 256",
+      "title": "NVIDIA 推出 GeForce 256",
+      "summary": "官方年表将该产品发布记于 1999 年 8 月，并称其为首款 GPU。",
+      "sourceIds": [
+        "nvidia1999"
+      ]
+    },
+    {
+      "id": "nvidia-cuda",
+      "date": "2006",
+      "precision": "year",
+      "lane": "nvidia",
+      "type": "product",
+      "short": "公布 CUDA 架构",
+      "title": "NVIDIA 公布 CUDA 架构",
+      "summary": "官方历史年表将 CUDA 架构的公布记于 2006 年，强调其将 GPU 并行处理能力开放给科学与研究。",
+      "sourceIds": [
+        "nvidiaHistory"
+      ]
+    },
+    {
+      "id": "nvidia-alexnet-compute",
+      "date": "2012",
+      "precision": "year",
+      "lane": "nvidia",
+      "type": "work",
+      "short": "支持 AlexNet 训练",
+      "title": "NVIDIA GPU 支持 AlexNet 的训练突破",
+      "summary": "公司历史年表将为 AlexNet 提供 GPU 算力列为 2012 年节点；这条记录描述算力平台，不将网络研究成果归于公司或黄仁勋个人。",
+      "sourceIds": [
+        "nvidiaHistory"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "GPU 算力支持深度学习突破，作为平台发展的正面节点。"
+      }
+    },
+    {
+      "id": "jensen-ntu-speech",
+      "date": "2023-05-27",
+      "precision": "day",
+      "lane": "jensen",
+      "type": "work",
+      "short": "台大毕业演讲",
+      "title": "黄仁勋在台大毕业典礼上演讲",
+      "summary": "台大官方报道记载，黄仁勋作为 2023 年毕业典礼嘉宾致辞，分享面对技术变革与挑战的经验。",
+      "sourceIds": [
+        "huangNTU"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "受邀分享创业与技术经验，作为正面交流节点。"
+      }
+    },
+    {
+      "id": "nvidia-blackwell-keynote",
+      "date": "2024-03-18",
+      "precision": "day",
+      "lane": "nvidia",
+      "type": "product",
+      "short": "发布 Blackwell",
+      "title": "黄仁勋在 GTC 主题演讲中发布 Blackwell",
+      "summary": "NVIDIA 官方报道记录黄仁勋现场介绍 Blackwell 计算平台，并展示生成式 AI、软件及机器人等领域的进展。",
+      "sourceIds": [
+        "huangBlackwell"
+      ],
+      "people": [
+        "jensen"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "发布新计算平台，作为公司产品发展的重要进展。"
+      }
+    },
+    {
+      "id": "jensen-caltech-speech",
+      "date": "2024-06-14",
+      "precision": "day",
+      "lane": "jensen",
+      "type": "work",
+      "short": "加州理工毕业演讲",
+      "title": "黄仁勋在加州理工毕业典礼上演讲",
+      "summary": "Caltech 官方报道记录，黄仁勋在第 130 届毕业典礼上担任主旨演讲嘉宾。",
+      "sourceIds": [
+        "huangCaltech"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "受邀作毕业典礼主旨演讲，作为正面交流节点。"
+      }
     },
     {
       "id": "nvidia-dgx-openai",
@@ -9628,7 +9916,12 @@
       ],
       "people": [
         "jensen"
-      ]
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "交付设备并推进合作，作为正面合作节点。"
+      }
     },
     {
       "id": "dgx-spark-spacex",
@@ -9657,7 +9950,12 @@
           "role": "在 SpaceX 接收设备",
           "person": "elon"
         }
-      ]
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "交付设备，作为正面合作节点。"
+      }
     },
     {
       "id": "jensen-nvidia-exit",
@@ -9667,11 +9965,41 @@
       "type": "work",
       "short": "卸任 CEO",
       "title": "黄仁勋卸任 NVIDIA 首席执行官",
-      "summary": "SEC 文件记载其辞任于 11 月 11 日生效。NVIDIA 11 月 12 日对外公告，由 Colette Kress 暂代 CEO。",
+      "summary": "SEC 文件记载董事会接受其辞任总裁兼首席执行官及董事，于 11 月 11 日生效。NVIDIA 11 月 12 日对外公告，由 Colette Kress 暂代 CEO。",
       "sourceIds": [
         "huangDeparture",
         "huangRelease"
-      ]
+      ],
+      "relatedOrganizations": [
+        "nvidia"
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 3,
+        "reason": "离任造成职业阶段中断，用明显下跌表现这一转折。"
+      }
+    },
+    {
+      "id": "jensen-nvidia-return",
+      "date": "2026-11-22",
+      "precision": "day",
+      "lane": "jensen",
+      "type": "work",
+      "short": "回任 CEO",
+      "title": "黄仁勋回任 NVIDIA 总裁兼首席执行官及董事",
+      "summary": "SEC 文件记载董事会于 11 月 22 日重新任命，即日生效；公司于 11 月 23 日对外公告。Colette Kress 继续担任执行副总裁兼首席财务官。",
+      "sourceIds": [
+        "huangReinstatement",
+        "huangReturnRelease"
+      ],
+      "relatedOrganizations": [
+        "nvidia"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 3,
+        "reason": "获重新任命并恢复职务，用明显上涨表现回任。"
+      }
     },
     {
       "id": "mira-dartmouth",
@@ -15517,7 +15845,12 @@
         "stanfordHuang",
         "nvidiaHuang"
       ],
-      "branch": "jensen-amd"
+      "branch": "jensen-amd",
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "进入芯片设计岗位，作为职业起步的正面节点。"
+      }
     },
     {
       "id": "jensen-lsi",
@@ -15532,7 +15865,12 @@
         "stanfordHuang",
         "nvidiaHuang"
       ],
-      "branch": "jensen-lsi"
+      "branch": "jensen-lsi",
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "转入新的工程及产品管理阶段。"
+      }
     },
     {
       "id": "jensen-nvidia",
@@ -15547,7 +15885,12 @@
         "nvidiaHuang",
         "stanfordHuang"
       ],
-      "branch": "jensen-nvidia"
+      "branch": "jensen-nvidia",
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "联合创办 NVIDIA，作为职业路线的重要转折。"
+      }
     },
     {
       "id": "mira-leap",
@@ -26551,6 +26894,17 @@
       "sourceIds": [
         "nvidiaHuang",
         "huangDeparture"
+      ]
+    },
+    {
+      "person": "jensen",
+      "org": "nvidia",
+      "start": "2026-11-22",
+      "end": "2026-11-26",
+      "role": "董事会重新任命为总裁兼首席执行官及董事；11 月 22 日生效、11 月 23 日公告，任职记录截至本次资料更新日。",
+      "sourceIds": [
+        "huangReinstatement",
+        "huangReturnRelease"
       ]
     },
     {

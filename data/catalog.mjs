@@ -11,12 +11,13 @@ import {earlyLifeSources,earlyLifeEvents,earlyPositionUpdates} from './early-lif
 import {completionSources,completionOrganizations,completionEvents,completionEventUpdates,completionChangeUpdates,completionPositionUpdates,completionExcludedPositions,completionPositions,completionEducationNotes} from './profile-completion.mjs';
 import {dateSources,dateEventUpdates,refineEventDate,refinePositionDates} from './date-refinements.mjs';
 import {biographySources,biographyBirths,addEstimatedEducation} from './biography-estimates.mjs';
+import {eventEmotions} from './event-emotions.mjs';
 
 // Dates retain source precision; individually reviewed estimates carry provenance.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-25', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-19',
-  scope: '主时间轴展示 1980 年至 2026 年 11 月 19 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。',
+  researchedOn: '2026-11-26', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-26',
+  scope: '主时间轴展示 1980 年至 2026 年 11 月 26 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
   chronologyPolicy: '事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。',
 };
@@ -273,7 +274,7 @@ const milestones = [
   event('chatgpt','2022-11-30','openai','product','ChatGPT','ChatGPT 研究预览上线','对公众开放对话式模型。John Schulman 与 Mira Murati 等人参与早期研发与发布。',['chatgpt','schulmanBio','muratiDartmouth'],{people:['schulman','mira']}),
   event('karpathy-tesla-end','2022','karpathy','work','离开 Tesla','结束 Tesla AI 总监阶段','个人履历给出年份，不捏造具体日期。',['karpathy']),
   event('gpt4','2023-03-14','openai','product','GPT-4','GPT-4 发布','OpenAI 发布新一代模型。',['gpt4']),
-  event('altman-return','2023-11-29','altman','work','回任 CEO','Sam Altman 回任 OpenAI CEO','OpenAI 的公告也确认 Greg Brockman 回任总裁，Mira Murati 担任首席技术官。',['return'],{people:['greg','mira'],participants:[{name:'Sam Altman',role:'回任 CEO',person:'altman'},{name:'Greg Brockman',role:'回任总裁',person:'greg'},{name:'Mira Murati',role:'担任首席技术官',person:'mira'}]}),
+  event('altman-return','2023-11-29','altman','work','回任 CEO','Sam Altman 回任 OpenAI CEO','OpenAI 的公告也确认 Greg Brockman 回任总裁，Mira Murati 担任首席技术官。',['return'],{relatedOrganizations:['openai'],people:['greg','mira'],participants:[{name:'Sam Altman',role:'回任 CEO',person:'altman'},{name:'Greg Brockman',role:'回任总裁',person:'greg'},{name:'Mira Murati',role:'担任首席技术官',person:'mira'}]}),
   event('karpathy-return','2023','karpathy','work','OpenAI','回到 OpenAI','其个人时间轴列为 2023–2024 年，工作涉及 midtraining 与合成数据。',['karpathy']),
   event('google-deepmind','2023-04-20','deepmind','work','合并','Google Brain 与 DeepMind 合并','新团队命名为 Google DeepMind。',['deepmind'],{people:['demis']}),
   event('demis-gdm','2023-04-20','demis','work','合并团队','领导合并后的 Google DeepMind','角色来自本人当时发给团队的官方公告。',['deepmind']),
@@ -392,4 +393,8 @@ for(const [person,date,ref] of biographyBirths){
 }
 byEventId.set('fuli-bnu-entry',event('fuli-bnu-entry','2013','luofuli','education','入读北京师范大学','罗福莉入读北京师范大学',
   '川观新闻的人物履历明确记载 2013 年考上北京师范大学。',['birthFuli2025'],{people:['luofuli'],relatedOrganizations:['bnu']}));
+for(const [id,emotion] of Object.entries(eventEmotions)){
+  if(!byEventId.has(id))throw new Error('Unknown emotion-annotated event: '+id);
+  byEventId.set(id,{...byEventId.get(id),emotion});
+}
 export const events = addEstimatedEducation([...byEventId.values()].map(refineEventDate),people);

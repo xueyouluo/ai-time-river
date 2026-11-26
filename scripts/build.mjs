@@ -2,7 +2,9 @@ import {copyFile,readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {meta,people,groups,sources,events,resources,positions,careerChanges} from '../data/catalog.mjs';
+import {candleConfig} from '../data/candles.mjs';
 
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const data={meta,groups,people,sources,events,positions,careerChanges,resources};
@@ -28,6 +30,13 @@ for (const event of events) {
   const expected=event.date.length===4?'year':event.date.length===7?'month':'day';
   assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
   checkSources(event.sourceIds);
+  if(event.emotion){
+    const {polarity,intensity,reason}=event.emotion;
+    assert(['positive','neutral','negative'].includes(polarity),`Invalid event polarity: ${event.id}`);
+    assert(Number.isInteger(intensity)&&intensity>=0&&intensity<=3,`Invalid event emotion strength: ${event.id}`);
+    assert((polarity==='neutral')===(intensity===0),`Inconsistent event emotion: ${event.id}`);
+    assert(reason?.trim(),`Missing event emotion interpretation: ${event.id}`);
+  }
   if(event.dateEvidence){
     const evidence=event.dateEvidence;
     assert(['verified','inferred','estimated'].includes(evidence.kind),`Unknown date evidence: ${event.id}`);
@@ -145,13 +154,25 @@ const avatarFiles=avatarGroups.flatMap(([folder,records,validIds])=>Object.entri
   return file;
 }));
 const musicTracks=[
-  {file:'pulsing-arpeggio.mp3',style:'动感',title:'Pulsing Arpeggio'},
+  {file:'two-note-drive.mp3',style:'动感',title:'Two-Note Drive'},
   {file:'patient-cycles.mp3',style:'舒缓',title:'Patient Cycles'},
 ];
 const musicSources=musicTracks.map(({file,style,title})=>
   `<source src="./assets/${file}" type="audio/mpeg" data-style="${style}" data-title="${title}">`
 ).join('');
+assert(personIds.has(candleConfig.person));
+assert(musicTracks.some(track=>track.file===candleConfig.track));
+assert(candleConfig.duration>0&&candleConfig.sourceStart>=0);
+assert(candleConfig.sourceStart+candleConfig.duration<=candleConfig.sourceDuration);
+assert.equal(createHash('sha256').update(await readFile(resolve(project,'src/assets',candleConfig.track))).digest('hex'),candleConfig.sourceSha256,'Candle timing belongs to a different recording');
+assert.equal(createHash('sha256').update(await readFile(resolve(project,'src/assets',candleConfig.clip))).digest('hex'),candleConfig.clipSha256,'Candle timing belongs to a different excerpt');
+assert(candleConfig.beatTimes.every((at,index,all)=>at>=0&&at<candleConfig.duration&&(!index||at>all[index-1])));
+const [candleTemplate,candleStyles,candleApp]=await Promise.all(
+  ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
+);
+const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
 const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
+  .replace('__CANDLE_VIEW__',()=>candleView)
   .replace('__MUSIC_SOURCES__',()=>musicSources)
   .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
 <script>{
@@ -170,7 +191,8 @@ ${riverScene}
 ${riverLibrary}
 ${riverPicker}
 ${riverApp}
-}</script>`;
+${candleApp}
+}</script>`.replace(/^[ \t]+/gm,'');
 assert(Buffer.byteLength(fragment)<1_000_000);
 assert(!/<(?:html|body|head)(?:\s|>)/i.test(fragment));
 const standalone=process.argv[2]==='--page';
@@ -193,6 +215,7 @@ const assetDir=resolve(dirname(target),'assets');
 await Promise.all(['paintings',...avatarGroups.map(([folder])=>folder)].map(folder=>mkdir(resolve(assetDir,folder),{recursive:true})));
 await Promise.all([...artworkFiles,...avatarFiles].map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
 await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
+await copyFile(resolve(project,'src/assets',candleConfig.clip),resolve(assetDir,candleConfig.clip));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));

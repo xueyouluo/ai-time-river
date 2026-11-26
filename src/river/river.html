@@ -6,6 +6,7 @@
     <nav class="rv-views" aria-label="浏览视图">
       <a href="#timeline" data-view="timeline" aria-current="page">时间轴</a>
       <a href="#directory" data-view="directory">人物与机构</a>
+      <a href="#candles" data-view="candles">人生 K 线</a>
     </nav>
     <div class="rv-nav-actions">
       <button class="rv-music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" title="点击播放动感音乐"><span aria-hidden="true">♫</span><span class="rv-music-label">音乐：关</span></button>
@@ -61,7 +62,7 @@
           <header class="rv-current-head"><span class="rv-eyebrow">当前事件</span><div class="rv-step"><button type="button" id="river-prev" aria-label="上一件事件">‹</button><button type="button" id="river-next" aria-label="下一件事件">›</button></div></header>
           <article class="rv-route-card" hidden>
             <img class="rv-current-art" alt="">
-            <div class="rv-current-copy"><time></time><div class="rv-current-age" hidden></div><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
+            <div class="rv-current-copy"><time></time><div class="rv-current-age" hidden></div><div class="rv-current-emotion"></div><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
           </article>
           <p class="rv-current-empty">这里还没有发生事件。向后浏览，或选择下一件事件。</p>
         </aside>
@@ -116,10 +117,11 @@
   <dialog id="river-detail" aria-labelledby="river-detail-title">
     <button type="button" class="rv-close" aria-label="关闭事件详情">×</button>
     <img class="rv-detail-image" alt="">
-    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
+    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-emotion"></div><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
   </dialog>
 </section>
 __PARALLEL_VIEW__
 </main>
 __DIRECTORY_VIEW__
+__CANDLE_VIEW__
 </div>

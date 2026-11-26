@@ -22,6 +22,36 @@ const birth=record=>record.type==='life'&&record.short==='出生';
 const educationLabel=vm.runInNewContext(readFileSync(join(project,'src/almanac-labels.js'),'utf8')+'\nalmanacRecordLabel;');
 const schools=new Map(groups.map(org=>[org.id,org]));
 
+test('Huang departure and return preserve effective dates, announcement dates and the career gap',()=>{
+  const exit=main.events.find(record=>record.id==='jensen-nvidia-exit');
+  const returned=main.events.find(record=>record.id==='jensen-nvidia-return');
+  assert.equal(exit.date,'2026-11-11');
+  assert.equal(returned.date,'2026-11-22');
+  assert.match(exit.summary,/11 月 12 日/);
+  assert.match(returned.summary,/11 月 23 日/);
+  for(const record of [exit,returned]){
+    assert.equal(record.precision,'day');
+    assert(record.relatedOrganizations.includes('nvidia'));
+    assert(record.sourceIds.some(id=>main.sources[id].url.startsWith('https://www.sec.gov/')));
+  }
+  assert(returned.date<=main.meta.asOf);
+  const shared=readFileSync(join(project,'src/visuals.js'),'utf8');
+  const index=vm.runInNewContext(shared+'\ncareerIndex;')(main);
+  const spans=index.spansFor('jensen').filter(span=>span.org==='nvidia');
+  assert.equal(spans.length,2);
+  assert.equal(spans[0].end,exit.date);
+  assert.equal(spans[1].start,returned.date);
+  assert.equal(spans[1].end,main.meta.asOf);
+  const gap=Date.UTC(2026,10,16);
+  assert(spans.every(span=>!(Date.parse(span.start)<=gap&&Date.parse(span.end)>=gap)));
+});
+
+test('the selected energetic track is bundled and the previous default is not referenced',()=>{
+  assert.match(html,/<source src="\.\/assets\/two-note-drive\.mp3" type="audio\/mpeg" data-style="动感" data-title="Two-Note Drive">/);
+  assert(!html.includes('./assets/pulsing-arpeggio.mp3'));
+  assert(readFileSync(join(folder,'assets/two-note-drive.mp3')).equals(readFileSync(join(project,'src/assets/two-note-drive.mp3'))));
+});
+
 test('every person has a credited local photo bundled into the preview',()=>{
   const credits=JSON.parse(readFileSync(join(project,'src/river/assets/portraits.json'),'utf8'));
   for(const person of main.people){

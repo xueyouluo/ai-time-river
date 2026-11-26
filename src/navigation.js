@@ -1,6 +1,7 @@
 function almanacRoute(hash=location.hash) {
   const [view,id]=hash.slice(1).split('/');
   if(view==='directory') return {page:view,id};
+  if(view==='candles') return {page:view,id};
   if(view==='time-river') return {page:'timeline',anchor:view,id};
   if(view==='river-event') return {page:'timeline',anchor:'time-river',recordId:id};
   if(['river-library','river-events','parallel','timeline-filters'].includes(view)) return {page:'timeline',anchor:view};
@@ -49,6 +50,7 @@ function monthPositionAtTime(time){
   const parallel=app.querySelector('#parallel');
   const river=app.querySelector('#time-river');
   const directory=app.querySelector('#directory');
+  const candles=app.querySelector('#candles');
   const library=app.querySelector('#river-library');
   const music=app.querySelector('.rv-music');
   const musicToggle=app.querySelector('.rv-music-toggle');
@@ -108,7 +110,8 @@ function monthPositionAtTime(time){
     const route=almanacRoute(hash);
     const browsing=route.page==='timeline';
     page.hidden=parallel.hidden=river.hidden=!browsing;
-    directory.hidden=browsing;
+    directory.hidden=route.page!=='directory';
+    candles.hidden=route.page!=='candles';
     if(route.anchor==='river-library') library.open=true;
     for(const tab of tabs) {
       if(tab.dataset.view===route.page) tab.setAttribute('aria-current','page');

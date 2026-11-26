@@ -336,3 +336,4 @@
   .rv-current-title {font-size:18px}
   .rv-current-copy {padding-top:8px}
 }
+.event-emotion{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #9da8b844;border-radius:4px;font-size:10px;line-height:1.5;color:#b4bdca;white-space:nowrap}.event-emotion[data-polarity=positive]{border-color:#ee8b7555;color:#ed9e89;background:#66312622}.event-emotion[data-polarity=negative]{border-color:#62c7a955;color:#83ceb6;background:#174c3c33}.rv-current-emotion:empty,.rv-detail-emotion:empty{display:none}.rv-detail-emotion{margin:8px 0}

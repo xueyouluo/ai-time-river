@@ -1,0 +1,401 @@
+function candleSubjects(data){
+  const index=careerIndex(data),people=new Map(data.people.map(person=>[person.id,person]));
+  return [...data.people.map(record=>({record,kind:'person'})),...directoryInstitutions(data).map(record=>({record,kind:'organization'}))]
+    .map(subject=>({...subject,count:buildRiverScope({subjectIds:[subject.record.id],events:data.events,people,...index,meta:data.meta}).nodes.length}))
+    .filter(subject=>subject.count);
+}
+
+function buildRiverCandleStory(data,config){
+  const people=new Map(data.people.map(person=>[person.id,person]));
+  const index=careerIndex(data);
+  const subjectId=config.subject??config.person;
+  const subjectRecord=people.get(subjectId)??index.orgs.get(subjectId);
+  if(!subjectRecord)throw new Error('Unknown river subject');
+  const scope=buildRiverScope({subjectIds:[subjectId],events:data.events,people,
+    orgs:index.orgs,branches:index.branches,spansFor:index.spansFor,meta:data.meta});
+  const nodes=scope.nodes;
+  if(!nodes.length)throw new Error('This subject has no visible river events');
+  const cycleBeats=config.beatTimes.length-1,loopStart=config.beatTimes[0],loopEnd=config.beatTimes.at(-1);
+  const totalBeats=Math.ceil(nodes.length*8/16)*16;
+  const period=loopEnd-loopStart,loops=Math.ceil(totalBeats/cycleBeats);
+  const beatTimes=Array.from({length:totalBeats+1},(_,i)=>config.beatTimes[i%cycleBeats]+Math.floor(i/cycleBeats)*period);
+  const duration=beatTimes.at(-1)+config.duration-config.beatTimes.at(-1);
+  const quantum=4,packets=totalBeats/quantum;
+  const units=nodes.map(()=>Math.floor(packets/nodes.length));
+  let spare=packets-units.reduce((a,b)=>a+b,0);
+  const gaps=nodes.map((node,i)=>({i,gap:Math.max(0,(nodes[i+1]?.time??node.time)-node.time)})).sort((a,b)=>b.gap-a.gap||a.i-b.i);
+  for(let i=0;spare>0;i++,spare--)units[gaps[i%gaps.length].i]++;
+  let beat=0,value=12;
+  const chapters=nodes.map((node,i)=>{
+    const record=node.record,emotion=eventEmotion(record);
+    const direction={positive:1,negative:-1,neutral:0}[emotion.polarity];
+    const delta=[0,6,16,36][emotion.intensity];
+    value+=direction*(direction<0?Math.min(value*.68,delta):delta);
+    const artwork=eventArtwork(record,node.change,node.change?index.rolesFor(node.change.person):[]);
+    const stamp=emotion.intensity<2?'':/回任/.test(record.short)?'回任':/卸任|离任/.test(record.short)?'离任':artwork==='founding'?'创办':'转折';
+    const chapter={eventId:record.id,record,date:record.date,dateLabel:eventDateLabel(record),calendarTime:node.time,
+      title:eventDisplayTitle(record,people),label:record.short,caption:record.summary,emotion,artwork,
+      beat,at:beatTimes[beat],value,stamp};
+    beat+=units[i]*quantum;
+    return chapter;
+  });
+  return {...config,subject:subjectId,subjectRecord,kind:people.has(subjectId)?'person':'organization',
+    personRecord:people.get(subjectId),chapters,beatTimes,duration,loops,loopStart,loopEnd};
+}
+
+function candleChapterAt(story,time){
+  return Math.max(0,story.chapters.findLastIndex(chapter=>chapter.at<=time+1e-7));
+}
+
+function buildCandleSeries(story){
+  const bars=[];
+  // A two-beat candle keeps the market moving between the sourced key events.
+  // Small consolidation closes are editorial values, never extra historical events.
+  for(let beat=0;beat<story.beatTimes.length-1;beat+=2){
+    const start=story.beatTimes[beat];
+    const chapterIndex=candleChapterAt(story,start),chapter=story.chapters[chapterIndex];
+    const key=chapter.beat===beat;
+    const offset=(beat-chapter.beat)/2;
+    const seed=[...chapter.eventId].reduce((n,char)=>(n*31+char.charCodeAt(0))>>>0,7);
+    const noise=n=>{const wave=Math.sin(seed*.017+n*12.9898)*43758.5453;return (wave-Math.floor(wave))*2-1;};
+    const volatility=1.15+chapter.emotion.intensity*.52;
+    const drift=Math.sin(offset*1.7+seed)*volatility+noise(offset)*volatility*.8;
+    const open=bars.at(-1)?.close??12;
+    const close=key?chapter.value:Math.max(chapter.value*.45,Math.max(open-4.5,Math.min(open+4.5,chapter.value+drift)));
+    const wick=.35+Math.abs(noise(offset+73))*volatility*1.5+Math.abs(close-open)*.08;
+    bars.push({index:bars.length,chapterIndex,eventId:chapter.eventId,key,
+      start,end:beat+2>=story.beatTimes.length-1?story.duration:story.beatTimes[beat+2],
+      open,close,high:Math.max(open,close)+wick,low:Math.max(.01,Math.min(open,close)-wick*(.3+Math.abs(noise(offset+137))))});
+  }
+  return bars;
+}
+
+function candleFrameAt(story,series,time){
+  const clamped=Math.max(0,Math.min(story.duration,time));
+  const index=candleChapterAt(story,clamped);
+  const bars=series.filter(bar=>bar.start<=clamped).map(bar=>{
+    const progress=clamped+1e-7>=bar.end?1:Math.max(0,(clamped-bar.start)/(bar.end-bar.start));
+    const attack=bar.key?1-(1-Math.min(1,progress/.19))**3:progress;
+    // Live quotes continue between beats, returning exactly to the authored close.
+    const envelope=4*progress*(1-progress);
+    const tick=envelope*(Math.sin(progress*Math.PI*6)*.48+Math.sin(progress*Math.PI*14)*.19);
+    const close=bar.open+(bar.close-bar.open)*attack+tick;
+    const wickProgress=bar.key?Math.min(1,progress/.22):progress;
+    return {...bar,close,high:Math.max(bar.open,close)+(bar.high-Math.max(bar.open,bar.close))*wickProgress,
+      low:Math.min(bar.open,close)-(Math.min(bar.open,bar.close)-bar.low)*wickProgress,progress};
+  });
+  const chapter=story.chapters[index],next=story.chapters[index+1],end=next?.at??story.duration;
+  const beatIndex=story.beatTimes.findLastIndex(at=>at<=clamped);
+  const beatAt=story.beatTimes[beatIndex]??0,nextBeat=story.beatTimes[beatIndex+1]??story.duration;
+  return {time:clamped,index,bars,chapterProgress:Math.max(0,Math.min(1,(clamped-chapter.at)/(end-chapter.at))),
+    beat:Math.max(0,beatIndex+(clamped-beatAt)/Math.max(.001,nextBeat-beatAt)),
+    pulse:beatIndex<0?0:Math.max(0,1-(clamped-beatAt)/.1),
+    impact:Math.max(0,1-(clamped-chapter.at)/.28)};
+}
+
+function candleViewportAt(story,series,frame){
+  const latest=frame.bars.at(-1),index=latest?.index??0;
+  function bounds(last){
+    const first=Math.max(0,last-9),visible=series.slice(first,last+1);
+    const low=Math.min(...visible.map(bar=>bar.low)),high=Math.max(...visible.map(bar=>bar.high));
+    const span=Math.max(25,high-low),padding=span*.18;
+    return {low:low-padding,high:low+span+padding};
+  }
+  const previous=bounds(Math.max(0,index-1)),target=bounds(index);
+  const t=Math.max(0,Math.min(1,(frame.time-series[index].start)/.22)),ease=t*t*(3-2*t);
+  const view={low:previous.low+(target.low-previous.low)*ease,high:previous.high+(target.high-previous.high)*ease};
+  // The camera moves throughout each candle rather than jumping on a new event.
+  const flow=latest?latest.progress:0;
+  view.end=Math.max(5,index+1+flow);view.start=Math.max(0,view.end-9);
+  const overview=Math.max(0,Math.min(1,(frame.time-(story.duration-1.4))/1.1));
+  view.start*=1-overview;
+  view.end+=(series.length-view.end)*overview;
+  const low=Math.min(...series.map(bar=>bar.low)),high=Math.max(...series.map(bar=>bar.high)),padding=(high-low)*.18;
+  view.low+=(low-padding-view.low)*overview;view.high+=(high+padding-view.high)*overview;
+  return view;
+}
+
+(() => {
+  const root=document.getElementById('candles');
+  const config=JSON.parse(document.getElementById('kc-data').textContent);
+  const data=JSON.parse(document.getElementById('aa-data').textContent);
+  const subjects=candleSubjects(data);
+  const initial=almanacRoute().id;
+  let story=buildRiverCandleStory(data,{...config,subject:subjects.some(s=>s.record.id===initial)?initial:config.person});
+  const records=new Map(data.events.map(record=>[record.id,record]));
+  let series=buildCandleSeries(story);
+  const find=selector=>root.querySelector(selector);
+  const media=find('.kc-audio'),canvas=find('canvas'),ctx=canvas.getContext('2d');
+  const play=find('.kc-play'),seek=find('.kc-seek'),status=find('.kc-player-status');
+  seek.max=String(story.duration);
+  media.src='./assets/'+story.clip;
+  const backgroundMusic=timeline.app.querySelector('.rv-music');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let person=story.subjectRecord;
+  const clock=time=>`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
+  let frameHandle=0,current=-1,attempt=0,active=false;
+  let context,gain,bufferPromise,source,playing=false,offset=0,startedAt=0,muted=false;
+  const position=()=>Math.min(story.duration,offset+(playing?context.currentTime-startedAt:0));
+  const selector=find('.kc-subject'),search=find('.kc-search');
+  function fillSubjects(){
+    const query=search.value.trim().toLocaleLowerCase();
+    const matches=subjects.filter(s=>(s.record.name+' '+s.record.label).toLocaleLowerCase().includes(query));
+    // Keep the current subject selected until the user explicitly chooses another.
+    const visible=matches.some(s=>s.record.id===story.subject)?matches:[subjects.find(s=>s.record.id===story.subject),...matches];
+    selector.innerHTML=['person','organization'].map(kind=>`<optgroup label="${kind==='person'?'人物':'机构'}">${visible.filter(s=>s.kind===kind).map(s=>`<option value="${safeText(s.record.id)}" ${s.record.id===story.subject?'selected':''}>${safeText(s.record.name)} · ${s.count} 条事件</option>`).join('')}</optgroup>`).join('');
+    find('.kc-picker-status').textContent=query?(matches.length?`找到 ${matches.length} 个对象，请在下方选择。`:'没有匹配结果；当前观看对象保持不变。'):`${subjects.filter(s=>s.kind==='person').length} 位人物 · ${subjects.filter(s=>s.kind==='organization').length} 家机构`;
+  }
+  function updateSubject(){
+    person=story.subjectRecord;
+    const kind=story.kind==='person'?'人物':'机构';
+    seek.max=String(story.duration);
+    find('.kc-person h2').textContent=person.label;
+    find('.kc-person p').textContent=person.name.split(' · ').at(-1).toUpperCase();
+    find('.kc-person img').src=portraitURL(person);find('.kc-person img').alt=person.label;
+    find('.kc-person-tag').textContent=kind+'走势';
+    find('.kc-screen').setAttribute('aria-label',person.label+'经历 K 线演示');
+    find('.kc-chart-watermark').textContent=person.label.slice(0,2);
+    find('.kc-source-count').textContent=`与时光之河共用 ${story.chapters.length} 条${kind}事件 · 原始日期与情绪共用`;
+    find('.kc-profile-link').href='#directory/'+person.id;
+    find('.kc-profile-link').textContent='查看'+person.label+'完整档案 ↗';
+    find('.kc-river-profile').href='#time-river/'+person.id;
+    find('.kc-first-date').textContent=story.chapters[0].dateLabel.text;
+    find('.kc-last-date').textContent=story.chapters.at(-1).dateLabel.text;
+    find('.kc-track-length').textContent=`中段鼓点 · ${clock(Math.ceil(story.duration))}${story.loops>1?' · 随事件数量循环延长':''}`;
+    find('.kc-chapters').innerHTML=story.chapters.map((chapter,i)=>`<li><button type="button" data-chapter="${i}" aria-current="${i===0}"><span>${String(i+1).padStart(2,'0')}</span><div><b>${safeText(chapter.title)}</b><small>${safeText(chapter.dateLabel.text)} · ${clock(chapter.at)}</small></div></button></li>`).join('');
+    find('.kc-chapters').scrollTop=0;current=-1;fillSubjects();render();
+  }
+  function selectSubject(id){
+    if(id===story.subject||!subjects.some(s=>s.record.id===id))return;
+    pause();offset=0;story=buildRiverCandleStory(data,{...config,subject:id});series=buildCandleSeries(story);
+    updateSubject();sync();status.textContent='已切换至'+person.label+' · 点击播放开始。';
+  }
+  search.addEventListener('input',fillSubjects);
+  selector.addEventListener('change',()=>{
+    selectSubject(selector.value);
+    try{history.replaceState(null,'','#candles/'+story.subject);}catch{}
+  });
+
+  function paintChart(frame){
+    const width=canvas.clientWidth,height=canvas.clientHeight;
+    if(!width||!height)return;
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
+      canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+    const left=8,right=width-25,top=22,bottom=height-25;
+    const view=candleViewportAt(story,series,frame);
+    const x=i=>left+(i-view.start+.5)/(view.end-view.start+1)*(right-left);
+    const y=value=>bottom-(value-view.low)/(view.high-view.low)*(bottom-top);
+    ctx.lineWidth=.6;ctx.strokeStyle='#d7d7bd16';
+    for(let i=0;i<=5;i++){const yy=top+(bottom-top)*i/5;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();}
+    for(let i=Math.ceil(view.start);i<=Math.ceil(view.end);i++){const xx=x(i);ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();}
+    ctx.font=`${Math.max(8,width*.024)}px Menlo,monospace`;ctx.fillStyle='#747b7c';ctx.textAlign='left';
+    ['高','中','低'].forEach((text,i)=>ctx.fillText(text,right+7,top+(bottom-top)*i/2+3));
+    const latest=frame.bars.at(-1);if(!latest)return;
+    const barWidth=Math.min(48,(right-left)/(view.end-view.start+1)*.64);
+    const up=latest.close>=latest.open;
+    const color=up?'#fa796c':'#61c7a9',tone=up?'250,121,108':'97,199,169';
+    const impact=reduced?0:frame.impact;
+    ctx.save();ctx.beginPath();ctx.rect(left,top-12,right-left,bottom-top+13);ctx.clip();
+    const glow=ctx.createLinearGradient(0,top,0,bottom);
+    glow.addColorStop(0,`rgba(${tone},${.012+impact*.05})`);glow.addColorStop(.5,`rgba(${tone},${.025+impact*.13+frame.pulse*.025})`);glow.addColorStop(1,`rgba(${tone},${.012+impact*.035})`);
+    ctx.fillStyle=glow;ctx.fillRect(x(latest.index)-barWidth*1.1,top,barWidth*2.2,bottom-top);
+    for(const [window,color] of [[3,'#c5b585'],[7,'#708dab']]){
+      ctx.beginPath();let begun=false;ctx.strokeStyle=color;ctx.lineWidth=.9;
+      for(const bar of frame.bars){
+        if(bar.index<window-1||bar.index<view.start-1)continue;
+        const recent=frame.bars.slice(Math.max(0,bar.index-window+1),bar.index+1);
+        const mean=recent.reduce((sum,item)=>sum+item.close,0)/recent.length;
+        if(!begun){ctx.moveTo(x(bar.index),y(mean));begun=true;}else ctx.lineTo(x(bar.index),y(mean));
+      }
+      ctx.globalAlpha=.75;ctx.stroke();ctx.globalAlpha=1;
+    }
+    for(const bar of frame.bars){
+      if(bar.index<view.start-1)continue;
+      const xx=x(bar.index),rising=bar.close>=bar.open,c=rising?'#fa796c':'#61c7a9';
+      ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=Math.max(1,barWidth*.045);
+      ctx.shadowColor=c;ctx.shadowBlur=bar.index===latest.index?impact*10+(reduced?0:frame.pulse*3):0;
+      ctx.beginPath();ctx.moveTo(xx,y(bar.high));ctx.lineTo(xx,y(bar.low));ctx.stroke();
+      const high=Math.min(y(bar.open),y(bar.close)),h=Math.max(1.5,Math.abs(y(bar.open)-y(bar.close)));
+      if(rising){ctx.globalAlpha=.13+(bar.index===latest.index?impact*.55:0);ctx.fillRect(xx-barWidth/2,high,barWidth,h);ctx.globalAlpha=1;ctx.strokeRect(xx-barWidth/2,high,barWidth,h);}
+      else ctx.fillRect(xx-barWidth/2,high,barWidth,h);
+    }
+    ctx.shadowBlur=0;ctx.restore();
+    const xx=x(latest.index),yy=y(latest.close);
+    ctx.strokeStyle=`rgba(${tone},.40)`;ctx.setLineDash([3,4]);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(xx,yy,2+(reduced?0:frame.pulse),0,Math.PI*2);ctx.fill();
+    // An event label belongs to the candle that the beat has just triggered.
+    const chapter=story.chapters[frame.index],record=records.get(chapter.eventId);
+    const keyBar=frame.bars.find(bar=>bar.key&&bar.chapterIndex===frame.index)||latest;
+    const keyUp=series[keyBar.index].close>=keyBar.open,keyColor=keyUp?'#fa796c':'#61c7a9';
+    const keyX=x(keyBar.index),keyTone=keyUp?'250,121,108':'97,199,169';
+    const font=Math.max(12,Math.min(16,width*.039)),dateFont=Math.max(9,Math.min(11,width*.027));
+    const padding=9,iconSize=font*1.4,gap=7,lineHeight=Math.ceil(font*1.35),dateHeight=Math.ceil(dateFont*1.4);
+    ctx.font=`600 ${font}px 'PingFang SC',sans-serif`;
+    const textLimit=Math.max(60,(right-left)*.88-padding*2-iconSize-gap);
+    const lines=[];let line='';
+    for(const character of chapter.label){
+      if(line&&ctx.measureText(line+character).width>textLimit){lines.push(line);line=character;}
+      else line+=character;
+    }
+    if(line)lines.push(line);
+    const titleWidth=Math.max(...lines.map(text=>ctx.measureText(text).width));
+    ctx.font=`${dateFont}px Menlo,monospace`;
+    const contentWidth=Math.max(titleWidth,ctx.measureText(record.date).width);
+    const boxWidth=padding*2+iconSize+gap+contentWidth;
+    const boxHeight=padding*2+lines.length*lineHeight+4+dateHeight;
+    const boxX=Math.max(left,Math.min(right-boxWidth,keyX-boxWidth/2));
+    const anchor=keyUp?y(keyBar.high):y(keyBar.low);
+    const preferred=keyUp?anchor-boxHeight-11:anchor+11;
+    const boxY=Math.max(5,Math.min(bottom-boxHeight-4,preferred));
+    ctx.save();ctx.textBaseline='top';ctx.textAlign='left';
+    ctx.fillStyle='#0a1018ee';ctx.fillRect(boxX,boxY,boxWidth,boxHeight);
+    ctx.strokeStyle=`rgba(${keyTone},.6)`;ctx.strokeRect(boxX,boxY,boxWidth,boxHeight);
+    ctx.fillStyle=keyColor;ctx.fillRect(boxX,keyUp?boxY+boxHeight-2:boxY,boxWidth,2);
+    const [symbol]=riverEventIcons[chapter.artwork]||riverEventIcons.research;
+    ctx.font=`${iconSize}px 'Apple Color Emoji','Segoe UI Emoji',sans-serif`;
+    ctx.fillText(symbol,boxX+padding,boxY+padding+(lines.length*lineHeight+4+dateHeight-iconSize)/2);
+    const textX=boxX+padding+iconSize+gap;
+    ctx.font=`600 ${font}px 'PingFang SC',sans-serif`;ctx.fillStyle='#ede9df';
+    lines.forEach((text,i)=>ctx.fillText(text,textX,boxY+padding+i*lineHeight));
+    ctx.font=`${dateFont}px Menlo,monospace`;ctx.fillStyle='#a4a7a5';
+    ctx.fillText(record.date,textX,boxY+padding+lines.length*lineHeight+4);
+    const pointer=Math.max(boxX+7,Math.min(boxX+boxWidth-7,keyX));
+    ctx.fillStyle=keyColor;ctx.beginPath();
+    if(keyUp){ctx.moveTo(pointer-4,boxY+boxHeight);ctx.lineTo(pointer+4,boxY+boxHeight);ctx.lineTo(keyX,Math.min(anchor-3,boxY+boxHeight+6));}
+    else{ctx.moveTo(pointer-4,boxY);ctx.lineTo(pointer+4,boxY);ctx.lineTo(keyX,Math.max(anchor+3,boxY-6));}
+    ctx.closePath();ctx.fill();ctx.restore();
+    ctx.font=`${Math.max(8,width*.023)}px Menlo,monospace`;ctx.textAlign='center';ctx.fillStyle='#8c908f';
+    let labelX=-Infinity,lastYear='';
+    for(const bar of frame.bars){
+      if(!bar.key||bar.index<view.start||bar.index>view.end)continue;
+      const year=records.get(bar.eventId).date.slice(0,4),xx=x(bar.index);
+      if(year!==lastYear&&xx-labelX>ctx.measureText(year).width+7){ctx.fillText(year,xx,height-6);labelX=xx;lastYear=year;}
+    }
+    canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。行情连续推进，关键转折随鼓点出现，走势为叙事示意。`);
+  }
+
+  function render(){
+    const time=position();
+    const frame=candleFrameAt(story,series,time),chapter=story.chapters[frame.index];
+    if(current!==frame.index){
+      current=frame.index;
+      const record=records.get(chapter.eventId);
+      const [symbol,kind]=riverEventIcons[chapter.artwork]||riverEventIcons.research;
+      find('.kc-event-icon').textContent=symbol;find('.kc-event-icon').title=kind;
+      const artwork=find('.kc-event-artwork');artwork.src=assets[chapter.artwork];artwork.dataset.artwork=chapter.artwork;
+      find('.kc-year').textContent=chapter.dateLabel.text;
+      find('.kc-phase').textContent=chapter.label;
+      const hit=find('.kc-hit');hit.textContent=chapter.stamp||'';
+      hit.style.color=chapter.value>=(story.chapters[frame.index-1]?.value??12)?'#fa796c':'#61c7a9';
+      find('.kc-river-link').href='#river-event/'+record.id;
+      find('.kc-position').textContent=`${String(current+1).padStart(2,'0')} / ${String(story.chapters.length).padStart(2,'0')}`;
+      find('.kc-current h3').textContent=chapter.title;
+      find('.kc-current p').textContent=chapter.caption;
+      find('.kc-current time').textContent=chapter.dateLabel.text;
+      find('.kc-current time').dateTime=record.date;
+      find('.kc-current time').title=eventDatePrecisionLabel(record);
+      find('.kc-emotion').innerHTML=eventEmotionHTML(record);
+      find('.kc-event-type').textContent=record.lane===person.id?(story.kind==='person'?'人物事件':'机构事件'):'关联事件';
+      find('.kc-evidence h3').textContent=chapter.title;
+      find('.kc-evidence p').textContent=record.summary;
+      find('.kc-source-links').innerHTML=record.sourceIds.map(id=>{
+        const source=data.sources[id];
+        return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
+      }).join('');
+      root.querySelectorAll('[data-chapter]').forEach((button,i)=>button.setAttribute('aria-current',String(i===current)));
+      const list=find('.kc-chapters'),button=list.querySelector(`[data-chapter="${current}"]`);
+      if(button&&list.clientHeight&&list.scrollHeight>list.clientHeight){
+        const top=button.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop;
+        if(top<list.scrollTop||top+button.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,top-list.clientHeight*.45);
+      }
+      find('.kc-recent').innerHTML=story.chapters.slice(Math.max(0,current-2),current+1).reverse().map(item=>{
+        const event=records.get(item.eventId);
+        return `<div class="kc-recent-row"><time>${safeText(item.dateLabel.text)}</time><span>${safeText(item.label)}</span></div>`;
+      }).join('');
+    }
+    find('.kc-current-line').style.transform=`scaleX(${1-frame.chapterProgress})`;
+    const last=frame.bars.at(-1),quote=find('.kc-quote');
+    quote.textContent=(last?.close??12).toFixed(2);
+    quote.style.color=!last||last.close>=last.open?'#fa796c':'#61c7a9';
+    const first=story.chapters[0].calendarTime,lastTime=story.chapters.at(-1).calendarTime;
+    const nextTime=story.chapters[frame.index+1]?.calendarTime??chapter.calendarTime;
+    const calendar=chapter.calendarTime+(nextTime-chapter.calendarTime)*frame.chapterProgress;
+    find('.kc-calendar-track i').style.width=`${Math.max(0,Math.min(1,(calendar-first)/Math.max(1,lastTime-first)))*100}%`;
+    const age=frame.time-chapter.at,hit=find('.kc-hit');
+    hit.style.opacity=String(reduced||!chapter.stamp?0:Math.max(0,Math.min(1,age/.06,1-(age-.25)/.6)));
+    hit.style.transform=`translate(-50%,-50%) scale(${1+Math.max(0,1-age/.25)*.12})`;
+    find('.kc-clock').textContent=`${clock(frame.time>=story.duration?Math.ceil(story.duration):frame.time)} / ${clock(Math.ceil(story.duration))}`;
+    seek.value=String(frame.time);
+    seek.setAttribute('aria-valuetext',`${clock(frame.time)}，${chapter.label}`);
+    root.querySelectorAll('.kc-beat i').forEach((dot,i)=>dot.classList.toggle('active',playing&&i===Math.floor(frame.beat)%4));
+    paintChart(frame);
+  }
+  function stopSource(){if(source){source.stop();source.disconnect();source=null;}}
+  function tick(){
+    frameHandle=0;if(!active)return;
+    if(playing&&position()>=story.duration){offset=story.duration;playing=false;stopSource();sync();status.textContent='演示结束。可重播，或点节点回看。';}
+    render();if(playing)frameHandle=requestAnimationFrame(tick);
+  }
+  function queue(){if(active&&!frameHandle)frameHandle=requestAnimationFrame(tick);}
+  function sync(){
+    play.textContent=playing?'暂停演示':offset>=story.duration?'重新播放':'播放演示';
+    play.setAttribute('aria-pressed',String(playing));queue();
+    find('.kc-launch').textContent=playing?'Ⅱ 暂停观看':'▶ 开始观看';
+    find('.kc-launch').setAttribute('aria-pressed',String(playing));
+  }
+  function pause(){
+    attempt++;offset=position();playing=false;stopSource();sync();
+    if(offset<story.duration)status.textContent='已暂停 · 可拖动进度或点节点回看。';
+  }
+  function beginSource(buffer){
+    stopSource();source=context.createBufferSource();source.buffer=buffer;source.connect(gain);
+    source.loop=story.loops>1;source.loopStart=story.loopStart;source.loopEnd=story.loopEnd;
+    const period=story.loopEnd-story.loopStart;
+    const mediaOffset=offset<story.loopEnd?offset:story.loopStart+(offset-story.loopStart)%period;
+    startedAt=context.currentTime;playing=true;
+    source.start(0,mediaOffset,story.duration-offset);
+  }
+  function seekTo(time){
+    const wasPlaying=playing;pause();offset=Math.min(story.duration,Math.max(0,time));
+    render();if(wasPlaying&&offset<story.duration)start(false);
+    else {sync();status.textContent='已定位 · 点击播放继续观看。';}
+  }
+  async function start(scroll=true){
+    if(!active)return;
+    if(scroll)find('.kc-player').scrollIntoView({block:'start',behavior:'auto'});
+    if(offset>=story.duration-.01)offset=0;
+    const token=++attempt;backgroundMusic.pause();status.textContent='正在准备音乐…';
+    try{
+      if(!context){context=new AudioContext();gain=context.createGain();gain.gain.value=muted?0:.65;gain.connect(context.destination);}
+      await context.resume();
+      if(!bufferPromise)bufferPromise=fetch(media.src).then(response=>{if(!response.ok)throw new Error('Audio unavailable');return response.arrayBuffer();}).then(bytes=>context.decodeAudioData(bytes)).catch(error=>{bufferPromise=null;throw error;});
+      const buffer=await bufferPromise;
+      if(token!==attempt||!active)return;
+      beginSource(buffer);status.textContent='正在播放 · 鼓点与画面同步推进';sync();
+    }catch(error){
+      if(token!==attempt)return;
+      playing=false;stopSource();sync();status.textContent='音乐暂时无法播放，请重试；仍可拖动进度查看画面。';
+    }
+  }
+  play.addEventListener('click',()=>playing?pause():start());
+  find('.kc-launch').addEventListener('click',()=>playing?pause():start());
+  find('.kc-restart').addEventListener('click',()=>{pause();offset=0;start();});
+  find('.kc-mute').addEventListener('click',()=>{muted=!muted;if(gain)gain.gain.value=muted?0:.65;find('.kc-mute').textContent=muted?'开启声音':'静音';find('.kc-mute').setAttribute('aria-pressed',String(muted));});
+  seek.addEventListener('input',()=>seekTo(Number(seek.value)));
+  find('.kc-chapters').addEventListener('click',event=>{
+    const button=event.target.closest('[data-chapter]');if(!button)return;
+    seekTo(story.chapters[Number(button.dataset.chapter)].at+(playing ? .001 : .24));
+  });
+  backgroundMusic.addEventListener('play',()=>{if(playing)pause();});
+  timeline.app.addEventListener('almanac:view',event=>{
+    active=event.detail.page==='candles';
+    if(!active){pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
+    else{if(event.detail.id)selectSubject(event.detail.id);backgroundMusic.pause();queue();}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});
+  new ResizeObserver(()=>{if(active){current=-1;queue();}}).observe(canvas);
+  active=almanacRoute().page==='candles';updateSubject();queue();
+})();

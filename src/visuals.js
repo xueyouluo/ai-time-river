@@ -88,6 +88,21 @@ function eventDisplayTitle(record,people) {
   return hasActor?title:`${names[0]} · ${title}`;
 }
 
+function eventEmotion(record){
+  if(record.emotion)return record.emotion;
+  // Shared editorial defaults depend on structured types, never title wording.
+  const intensity=record.dateEvidence?.kind==='estimated'?0:({education:1,research:1,product:1,award:2,founding:2}[record.type]??0);
+  return {polarity:intensity?'positive':'neutral',intensity,
+    reason:intensity?'按事件类型默认解读为正面进展；单独标注可覆盖。':'未单独标注的事件按中性呈现，不推断成败。'};
+}
+
+function eventEmotionHTML(record){
+  const emotion=eventEmotion(record);
+  const label={positive:'正面',neutral:'中性',negative:'负面'}[emotion.polarity];
+  const strength=['','轻','中','强'][emotion.intensity];
+  return `<span class="event-emotion" data-polarity="${safeText(emotion.polarity)}" title="可视化情绪标注：${safeText(emotion.reason)}">${label}${strength?' · '+strength:''}</span>`;
+}
+
 function displayParticipants(record,people) {
   const participants=new Map();
   function add({name,person,role}) {

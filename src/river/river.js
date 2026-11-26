@@ -128,6 +128,7 @@
       const age=eventAgeLabel(record,lives,peopleById),ageLabel=card.querySelector('.rv-current-age');
       ageLabel.hidden=!age;ageLabel.textContent=age?.text||'';ageLabel.title=age?.title||'';
       card.querySelector('.rv-current-title').textContent=titleFor(record);
+      card.querySelector('.rv-current-emotion').innerHTML=eventEmotionHTML(record);
       card.querySelector('.rv-current-summary').textContent=record.summary;
       card.querySelector('.rv-current-people').innerHTML=eventParticipantsHTML(record,peopleById);
       const separator=change?.kind==='parallel'?' + ':' → ';
@@ -189,6 +190,7 @@
       find('.rv-detail-meta').append(ageLabel);
     }
     find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
+    find('.rv-detail-emotion').innerHTML=eventEmotionHTML(record);
     const branch=branches.get(record.branch);
     find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
     find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'')+
