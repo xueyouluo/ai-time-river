@@ -1,0 +1,184 @@
+const formats=[
+  'video/mp4;codecs=avc1.424028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4',
+  'video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm',
+];
+
+export function candleVideoType(Recorder=globalThis.MediaRecorder){
+  return formats.find(type=>Recorder?.isTypeSupported?.(type))??null;
+}
+
+export function candleVideoFilename(label,type){
+  const extension=type.startsWith('video/mp4')?'mp4':type.startsWith('video/webm')?'webm':null;
+  if(!extension)throw new Error('无法识别导出的视频格式。');
+  return `${label.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-')}-经历K线-1080x1920.${extension}`;
+}
+
+export function wrapCandleVideoText(text,measure,width,limit=Infinity){
+  const lines=[];let line='';
+  for(const character of text){
+    if(line&&measure(line+character)>width){lines.push(line);line=character;}
+    else line+=character;
+  }
+  if(line)lines.push(line);
+  if(lines.length>limit){
+    lines.length=limit;
+    let last=lines.at(-1);
+    while(last&&measure(last+'…')>width)last=Array.from(last).slice(0,-1).join('');
+    lines[limit-1]=last+'…';
+  }
+  return lines;
+}
+
+function loadImage(url,signal){
+  return new Promise((resolve,reject)=>{
+    const img=new Image();img.crossOrigin='anonymous';
+    const cleanup=()=>{clearTimeout(timer);signal.removeEventListener('abort',abort);img.onload=img.onerror=null;};
+    const abort=()=>{cleanup();reject(signal.reason);};
+    const timer=setTimeout(()=>{cleanup();reject(new Error('事件配图加载超时，请重试。'));},20000);
+    img.onload=()=>{cleanup();resolve(img);};
+    img.onerror=()=>{cleanup();reject(new Error('事件配图加载失败，请重试。'));};
+    signal.addEventListener('abort',abort,{once:true});
+    if(signal.aborted)abort();else img.src=url;
+  });
+}
+
+function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart}){
+  const ctx=canvas.getContext('2d'),scale=canvas.width/540;
+  const font="'PingFang SC','Microsoft YaHei',system-ui,sans-serif";
+  const mono='Menlo,Consolas,monospace';
+  function text(value,x,y,size=12,color='#d9d6cc',weight=400,align='left'){
+    ctx.font=`${weight} ${size}px ${font}`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(value,x,y);
+  }
+  function lines(value,x,y,width,size,lineHeight,limit,color,weight=400){
+    ctx.font=`${weight} ${size}px ${font}`;
+    const result=wrapCandleVideoText(value,s=>ctx.measureText(s).width,width,limit);
+    result.forEach((value,i)=>text(value,x,y+i*lineHeight,size,color,weight));return result.length;
+  }
+  function rule(y){ctx.strokeStyle='#c5b99a30';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(32,y);ctx.lineTo(508,y);ctx.stroke();}
+  function image(img,x,y,size,round=false){
+    ctx.save();if(round){ctx.beginPath();ctx.arc(x+size/2,y+size/2,size/2,0,Math.PI*2);ctx.clip();}
+    ctx.drawImage(img,x,y,size,size);ctx.restore();
+  }
+  return frame=>{
+    ctx.setTransform(scale,0,0,scale,0,0);ctx.textBaseline='top';
+    const background=ctx.createLinearGradient(0,0,540,960);
+    background.addColorStop(0,'#15191e');background.addColorStop(.65,'#080d12');background.addColorStop(1,'#11181a');
+    ctx.fillStyle=background;ctx.fillRect(0,0,540,960);
+    const chapter=story.chapters[frame.index],last=frame.bars.at(-1);
+    const rising=!last||last.close>=last.open,color=rising?'#fa796c':'#61c7a9';
+    text('同一时代  /  经历 K 线',32,27,12,'#b4b1a7');text('VOL. 001',508,29,10,'#92918b',400,'right');rule(54);
+    image(images.get(portrait),32,75,49,true);
+    lines(story.subjectRecord.label,96,76,310,24,27,1,'#ece7db',650);
+    lines(story.subjectRecord.name.split(' · ').at(-1).toUpperCase(),96,107,310,10,14,1,'#979a97');
+    text(story.kind==='person'?'人物走势':'机构走势',508,88,11,'#b4b1a7',400,'right');
+    text('当前事件日期',32,145,11,'#9c9d96');text(chapter.dateLabel.text,32,166,28,'#e7c78e',600);
+    lines(chapter.label,32,204,300,12,17,2,'#b7b9ae');
+    text((last?.close??12).toFixed(2),508,166,36,color,500,'right');rule(240);
+    text('经历 K 线',32,253,11,'#d3ccb9');text(`${String(frame.index+1).padStart(2,'0')} / ${story.chapters.length}`,508,253,11,'#969a94',400,'right');
+    paintChart(frame,{canvas:chart,width:488,height:370,ratio:scale});ctx.drawImage(chart,26,274,488,370);
+    const age=frame.time-chapter.at,impact=chapter.stamp?Math.max(0,Math.min(1,age/.06,1-(age-.25)/.6)):0;
+    if(impact){ctx.save();ctx.globalAlpha=impact;text(chapter.stamp,270,407,52,color,750,'center');ctx.restore();}
+    const first=story.chapters[0],final=story.chapters.at(-1),next=story.chapters[frame.index+1];
+    const calendar=chapter.calendarTime+((next?.calendarTime??chapter.calendarTime)-chapter.calendarTime)*frame.chapterProgress;
+    const progress=Math.max(0,Math.min(1,(calendar-first.calendarTime)/Math.max(1,final.calendarTime-first.calendarTime)));
+    text(first.dateLabel.text,32,655,10,'#b5b09d');text(final.dateLabel.text,508,655,10,'#b5b09d',400,'right');
+    ctx.fillStyle='#c4bd9d33';ctx.fillRect(135,660,260,2);ctx.fillStyle='#e7c78e';ctx.fillRect(135,660,260*progress,2);
+    text('行情连续推进',32,681,9,'#92918b');text('关键转折随鼓点出现',270,681,9,'#92918b',400,'center');text('红涨绿跌',508,681,9,'#92918b',400,'right');rule(701);
+    const [symbol,kind]=icons[chapter.artwork]||icons.research;
+    text(symbol+' '+kind,32,716,12,'#e7c78e');
+    const emotion=chapter.emotion,label={positive:'正面',neutral:'中性',negative:'负面'}[emotion.polarity];
+    text(label+(emotion.intensity?' · '+['','轻','中','强'][emotion.intensity]:''),310,717,11,emotion.polarity==='negative'?'#61c7a9':emotion.polarity==='positive'?'#fa796c':'#a5a9a4');
+    text(chapter.dateLabel.text,508,717,11,'#9c9d96',400,'right');
+    image(images.get(chapter.artwork),32,745,65);
+    const count=lines(chapter.title,112,745,396,17,23,2,'#ece7db',650);
+    lines(chapter.caption,112,745+count*23+8,396,12,18,2,'#aeb0ad');
+    ctx.fillStyle='#c5b99a30';ctx.fillRect(32,841,476,1);ctx.fillStyle='#e7c78e';ctx.fillRect(32,841,476*(1-frame.chapterProgress),1);
+    story.chapters.slice(Math.max(0,frame.index-2),frame.index+1).reverse().forEach((item,i)=>{
+      ctx.font=`10px ${mono}`;ctx.fillStyle='#938974';ctx.textAlign='left';ctx.fillText(item.dateLabel.text,32,858+i*23);
+      lines(item.label,132,856+i*23,376,11,16,1,i?'#9a9e9c':'#dfd8cb');
+    });
+    rule(934);text('一次转折，下一段历程。',32,946,10,'#8a8f90');
+    for(let i=0;i<4;i++){ctx.fillStyle=i===Math.floor(frame.beat)%4?'#e7c78e':'#62645f';ctx.fillRect(447+i*8,949,4,i===Math.floor(frame.beat)%4?8:4);}
+    text('BEAT',508,948,8,'#93968b',400,'right');
+  };
+}
+
+// Only synthetic canvas and audio tracks are recorded. No screen, camera or mic capture.
+export async function recordCandleVideo({story,frameAt,paintChart,assets,icons,portrait,audioURL,
+  signal,onProgress=()=>{},monitor=true,audioContext=new AudioContext()}){
+  let stream,source,recorder,raf=0,stopTimer=0;
+  try{
+    signal.throwIfAborted();
+    const mimeType=candleVideoType();
+    if(!mimeType)throw new Error('当前浏览器不支持视频导出，请使用新版 Chrome 或 Safari。');
+    await audioContext.resume();
+    const imageKeys=[...new Set(story.chapters.map(chapter=>chapter.artwork))];
+    const [audio,entries]=await Promise.all([
+      fetch(audioURL,{signal}).then(response=>{if(!response.ok)throw new Error('配乐加载失败，请重试。');return response.arrayBuffer();}).then(bytes=>audioContext.decodeAudioData(bytes)),
+      Promise.all([...imageKeys.map(key=>loadImage(assets[key],signal).then(img=>[key,img])),loadImage(portrait,signal).then(img=>[portrait,img])]),
+      document.fonts.ready,
+    ]);
+    signal.throwIfAborted();
+    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+    const chart=document.createElement('canvas');
+    const paint=createVideoPainter({canvas,chart,story,images:new Map(entries),icons,portrait,paintChart});
+    paint(frameAt(0));
+    stream=canvas.captureStream(30);
+    const destination=audioContext.createMediaStreamDestination(),volume=audioContext.createGain();
+    volume.gain.value=.65;volume.connect(destination);
+    if(monitor)volume.connect(audioContext.destination);
+    for(const track of destination.stream.getAudioTracks())stream.addTrack(track);
+    source=audioContext.createBufferSource();source.buffer=audio;source.connect(volume);
+    source.loop=story.loops>1;source.loopStart=story.loopStart;source.loopEnd=story.loopEnd;
+    for(const candidate of formats.filter(type=>MediaRecorder.isTypeSupported(type))){
+      try{recorder=new MediaRecorder(stream,{mimeType:candidate,videoBitsPerSecond:6_000_000,audioBitsPerSecond:192_000});break;}catch{}
+    }
+    if(!recorder)throw new Error('当前浏览器的视频编码暂不可用，请换用新版浏览器重试。');
+    return await new Promise((resolve,reject)=>{
+      const chunks=[];let failure=null,stopping=false,settled=false,startedAt=0;
+      const complete=()=>{
+        if(settled)return;settled=true;clearTimeout(stopTimer);cancelAnimationFrame(raf);signal.removeEventListener('abort',abort);
+        if(failure){reject(failure);return;}
+        const type=recorder.mimeType||mimeType,blob=new Blob(chunks,{type});
+        if(!blob.size){reject(new Error('未生成有效视频，请重试。'));return;}
+        resolve({blob,filename:candleVideoFilename(story.subjectRecord.label,type),type});
+      };
+      const stop=error=>{
+        if(error)failure=error;
+        if(stopping)return;stopping=true;cancelAnimationFrame(raf);clearTimeout(stopTimer);
+        try{source.stop();}catch{}
+        if(recorder.state==='inactive'){complete();return;}
+        try{recorder.stop();stopTimer=setTimeout(()=>{failure??=new Error('视频保存超时，请重试。');complete();},8000);}catch(error){failure=error;complete();}
+      };
+      const abort=()=>stop(signal.reason);
+      recorder.ondataavailable=event=>{if(event.data.size)chunks.push(event.data);};
+      recorder.onerror=()=>stop(new Error('视频编码失败，请重试或换用新版浏览器。'));
+      recorder.onstop=complete;
+      source.onended=()=>{
+        if(stopping)return;
+        try{paint(frameAt(story.duration));onProgress(story.duration);stopTimer=setTimeout(()=>stop(),100);}catch(error){stop(error);}
+      };
+      signal.addEventListener('abort',abort,{once:true});
+      try{
+        signal.throwIfAborted();recorder.start(1000);startedAt=audioContext.currentTime;
+        source.start(startedAt,0,story.duration);
+        const tick=()=>{
+          if(stopping)return;
+          try{
+            const time=Math.min(story.duration,Math.max(0,audioContext.currentTime-startedAt));
+            paint(frameAt(time));onProgress(time);
+            if(time<story.duration)raf=requestAnimationFrame(tick);
+          }catch(error){stop(error);}
+        };
+        tick();
+      }catch(error){stop(error);}
+    });
+  }finally{
+    clearTimeout(stopTimer);cancelAnimationFrame(raf);
+    try{source?.stop();}catch{}
+    source?.disconnect();
+    if(recorder?.state==='recording')try{recorder.stop();}catch{}
+    stream?.getTracks().forEach(track=>track.stop());
+    if(audioContext.state!=='closed')await audioContext.close();
+  }
+}

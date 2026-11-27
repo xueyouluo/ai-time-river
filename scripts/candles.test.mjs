@@ -24,6 +24,10 @@ const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:fra
 const story=makeStory(data,candleConfig);
 const series=build(story);
 
+test('standalone bundles the lazy export module beside its local media assets',()=>{
+  assert(readFileSync(join(folder,'assets/candles-export.mjs')).equals(readFileSync(join(project,'src/candles-export.mjs'))));
+});
+
 test('completed historical candles do not repaint as the song advances or after seeking backwards',()=>{
   const early=frame(story,series,14),later=frame(story,series,35);
   const completed=early.bars.filter(bar=>bar.progress===1);

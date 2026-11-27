@@ -31,6 +31,7 @@
         <div class="kc-buttons"><button type="button" class="kc-play" aria-pressed="false">播放演示</button><button type="button" class="kc-restart" aria-label="从头播放演示">↺ 重来</button><button type="button" class="kc-mute" aria-pressed="false">静音</button><output class="kc-clock">0:00 / 0:38</output></div>
         <input type="range" class="kc-seek" min="0" max="37.6676" step="0.01" value="0" aria-label="K 线演示进度">
         <p class="kc-player-status" role="status">点击播放，鼓点与 K 线一起开始。可拖动进度查看转折。</p>
+        <div class="kc-export"><div class="kc-export-actions"><button type="button" class="kc-export-start">导出视频</button><button type="button" class="kc-export-cancel" hidden>取消导出</button><a class="kc-export-download" hidden>保存视频</a></div><p class="kc-export-status" role="status"></p><progress class="kc-export-progress" max="1" value="0" aria-label="视频导出进度" hidden></progress><video class="kc-export-preview" controls playsinline preload="metadata" aria-label="导出视频预览" hidden></video></div>
       </div>
       <audio class="kc-audio" preload="metadata" src="./assets/two-note-drive-candles.m4a"></audio>
     </div>

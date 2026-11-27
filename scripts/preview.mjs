@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../output/',import.meta.url));
 const port=Number(process.argv[2]||4173);
-const types={'.html':'text/html; charset=utf-8','.mp3':'audio/mpeg','.m4a':'audio/mp4','.webp':'image/webp','.svg':'image/svg+xml'};
+const types={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.m4a':'audio/mp4','.webp':'image/webp','.svg':'image/svg+xml'};
 createServer(async(req,res)=>{
   try{
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return;}

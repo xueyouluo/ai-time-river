@@ -216,6 +216,7 @@ await Promise.all(['paintings',...avatarGroups.map(([folder])=>folder)].map(fold
 await Promise.all([...artworkFiles,...avatarFiles].map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
 await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
 await copyFile(resolve(project,'src/assets',candleConfig.clip),resolve(assetDir,candleConfig.clip));
+await copyFile(resolve(project,'src/candles-export.mjs'),resolve(assetDir,'candles-export.mjs'));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));

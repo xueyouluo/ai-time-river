@@ -125,7 +125,7 @@ function candleViewportAt(story,series,frame){
   const records=new Map(data.events.map(record=>[record.id,record]));
   let series=buildCandleSeries(story);
   const find=selector=>root.querySelector(selector);
-  const media=find('.kc-audio'),canvas=find('canvas'),ctx=canvas.getContext('2d');
+  const media=find('.kc-audio'),canvas=find('canvas');
   const play=find('.kc-play'),seek=find('.kc-seek'),status=find('.kc-player-status');
   seek.max=String(story.duration);
   media.src='./assets/'+story.clip;
@@ -135,7 +135,11 @@ function candleViewportAt(story,series,frame){
   const clock=time=>`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
   let frameHandle=0,current=-1,attempt=0,active=false;
   let context,gain,bufferPromise,source,playing=false,offset=0,startedAt=0,muted=false;
-  const position=()=>Math.min(story.duration,offset+(playing?context.currentTime-startedAt:0));
+  let exportJob=null,exportTime=null,videoURL=null;
+  const exportButton=find('.kc-export-start'),exportStatus=find('.kc-export-status');
+  const exportPreview=find('.kc-export-preview'),exportLink=find('.kc-export-download'),exportProgress=find('.kc-export-progress');
+  const exportSupported=typeof MediaRecorder!=='undefined'&&typeof canvas.captureStream==='function'&&typeof AudioContext!=='undefined';
+  const position=()=>exportTime??Math.min(story.duration,offset+(playing?context.currentTime-startedAt:0));
   const selector=find('.kc-subject'),search=find('.kc-search');
   function fillSubjects(){
     const query=search.value.trim().toLocaleLowerCase();
@@ -164,9 +168,12 @@ function candleViewportAt(story,series,frame){
     find('.kc-track-length').textContent=`中段鼓点 · ${clock(Math.ceil(story.duration))}${story.loops>1?' · 随事件数量循环延长':''}`;
     find('.kc-chapters').innerHTML=story.chapters.map((chapter,i)=>`<li><button type="button" data-chapter="${i}" aria-current="${i===0}"><span>${String(i+1).padStart(2,'0')}</span><div><b>${safeText(chapter.title)}</b><small>${safeText(chapter.dateLabel.text)} · ${clock(chapter.at)}</small></div></button></li>`).join('');
     find('.kc-chapters').scrollTop=0;current=-1;fillSubjects();render();
+    if(!exportJob)exportStatus.textContent=exportSupported?`1080 × 1920 竖屏 · 含配乐 · 完整导出约 ${clock(Math.ceil(story.duration))}`:'当前浏览器暂不支持视频导出，请使用新版浏览器。';
+    exportButton.disabled=!exportSupported;
   }
   function selectSubject(id){
     if(id===story.subject||!subjects.some(s=>s.record.id===id))return;
+    exportJob?.abort(new DOMException('已切换观看对象，导出已停止。','AbortError'));exportTime=null;clearExportResult();
     pause();offset=0;story=buildRiverCandleStory(data,{...config,subject:id});series=buildCandleSeries(story);
     updateSubject();sync();status.textContent='已切换至'+person.label+' · 点击播放开始。';
   }
@@ -176,12 +183,13 @@ function candleViewportAt(story,series,frame){
     try{history.replaceState(null,'','#candles/'+story.subject);}catch{}
   });
 
-  function paintChart(frame){
-    const width=canvas.clientWidth,height=canvas.clientHeight;
+  function paintChart(frame,surface){
+    const target=surface?.canvas??canvas,ctx=target.getContext('2d');
+    const width=surface?.width??canvas.clientWidth,height=surface?.height??canvas.clientHeight;
     if(!width||!height)return;
-    const ratio=Math.min(window.devicePixelRatio||1,2);
-    if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
-      canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+    const ratio=surface?.ratio??Math.min(window.devicePixelRatio||1,2);
+    if(target.width!==Math.round(width*ratio)||target.height!==Math.round(height*ratio)){
+      target.width=Math.round(width*ratio);target.height=Math.round(height*ratio);
     }
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
     const left=8,right=width-25,top=22,bottom=height-25;
@@ -274,7 +282,7 @@ function candleViewportAt(story,series,frame){
       const year=records.get(bar.eventId).date.slice(0,4),xx=x(bar.index);
       if(year!==lastYear&&xx-labelX>ctx.measureText(year).width+7){ctx.fillText(year,xx,height-6);labelX=xx;lastYear=year;}
     }
-    canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。行情连续推进，关键转折随鼓点出现，走势为叙事示意。`);
+    if(!surface)canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。行情连续推进，关键转折随鼓点出现，走势为叙事示意。`);
   }
 
   function render(){
@@ -330,7 +338,7 @@ function candleViewportAt(story,series,frame){
     find('.kc-clock').textContent=`${clock(frame.time>=story.duration?Math.ceil(story.duration):frame.time)} / ${clock(Math.ceil(story.duration))}`;
     seek.value=String(frame.time);
     seek.setAttribute('aria-valuetext',`${clock(frame.time)}，${chapter.label}`);
-    root.querySelectorAll('.kc-beat i').forEach((dot,i)=>dot.classList.toggle('active',playing&&i===Math.floor(frame.beat)%4));
+    root.querySelectorAll('.kc-beat i').forEach((dot,i)=>dot.classList.toggle('active',(playing||exportTime!==null)&&i===Math.floor(frame.beat)%4));
     paintChart(frame);
   }
   function stopSource(){if(source){source.stop();source.disconnect();source=null;}}
@@ -364,7 +372,8 @@ function candleViewportAt(story,series,frame){
     else {sync();status.textContent='已定位 · 点击播放继续观看。';}
   }
   async function start(scroll=true){
-    if(!active)return;
+    if(!active||exportJob)return;
+    exportPreview.pause();
     if(scroll)find('.kc-player').scrollIntoView({block:'start',behavior:'auto'});
     if(offset>=story.duration-.01)offset=0;
     const token=++attempt;backgroundMusic.pause();status.textContent='正在准备音乐…';
@@ -389,13 +398,62 @@ function candleViewportAt(story,series,frame){
     const button=event.target.closest('[data-chapter]');if(!button)return;
     seekTo(story.chapters[Number(button.dataset.chapter)].at+(playing ? .001 : .24));
   });
-  backgroundMusic.addEventListener('play',()=>{if(playing)pause();});
+  function clearExportResult(){
+    exportPreview.pause();exportPreview.removeAttribute('src');exportPreview.load();exportPreview.hidden=true;
+    exportLink.hidden=true;exportLink.removeAttribute('href');
+    if(videoURL){URL.revokeObjectURL(videoURL);videoURL=null;}
+  }
+  function setExportBusy(busy){
+    root.querySelectorAll('.kc-subject,.kc-search,.kc-play,.kc-launch,.kc-restart,.kc-mute,.kc-seek,[data-chapter]').forEach(control=>{control.disabled=busy;});
+    exportButton.disabled=busy||!exportSupported;find('.kc-export-cancel').hidden=!busy;
+    exportProgress.hidden=!busy;exportButton.textContent=busy?'正在导出…':'导出视频';
+  }
+  exportButton.addEventListener('click',async()=>{
+    if(exportJob||!active||!exportSupported)return;
+    pause();backgroundMusic.pause();clearExportResult();
+    const resumeAt=offset,recordedStory=story,recordedSeries=series;
+    const job=new AbortController();exportJob=job;setExportBusy(true);exportProgress.value=0;
+    exportStatus.textContent='正在准备头像、事件配图和音乐…';
+    let exportContext,lastSecond=-1,rejectPreparation;
+    const abortPreparation=()=>rejectPreparation(job.signal.reason);
+    try{
+      exportContext=new AudioContext();const ready=exportContext.resume();
+      const cancelled=new Promise((resolve,reject)=>{rejectPreparation=reject;if(job.signal.aborted)abortPreparation();else job.signal.addEventListener('abort',abortPreparation,{once:true});});
+      const [module]=await Promise.race([Promise.all([import('./assets/candles-export.mjs'),ready]),cancelled]);
+      job.signal.removeEventListener('abort',abortPreparation);
+      job.signal.throwIfAborted();
+      const result=await module.recordCandleVideo({story:recordedStory,
+        frameAt:time=>candleFrameAt(recordedStory,recordedSeries,time),paintChart,assets,icons:riverEventIcons,
+        portrait:portraitURL(recordedStory.subjectRecord),audioURL:media.src,audioContext:exportContext,
+        signal:job.signal,monitor:!muted,onProgress:time=>{
+          exportTime=time;render();exportProgress.value=time/recordedStory.duration;
+          if(Math.floor(time)!==lastSecond){lastSecond=Math.floor(time);exportStatus.textContent=`正在导出 ${recordedStory.subjectRecord.label}：${clock(time)} / ${clock(Math.ceil(recordedStory.duration))}（${Math.floor(time/recordedStory.duration*100)}%）· 请保持页面在前台`;
+          }
+        }});
+      job.signal.throwIfAborted();
+      videoURL=URL.createObjectURL(result.blob);exportLink.href=videoURL;exportLink.download=result.filename;
+      exportLink.textContent='保存 '+(result.type.startsWith('video/mp4')?'MP4':'WebM')+' 视频';exportLink.hidden=false;
+      exportPreview.src=videoURL;exportPreview.hidden=false;
+      exportStatus.textContent=`已生成 ${recordedStory.subjectRecord.label} 的完整视频（${(result.blob.size/1048576).toFixed(1)} MB），可预览或保存。`;
+    }catch(error){
+      exportStatus.textContent=job.signal.aborted?(job.signal.reason?.message||'已取消导出。'):(/[\u3400-\u9fff]/.test(error.message)?error.message:'视频导出失败，请重试或换用新版浏览器。');
+    }finally{
+      job.signal.removeEventListener('abort',abortPreparation);
+      if(exportContext&&exportContext.state!=='closed')await exportContext.close();
+      exportJob=null;exportTime=null;if(story===recordedStory)offset=resumeAt;
+      setExportBusy(false);current=-1;render();sync();
+    }
+  });
+  find('.kc-export-cancel').addEventListener('click',()=>exportJob?.abort(new DOMException('已取消导出。','AbortError')));
+  exportPreview.addEventListener('play',()=>{pause();backgroundMusic.pause();});
+  backgroundMusic.addEventListener('play',()=>{if(exportJob)backgroundMusic.pause();if(playing)pause();});
   timeline.app.addEventListener('almanac:view',event=>{
     active=event.detail.page==='candles';
-    if(!active){pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
+    if(!active){exportJob?.abort(new DOMException('已离开 K 线页面，导出已停止。','AbortError'));pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
     else{if(event.detail.id)selectSubject(event.detail.id);backgroundMusic.pause();queue();}
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){exportJob?.abort(new DOMException('页面已切到后台，导出已停止，请保持页面在前台重试。','AbortError'));if(playing)pause();}});
+  window.addEventListener('pagehide',()=>{exportJob?.abort(new DOMException('已离开页面。','AbortError'));if(videoURL)URL.revokeObjectURL(videoURL);});
   new ResizeObserver(()=>{if(active){current=-1;queue();}}).observe(canvas);
   active=almanacRoute().page==='candles';updateSubject();queue();
 })();
