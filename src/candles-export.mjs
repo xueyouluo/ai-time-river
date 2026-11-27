@@ -84,7 +84,6 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
     const progress=Math.max(0,Math.min(1,(calendar-first.calendarTime)/Math.max(1,final.calendarTime-first.calendarTime)));
     text(first.dateLabel.text,32,655,10,'#b5b09d');text(final.dateLabel.text,508,655,10,'#b5b09d',400,'right');
     ctx.fillStyle='#c4bd9d33';ctx.fillRect(135,660,260,2);ctx.fillStyle='#e7c78e';ctx.fillRect(135,660,260*progress,2);
-    text('行情连续推进',32,681,9,'#92918b');text('关键转折随鼓点出现',270,681,9,'#92918b',400,'center');text('红涨绿跌',508,681,9,'#92918b',400,'right');rule(701);
     const [symbol,kind]=icons[chapter.artwork]||icons.research;
     text(symbol+' '+kind,32,716,12,'#e7c78e');
     text(chapter.dateLabel.text,508,717,11,'#9c9d96',400,'right');

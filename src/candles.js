@@ -133,6 +133,14 @@ function candleViewportAt(story,series,frame){
   return view;
 }
 
+function candlePriceTicks(low,high){
+  const rough=(high-low)/5,magnitude=10**Math.floor(Math.log10(rough));
+  const step=[1,2,2.5,5,10].map(value=>value*magnitude).find(value=>value>=rough);
+  const ticks=[];
+  for(let i=Math.ceil(low/step);i*step<=high+step*1e-7;i++)ticks.push(Number((i*step).toFixed(8)));
+  return ticks;
+}
+
 (() => {
   const root=document.getElementById('candles');
   const config=JSON.parse(document.getElementById('kc-data').textContent);
@@ -209,15 +217,17 @@ function candleViewportAt(story,series,frame){
       target.width=Math.round(width*ratio);target.height=Math.round(height*ratio);
     }
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
-    const left=8,right=width-25,top=22,bottom=height-25;
     const view=candleViewportAt(story,series,frame);
+    const axisFont=Math.max(8,width*.024),quoteFont=Math.max(9,width*.027);
+    ctx.font=`${quoteFont}px Menlo,monospace`;
+    const axisWidth=Math.ceil(Math.max(...[view.low,view.high].map(value=>ctx.measureText(value.toFixed(2)).width)))+16;
+    const left=8,right=width-axisWidth,top=22,bottom=height-25;
+    const priceTicks=candlePriceTicks(view.low,view.high);
     const x=i=>left+(i-view.start+.5)/(view.end-view.start+1)*(right-left);
     const y=value=>bottom-(value-view.low)/(view.high-view.low)*(bottom-top);
     ctx.lineWidth=.6;ctx.strokeStyle='#d7d7bd16';
-    for(let i=0;i<=5;i++){const yy=top+(bottom-top)*i/5;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();}
-    for(let i=Math.ceil(view.start);i<=Math.ceil(view.end);i++){const xx=x(i);ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();}
-    ctx.font=`${Math.max(8,width*.024)}px Menlo,monospace`;ctx.fillStyle='#747b7c';ctx.textAlign='left';
-    ['高','中','低'].forEach((text,i)=>ctx.fillText(text,right+7,top+(bottom-top)*i/2+3));
+    for(const value of priceTicks){const yy=y(value);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();}
+    for(let i=Math.ceil(view.start);i<=Math.ceil(view.end);i++){const xx=x(i);if(xx>right)continue;ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();}
     const latest=frame.bars.at(-1);if(!latest)return;
     const barWidth=Math.min(48,(right-left)/(view.end-view.start+1)*.64);
     const up=latest.close>=latest.open;
@@ -249,13 +259,15 @@ function candleViewportAt(story,series,frame){
     }
     ctx.shadowBlur=0;ctx.restore();
     const xx=x(latest.index),yy=y(latest.close);
-    ctx.strokeStyle=`rgba(${tone},.40)`;ctx.setLineDash([3,4]);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=`rgba(${tone},.55)`;ctx.setLineDash([3,4]);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=color;ctx.beginPath();ctx.arc(xx,yy,2+(reduced?0:frame.pulse),0,Math.PI*2);ctx.fill();
     // An event label belongs to the candle that the beat has just triggered.
     const chapter=story.chapters[frame.index],record=records.get(chapter.eventId);
     const keyBar=frame.bars.find(bar=>bar.key&&bar.chapterIndex===frame.index)||latest;
-    const keyUp=series[keyBar.index].close>=keyBar.open,keyColor=keyUp?'#fa796c':'#61c7a9';
-    const keyX=x(keyBar.index),keyTone=keyUp?'250,121,108':'97,199,169';
+    const keyUp=series[keyBar.index].close>=keyBar.open;
+    const cardDown=chapter.emotion.polarity==='negative'||!keyUp;
+    const keyColor=cardDown?'#61c7a9':'#fa796c';
+    const keyX=x(keyBar.index),keyTone=cardDown?'97,199,169':'250,121,108';
     const relation=chapter.relations,relationAge=frame.time-chapter.at;
     // A separate overlay identifies explicit connections without recoloring sentiment.
     if(relation.kind&&!reduced&&relationAge>=0&&relationAge<.8){
@@ -324,6 +336,18 @@ function candleViewportAt(story,series,frame){
       ctx.lineTo(pointerX,tipY);ctx.closePath();ctx.fill();
     }
     ctx.restore();
+    // Keep quotes above event overlays, with the same value and color as the header.
+    const quoteHeight=quoteFont+10,quoteY=Math.max(top+quoteHeight/2,Math.min(bottom-quoteHeight/2,yy));
+    ctx.save();ctx.textBaseline='middle';ctx.textAlign='right';
+    ctx.strokeStyle='#d7d7bd20';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(right,top);ctx.lineTo(right,bottom);ctx.stroke();
+    ctx.font=`${axisFont}px Menlo,monospace`;ctx.fillStyle='#8c959b';
+    for(const value of priceTicks){
+      if(Math.abs(y(value)-quoteY)>quoteHeight/2+axisFont/2+3)ctx.fillText(value.toFixed(2),width-4,y(value));
+    }
+    ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(right,quoteY);ctx.lineTo(right+4,quoteY-4);ctx.lineTo(right+4,quoteY+4);ctx.closePath();ctx.fill();
+    ctx.fillRect(right+4,quoteY-quoteHeight/2,axisWidth-4,quoteHeight);
+    ctx.fillStyle='#081014';ctx.font=`600 ${quoteFont}px Menlo,monospace`;ctx.fillText(latest.close.toFixed(2),width-5,quoteY);
+    ctx.restore();
     ctx.font=`${Math.max(8,width*.023)}px Menlo,monospace`;ctx.textAlign='center';ctx.fillStyle='#8c908f';
     let labelX=-Infinity,lastYear='';
     for(const bar of frame.bars){
@@ -331,7 +355,7 @@ function candleViewportAt(story,series,frame){
       const year=records.get(bar.eventId).date.slice(0,4),xx=x(bar.index);
       if(year!==lastYear&&xx-labelX>ctx.measureText(year).width+7){ctx.fillText(year,xx,height-6);labelX=xx;lastYear=year;}
     }
-    if(!surface)canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。行情连续推进，关键转折随鼓点出现，走势为叙事示意。`);
+    if(!surface)canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。当前示意值 ${latest.close.toFixed(2)}，数轴范围 ${view.low.toFixed(2)} 至 ${view.high.toFixed(2)}。走势为叙事示意。`);
   }
 
   function render(){
