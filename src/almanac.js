@@ -59,7 +59,6 @@
   const monthLabel=(value=month,y=year)=>value?`${y} 年 ${value} 月`:`${y} 年 · 仅年份`;
   const playButton = document.getElementById('river-play');
   const playLabel = playButton.querySelector('span');
-  const playbackSpeed = document.getElementById('river-speed');
   const rangeLabel = $('#aa-range-label');
   const archive = root.closest('.rv-archive');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -900,15 +899,7 @@
     }
     frame=requestAnimationFrame(advance);
   }
-  function togglePlayback() {
-    if (playing) {
-      stopMotion();
-      save();
-      return;
-    }
-    stopMotion();
-    playMonths();
-  }
+  function togglePlayback() {timeline.emit('beat-toggle');}
   const metaYearLabel=()=>`${max} 年 · 截至 ${data.meta.asOf.slice(5).replace('-',' 月 ')} 日`;
   function sourceLinks(sourceIds) {
     return sourceIds.map(id=>{
@@ -1242,7 +1233,7 @@
     playButton.setAttribute('aria-pressed','true');
     timeline.emit('playback',true);
     function advance(now){
-      const speed=Number(playbackSpeed.value);
+      const speed=1;
       offset+=Math.min(50,now-previousFrame)*speed;
       previousFrame=now;
       while(segmentIndex<segments.length&&offset>=segments[segmentIndex].start+segments[segmentIndex].duration) segmentIndex++;
@@ -1284,6 +1275,7 @@
   timeline.on('pause',stopMotion);
   timeline.on('river-records',records=>{riverRecords=records;refreshPlaybackPlan();});
   timeline.on('river-cadence',spacing=>{
+    if(timeline.beatMode)return;
     if(spacing===riverEventSpacing) return;
     riverEventSpacing=spacing;
     cancelAnimationFrame(cadenceFrame);
@@ -1313,6 +1305,13 @@
     if(monthScale()) paintMonthAxis(monthPositionAtTime(time));
     receivingDate=false;
     timeline.publish(time,{recordId,follow,manual:Boolean(recordId)});
+  });
+  timeline.on('beat-position',({time,recordId,flowOffset})=>{
+    const date=new Date(time),nextYear=clamp(date.getUTCFullYear()),nextMonth=Math.min(date.getUTCMonth()+1,monthsIn(nextYear));
+    receivingDate=true;
+    if(nextYear!==year||nextMonth!==month)selectMonth(nextYear,nextMonth);
+    paintMonthPlayback(monthPositionAtTime(time));receivingDate=false;
+    timeline.publish(time,{recordId,reading:true,flowOffset});
   });
   function updateScaleControls() {
     for(const button of scaleButtons) button.setAttribute('aria-pressed',String(button.dataset.chartScale===chartScale));
@@ -1388,6 +1387,7 @@
     subjectPanel.hidden=!open;
     subjectToggle.setAttribute('aria-expanded',String(open));
     if(open) {
+      timeline.emit('beat-pause');
       stopMotion();
       renderSubjectResults();
       subjectSearch.focus({preventScroll:true});

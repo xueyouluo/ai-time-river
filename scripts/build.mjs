@@ -153,15 +153,7 @@ const avatarFiles=avatarGroups.flatMap(([folder,records,validIds])=>Object.entri
   images[id]='./assets/'+file;
   return file;
 }));
-const musicTracks=[
-  {file:'two-note-drive.mp3',style:'动感',title:'Two-Note Drive'},
-  {file:'patient-cycles.mp3',style:'舒缓',title:'Patient Cycles'},
-];
-const musicSources=musicTracks.map(({file,style,title})=>
-  `<source src="./assets/${file}" type="audio/mpeg" data-style="${style}" data-title="${title}">`
-).join('');
 assert(personIds.has(candleConfig.person));
-assert(musicTracks.some(track=>track.file===candleConfig.track));
 assert(candleConfig.duration>0&&candleConfig.sourceStart>=0);
 assert(candleConfig.sourceStart+candleConfig.duration<=candleConfig.sourceDuration);
 assert.equal(createHash('sha256').update(await readFile(resolve(project,'src/assets',candleConfig.track))).digest('hex'),candleConfig.sourceSha256,'Candle timing belongs to a different recording');
@@ -171,10 +163,12 @@ const [candleTemplate,candleStyles,candleApp]=await Promise.all(
   ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
+const candleDependencies='timeline,assets,careerIndex,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel';
+const candleRuntime=`function initializeCandleView({${candleDependencies}}){\n${candleApp}\n}`;
 const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
   .replace('__CANDLE_VIEW__',()=>candleView)
-  .replace('__MUSIC_SOURCES__',()=>musicSources)
   .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
+<script src="./assets/candles-runtime.js"></script>
 <script>{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON({...portraitCredits,...logoCredits})};
@@ -191,7 +185,7 @@ ${riverScene}
 ${riverLibrary}
 ${riverPicker}
 ${riverApp}
-${candleApp}
+initializeCandleView({${candleDependencies}});
 }</script>`.replace(/^[ \t]+/gm,'');
 assert(Buffer.byteLength(fragment)<1_000_000);
 assert(!/<(?:html|body|head)(?:\s|>)/i.test(fragment));
@@ -214,9 +208,11 @@ const document=standalone?`<!doctype html>
 const assetDir=resolve(dirname(target),'assets');
 await Promise.all(['paintings',...avatarGroups.map(([folder])=>folder)].map(folder=>mkdir(resolve(assetDir,folder),{recursive:true})));
 await Promise.all([...artworkFiles,...avatarFiles].map(file=>copyFile(resolve(riverDir,'assets',file),resolve(assetDir,file))));
-await Promise.all(musicTracks.map(({file})=>copyFile(resolve(project,'src/assets',file),resolve(assetDir,file))));
+await copyFile(resolve(project,'src/assets',candleConfig.track),resolve(assetDir,candleConfig.track));
 await copyFile(resolve(project,'src/assets',candleConfig.clip),resolve(assetDir,candleConfig.clip));
 await copyFile(resolve(project,'src/candles-export.mjs'),resolve(assetDir,'candles-export.mjs'));
+await writeFile(resolve(assetDir,'candles-runtime.js'),candleRuntime);
+await copyFile(resolve(project,'src/river/beat.mjs'),resolve(assetDir,'river-beat.mjs'));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));

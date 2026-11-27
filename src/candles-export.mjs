@@ -15,9 +15,10 @@ export function candleVideoFilename(label,type){
 
 export function wrapCandleVideoText(text,measure,width,limit=Infinity){
   const lines=[];let line='';
-  for(const character of text){
-    if(line&&measure(line+character)>width){lines.push(line);line=character;}
-    else line+=character;
+  const words=text.match(/[A-Za-z0-9][A-Za-z0-9._/+’-]*|./gu)||[];
+  for(const word of words.flatMap(word=>measure(word)>width?Array.from(word):[word])){
+    if(line&&measure((line+word).trimEnd())>width){lines.push(line.trimEnd());line=word.trimStart();}
+    else line+=word;
   }
   if(line)lines.push(line);
   if(lines.length>limit){
@@ -86,12 +87,16 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
     text('行情连续推进',32,681,9,'#92918b');text('关键转折随鼓点出现',270,681,9,'#92918b',400,'center');text('红涨绿跌',508,681,9,'#92918b',400,'right');rule(701);
     const [symbol,kind]=icons[chapter.artwork]||icons.research;
     text(symbol+' '+kind,32,716,12,'#e7c78e');
-    const emotion=chapter.emotion,label={positive:'正面',neutral:'中性',negative:'负面'}[emotion.polarity];
-    text(label+(emotion.intensity?' · '+['','轻','中','强'][emotion.intensity]:''),310,717,11,emotion.polarity==='negative'?'#61c7a9':emotion.polarity==='positive'?'#fa796c':'#a5a9a4');
     text(chapter.dateLabel.text,508,717,11,'#9c9d96',400,'right');
     image(images.get(chapter.artwork),32,745,65);
-    const count=lines(chapter.title,112,745,396,17,23,2,'#ece7db',650);
-    lines(chapter.caption,112,745+count*23+8,396,12,18,2,'#aeb0ad');
+    const count=lines(chapter.label,112,745,396,17,23,2,'#ece7db',650);
+    const relation=chapter.relations;
+    lines(chapter.caption,112,745+count*23+8,396,12,18,relation?.kind?1:2,'#aeb0ad');
+    if(relation?.kind){
+      ctx.fillStyle=relation.color+'18';ctx.fillRect(32,819,476,18);
+      lines((relation.kind==='people'?'◉ ':relation.kind==='mixed'?'◉ ◇ ':'◇ ')+relation.label+'  '+relation.entities.map(entity=>entity.label).join(' · '),
+        38,821,464,10,14,1,relation.color,500);
+    }
     ctx.fillStyle='#c5b99a30';ctx.fillRect(32,841,476,1);ctx.fillStyle='#e7c78e';ctx.fillRect(32,841,476*(1-frame.chapterProgress),1);
     story.chapters.slice(Math.max(0,frame.index-2),frame.index+1).reverse().forEach((item,i)=>{
       ctx.font=`10px ${mono}`;ctx.fillStyle='#938974';ctx.textAlign='left';ctx.fillText(item.dateLabel.text,32,858+i*23);

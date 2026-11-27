@@ -19,8 +19,8 @@ const {events,sources,meta}=data;
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8');
 const helpers=source.slice(0,source.indexOf('(() => {'));
 const shared=['event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
-const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects}=
-  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects});');
+const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects}=
+  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects});');
 const story=makeStory(data,candleConfig);
 const series=build(story);
 
@@ -49,6 +49,12 @@ test('constrained callouts never grow an inverted or off-screen arrow',()=>{
 
 test('standalone bundles the lazy export module beside its local media assets',()=>{
   assert(readFileSync(join(folder,'assets/candles-export.mjs')).equals(readFileSync(join(project,'src/candles-export.mjs'))));
+  assert(readFileSync(join(folder,'assets/river-beat.mjs')).equals(readFileSync(join(project,'src/river/beat.mjs'))));
+  const runtime=readFileSync(join(folder,'assets/candles-runtime.js'),'utf8');
+  assert(runtime.includes(source));
+  assert.match(html,/<script src="\.\/assets\/candles-runtime.js"><\/script>/);
+  assert.match(html,/initializeCandleView\(\{timeline,assets,/);
+  assert.equal(typeof vm.runInNewContext(runtime+';initializeCandleView'),'function');
 });
 
 test('completed historical candles do not repaint as the song advances or after seeking backwards',()=>{
@@ -153,6 +159,8 @@ test('K-line events, ordering, dates, precision and titles exactly match the sha
     assert.equal(chapter.record,record);
     assert.equal(chapter.date,record.date);
     assert.equal(chapter.title,eventDisplayTitle(record,people));
+    assert.equal(chapter.label,eventActionLabel(record,people,story.subject));
+    assert.deepEqual(chapter.relations,eventRelations(record,{subjectId:story.subject,people,...index}));
     assert.equal(chapter.caption,record.summary);
     assert.equal(chapter.dateLabel.text,eventDateLabel(record).text);
     assert.deepEqual(chapter.emotion,eventEmotion(record));

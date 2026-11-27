@@ -52,60 +52,6 @@ function monthPositionAtTime(time){
   const directory=app.querySelector('#directory');
   const candles=app.querySelector('#candles');
   const library=app.querySelector('#river-library');
-  const music=app.querySelector('.rv-music');
-  const musicToggle=app.querySelector('.rv-music-toggle');
-  const musicTracks=[...music.querySelectorAll('source')];
-  const musicStatus=app.querySelector('.rv-music-status');
-  let musicMode=-1, musicAttempt=0;
-
-  music.volume=0.28;
-  function syncMusicToggle() {
-    const track=musicTracks[musicMode];
-    const playing=!!track&&!music.paused&&!music.error;
-    const next=musicTracks[musicMode+1];
-    const action=next?'点击播放'+next.dataset.style+'音乐':'点击关闭音乐';
-    musicToggle.setAttribute('aria-pressed',String(playing));
-    musicToggle.setAttribute('data-mode',track?.dataset.style||'off');
-    musicToggle.querySelector('.rv-music-label').textContent=track?track.dataset.style+'音乐':'音乐：关';
-    musicToggle.title=(track?track.dataset.title+' · ':'')+action;
-    musicToggle.setAttribute('aria-description',musicToggle.title);
-  }
-  function showMusicError(message='音乐播放失败，请点击音乐按钮重试。') {
-    musicMode=-1;
-    musicAttempt++;
-    music.pause();
-    syncMusicToggle();
-    musicStatus.textContent=message;
-  }
-  function playMusic() {
-    const source=music.src, attempt=musicAttempt;
-    music.play().then(()=>{
-      if(attempt!==musicAttempt||musicMode<0) return;
-      musicStatus.textContent='';
-      syncMusicToggle();
-    }).catch(error=>{
-      if(attempt!==musicAttempt||music.src!==source||musicMode<0) return;
-      if(error.name!=='AbortError') showMusicError(error.name==='NotAllowedError'?
-        '浏览器阻止了播放，请再次点击音乐按钮。':undefined);
-    });
-  }
-  syncMusicToggle();
-  music.addEventListener('play',()=>{
-    if(musicMode<0) music.pause();
-    syncMusicToggle();
-  });
-  music.addEventListener('pause',syncMusicToggle);
-  music.addEventListener('error',()=>{if(musicMode>=0) showMusicError();});
-  musicToggle.addEventListener('click',()=>{
-    musicMode=musicMode+1<musicTracks.length?musicMode+1:-1;
-    musicAttempt++;
-    musicStatus.textContent='';
-    music.pause();
-    syncMusicToggle();
-    if(musicMode<0) return;
-    music.src=musicTracks[musicMode].getAttribute('src');
-    playMusic();
-  });
   function showView(hash,scroll=false) {
     const route=almanacRoute(hash);
     const browsing=route.page==='timeline';

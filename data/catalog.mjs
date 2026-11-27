@@ -256,7 +256,7 @@ const milestones = [
   ...['hinton','lecun','bengio'].map(id=>event(id+'-turing','2019-03-27',id,'award','图灵奖','获 2018 年度图灵奖（2019 年公布）','ACM 共同授予 Hinton、LeCun 与 Bengio。',['turing'],{awardYear:2018})),
   event('gpt2','2019-02-14','openai','product','GPT-2','GPT-2 对外公布','当时采用分阶段开放方式。',['gpt2']),
   event('openai-lp','2019-03-11','openai','work','LP','OpenAI LP 结构公布','当年公告解释 capped-profit 架构。',['lp']),
-  event('altman-ceo','2019-03-11','altman','work','CEO','OpenAI LP 公告列 Sam 为 CEO','记录公告中的角色；不将日期直接等同首次任命日。',['lp']),
+  event('altman-ceo','2019-03-11','altman','work','CEO','OpenAI LP 公告确认 Sam 担任 CEO','记录公告中的角色；不将日期直接等同首次任命日。',['lp']),
   event('jia-alibaba','2019','jia','work','阿里云','担任阿里巴巴集团副总裁','2019 年阿里云活动资料列出计算平台相关职责；不据此断言精确入职日。',['alibaba']),
   event('zhipu-start','2019','zhipu','founding','智谱','智谱成立','清华公开报道说明其由技术成果转化而来。',['zhipu']),
   event('yang-phd','2019','yang','education','CMU','卡内基梅隆大学博士毕业','导师为 Ruslan Salakhutdinov 与 William W. Cohen。',['yang'],{place:'美国 · 匹兹堡（机构地点）'}),

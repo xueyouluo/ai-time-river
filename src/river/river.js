@@ -14,7 +14,7 @@
   const institutions=directoryInstitutions(data);
   const selectable=new Set([...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
   const scrub=find('#river-scrub'), date=find('#river-date'), status=find('#river-status');
-  const period=find('#river-period'), speedSelect=document.getElementById('river-speed'), dialog=find('dialog');
+  const period=find('#river-period'), dialog=find('dialog');
   const card=find('.rv-route-card'), eventList=find('#river-event-list');
   const ownerName=owner=>owner.name.split(' · ')[0];
   const titleFor=record=>eventDisplayTitle(record,peopleById);
@@ -23,6 +23,8 @@
     return eventArtwork(record,change,change?rolesFor(change.person):[]);
   };
   let scope,position,active=null,flowProjection=null;
+  let beatProjection=null,beatPlayer=null,beatBoot=0,beatContext=null,beatAnimation=null;
+  const beatPlay=find('#river-play'),beatStatus=find('#river-beat-status');
   let presentation='scene',zoom='month';
   const pause=()=>timeline.emit('pause');
   const setDate=(time,follow)=>seek(time,follow);
@@ -60,10 +62,46 @@
   updatePresentation();
 
   const periodPicker=createRiverPicker(period,{searchLabel:'搜索日期或事件',onOpen:pause});
-  const speedPicker=createRiverPicker(speedSelect);
   const previous=find('#river-prev'), next=find('#river-next');
 
+  function stopBeat(){
+    beatBoot++;beatPlayer?.stop();
+    if(beatContext&&beatContext.state!=='closed')beatContext.close().catch(()=>{});
+    beatContext=null;beatPlay.disabled=false;
+    beatPlay.setAttribute('aria-pressed','false');beatPlay.querySelector('span').textContent='鼓点播放';
+    root.classList.remove('rv-playing','rv-beat-mode');
+    beatStatus.hidden=true;beatStatus.textContent='';
+  }
+  timeline.on('beat-toggle',async()=>{
+    if(presentation!=='scene')find('[data-presentation="scene"]').click();
+    if(beatPlayer){if(timeline.beatMode)beatPlayer.togglePlayback();else beatPlayer.toggleMode();return;}
+    if(!scope.nodes.length){beatStatus.hidden=false;beatStatus.textContent='当前筛选没有可播放的事件。';return;}
+    pause();
+    const attempt=++beatBoot;
+    beatPlay.disabled=true;beatStatus.hidden=false;beatStatus.textContent='正在准备鼓点播放…';
+    let audio;
+    try{
+      audio=new AudioContext();beatContext=audio;const ready=audio.resume();
+      const [module]=await Promise.all([import('./assets/river-beat.mjs'),ready]);
+      if(attempt!==beatBoot)return;
+      beatPlayer=module.createRiverBeatPlayer({timeline,getScope:()=>scope,timing:JSON.parse(document.getElementById('kc-data').textContent),
+        onProjection:value=>{beatProjection=value;timeline.flowOffset=null;updateTime(position,true,active);},
+        onPulse:(pulse,impact,id)=>scene.beat(pulse,impact,id),
+        onEvent:()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){beatAnimation?.cancel();beatAnimation=card.animate([{opacity:.5,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,easing:'ease-out'});}},
+        onState:({mode,playing,busy,message})=>{
+          root.classList.toggle('rv-beat-mode',mode);
+          root.classList.toggle('rv-playing',playing);
+          beatPlay.disabled=busy;beatPlay.setAttribute('aria-pressed',String(playing));beatPlay.querySelector('span').textContent=busy?'准备中':playing?'暂停':'鼓点播放';
+          beatStatus.hidden=!message;beatStatus.textContent=message;if(!mode)beatAnimation?.cancel();
+          if(mode&&busy)find('.rv-route-body').scrollIntoView({block:'start',behavior:'auto'});
+        }});
+      beatContext=null;beatPlay.disabled=false;await beatPlayer.toggleMode(audio);
+    }catch(error){beatStatus.hidden=false;beatStatus.textContent='鼓点音乐暂时无法播放，请再次点击重试。';}
+    finally{if(attempt===beatBoot)beatPlay.disabled=false;if(beatContext===audio){beatContext=null;if(audio?.state!=='closed')audio?.close().catch(()=>{});}}
+  });
+
   function setScope(ids,selected=null){
+    stopBeat();
     scope=buildRiverScope({subjectIds:ids,anchor:selected,events,people:peopleById,orgs,branches,spansFor,meta});
     const legend=find('.rv-route-key');
     legend.hidden=!scope.tracks.length&&!scope.organizations.length;
@@ -128,7 +166,6 @@
       const age=eventAgeLabel(record,lives,peopleById),ageLabel=card.querySelector('.rv-current-age');
       ageLabel.hidden=!age;ageLabel.textContent=age?.text||'';ageLabel.title=age?.title||'';
       card.querySelector('.rv-current-title').textContent=titleFor(record);
-      card.querySelector('.rv-current-emotion').innerHTML=eventEmotionHTML(record);
       card.querySelector('.rv-current-summary').textContent=record.summary;
       card.querySelector('.rv-current-people').innerHTML=eventParticipantsHTML(record,peopleById);
       const separator=change?.kind==='parallel'?' + ':' → ';
@@ -146,8 +183,9 @@
     position=time;
     const current=preferred||scope.nodes.findLast(node=>node.time<=position)||null;
     if(presentation==='scene'){
-      const origin=timeline.flowOffset??flowProjection?.startAt(position,timeline.recordIsManual?preferred?.record.id:null);
-      scene.sync(scope,position,current,zoom,flowProjection,origin);
+      const projection=beatProjection??flowProjection;
+      const origin=timeline.flowOffset??projection?.startAt(position,timeline.recordIsManual?preferred?.record.id:null);
+      scene.sync(scope,position,current,zoom,projection,origin);
     }
     else {updateCard(current);route.sync(position,current?.record.id,follow);}
     const day=String(Math.max(0,Math.min(Number(scrub.max),Math.round((position-scope.start)/riverDay))));
@@ -190,7 +228,6 @@
       find('.rv-detail-meta').append(ageLabel);
     }
     find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
-    find('.rv-detail-emotion').innerHTML=eventEmotionHTML(record);
     const branch=branches.get(record.branch);
     find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
     find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'')+
@@ -300,8 +337,10 @@
   if(!scope) setScope(timeline.subjects);
   root.closest('.rv-app').addEventListener('almanac:view',event=>{
     if(root.hidden){
-      for(const picker of [periodPicker,speedPicker]) picker.close();
+      stopBeat();
+      periodPicker.close();
     }else applyRoute(event.detail);
   });
+  for(const button of presentations)button.addEventListener('click',()=>{if(button.dataset.presentation!=='scene')stopBeat();});
   createRecordLibrary(root,events,owners,openRecord);
 })();

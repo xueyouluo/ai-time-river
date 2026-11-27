@@ -21,8 +21,15 @@ test('portrait video text wraps by measured width without breaking Unicode chara
   assert(limited.every(line=>measure(line)<=30));
 });
 
+test('mixed-language captions wrap whole English words, while oversized tokens still fit',()=>{
+  const measure=s=>Array.from(s).length*10;
+  const lines=wrapCandleVideoText('交付 DGX Spark',measure,70);
+  assert.deepEqual(lines,['交付 DGX','Spark']);
+  assert(wrapCandleVideoText('VeryLongModelIdentifier',measure,70).every(line=>measure(line)<=70));
+});
+
 function environment({failFetch=false,empty=false,failMp4=false}={}){
-  const original=new Map(),state={tracks:[],frames:new Map(),nextFrame:0};
+  const original=new Map(),state={tracks:[],frames:new Map(),nextFrame:0,texts:[]};
   const replace=(name,value)=>{original.set(name,Object.getOwnPropertyDescriptor(globalThis,name));Object.defineProperty(globalThis,name,{value,writable:true,configurable:true});};
   class Stream{
     constructor(){this.tracks=[];}
@@ -31,7 +38,7 @@ function environment({failFetch=false,empty=false,failMp4=false}={}){
     getAudioTracks(){return this.tracks.filter(track=>track.kind==='audio');}
   }
   const track=kind=>{const item={kind,stopped:false,stop(){this.stopped=true;}};state.tracks.push(item);return item;};
-  const ctx=new Proxy({measureText:text=>({width:Array.from(text).length*7}),createLinearGradient:()=>({addColorStop(){}})},
+  const ctx=new Proxy({measureText:text=>({width:Array.from(text).length*7}),fillText:text=>state.texts.push(text),createLinearGradient:()=>({addColorStop(){}})},
     {get:(target,key)=>key in target?target[key]:(()=>{})});
   const document={fonts:{ready:Promise.resolve()},createElement:()=>({width:0,height:0,getContext:()=>ctx,captureStream(fps){assert.equal(fps,30);const stream=new Stream();stream.addTrack(track('video'));return stream;}})};
   class Image{
@@ -68,6 +75,8 @@ test('complete export contains audio and video and waits for the final recorder 
     assert.deepEqual(env.state.stream.getTracks().map(track=>track.kind),['video','audio']);
     assert.equal(env.state.source.loop,true);assert.equal(env.state.source.loopStart,.015);
     assert.equal(env.state.start[2],2);
+    assert(env.state.texts.includes('学习'));
+    assert(!env.state.texts.some(text=>/正面|负面|中性/.test(text)),'Editorial sentiment stays in data, not on the video');
     env.state.source.onended();
     const result=await work;
     assert.equal(await result.blob.text(),'encoded-data');assert(result.filename.endsWith('.mp4'));

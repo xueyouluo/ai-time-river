@@ -34,7 +34,8 @@ function buildRiverCandleStory(data,config){
     const artwork=eventArtwork(record,node.change,node.change?index.rolesFor(node.change.person):[]);
     const stamp=emotion.intensity<2?'':/回任/.test(record.short)?'回任':/卸任|离任/.test(record.short)?'离任':artwork==='founding'?'创办':'转折';
     const chapter={eventId:record.id,record,date:record.date,dateLabel:eventDateLabel(record),calendarTime:node.time,
-      title:eventDisplayTitle(record,people),label:record.short,caption:record.summary,emotion,artwork,
+      title:eventDisplayTitle(record,people),label:eventActionLabel(record,people,subjectId),caption:record.summary,emotion,artwork,
+      relations:eventRelations(record,{subjectId,people,...index}),
       beat,at:beatTimes[beat],value,stamp};
     beat+=units[i]*quantum;
     return chapter;
@@ -146,7 +147,6 @@ function candleViewportAt(story,series,frame){
   const play=find('.kc-play'),seek=find('.kc-seek'),status=find('.kc-player-status');
   seek.max=String(story.duration);
   media.src='./assets/'+story.clip;
-  const backgroundMusic=timeline.app.querySelector('.rv-music');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let person=story.subjectRecord;
   const clock=time=>`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
@@ -256,21 +256,49 @@ function candleViewportAt(story,series,frame){
     const keyBar=frame.bars.find(bar=>bar.key&&bar.chapterIndex===frame.index)||latest;
     const keyUp=series[keyBar.index].close>=keyBar.open,keyColor=keyUp?'#fa796c':'#61c7a9';
     const keyX=x(keyBar.index),keyTone=keyUp?'250,121,108':'97,199,169';
+    const relation=chapter.relations,relationAge=frame.time-chapter.at;
+    // A separate overlay identifies explicit connections without recoloring sentiment.
+    if(relation.kind&&!reduced&&relationAge>=0&&relationAge<.8){
+      const progress=relationAge/.8,cy=y(keyBar.close),radius=12+progress*43;
+      ctx.save();ctx.beginPath();ctx.rect(left,5,right-left,bottom-5);ctx.clip();
+      ctx.globalAlpha=(1-progress)*.85;ctx.lineWidth=1.4;
+      const colors=relation.kind==='mixed'?['#c5a2ff','#6fd6dd']:[relation.color,relation.color];
+      for(const [i,side] of [-1,1].entries()){
+        ctx.strokeStyle=colors[i];ctx.shadowColor=colors[i];ctx.shadowBlur=9;
+        const start=keyX+side*(20+(1-progress)*75);
+        ctx.beginPath();ctx.moveTo(start,cy-26);ctx.quadraticCurveTo(start,cy,keyX,cy);ctx.stroke();
+        const r=radius+i*7;ctx.beginPath();
+        if(relation.kind==='organization'||relation.kind==='mixed'&&i){
+          ctx.moveTo(keyX,cy-r);ctx.lineTo(keyX+r,cy);ctx.lineTo(keyX,cy+r);ctx.lineTo(keyX-r,cy);ctx.closePath();
+        }else ctx.arc(keyX,cy,r,0,Math.PI*2);
+        ctx.stroke();
+        ctx.fillStyle=colors[i];ctx.fillRect(start-2,cy-28,4,4);
+      }
+      ctx.restore();
+    }
     const font=Math.max(12,Math.min(16,width*.039)),dateFont=Math.max(9,Math.min(11,width*.027));
     const padding=9,iconSize=font*1.4,gap=7,lineHeight=Math.ceil(font*1.35),dateHeight=Math.ceil(dateFont*1.4);
     ctx.font=`600 ${font}px 'PingFang SC',sans-serif`;
     const textLimit=Math.max(60,(right-left)*.88-padding*2-iconSize-gap);
     const lines=[];let line='';
-    for(const character of chapter.label){
-      if(line&&ctx.measureText(line+character).width>textLimit){lines.push(line);line=character;}
-      else line+=character;
+    const words=chapter.label.match(/[A-Za-z0-9][A-Za-z0-9._/+’-]*|./gu)||[];
+    for(const word of words.flatMap(word=>ctx.measureText(word).width>textLimit?Array.from(word):[word])){
+      if(line&&ctx.measureText((line+word).trimEnd()).width>textLimit){lines.push(line.trimEnd());line=word.trimStart();}
+      else line+=word;
     }
     if(line)lines.push(line);
+    const relationHeight=relation.kind?dateHeight+5:0;
+    const maxLines=Math.max(1,Math.min(3,Math.floor((bottom-9-padding*2-4-dateHeight-relationHeight)/lineHeight)));
+    if(lines.length>maxLines){
+      lines.length=maxLines;
+      while(lines.at(-1)&&ctx.measureText(lines.at(-1)+'…').width>textLimit)lines[maxLines-1]=lines.at(-1).slice(0,-1);
+      lines[maxLines-1]+='…';
+    }
     const titleWidth=Math.max(...lines.map(text=>ctx.measureText(text).width));
     ctx.font=`${dateFont}px Menlo,monospace`;
     const contentWidth=Math.max(titleWidth,ctx.measureText(record.date).width);
     const boxWidth=padding*2+iconSize+gap+contentWidth;
-    const boxHeight=padding*2+lines.length*lineHeight+4+dateHeight;
+    const boxHeight=padding*2+lines.length*lineHeight+4+dateHeight+relationHeight;
     const placement=candleCalloutLayout({left,right,top:5,bottom:bottom-4,width:boxWidth,height:boxHeight,
       x:keyX,high:y(keyBar.high),low:y(keyBar.low),preferAbove:keyUp});
     const {boxX,boxY,above,pointerX,baseY,tipY}=placement;
@@ -286,6 +314,11 @@ function candleViewportAt(story,series,frame){
     lines.forEach((text,i)=>ctx.fillText(text,textX,boxY+padding+i*lineHeight));
     ctx.font=`${dateFont}px Menlo,monospace`;ctx.fillStyle='#a4a7a5';
     ctx.fillText(record.date,textX,boxY+padding+lines.length*lineHeight+4);
+    if(relation.kind){
+      ctx.font=`500 ${dateFont}px 'PingFang SC',sans-serif`;ctx.fillStyle=relation.color;
+      ctx.fillText((relation.kind==='people'?'◉ ':relation.kind==='mixed'?'◉ ◇ ':'◇ ')+relation.label,
+        boxX+padding,boxY+boxHeight-padding-dateHeight,boxWidth-padding*2);
+    }
     if(Math.abs(tipY-baseY)>.5){
       ctx.fillStyle=keyColor;ctx.beginPath();ctx.moveTo(pointerX-4,baseY);ctx.lineTo(pointerX+4,baseY);
       ctx.lineTo(pointerX,tipY);ctx.closePath();ctx.fill();
@@ -316,15 +349,19 @@ function candleViewportAt(story,series,frame){
       hit.style.color=chapter.value>=(story.chapters[frame.index-1]?.value??12)?'#fa796c':'#61c7a9';
       find('.kc-river-link').href='#river-event/'+record.id;
       find('.kc-position').textContent=`${String(current+1).padStart(2,'0')} / ${String(story.chapters.length).padStart(2,'0')}`;
-      find('.kc-current h3').textContent=chapter.title;
+      find('.kc-current h3').textContent=chapter.label;
+      find('.kc-current h3').title=chapter.title;
       find('.kc-current p').textContent=chapter.caption;
       find('.kc-current time').textContent=chapter.dateLabel.text;
       find('.kc-current time').dateTime=record.date;
       find('.kc-current time').title=eventDatePrecisionLabel(record);
-      find('.kc-emotion').innerHTML=eventEmotionHTML(record);
       find('.kc-event-type').textContent=record.lane===person.id?(story.kind==='person'?'人物事件':'机构事件'):'关联事件';
       find('.kc-evidence h3').textContent=chapter.title;
       find('.kc-evidence p').textContent=record.summary;
+      for(const selector of ['.kc-current-relations','.kc-evidence-relations']){
+        const strip=find(selector);strip.innerHTML=eventRelationsHTML(chapter.relations);
+        strip.dataset.kind=chapter.relations.kind;strip.hidden=!chapter.relations.kind;
+      }
       find('.kc-source-links').innerHTML=record.sourceIds.map(id=>{
         const source=data.sources[id];
         return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
@@ -392,7 +429,7 @@ function candleViewportAt(story,series,frame){
     exportPreview.pause();
     if(scroll)find('.kc-player').scrollIntoView({block:'start',behavior:'auto'});
     if(offset>=story.duration-.01)offset=0;
-    const token=++attempt;backgroundMusic.pause();status.textContent='正在准备音乐…';
+    const token=++attempt;status.textContent='正在准备音乐…';
     try{
       if(!context){context=new AudioContext();gain=context.createGain();gain.gain.value=muted?0:.65;gain.connect(context.destination);}
       await context.resume();
@@ -426,7 +463,7 @@ function candleViewportAt(story,series,frame){
   }
   exportButton.addEventListener('click',async()=>{
     if(exportJob||!active||!exportSupported)return;
-    pause();backgroundMusic.pause();clearExportResult();
+    pause();clearExportResult();
     const resumeAt=offset,recordedStory=story,recordedSeries=series;
     const job=new AbortController();exportJob=job;setExportBusy(true);exportProgress.value=0;
     exportStatus.textContent='正在准备头像、事件配图和音乐…';
@@ -435,7 +472,7 @@ function candleViewportAt(story,series,frame){
     try{
       exportContext=new AudioContext();const ready=exportContext.resume();
       const cancelled=new Promise((resolve,reject)=>{rejectPreparation=reject;if(job.signal.aborted)abortPreparation();else job.signal.addEventListener('abort',abortPreparation,{once:true});});
-      const [module]=await Promise.race([Promise.all([import('./assets/candles-export.mjs'),ready]),cancelled]);
+      const [module]=await Promise.race([Promise.all([import(new URL('candles-export.mjs',new URL('./assets/',document.baseURI))),ready]),cancelled]);
       job.signal.removeEventListener('abort',abortPreparation);
       job.signal.throwIfAborted();
       const result=await module.recordCandleVideo({story:recordedStory,
@@ -461,12 +498,11 @@ function candleViewportAt(story,series,frame){
     }
   });
   find('.kc-export-cancel').addEventListener('click',()=>exportJob?.abort(new DOMException('已取消导出。','AbortError')));
-  exportPreview.addEventListener('play',()=>{pause();backgroundMusic.pause();});
-  backgroundMusic.addEventListener('play',()=>{if(exportJob)backgroundMusic.pause();if(playing)pause();});
+  exportPreview.addEventListener('play',()=>{pause();});
   timeline.app.addEventListener('almanac:view',event=>{
     active=event.detail.page==='candles';
     if(!active){exportJob?.abort(new DOMException('已离开 K 线页面，导出已停止。','AbortError'));pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
-    else{if(event.detail.id)selectSubject(event.detail.id);backgroundMusic.pause();queue();}
+    else{if(event.detail.id)selectSubject(event.detail.id);queue();}
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden){exportJob?.abort(new DOMException('页面已切到后台，导出已停止，请保持页面在前台重试。','AbortError'));if(playing)pause();}});
   window.addEventListener('pagehide',()=>{exportJob?.abort(new DOMException('已离开页面。','AbortError'));if(videoURL)URL.revokeObjectURL(videoURL);});

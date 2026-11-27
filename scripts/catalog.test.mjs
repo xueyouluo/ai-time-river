@@ -46,9 +46,13 @@ test('Huang departure and return preserve effective dates, announcement dates an
   assert(spans.every(span=>!(Date.parse(span.start)<=gap&&Date.parse(span.end)>=gap)));
 });
 
-test('the selected energetic track is bundled and the previous default is not referenced',()=>{
-  assert.match(html,/<source src="\.\/assets\/two-note-drive\.mp3" type="audio\/mpeg" data-style="动感" data-title="Two-Note Drive">/);
+test('the timeline defaults to beat playback and has no separate background music controls',()=>{
+  assert.match(html,/<button id="river-play"[^\n]*<span>鼓点播放<\/span>/);
+  assert(!html.includes('rv-music'));
+  assert(!html.includes('id="river-beat"'));
+  assert(!html.includes('id="river-speed"'));
   assert(!html.includes('./assets/pulsing-arpeggio.mp3'));
+  assert(!html.includes('patient-cycles.mp3'));
   assert(readFileSync(join(folder,'assets/two-note-drive.mp3')).equals(readFileSync(join(project,'src/assets/two-note-drive.mp3'))));
 });
 

@@ -7336,7 +7336,7 @@
       "lane": "altman",
       "type": "work",
       "short": "CEO",
-      "title": "OpenAI LP 公告列 Sam 为 CEO",
+      "title": "OpenAI LP 公告确认 Sam 担任 CEO",
       "summary": "记录公告中的角色；不将日期直接等同首次任命日。",
       "sourceIds": [
         "lp"
@@ -9686,6 +9686,9 @@
         "osuHuang",
         "stanfordHuang"
       ],
+      "relatedOrganizations": [
+        "osu"
+      ],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -9704,6 +9707,9 @@
       "sourceIds": [
         "stanfordHuang",
         "nvidiaHuang"
+      ],
+      "relatedOrganizations": [
+        "stanford"
       ],
       "emotion": {
         "polarity": "positive",
@@ -9917,6 +9923,9 @@
       "people": [
         "jensen"
       ],
+      "relatedOrganizations": [
+        "openai"
+      ],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -9938,6 +9947,9 @@
       "people": [
         "jensen",
         "elon"
+      ],
+      "relatedOrganizations": [
+        "spacex"
       ],
       "participants": [
         {
@@ -14318,7 +14330,7 @@
       "lane": "hinton",
       "type": "work",
       "short": "UCL",
-      "title": "前往 UCL",
+      "title": "赴 UCL 建立 Gatsby 研究单元",
       "summary": "赴 UCL 建立 Gatsby 计算神经科学研究单元。",
       "sourceIds": [
         "hintonCV",
@@ -28647,7 +28659,7 @@
       "to": "ucl",
       "kind": "move",
       "short": "UCL",
-      "title": "前往 UCL",
+      "title": "赴 UCL 建立 Gatsby 研究单元",
       "summary": "赴 UCL 建立 Gatsby 计算神经科学研究单元。",
       "sourceIds": [
         "hintonCV",

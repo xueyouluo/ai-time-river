@@ -8,12 +8,7 @@
       <a href="#directory" data-view="directory">人物与机构</a>
       <a href="#candles" data-view="candles">人生 K 线</a>
     </nav>
-    <div class="rv-nav-actions">
-      <button class="rv-music-toggle" type="button" aria-label="背景音乐" aria-pressed="false" title="点击播放动感音乐"><span aria-hidden="true">♫</span><span class="rv-music-label">音乐：关</span></button>
-    </div>
   </header>
-  <div class="rv-music-status" role="status"></div>
-  <audio class="rv-music" preload="none" loop>__MUSIC_SOURCES__</audio>
 </div>
 <main id="timeline">
   <div class="rv-timeline-transport">
@@ -62,7 +57,7 @@
           <header class="rv-current-head"><span class="rv-eyebrow">当前事件</span><div class="rv-step"><button type="button" id="river-prev" aria-label="上一件事件">‹</button><button type="button" id="river-next" aria-label="下一件事件">›</button></div></header>
           <article class="rv-route-card" hidden>
             <img class="rv-current-art" alt="">
-            <div class="rv-current-copy"><time></time><div class="rv-current-age" hidden></div><div class="rv-current-emotion"></div><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
+            <div class="rv-current-copy"><time></time><div class="rv-current-age" hidden></div><h3 class="rv-current-title"></h3><small class="rv-current-context"></small><p class="rv-current-summary"></p><div class="rv-current-people"></div><button class="rv-current-open" type="button">详情与来源 <span aria-hidden="true">↗</span></button></div>
           </article>
           <p class="rv-current-empty">这里还没有发生事件。向后浏览，或选择下一件事件。</p>
         </aside>
@@ -86,12 +81,12 @@
       </div>
       <div class="rv-ruler">
         <div class="rv-controls rv-playback-controls" role="group" aria-label="时间轴播放">
-          <button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>播放</span></button>
-          <select id="river-speed" aria-label="播放速度"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select>
+          <button id="river-play" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>鼓点播放</span></button>
         </div>
         <output id="river-date" for="river-scrub"></output>
         <input id="river-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="时间河日期">
       </div>
+          <p id="river-beat-status" role="status" hidden></p>
           <p class="rv-gesture-hint">左右拖动浏览时间 · 点光点看事件 · 点姓名看履历</p>
         </div>
       </div>
@@ -117,7 +112,7 @@
   <dialog id="river-detail" aria-labelledby="river-detail-title">
     <button type="button" class="rv-close" aria-label="关闭事件详情">×</button>
     <img class="rv-detail-image" alt="">
-    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-emotion"></div><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
+    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
   </dialog>
 </section>
 __PARALLEL_VIEW__

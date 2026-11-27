@@ -317,7 +317,7 @@ export const careerChanges = [
   ['hinton-ucsd-visit','1982-01','hinton','mrc-apu','ucsd','parallel','回加州大学圣迭戈分校短期访问','本人履历记载在英国医学研究委员会任职期间，兼任美国加州大学圣迭戈分校访问助理教授。',['hintonCV']],
   ['hinton-cmu','1982-10','hinton','mrc-apu','cmu','move','赴卡内基梅隆大学任教','从剑桥的应用心理学研究组转到卡内基梅隆大学计算机科学系。',['hintonCV','hintonHonda']],
   ['hinton-toronto','1987-07','hinton','cmu','toronto','move','加入多伦多大学','从卡内基梅隆转到多伦多大学任教；同年加入 CIFAR，获得开展神经网络研究的支持。',['hintonCV','hintonCifar','hintonTorontoML']],
-  ['hinton-ucl','1998-07','hinton','toronto','ucl','move','前往 UCL','赴 UCL 建立 Gatsby 计算神经科学研究单元。',['hintonCV','hintonUCL']],
+  ['hinton-ucl','1998-07','hinton','toronto','ucl','move','赴 UCL 建立 Gatsby 研究单元','赴 UCL 建立 Gatsby 计算神经科学研究单元。',['hintonCV','hintonUCL']],
   ['hinton-ucl-return','2001-10','hinton','ucl','toronto','move','回到多伦多大学','在伦敦工作三年后回到多伦多大学。',['hintonCV','hintonUCL']],
   ['hinton-cifar-ncap','2004','hinton','toronto','cifar','parallel','领导 CIFAR 神经计算项目','在多伦多大学任教期间，领导 CIFAR 的神经计算与自适应感知项目。',['hintonCV','hintonTorontoML','hintonCifar']],
   ['hinton-dnnresearch','2012-11','hinton','toronto','dnnresearch','parallel','联合创办 DNNresearch','与多伦多大学学生 Alex Krizhevsky 和 Ilya Sutskever 一起创办公司。',['hintonResearchCV','dnn']],

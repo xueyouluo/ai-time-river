@@ -77,9 +77,50 @@ function isBirthRecord(record) {
   return record.type==='life' && record.short==='出生';
 }
 
+// The source's short field is an index term, often only a model or school name.
+// Build readable captions from the same record rather than a second storyline.
+function eventActionText(record){
+  if(record.paper){
+    if(/教材|书籍/.test(record.short))return record.title;
+    const action=record.paper.authors.length>1?'共同发表':'发表';
+    const topic=record.short.replace(/^(?:共同)?(?:发表|提出)\s*/,'').replace(/论文$/,'');
+    return `${action}${topic}论文 · ${record.paper.title}`;
+  }
+  let title=record.title;
+  if(/(?:论文|预印本)共同作者$/.test(title))return '共同发表'+title.replace(/共同作者$/,'');
+  if(record.type==='education'&&/入学（估计）$/.test(title))return title.replace(/(小学|初中|高中|大学)入学（估计）$/,'进入$1学习（估计）');
+  if(record.type==='founding'&&/^从 (.+) 到 (.+)$/.test(title))return title.replace(/^从 (.+) 到 (.+)$/,'离开 $1，联合创办 $2');
+  if(record.type==='work'&&/^从(.+)到(.+)$/.test(title)&&!/[读任转]/.test(title))return title.replace(/^从(.+)到(.+)$/,'从$1转至$2');
+  if(record.type==='product'){
+    title=title.replace(/ API API /,' API ');
+    if(/权重公开$/.test(title))return '公开 '+title.replace(/公开$/,'');
+    if(/首次公告$/.test(title))return '首次公布 '+title.replace(/ 首次公告$/,'');
+    if(/(?:私测|家族|访问|正式)公告$/.test(title))return '公布 '+title.replace(/公告$/,'');
+    if(/预览$/.test(title)&&!/[布放线]/.test(title))return '公布 '+title;
+    if(/正式版$/.test(title)&&!/[布出线上]/.test(title))return '公布 '+title;
+  }
+  return title;
+}
+
+function eventActionLabel(record,people,subjectId=record.lane){
+  if(people.has(record.lane)&&record.lane!==subjectId)return eventDisplayTitle(record,people);
+  let label=eventActionText(record).split(' · ')[0];
+  // Only strip a known focal actor, never an unrelated person named in the event.
+  const actor=people.get(record.lane);
+  if(actor){
+    for(const name of [actor.name,actor.label,...actor.name.split(' · ')].sort((a,b)=>b.length-a.length)){
+      if(label.startsWith(name)&&! /^(?:、|与|和|及)/.test(label.slice(name.length).trimStart()))
+        label=label.slice(name.length).replace(/^\s*[·，,：:]?\s*/,'');
+    }
+  }
+  // Estimated biography titles use "name · event"; keep their evidence marker.
+  if(!label||actor&&[actor.label,...actor.name.split(' · ')].includes(label))return eventActionText(record).split(' · ').slice(1).join(' · ');
+  return label;
+}
+
 function eventDisplayTitle(record,people) {
   const actor=people.get(record.lane);
-  const title=record.title;
+  const title=eventActionText(record);
   if(!actor) return title;
   const names=actor.name.split(' · ');
   const words=new Set(title.toLowerCase().match(/[a-z0-9-]+/g)||[]);
@@ -96,13 +137,6 @@ function eventEmotion(record){
     reason:intensity?'按事件类型默认解读为正面进展；单独标注可覆盖。':'未单独标注的事件按中性呈现，不推断成败。'};
 }
 
-function eventEmotionHTML(record){
-  const emotion=eventEmotion(record);
-  const label={positive:'正面',neutral:'中性',negative:'负面'}[emotion.polarity];
-  const strength=['','轻','中','强'][emotion.intensity];
-  return `<span class="event-emotion" data-polarity="${safeText(emotion.polarity)}" title="可视化情绪标注：${safeText(emotion.reason)}">${label}${strength?' · '+strength:''}</span>`;
-}
-
 function displayParticipants(record,people) {
   const participants=new Map();
   function add({name,person,role}) {
@@ -115,6 +149,30 @@ function displayParticipants(record,people) {
   add({person:record.lane});
   for(const person of record.people||[]) add({person});
   return [...participants.values()];
+}
+
+function eventRelations(record,{subjectId,people,orgs,branches}){
+  const members=displayParticipants(record,people).filter(member=>member.person!==subjectId)
+    .map(member=>({id:member.person,kind:'person',name:member.name,label:people.get(member.person)?.label||member.name}));
+  const change=branches.get(record.branch);
+  const ids=new Set([record.lane,...(record.relatedOrganizations||[]),change?.from,change?.to]);
+  const organizations=[...ids].filter(id=>id!==subjectId&&orgs.has(id)&&orgs.get(id).kind!=='publication')
+    .map(id=>({id,kind:'organization',name:orgs.get(id).name,label:orgs.get(id).label||orgs.get(id).name}));
+  const entities=[...members,...organizations];
+  const kind=members.length?(organizations.length?'mixed':'people'):(organizations.length?'organization':'');
+  const peopleLabel=record.paper?(record.paper.authors.length>1?'共同研究':'研究作者'):
+    (people.has(subjectId)||members.length>1?'人物交汇':'人物关联');
+  const label=members.length?peopleLabel:(organizations.length?'机构关联':'');
+  const color=kind==='people'?'#c5a2ff':kind==='mixed'?'#adbaff':'#6fd6dd';
+  return {entities,kind,label:kind==='mixed'?label+' · 机构关联':label,color};
+}
+
+function eventRelationsHTML(relations){
+  if(!relations.entities.length)return '';
+  return `<span class="kc-relation-label">${safeText(relations.label)}</span>`+relations.entities.map(entity=>{
+    const name=safeText(entity.label),icon=entity.kind==='person'?'◉':'◇';
+    return entity.id?`<a data-almanac-link href="#directory/${safeText(entity.id)}">${icon} ${name}</a>`:`<span>${icon} ${name}</span>`;
+  }).join('');
 }
 
 function confluencePeople(record,people) {

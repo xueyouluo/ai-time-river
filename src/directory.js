@@ -76,7 +76,7 @@
       `<a href="#directory/${id}" data-almanac-link>${safeText(orgs.get(id).name)} ↗</a>`).join('')}</div>`:'';
     const dateLabel=eventDateLabel(record);
     return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(dateLabel.text)}</time>${dateLabel.note?' · '+dateLabel.note:''}</div>
-      ${eventEmotionHTML(record)}<h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${record.dateEvidence?`<p>${safeText(eventDateEvidenceText(record))}</p>`:''}${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
+      <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${record.dateEvidence?`<p>${safeText(eventDateEvidenceText(record))}</p>`:''}${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
   }
 
   function renderProfile(subject) {
