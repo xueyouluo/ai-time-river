@@ -93,6 +93,23 @@ function candleFrameAt(story,series,time){
     impact:Math.max(0,1-(clamped-chapter.at)/.28)};
 }
 
+function candleCalloutLayout({left,right,top,bottom,width,height,x,high,low,preferAbove}){
+  const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+  const aboveY=high-height-11,belowY=low+11;
+  const fits=y=>y>=top&&y+height<=bottom;
+  let above=preferAbove;
+  if(!fits(above?aboveY:belowY)){
+    if(fits(above?belowY:aboveY))above=!above;
+    else above=high-top>=bottom-low;
+  }
+  const boxX=clamp(x-width/2,left,right-width);
+  const boxY=clamp(above?aboveY:belowY,top,bottom-height);
+  const pointerX=clamp(x,boxX+7,boxX+width-7),baseY=above?boxY+height:boxY;
+  // Keep the arrow outside the label, even when neither side has enough room.
+  const tipY=clamp(above?clamp(high-3,baseY,baseY+6):clamp(low+3,baseY-6,baseY),top,bottom);
+  return {boxX,boxY,above,pointerX,baseY,tipY};
+}
+
 function candleViewportAt(story,series,frame){
   const latest=frame.bars.at(-1),index=latest?.index??0;
   function bounds(last){
@@ -254,14 +271,13 @@ function candleViewportAt(story,series,frame){
     const contentWidth=Math.max(titleWidth,ctx.measureText(record.date).width);
     const boxWidth=padding*2+iconSize+gap+contentWidth;
     const boxHeight=padding*2+lines.length*lineHeight+4+dateHeight;
-    const boxX=Math.max(left,Math.min(right-boxWidth,keyX-boxWidth/2));
-    const anchor=keyUp?y(keyBar.high):y(keyBar.low);
-    const preferred=keyUp?anchor-boxHeight-11:anchor+11;
-    const boxY=Math.max(5,Math.min(bottom-boxHeight-4,preferred));
+    const placement=candleCalloutLayout({left,right,top:5,bottom:bottom-4,width:boxWidth,height:boxHeight,
+      x:keyX,high:y(keyBar.high),low:y(keyBar.low),preferAbove:keyUp});
+    const {boxX,boxY,above,pointerX,baseY,tipY}=placement;
     ctx.save();ctx.textBaseline='top';ctx.textAlign='left';
     ctx.fillStyle='#0a1018ee';ctx.fillRect(boxX,boxY,boxWidth,boxHeight);
     ctx.strokeStyle=`rgba(${keyTone},.6)`;ctx.strokeRect(boxX,boxY,boxWidth,boxHeight);
-    ctx.fillStyle=keyColor;ctx.fillRect(boxX,keyUp?boxY+boxHeight-2:boxY,boxWidth,2);
+    ctx.fillStyle=keyColor;ctx.fillRect(boxX,above?boxY+boxHeight-2:boxY,boxWidth,2);
     const [symbol]=riverEventIcons[chapter.artwork]||riverEventIcons.research;
     ctx.font=`${iconSize}px 'Apple Color Emoji','Segoe UI Emoji',sans-serif`;
     ctx.fillText(symbol,boxX+padding,boxY+padding+(lines.length*lineHeight+4+dateHeight-iconSize)/2);
@@ -270,11 +286,11 @@ function candleViewportAt(story,series,frame){
     lines.forEach((text,i)=>ctx.fillText(text,textX,boxY+padding+i*lineHeight));
     ctx.font=`${dateFont}px Menlo,monospace`;ctx.fillStyle='#a4a7a5';
     ctx.fillText(record.date,textX,boxY+padding+lines.length*lineHeight+4);
-    const pointer=Math.max(boxX+7,Math.min(boxX+boxWidth-7,keyX));
-    ctx.fillStyle=keyColor;ctx.beginPath();
-    if(keyUp){ctx.moveTo(pointer-4,boxY+boxHeight);ctx.lineTo(pointer+4,boxY+boxHeight);ctx.lineTo(keyX,Math.min(anchor-3,boxY+boxHeight+6));}
-    else{ctx.moveTo(pointer-4,boxY);ctx.lineTo(pointer+4,boxY);ctx.lineTo(keyX,Math.max(anchor+3,boxY-6));}
-    ctx.closePath();ctx.fill();ctx.restore();
+    if(Math.abs(tipY-baseY)>.5){
+      ctx.fillStyle=keyColor;ctx.beginPath();ctx.moveTo(pointerX-4,baseY);ctx.lineTo(pointerX+4,baseY);
+      ctx.lineTo(pointerX,tipY);ctx.closePath();ctx.fill();
+    }
+    ctx.restore();
     ctx.font=`${Math.max(8,width*.023)}px Menlo,monospace`;ctx.textAlign='center';ctx.fillStyle='#8c908f';
     let labelX=-Infinity,lastYear='';
     for(const bar of frame.bars){

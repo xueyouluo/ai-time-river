@@ -19,10 +19,33 @@ const {events,sources,meta}=data;
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8');
 const helpers=source.slice(0,source.indexOf('(() => {'));
 const shared=['event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
-const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects}=
-  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects});');
+const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects}=
+  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventDateLabel,eventEmotion,candleSubjects});');
 const story=makeStory(data,candleConfig);
 const series=build(story);
+
+test('edge callouts flip sides instead of drawing arrows through their title and date',()=>{
+  const box={left:8,right:350,top:5,bottom:160,width:250,height:65,x:236};
+  const low=candleCalloutLayout({...box,high:120,low:140,preferAbove:false});
+  assert.equal(low.above,true);assert(low.boxY+box.height<120);
+  assert(low.tipY>=low.boxY+box.height&&low.tipY-low.baseY<=6);
+  const high=candleCalloutLayout({...box,high:20,low:50,preferAbove:true});
+  assert.equal(high.above,false);assert(high.boxY>50);
+  assert(high.tipY<=high.boxY&&high.baseY-high.tipY<=6);
+});
+
+test('constrained callouts never grow an inverted or off-screen arrow',()=>{
+  const box={left:8,right:270,top:5,bottom:140,width:220,height:70};
+  for(const x of [-100,40,220,420])for(const high of [-40,8,55,100,200])for(const low of [high+10,138])for(const preferAbove of [false,true]){
+    const label=candleCalloutLayout({...box,x,high,low,preferAbove});
+    assert(label.boxX>=box.left&&label.boxX+box.width<=box.right);
+    assert(label.boxY>=box.top&&label.boxY+box.height<=box.bottom);
+    assert(Math.abs(label.tipY-label.baseY)<=6);
+    assert(label.tipY>=box.top&&label.tipY<=box.bottom);
+    assert(label.pointerX-4>=label.boxX&&label.pointerX+4<=label.boxX+box.width);
+    assert(label.above?label.tipY>=label.boxY+box.height:label.tipY<=label.boxY);
+  }
+});
 
 test('standalone bundles the lazy export module beside its local media assets',()=>{
   assert(readFileSync(join(folder,'assets/candles-export.mjs')).equals(readFileSync(join(project,'src/candles-export.mjs'))));
