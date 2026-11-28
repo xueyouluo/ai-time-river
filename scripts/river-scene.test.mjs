@@ -4,8 +4,8 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 
 const source=readFileSync(new URL('../src/event-dates.js',import.meta.url),'utf8')+'\n'+readFileSync(new URL('../src/river/scene.js',import.meta.url),'utf8');
-const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,riverEventAtEdge:eventAtEdge,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverTopVisibleActor:topActor,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
-  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,riverEventAtEdge,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverTopVisibleActor,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
+const {buildRiverActorHistory:buildHistory,riverActorFrameAtEdge:frameAtEdge,riverEventAtEdge:eventAtEdge,riverSceneAnchor:sceneAnchor,layoutRiverEventCaptions:layoutCaptions,placeRiverCaptionsNearPoints:nearCaptions,riverActorMotionAt:actorMotion,riverTopVisibleActor:topActor,riverEventArrow:eventArrow,riverEventDateLabel:dateLabel,stackRiverEventCaptions:stackCaptions}=
+  vm.runInNewContext(source+'\n({buildRiverActorHistory,riverActorFrameAtEdge,riverEventAtEdge,riverSceneAnchor,layoutRiverEventCaptions,placeRiverCaptionsNearPoints,riverActorMotionAt,riverTopVisibleActor,riverEventArrow,riverEventDateLabel,stackRiverEventCaptions});');
 const event=(...ids)=>({ids});
 const history=(nodes,pinned=[])=>buildHistory(nodes,pinned,node=>node.ids);
 const names=frame=>[...frame.keys()];
@@ -361,4 +361,14 @@ test('events near the edge keep their own anchors even when their cards overlap'
   assert.equal(a.left,298);assert.equal(b.left,530);
   assert.equal(a.width,240);assert.equal(b.width,240);
   assert.equal(160-a.top-a.height,24);assert.equal(160-b.top-b.height,24);
+});
+
+test('beat cues enter at the right edge while ordinary reading keeps its center anchor',()=>{
+  for(const width of [320,390,844,1440]){
+    const left=width<620?126:154,right=width-20;
+    const anchor=sceneAnchor(left,right,true);
+    assert.equal(anchor+22,right,'The current cue marker must fit exactly inside the right edge');
+    assert(anchor>left+(right-left)*.7);
+    assert.equal(sceneAnchor(left,right,false),left+(right-left)*.42);
+  }
 });

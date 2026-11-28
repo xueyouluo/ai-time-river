@@ -52,3 +52,12 @@
 }
 
 .ad-confluence-link {display:inline-block;margin:2px 0 8px;color:var(--rv-ice);font-size:12px;text-underline-offset:3px}
+
+.ad-list li{display:flex;min-width:0;border:1px solid #879aca3d;border-radius:10px;background:linear-gradient(135deg,#122039,#0b1627);overflow:hidden}
+.ad-list .ad-subject-link{flex:1;min-width:0;grid-template-columns:40px minmax(0,1fr);height:auto;border:0;border-radius:0;background:none}
+.ad-list .ad-candle-link{display:flex;align-items:center;justify-content:center;flex:none;min-height:44px;height:auto;padding:9px 11px;border:0;border-left:1px solid #c9b98c25;border-radius:0;background:#c9b98c08;color:#e4c78e;font-size:12px;white-space:nowrap}
+.ad-list .ad-candle-link:hover{background:#c9b98c20}
+.ad-profile-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ad-profile-actions .ad-candle-link{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid #c9b98c66;border-radius:8px;background:#c9b98c10;color:#e4c78e;font-size:13px;white-space:nowrap}
+.ad-profile-actions [hidden]{display:none}
+@media(max-width:650px){.ad-profile-actions{grid-column:2;justify-self:start}.ad-profile-actions .ad-river-link{grid-column:auto}}

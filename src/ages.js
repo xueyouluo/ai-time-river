@@ -9,17 +9,26 @@ function buildPersonLifeIndex(records,people) {
     if(!previous||record.date.length>previous.date.length) life[key]=record;
   }
   const byId=new Map(records.map(record=>[record.id,record]));
+  function addAgeEstimate(person,reference){
+    if(!reference||!people.has(person)||lives.get(person)?.birth) return;
+    const anchor=reference.eventId?byId.get(reference.eventId):reference.evidence;
+    if(!anchor||!anchor.date||anchor.dateEvidence?.kind==='estimated'||
+      (reference.eventId&&(anchor.lane!==person||anchor.type!=='education'))||
+      ![18,21,22].includes(reference.typicalAge)) return;
+    if(!reference.eventId&&(!anchor.title||!anchor.sourceIds?.length||!reference.basis)) return;
+    if(!lives.has(person)) lives.set(person,{});
+    const life=lives.get(person);
+    if(!life.ageEstimate||reference.typicalAge<life.ageEstimate.typicalAge){
+      life.ageEstimate={date:anchor.date,typicalAge:reference.typicalAge,eventId:anchor.id,
+        stage:reference.stage||(reference.typicalAge===18?'admission':'bachelor'),
+        basis:reference.basis||anchor.title,sourceIds:anchor.sourceIds||[],caveat:reference.caveat};
+    }
+  }
+  // Reviewed education anchors can support age estimates without inventing school or birth events.
+  for(const [id,person] of people) addAgeEstimate(id,person.ageEstimateAnchor);
   for(const record of records){
     const reference=record.dateEvidence?.kind==='estimated'&&record.dateEvidence.ageAnchor;
-    if(!reference||!people.has(record.lane)||lives.get(record.lane)?.birth) continue;
-    const anchor=byId.get(reference.eventId);
-    if(!anchor||anchor.lane!==record.lane||anchor.type!=='education'||anchor.dateEvidence?.kind==='estimated'||
-      !record.dateEvidence.anchorIds?.includes(anchor.id)||![18,22].includes(reference.typicalAge)) continue;
-    if(!lives.has(record.lane)) lives.set(record.lane,{});
-    const life=lives.get(record.lane);
-    if(!life.ageEstimate||reference.typicalAge<life.ageEstimate.typicalAge){
-      life.ageEstimate={date:anchor.date,typicalAge:reference.typicalAge,eventId:anchor.id};
-    }
+    if(reference&&record.dateEvidence.anchorIds?.includes(reference.eventId)) addAgeEstimate(record.lane,reference);
   }
   return lives;
 }
@@ -34,8 +43,10 @@ function personAgeLabel(life,target,{birthEvent=false}={}) {
     const anchor=life.ageEstimate,year=Number(anchor.date.slice(0,4));
     const age=Number(when.slice(0,4))-year+anchor.typicalAge;
     if(age<0) return null;
-    const note=`＊年龄估计：出生年份尚未核实，按 ${year} 年${anchor.typicalAge===18?'大学入学时约 18 岁':'本科毕业时约 22 岁'}推算；早晚入学、跳级、留级及学制差异可能使年龄相差数岁。`;
-    return {text:(deceased?'享年':'')+'约 '+age+' 岁＊',title:note+` 对应日期：${when}。`,note};
+    const note=`＊年龄估计：出生年份尚未核实，按 ${year} 年${anchor.stage==='admission'?'大学入学':'本科毕业'}时约 ${anchor.typicalAge} 岁推算。`+
+      (anchor.basis?`依据：${anchor.basis}。`:'')+
+      (anchor.caveat?`${anchor.caveat}。`:'')+'早晚入学、跳级、留级及学制差异可能使年龄相差数岁。';
+    return {text:(deceased?'享年':'')+'约 '+age+' 岁＊',title:note+` 对应日期：${when}。`,note,sourceIds:anchor.sourceIds||[]};
   }
   const birth=life.birth,date=typeof target==='string'?target:target.date;
   function bounds(value){
@@ -74,8 +85,8 @@ function eventAgeLabel(record,lives,people) {
     if(!age) return [];
     const name=people.get(member.person).label||member.name;
     return [{text:(participants.length>1?name+' ':'')+age.text,title:name+'：'+age.title,
-      ...(age.note?{note:(participants.length>1?name+'：':'')+age.note}:{})}];
+      ...(age.note?{note:(participants.length>1?name+'：':'')+age.note,sourceIds:age.sourceIds}:{})}];
   });
   const note=ages.filter(age=>age.note).map(age=>age.note).join('\n');
-  return ages.length?{text:ages.map(age=>age.text).join(' · '),title:ages.map(age=>age.title).join('\n'),...(note?{note}:{})}:null;
+  return ages.length?{text:ages.map(age=>age.text).join(' · '),title:ages.map(age=>age.title).join('\n'),...(note?{note,sourceIds:[...new Set(ages.flatMap(age=>age.sourceIds||[]))]}:{})}:null;
 }

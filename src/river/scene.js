@@ -79,6 +79,10 @@ function riverEventAtEdge(entries,rightPosition,readingPosition) {
   return entries[arrived-1]?.node??null;
 }
 
+function riverSceneAnchor(left,right,beatMode) {
+  return beatMode?Math.max(left,right-22):left+(right-left)*.42;
+}
+
 function riverActorFrameAtEdge(history,entries,rightPosition,readingPosition) {
   const node=riverEventAtEdge(entries,rightPosition,readingPosition);
   return node?history.frames[history.indexByNode.get(node)]:history.initial;
@@ -389,7 +393,7 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
         caption.setAttribute('aria-label',kind+'，'+label+(dateLabel.note?'，'+dateLabel.note:'')+(age?'，'+age.text:'')+'，查看详情');
         caption.addEventListener('click',()=>onSelect(node,true));
         captions.set(id,caption);cardList.append(caption);
-        if(projection?.beatMode&&!motion.matches)caption.animate([{opacity:0,transform:'translateY(14px) scale(.9)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});
+        if(projection?.beatMode&&!motion.matches)caption.animate([{opacity:0,transform:'translateX(22px) scale(.97)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});
       }
       const caption=captions.get(id), selected=node===current;
       caption.style.zIndex=entry.captionLayer;
@@ -604,7 +608,7 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
   function update(drawNow=true){
     if(!layout||!scope||time===undefined||stage.hidden||root.hidden) return;
     const {left,right}=layout;
-    layout.anchor=left+(right-left)*.42;
+    layout.anchor=riverSceneAnchor(left,right,projection?.beatMode);
     layout.density=rate();
     if(projection&&!projection.beatMode){
       const cadence=riverEntrySpacing(left,right,layout.density);

@@ -58,7 +58,7 @@ function environment({failFetch=false,empty=false,failMp4=false}={}){
   replace('requestAnimationFrame',callback=>{const id=++state.nextFrame;state.frames.set(id,callback);return id;});
   replace('cancelAnimationFrame',id=>state.frames.delete(id));
   const chapter={artwork:'study',label:'学习',title:'共同事件',caption:'共享摘要',date:'2020',dateLabel:{text:'2020'},calendarTime:1,at:0,emotion:{polarity:'positive',intensity:1},
-    affiliation:{label:'当时所在',text:'测试大学'}};
+    age:{text:'约 27 岁',title:'出生：1993；对应日期：2020'},affiliation:{label:'当时所在',text:'测试大学'}};
   const story={subjectRecord:{label:'测试人物',name:'测试人物'},kind:'person',chapters:[chapter],duration:2,loops:2,loopStart:.015,loopEnd:37.3876};
   const controller=new AbortController();
   const options={story,frameAt:time=>({time,index:0,bars:[],beat:time*2,chapterProgress:time/2,
@@ -78,6 +78,7 @@ test('complete export contains audio and video and waits for the final recorder 
     assert.equal(env.state.source.loop,true);assert.equal(env.state.source.loopStart,.015);
     assert.equal(env.state.start[2],2);
     assert(env.state.texts.includes('学习'));
+    assert(env.state.texts.includes('约 27 岁'));
     assert(env.state.texts.includes('当时所在'));assert(env.state.texts.includes('测试大学'));
     for(const value of ['MA5 12.34','MA10 11.23','MA20 —'])assert(env.state.texts.includes(value));
     assert(!env.state.texts.some(text=>/正面|负面|中性/.test(text)),'Editorial sentiment stays in data, not on the video');
@@ -114,4 +115,17 @@ test('asset failure and empty encoded output cannot be reported as a successful 
       await rejected;assert.equal(env.audio.state,'closed');assert(env.state.tracks.every(track=>track.stopped));
     }finally{env.restore();}
   }
+});
+
+test('the closing export frame uses the recap label instead of the final event caption',async()=>{
+  const env=environment();
+  try{
+    const original=env.options.frameAt;
+    env.options.frameAt=time=>({...original(time),ending:time>=2?{title:'历程回望',subject:'测试人物',summary:'1 个公开事件',range:'2020—2020',caption:'每个转折，都有来处。'}:null});
+    const work=recordCandleVideo(env.options);await prepared(env.state);
+    env.state.texts.length=0;env.state.source.onended();await work;
+    assert(env.state.texts.some(t=>t.includes('历程回望')));
+    assert(env.state.texts.includes('每个转折，都有来处。'));
+    assert(!env.state.texts.includes('学习'));assert(!env.state.texts.includes('共享摘要'));
+  }finally{env.restore();}
 });

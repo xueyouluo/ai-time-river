@@ -71,7 +71,8 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
     image(images.get(portrait),32,75,49,true);
     lines(story.subjectRecord.label,96,76,310,24,27,1,'#ece7db',650);
     lines(story.subjectRecord.name.split(' · ').at(-1).toUpperCase(),96,107,310,10,14,1,'#979a97');
-    text(story.kind==='person'?'人物走势':'机构走势',508,88,11,'#b4b1a7',400,'right');
+    text(chapter.age?.text||(story.kind==='person'?'人物走势':'机构走势'),508,88,13,'#b4b1a7',400,'right');
+    const ending=frame.ending;
     const affiliation=chapter.affiliation,dateSize=chapter.date.length===10?28:40;
     text(chapter.dateLabel.text,32,145,dateSize,'#efd29b',650);
     ctx.font=`650 ${dateSize}px ${font}`;
@@ -80,7 +81,7 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
       text(affiliation.label,affiliationX,145,10,'#92978f');
       lines(affiliation.text,affiliationX,161,508-affiliationX,17,20,2,'#ded3b7',600);
     }
-    lines(chapter.label,32,207,360,12,17,1,'#a3a69d');
+    lines(ending?ending.title+' · '+ending.summary:chapter.label,32,207,360,12,17,1,'#a3a69d');
     text((last?.close??12).toFixed(2),508,204,20,color,500,'right');
     rule(230);ctx.fillStyle='#d8bb79';ctx.fillRect(32,229,105,2);
     ctx.strokeStyle='#b8a16c';ctx.beginPath();ctx.moveTo(32,252);ctx.lineTo(32,240);ctx.lineTo(45,240);ctx.stroke();
@@ -96,19 +97,23 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
     text(first.dateLabel.text,32,655,10,'#b5b09d');text(final.dateLabel.text,508,655,10,'#b5b09d',400,'right');
     ctx.fillStyle='#c4bd9d33';ctx.fillRect(135,660,260,2);ctx.fillStyle='#e7c78e';ctx.fillRect(135,660,260*progress,2);
     const [symbol,kind]=icons[chapter.artwork]||icons.research;
-    text(symbol+' '+kind,32,716,12,'#e7c78e');
-    text(chapter.dateLabel.text,508,717,11,'#9c9d96',400,'right');
-    image(images.get(chapter.artwork),32,745,65);
-    const count=lines(chapter.label,112,745,396,17,23,2,'#ece7db',650);
-    const relation=chapter.relations;
-    lines(chapter.caption,112,745+count*23+8,396,12,18,relation?.kind?1:2,'#aeb0ad');
+    text(ending?'◇ '+ending.title:symbol+' '+kind,32,716,12,'#e7c78e');
+    text(ending?ending.range:chapter.dateLabel.text,508,717,11,'#9c9d96',400,'right');
+    image(images.get(ending?portrait:chapter.artwork),32,745,65);
+    const count=lines(ending?ending.caption:chapter.label,112,745,396,17,23,2,'#ece7db',650);
+    const relation=ending?null:chapter.relations;
+    lines(ending?ending.subject+' · '+ending.summary+'，资料持续补充。':chapter.caption,112,745+count*23+8,396,12,18,relation?.kind?1:2,'#aeb0ad');
     if(relation?.kind){
       ctx.fillStyle=relation.color+'18';ctx.fillRect(32,819,476,18);
       lines((relation.kind==='people'?'◉ ':relation.kind==='mixed'?'◉ ◇ ':'◇ ')+relation.label+'  '+relation.entities.map(entity=>entity.label).join(' · '),
         38,821,464,10,14,1,relation.color,500);
     }
     ctx.fillStyle='#c5b99a30';ctx.fillRect(32,841,476,1);ctx.fillStyle='#e7c78e';ctx.fillRect(32,841,476*(1-frame.chapterProgress),1);
-    story.chapters.slice(Math.max(0,frame.index-2),frame.index+1).reverse().forEach((item,i)=>{
+    if(ending){
+      [['记录范围',ending.range],['公开资料',ending.summary+' · 持续补充'],['同一时代','经历 K 线']].forEach(([label,value],i)=>{
+        text(label,32,858+i*23,10,'#938974');lines(value,132,856+i*23,376,11,16,1,'#dfd8cb');
+      });
+    }else story.chapters.slice(Math.max(0,frame.index-2),frame.index+1).reverse().forEach((item,i)=>{
       ctx.font=`10px ${mono}`;ctx.fillStyle='#938974';ctx.textAlign='left';ctx.fillText(item.dateLabel.text,32,858+i*23);
       lines(item.label,132,856+i*23,376,11,16,1,i?'#9a9e9c':'#dfd8cb');
     });

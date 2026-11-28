@@ -13,7 +13,7 @@ import {events as westernStories} from '../data/enrichment/llm-western-stories.m
 import {events as chinaStories} from '../data/enrichment/llm-china-stories.mjs';
 import {events as researchStories} from '../data/enrichment/llm-research-stories.mjs';
 
-const source=['visuals.js','event-dates.js','river/routes.js'].map(file=>
+const source=['ages.js','visuals.js','event-dates.js','river/routes.js'].map(file=>
   readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
 const candles=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8').split('(() => {')[0];
 const {careerIndex,buildRiverScope,recordsForOwner,eventCareerChanges,buildRiverCandleStory,distinctRecords}=

@@ -155,7 +155,7 @@ const [candleTemplate,candleStyles,candleApp]=await Promise.all(
   ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
-const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel';
+const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel,buildPersonLifeIndex,personAgeLabel,isBirthRecord';
 const candleRuntime=`function initializeCandleView({${candleDependencies}}){\n${candleApp}\n}`;
 const riverRuntime=`{
 const assets=${scriptJSON(images)};

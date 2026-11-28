@@ -106,7 +106,14 @@
       "id": "alex",
       "name": "Alex Krizhevsky",
       "label": "Krizhevsky",
-      "description": "AlexNet 第一作者，参与创建 CIFAR-10/100，后在 Google 从事研究。"
+      "description": "AlexNet 第一作者，参与创建 CIFAR-10/100，后在 Google 从事研究。",
+      "ageEstimateAnchor": {
+        "eventId": "alex-toronto-bachelor",
+        "typicalAge": 22,
+        "stage": "bachelor",
+        "basis": "多伦多大学校友资料确认 2007 年获学士学位；按本科毕业时约 22 岁估算",
+        "reviewedOn": "2026-11-28"
+      }
     },
     {
       "id": "jeff",
@@ -133,7 +140,21 @@
       "id": "ian",
       "name": "Ian Goodfellow",
       "label": "Goodfellow",
-      "description": "生成对抗网络（GAN）论文第一作者。"
+      "description": "生成对抗网络（GAN）论文第一作者。",
+      "ageEstimateAnchor": {
+        "typicalAge": 22,
+        "stage": "bachelor",
+        "reviewedOn": "2026-11-28",
+        "evidence": {
+          "date": "2009-12",
+          "title": "Ian Goodfellow 早期本人简历：Stanford B.Sc.，2009 年 12 月毕业",
+          "sourceIds": [
+            "ianEducation",
+            "ianMila"
+          ]
+        },
+        "basis": "本人早期简历镜像明确列出 2009 年 12 月 Stanford B.Sc.；Mila 本人访谈确认在斯坦福读本科；按本科毕业时约 22 岁估算"
+      }
     },
     {
       "id": "kaiming",
@@ -157,7 +178,14 @@
       "id": "ashish",
       "name": "Ashish Vaswani",
       "label": "Vaswani",
-      "description": "Transformer 共同作者，参与创办 Adept 和 Essential AI。"
+      "description": "Transformer 共同作者，参与创办 Adept 和 Essential AI。",
+      "ageEstimateAnchor": {
+        "eventId": "ashish-bit-degree",
+        "typicalAge": 22,
+        "stage": "bachelor",
+        "basis": "BIT Mesra 校友名录列其为 2002 届计算机工程学士；按本科毕业时约 22 岁估算",
+        "reviewedOn": "2026-11-28"
+      }
     },
     {
       "id": "noam",
@@ -184,7 +212,22 @@
             "gregInterview"
           ]
         }
-      ]
+      ],
+      "ageEstimateAnchor": {
+        "typicalAge": 18,
+        "stage": "admission",
+        "reviewedOn": "2026-11-28",
+        "evidence": {
+          "date": "2008",
+          "title": "Greg Brockman 本人回忆 2008 年进入哈佛本科阶段",
+          "sourceIds": [
+            "ageGregHarvard",
+            "gregPath"
+          ]
+        },
+        "basis": "本人访谈转写的索引摘要提到 2008 年来到哈佛；本人博客确认先在哈佛读书后转入 MIT；按大学入学时约 18 岁估算",
+        "caveat": "本人另记载高中毕业后有间隔年，实际入学年龄可能更大；这里只作常见入学年龄模型，不认定已获得学位"
+      }
     },
     {
       "id": "elon",
@@ -196,7 +239,14 @@
       "id": "schulman",
       "name": "John Schulman",
       "label": "Schulman",
-      "description": "强化学习研究者。参与创办 OpenAI、领导 ChatGPT 初期研发，后转至 Anthropic 和 Thinking Machines Lab。"
+      "description": "强化学习研究者。参与创办 OpenAI、领导 ChatGPT 初期研发，后转至 Anthropic 和 Thinking Machines Lab。",
+      "ageEstimateAnchor": {
+        "eventId": "schulman-caltech-degree",
+        "typicalAge": 22,
+        "stage": "bachelor",
+        "basis": "伯克利机器人学习实验室本人简介记载 2010 年获 Caltech 物理学位；按本科毕业时约 22 岁估算",
+        "reviewedOn": "2026-11-28"
+      }
     },
     {
       "id": "jensen",
@@ -268,7 +318,14 @@
       "id": "jasonwei",
       "name": "Jason Wei",
       "label": "Jason Wei",
-      "description": "在 Google Brain 研究指令微调、思维链，在 OpenAI 和 Meta 从事推理与智能体研究。"
+      "description": "在 Google Brain 研究指令微调、思维链，在 OpenAI 和 Meta 从事推理与智能体研究。",
+      "ageEstimateAnchor": {
+        "eventId": "wei-dartmouth-grad",
+        "typicalAge": 22,
+        "stage": "bachelor",
+        "basis": "达特茅斯学院校方报道确认其为 2020 届本科校友；按本科毕业时约 22 岁估算",
+        "reviewedOn": "2026-11-28"
+      }
     },
     {
       "id": "limu",
@@ -286,13 +343,35 @@
       "id": "tombrown",
       "name": "Tom Brown",
       "label": "Tom Brown",
-      "description": "获 MIT 计算机科学工程硕士，曾任 MoPub 工程师、Grouper 联合创办人和 CTO。参与早期人类反馈强化学习研究，领导 GPT-3 工程，联合创办 Anthropic。"
+      "description": "获 MIT 计算机科学工程硕士，曾任 MoPub 工程师、Grouper 联合创办人和 CTO。参与早期人类反馈强化学习研究，领导 GPT-3 工程，联合创办 Anthropic。",
+      "ageEstimateAnchor": {
+        "typicalAge": 18,
+        "stage": "admission",
+        "reviewedOn": "2026-11-28",
+        "evidence": {
+          "date": "2005",
+          "title": "Tom Brown 本人 LinkedIn 履历：MIT 学习阶段始于 2005 年",
+          "sourceIds": [
+            "ageBrownMIT",
+            "brownTeam"
+          ]
+        },
+        "basis": "本人 LinkedIn 履历索引摘要列出 MIT 2005–2010，OpenAI 团队介绍确认在 MIT 学习计算认知科学；以该阶段起年、大学入学时约 18 岁估算",
+        "caveat": "2005 年来自本人履历索引摘要，未将 2010 年阶段结束等同于本科授予日期"
+      }
     },
     {
       "id": "dsilver",
       "name": "David Silver",
       "label": "David Silver",
-      "description": "AlphaGo、AlphaZero 和 MuZero 研究者。曾领导 DeepMind 强化学习团队，后创办 Ineffable Intelligence。"
+      "description": "AlphaGo、AlphaZero 和 MuZero 研究者。曾领导 DeepMind 强化学习团队，后创办 Ineffable Intelligence。",
+      "ageEstimateAnchor": {
+        "eventId": "silver-cambridge",
+        "typicalAge": 21,
+        "stage": "bachelor",
+        "basis": "UCL 学位列表记载 1997 年获剑桥 BA；按约 18 岁入学、三年本科、毕业时约 21 岁估算，不使用 2000 年剑桥 MA 倒推年龄",
+        "reviewedOn": "2026-11-28"
+      }
     },
     {
       "id": "jumper",
@@ -1441,6 +1520,18 @@
     }
   ],
   "sources": {
+    "ageGregHarvard": {
+      "title": "Greg Brockman 本人访谈：2008 年在哈佛读本科（Part 2，约 05:06）",
+      "url": "https://podscripts.co/podcasts/tetragrammaton-with-rick-rubin/greg-brockman-part-2",
+      "publisher": "Greg Brockman / Tetragrammaton 访谈转写",
+      "access": "index"
+    },
+    "ageBrownMIT": {
+      "title": "Tom Brown 本人履历：MIT，2005–2010",
+      "url": "https://www.linkedin.com/in/nottombrown",
+      "publisher": "Tom Brown / LinkedIn 本人履历",
+      "access": "index"
+    },
     "backprop": {
       "title": "Learning representations by back-propagating errors",
       "url": "https://www.nature.com/articles/323533a0",

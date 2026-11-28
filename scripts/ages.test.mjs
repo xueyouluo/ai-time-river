@@ -61,7 +61,8 @@ test('the age index includes pre-1980 biographies and excludes institutions',()=
   assert.equal(lives.get('bengio').birth.date,'1964-03-05');
   assert.equal(lives.get('jiansun').death.date,'2022-06-14');
   assert(!lives.has('openai'));
-  assert.equal(index([{lane:'openai',type:'life',short:'出生',date:'2015'}],persons).size,0);
+  assert(!index([{lane:'openai',type:'life',short:'出生',date:'2015'}],persons).has('openai'));
+  assert.equal(index([{lane:'openai',type:'life',short:'出生',date:'2015'}],new Map()).size,0);
 });
 
 test('birth cards show zero and education cards use the event date, not the playhead date',()=>{
@@ -138,4 +139,33 @@ test('shared events identify which participants have ages estimated without a kn
   assert.match(result.text,/李彦宏 约 34 岁/);
   assert.match(result.note,/李磊：＊年龄估计/);
   assert(!result.note.includes('李彦宏'));
+});
+
+
+test('Alex uses his sourced 2007 bachelor degree to show explicitly estimated ages without inventing birth or school records',()=>{
+  const person=lives.get('alex');
+  assert(!person.birth);
+  assert.equal(person.ageEstimate.eventId,'alex-toronto-bachelor');
+  assert.equal(age(person,'1982'),null);
+  assert.equal(age(person,'1985').text,'约 0 岁＊');
+  assert.equal(age(person,'2007').text,'约 22 岁＊');
+  assert.equal(age(person,'2012-10-12').text,'约 27 岁＊');
+  assert.match(age(person,'2012').title,/2007 年本科毕业时约 22 岁/);
+  assert.match(eventAge(events.find(record=>record.id==='alexnet-ilsvrc-win'),lives,persons).text,/Krizhevsky 约 27 岁＊/);
+  assert(!events.some(record=>record.lane==='alex'&&(record.short==='出生'||record.dateEvidence?.kind==='estimated')));
+  assert.equal(age(index([...events].reverse(),persons).get('alex'),'2012').text,'约 27 岁＊');
+  const withBirth=index([...events,{lane:'alex',type:'life',short:'出生',date:'1984-04-03'}],persons).get('alex');
+  assert(!withBirth.ageEstimate);
+  assert.equal(age(withBirth,'2012-10-12').text,'28 岁');
+});
+
+
+test('explicit age anchors must refer to that person and to a real education record',()=>{
+  const anchor={id:'bachelor',lane:'p',type:'education',date:'2007'};
+  const owners=new Map([['p',{id:'p',ageEstimateAnchor:{eventId:'bachelor',typicalAge:22}}]]);
+  for(const records of [[],[{...anchor,lane:'other'}],[{...anchor,type:'work'}],
+    [{...anchor,dateEvidence:{kind:'estimated'}}]]){
+    assert.equal(age(index(records,owners).get('p'),'2012'),null);
+  }
+  assert.equal(age(index([anchor],owners).get('p'),'2012').text,'约 27 岁＊');
 });

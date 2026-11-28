@@ -66,11 +66,19 @@
   const periodPicker=createRiverPicker(period,{searchLabel:'搜索日期或事件',onOpen:pause});
   const previous=find('#river-prev'), next=find('#river-next');
 
+  function updatePlayButton(playing=false,busy=false){
+    const label=busy?'正在准备鼓点播放':playing?'暂停':'鼓点播放';
+    beatPlay.disabled=busy;
+    beatPlay.setAttribute('aria-pressed',String(playing));
+    beatPlay.setAttribute('aria-busy',String(busy));
+    beatPlay.setAttribute('aria-label',label);
+    beatPlay.title=label;
+  }
+
   function stopBeat(){
     beatBoot++;beatPlayer?.stop();
     if(beatContext&&beatContext.state!=='closed')beatContext.close().catch(()=>{});
-    beatContext=null;beatPlay.disabled=false;
-    beatPlay.setAttribute('aria-pressed','false');beatPlay.querySelector('span').textContent='鼓点播放';
+    beatContext=null;updatePlayButton();
     root.classList.remove('rv-playing','rv-beat-mode');
     beatStatus.hidden=true;beatStatus.textContent='';
   }
@@ -80,7 +88,7 @@
     if(!scope.nodes.length){beatStatus.hidden=false;beatStatus.textContent='当前筛选没有可播放的事件。';return;}
     pause();
     const attempt=++beatBoot;
-    beatPlay.disabled=true;beatStatus.hidden=false;beatStatus.textContent='正在准备鼓点播放…';
+    updatePlayButton(false,true);beatStatus.hidden=false;beatStatus.textContent='正在准备鼓点播放…';
     let audio;
     try{
       audio=new AudioContext();beatContext=audio;const ready=audio.resume();
@@ -93,12 +101,12 @@
         onState:({mode,playing,busy,message})=>{
           root.classList.toggle('rv-beat-mode',mode);
           root.classList.toggle('rv-playing',playing);
-          beatPlay.disabled=busy;beatPlay.setAttribute('aria-pressed',String(playing));beatPlay.querySelector('span').textContent=busy?'准备中':playing?'暂停':'鼓点播放';
+          updatePlayButton(playing,busy);
           beatStatus.hidden=!message;beatStatus.textContent=message;if(!mode)beatAnimation?.cancel();
           if(mode&&busy)find('.rv-route-body').scrollIntoView({block:'start',behavior:'auto'});
         }});
       beatContext=null;beatPlay.disabled=false;await beatPlayer.toggleMode(audio);
-    }catch(error){beatStatus.hidden=false;beatStatus.textContent='鼓点音乐暂时无法播放，请再次点击重试。';}
+    }catch(error){updatePlayButton();beatStatus.hidden=false;beatStatus.textContent='鼓点音乐暂时无法播放，请再次点击重试。';}
     finally{if(attempt===beatBoot)beatPlay.disabled=false;if(beatContext===audio){beatContext=null;if(audio?.state!=='closed')audio?.close().catch(()=>{});}}
   });
 
@@ -192,6 +200,7 @@
     else {updateCard(current);route.sync(position,current?.record.id,follow);}
     const day=String(Math.max(0,Math.min(Number(scrub.max),Math.round((position-scope.start)/riverDay))));
     if(scrub.value!==day) scrub.value=day;
+    scrub.style.setProperty('--rv-progress',`${Number(scrub.max)?Number(day)/Number(scrub.max)*100:0}%`);
     const iso=new Date(position).toISOString().slice(0,10);
     if(riverTitle.dataset.month!==iso.slice(0,7)){
       riverTitle.dataset.month=iso.slice(0,7);
@@ -269,9 +278,11 @@
       follow.textContent='在时间之河跟随参与者 ↗';
       links.append(follow);
     }
-    for(const id of record.sourceIds){
+    for(const id of new Set([...record.sourceIds,...age?.sourceIds||[]])){
       const s=sources[id];
-      links.append(linkTo(s.publisher+' · '+s.title+(s.access==='index'?'（索引核对）':'')+' ↗',s.url));
+      if(!s)continue;
+      const prefix=age?.sourceIds?.includes(id)?'年龄估算依据 · ':'';
+      links.append(linkTo(prefix+s.publisher+' · '+s.title+(s.access==='index'?'（索引核对）':'')+' ↗',s.url));
     }
     const credit=find('.rv-image-credit'),c=credits[record.lane];
     credit.textContent='配图为按行为绘制的示意图。';

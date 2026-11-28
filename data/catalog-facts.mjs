@@ -1,3 +1,4 @@
+import {educationAgeEstimates,ageEstimateSources} from './age-estimates.mjs';
 import {sources as enrichmentSources,events as enrichmentEvents,updates as enrichmentUpdates,positionUpdates as enrichmentPositionUpdates} from './enrichment/index.mjs';
 import {mergeEnrichment} from './enrichment/merge.mjs';
 import {organizations,positions as careerPositions,careerChanges as originalChanges,careerSources,recentEvents} from './careers.mjs';
@@ -88,10 +89,14 @@ export const people = [
   ...chinaPeople,
   ...notablePeople,
   ...platformPeople,
-].map(person=>completionEducationNotes[person.id]?{...person,educationNotes:completionEducationNotes[person.id]}:person);
+].map(person=>({...person,
+  ...(completionEducationNotes[person.id]?{educationNotes:completionEducationNotes[person.id]}:{}),
+  ...(educationAgeEstimates[person.id]?{ageEstimateAnchor:educationAgeEstimates[person.id]}:{}),
+}));
 
 // access: page = retrieved page; index = publisher search excerpt; paper = original paper.
 export const sources = {
+  ...ageEstimateSources,
   ...sharedEventSources,
   ...enrichmentSources,
   ...dateSources,

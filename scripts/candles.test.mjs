@@ -19,7 +19,7 @@ const {events,sources,meta}=data;
 
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8');
 const helpers=source.slice(0,source.indexOf('(() => {'));
-const shared=['event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
+const shared=['ages.js','event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
 const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects}=
   vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects});');
 const story=makeStory(data,candleConfig);
@@ -108,7 +108,7 @@ test('only the newest candle moves and every previous candle freezes at its succ
   for(const selected of variants){
     const candles=build(selected);
     for(const [index,bar] of candles.entries()){
-      assert.equal(bar.end,candles[index+1]?.start??selected.duration);
+      assert.equal(bar.end,candles[index+1]?.start??selected.endingAt);
       const at=time=>frame(selected,candles,time).bars.find(item=>item.index===index);
       const snapshots=[];
       for(const fraction of [.35,.5,.65,.8,.9]){
@@ -144,7 +144,8 @@ test('key candles and visual pulses share measured onsets from the exact selecte
   const clip=readFileSync(new URL('../src/assets/'+story.clip,import.meta.url));
   assert.equal(createHash('sha256').update(clip).digest('hex'),story.clipSha256);
   assert(story.sourceStart>14&&story.sourceStart<17);
-  assert.equal(story.duration,story.beatTimes.at(-1)+candleConfig.duration-candleConfig.beatTimes.at(-1));
+  assert.equal(story.endingAt,story.beatTimes.at(-1)+candleConfig.duration-candleConfig.beatTimes.at(-1));
+  assert.equal(story.duration,story.endingAt+3);
   for(const chapter of story.chapters){
     assert.equal(chapter.at,story.beatTimes[chapter.beat]);
     assert.equal(frame(story,series,chapter.at).pulse,1);
@@ -258,7 +259,7 @@ test('all selectable people and institutions preserve the full shared scope, inc
     assert.equal(keys.length,scoped.nodes.length,subject.record.id);
     assert(selected.chapters.every((ch,i)=>!i||ch.at-selected.chapters[i-1].at>3.5),'Events need reading time');
     for(const bar of candles){assert(bar.high>=Math.max(bar.open,bar.close));assert(bar.low<=Math.min(bar.open,bar.close));assert(bar.low>=0);}
-    assert.equal(candles.at(-1).end,selected.duration);
+    assert.equal(candles.at(-1).end,selected.endingAt);
   }
   const dense=makeStory(data,{...candleConfig,subject:'openai'});
   assert(dense.chapters.length>60&&dense.loops>1);

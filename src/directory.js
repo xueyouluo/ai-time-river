@@ -14,6 +14,9 @@
   const institutions=directoryInstitutions(data);
   const riverInstitutions=new Set(directoryInstitutions(visible).map(org=>org.id));
   const subjects=new Map([...data.people,...institutions].map(item=>[item.id,item]));
+  const candleIndex=careerIndex(visible);
+  const candleSubjects=new Set([...subjects.keys()].filter(id=>(peopleById.has(id)||riverInstitutions.has(id))&&
+    buildRiverScope({subjectIds:[id],events:visible.events,people:peopleById,...candleIndex,meta:visible.meta}).nodes.length));
   const collator=new Intl.Collator('zh-CN',{sensitivity:'base'});
   const sortNames=(a,b)=>collator.compare(a.name,b.name);
   const entries={people:[...data.people].sort(sortNames),institutions:institutions.sort(sortNames)};
@@ -44,8 +47,8 @@
       return terms.every(term=>text.includes(term));
     });
     find('.ad-empty').hidden=matches.length>0;
-    find('.ad-list').innerHTML=matches.map(subject=>`<li><a href="#directory/${subject.id}" data-almanac-link>
-      ${identity(subject)}<b>${safeText(subject.name)}</b><span class="ad-arrow" aria-hidden="true">→</span></a></li>`).join('');
+    find('.ad-list').innerHTML=matches.map(subject=>`<li><a class="ad-subject-link" href="#directory/${subject.id}" data-almanac-link>
+      ${identity(subject)}<b>${safeText(subject.name)}</b></a>${candleSubjects.has(subject.id)?`<a class="ad-candle-link" href="#candles/${subject.id}" data-almanac-link aria-label="观看${safeText(subject.label)}的经历 K 线">K 线 ↗</a>`:''}</li>`).join('');
   }
 
   function sourceList(ids) {
@@ -88,6 +91,9 @@
     const riverLink=find('.ad-river-link');
     riverLink.href='#time-river/'+subject.id;
     riverLink.hidden=!peopleById.has(subject.id)&&!riverInstitutions.has(subject.id);
+    const candleLink=find('.ad-profile .ad-candle-link');
+    candleLink.href='#candles/'+subject.id;
+    candleLink.hidden=!candleSubjects.has(subject.id);
     const records=distinctRecords(recordsForOwner(data.events,subject.id,branches));
     const pending=[];
     if(peopleById.has(subject.id)) {

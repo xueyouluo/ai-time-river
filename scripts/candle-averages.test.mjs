@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import * as data from '../data/catalog.mjs';
 import {candleConfig} from '../data/candles.mjs';
-const shared=['visuals.js','event-dates.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
+const shared=['ages.js','visuals.js','event-dates.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8').split('(() => {')[0];
 const {candleMovingAverages:averages,buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleViewportAt:viewport}=
   vm.runInNewContext(shared+'\n'+source+'\n({candleMovingAverages,buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleViewportAt});');

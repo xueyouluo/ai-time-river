@@ -6,7 +6,7 @@ import * as catalog from '../data/catalog.mjs';
 import {candleConfig} from '../data/candles.mjs';
 
 const candles=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8').split('(() => {')[0];
-const shared=['event-dates.js','visuals.js','river/routes.js'].map(file=>
+const shared=['ages.js','event-dates.js','visuals.js','river/routes.js'].map(file=>
   readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
 const {candleAffiliationAt:at,buildRiverCandleStory:story}=vm.runInNewContext(shared+'\n'+candles+'\n({candleAffiliationAt,buildRiverCandleStory});');
 const fixture={people:[{id:'p'},{id:'q'}],groups:[{id:'school',name:'Test University',label:'大学'},

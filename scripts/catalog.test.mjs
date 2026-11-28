@@ -51,7 +51,7 @@ test('Huang departure and return preserve effective dates, announcement dates an
 });
 
 test('the timeline defaults to beat playback and has no separate background music controls',()=>{
-  assert.match(html,/<button id="river-play"[^\n]*<span>鼓点播放<\/span>/);
+  assert.match(html,/<button id="river-play"[^>]*aria-label="鼓点播放"[^>]*><svg/);
   assert(!html.includes('rv-music'));
   assert(!html.includes('id="river-beat"'));
   assert(!html.includes('id="river-speed"'));
