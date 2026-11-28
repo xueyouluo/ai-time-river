@@ -1,7 +1,6 @@
 // Use the release channel described by the source for each milestone.
 export const existingModelNodes = {
   gpt2:['GPT-2','公告及分阶段开放'],
-  gpt3:['GPT-3','论文公开'],
   chatgpt:['GPT-3.5 / ChatGPT','研究预览'],
   gpt4:['GPT-4','首次发布'],
   gpt4o:['GPT-4o','首次发布'],
@@ -54,7 +53,6 @@ export const modelReleases = [
   ['command-r','2024-03-11','cohere','Command R','首次公告','Cohere 发布面向检索增强生成的语言模型。','https://cohere.com/blog/command-r',['gomez']],
   ['llama3','2024-04-18','meta','Llama 3','权重公开','先开放 8B 与 70B 两种规模。','https://ai.meta.com/blog/meta-llama-3'],
   ['phi3','2024-04-22','microsoft','Phi-3 Mini','论文公开','微软公开 Phi-3 Mini 的技术报告。','https://arxiv.org/abs/2404.14219'],
-  ['deepseek2','2024-05-07','deepseek','DeepSeek-V2','论文公开','公开混合专家语言模型的技术报告。','https://arxiv.org/abs/2405.04434'],
   ['qwen2','2024-06-07','alibaba','Qwen2','权重公开','发布不同规模的基础模型和指令模型。','https://qwenlm.github.io/blog/qwen2/'],
   ['claude35','2024-06-20','anthropic','Claude 3.5 Sonnet','首次发布','Claude 3.5 家族的首个公开型号。','https://www.anthropic.com/news/claude-3-5-sonnet'],
   ['llama31','2024-07-23','meta','Llama 3.1','权重公开','包括 Llama 3.1 405B。','https://ai.meta.com/blog/meta-llama-3-1'],

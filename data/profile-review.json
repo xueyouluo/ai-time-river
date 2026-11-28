@@ -10,14 +10,14 @@
   },
   "dateReview": {
     "reviewedOn": "2026-11-25",
-    "refinedEvents": 34,
+    "refinedEvents": 33,
     "verified": 16,
-    "inferred": 18,
-    "remainingYearOnly": 285
+    "inferred": 17,
+    "remainingYearOnly": 434
   },
   "summary": {
     "people": 69,
-    "newlyAddedEvents": 57,
+    "newlyAddedEvents": 55,
     "peopleWithNewEvents": 32,
     "newBirthEvents": 5,
     "profilesWithBirth": 44,
@@ -142,23 +142,27 @@
           "sourceIds": [
             "earlyLeCunESIEE"
           ]
+        },
+        {
+          "id": "enr-leaders-extra-lecun-college-inaugural",
+          "date": "2016-02-04",
+          "title": "LeCun在法兰西学院发表深度学习年度讲席就职演讲",
+          "sourceIds": [
+            "enrLeadersExtraLecunCollege"
+          ]
+        },
+        {
+          "id": "enr-llmpioneer-lecun-dea",
+          "date": "1984",
+          "title": "获得巴黎第六大学 DEA 学位",
+          "sourceIds": [
+            "enrPioneerLecunDossier"
+          ]
         }
       ],
       "estimatedEducation": [],
       "birthReviewNote": "",
-      "dateRefinements": [
-        {
-          "id": "lecun-lenet",
-          "date": "1998-11",
-          "kind": "verified",
-          "originalDate": "1998",
-          "basis": "与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。",
-          "sourceIds": [
-            "dateLeNet"
-          ],
-          "reviewedOn": "2026-11-24"
-        }
-      ],
+      "dateRefinements": [],
       "undatedEducation": [],
       "newEventIds": [],
       "correctedEventIds": [],
@@ -192,6 +196,20 @@
           "title": "Yann Le Cun — ESIEE Paris promotion 1983",
           "url": "https://www.esiee.fr/actualites/esiee-paris-remet-a-yann-le-cun-le-titre-de-professeur-honoris-causa",
           "publisher": "ESIEE Paris",
+          "access": "page"
+        },
+        {
+          "id": "enrLeadersExtraLecunCollege",
+          "title": "L’apprentissage profond : une révolution en intelligence artificielle — Leçon inaugurale",
+          "url": "https://www.college-de-france.fr/fr/agenda/lecon-inaugurale/apprentissage-profond-une-revolution-en-intelligence-artificielle/apprentissage-profond-une-revolution-en-intelligence-artificielle",
+          "publisher": "Collège de France",
+          "access": "page"
+        },
+        {
+          "id": "enrPioneerLecunDossier",
+          "title": "Yann LeCun — Collège de France press dossier and first-person interview, February 2016",
+          "url": "https://www.college-de-france.fr/sites/default/files/documents/presse/UPL7132967935621487999_Dossier_YLeCun.pdf",
+          "publisher": "Yann LeCun / Collège de France",
           "access": "page"
         }
       ]
@@ -243,32 +261,29 @@
             "earlyMcGill",
             "bengioDegrees"
           ]
+        },
+        {
+          "id": "enr-leaders-extra-bengio-deep-learning-book",
+          "date": "2016-11-10",
+          "title": "Goodfellow、Bengio与Courville合著出版《Deep Learning》",
+          "sourceIds": [
+            "enrLeadersExtraBengioDeepLearningBook"
+          ]
         }
       ],
       "estimatedEducation": [],
       "birthReviewNote": "",
       "dateRefinements": [
         {
-          "id": "bengio-lenet",
-          "date": "1998-11",
+          "id": "enr-research-arxiv-2412-05282",
+          "date": "2024-05-17",
           "kind": "verified",
-          "originalDate": "1998",
-          "basis": "与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。",
+          "originalDate": "2024-11-05",
+          "basis": "GOV.UK原始新闻稿明确标注2024年5月17日，并说明中期报告于当日首次发布；原2024年11月5日为后续arXiv提交日期。采用官方首次公开发布日，后续归档不新增同一事实。",
           "sourceIds": [
-            "dateLeNet"
+            "enrResearchAiSafetyInterimOfficial"
           ],
-          "reviewedOn": "2026-11-24"
-        },
-        {
-          "id": "bengio-nlm",
-          "date": "2003-02",
-          "kind": "verified",
-          "originalDate": "2003",
-          "basis": "与机构节点相同的论文，JMLR 原始目录标注 2003 年 2 月。",
-          "sourceIds": [
-            "nlm"
-          ],
-          "reviewedOn": "2026-11-24"
+          "reviewedOn": "2026-11-27"
         }
       ],
       "undatedEducation": [],
@@ -312,6 +327,13 @@
           "url": "https://www.mcgill.ca/newsroom/channels/news/bengio-co-recipient-am-turing-award-295735",
           "publisher": "McGill University",
           "access": "index"
+        },
+        {
+          "id": "enrLeadersExtraBengioDeepLearningBook",
+          "title": "Deep Learning — Ian Goodfellow, Yoshua Bengio, Aaron Courville",
+          "url": "https://mitpress.mit.edu/9780262337373/deep-learning/",
+          "publisher": "MIT Press",
+          "access": "page"
         }
       ]
     },
@@ -405,6 +427,14 @@
           "sourceIds": [
             "ilyaAlumni"
           ]
+        },
+        {
+          "id": "enr-llmwest-ilya-open-university",
+          "date": "2000",
+          "title": "赴以色列开放大学学习",
+          "sourceIds": [
+            "enrLlmWestIlyaOpenUniversity"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -452,6 +482,13 @@
           "title": "Ilya Sutskever — PhD (2013)",
           "url": "https://www.sgs.utoronto.ca/profile/ilya-sutskever/",
           "publisher": "University of Toronto, School of Graduate Studies",
+          "access": "page"
+        },
+        {
+          "id": "enrLlmWestIlyaOpenUniversity",
+          "title": "Honorary Doctor of Philosophy Degrees 2025 — Ilya Sutskever",
+          "url": "https://www.openu.ac.il/en/about/honorary/pages/2025.aspx",
+          "publisher": "The Open University of Israel",
           "access": "page"
         }
       ]
@@ -517,6 +554,14 @@
             "reviewKarpathyThesis",
             "karpathy"
           ]
+        },
+        {
+          "id": "enr-western-karpathy-cs231n",
+          "date": "2015",
+          "title": "设计并主讲斯坦福首期 CS231n",
+          "sourceIds": [
+            "enrWesternKarpathyCs231N"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -553,6 +598,13 @@
           "url": "https://cs.stanford.edu/people/karpathy/main.pdf",
           "publisher": "Stanford University / Andrej Karpathy",
           "access": "paper"
+        },
+        {
+          "id": "enrWesternKarpathyCs231N",
+          "title": "设计并主讲斯坦福首期 CS231n — 原始公告或本人记录",
+          "url": "https://karpathy.ai/",
+          "publisher": "本人官网",
+          "access": "page"
         }
       ]
     },
@@ -787,7 +839,9 @@
           "date": "1995",
           "title": "李飞飞入读普林斯顿大学物理专业",
           "sourceIds": [
-            "feifeiCV"
+            "feifeiCV",
+            "enrPioneerFeifeiInterview",
+            "enrPioneerFeifeiCV"
           ]
         },
         {
@@ -875,6 +929,20 @@
           "url": "https://cap.stanford.edu/profiles/viewCV?facultyId=15052&name=Fei",
           "publisher": "Fei-Fei Li / Stanford University",
           "access": "page"
+        },
+        {
+          "id": "enrPioneerFeifeiInterview",
+          "title": "Fei-Fei Li (1999): Founding mother of artificial intelligence revolution — original interview, September 12, 2017",
+          "url": "https://pdsoros.org/fei-fei-li-1999-founding-mother-of-artificial-intelligence-revolution/",
+          "publisher": "Paul & Daisy Soros Fellowships for New Americans",
+          "access": "page"
+        },
+        {
+          "id": "enrPioneerFeifeiCV",
+          "title": "Fei-Fei Li — Curriculum Vitae, October 2020 version",
+          "url": "https://cap.stanford.edu/profiles/viewCV?facultyId=15052&name=Fei",
+          "publisher": "Fei-Fei Li / Stanford University",
+          "access": "page"
         }
       ]
     },
@@ -932,6 +1000,32 @@
           "sourceIds": [
             "andrewStanford"
           ]
+        },
+        {
+          "id": "enr-leaders-extra-andrew-ml-specialization",
+          "date": "2022-06-15",
+          "title": "吴恩达与Stanford Online、DeepLearning.AI推出新版Machine Learning Specialization",
+          "sourceIds": [
+            "enrLeadersExtraAndrewMlLaunch",
+            "enrLeadersExtraAndrewMlCourse"
+          ]
+        },
+        {
+          "id": "enr-llmpioneer-andrew-see",
+          "date": "2008",
+          "title": "通过 Stanford Engineering Everywhere 免费开放机器学习课程",
+          "sourceIds": [
+            "enrPioneerSee",
+            "enrPioneerSeeCourse"
+          ]
+        },
+        {
+          "id": "enr-llmpioneer-andrew-ai-everyone",
+          "date": "2019-02",
+          "title": "推出面向非技术学习者的 AI for Everyone",
+          "sourceIds": [
+            "enrPioneerAiEveryone"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -983,6 +1077,41 @@
           "url": "https://dspace.mit.edu/entities/publication/c0000aeb-afa5-4193-90e4-6e9b02edf4a9",
           "publisher": "MIT Libraries",
           "access": "paper"
+        },
+        {
+          "id": "enrLeadersExtraAndrewMlLaunch",
+          "title": "New Machine Learning Specialization — Launch tomorrow!",
+          "url": "https://community.deeplearning.ai/t/new-machine-learning-specialization-launch-tomorrow/138198",
+          "publisher": "DeepLearning.AI 官方公告",
+          "access": "page"
+        },
+        {
+          "id": "enrLeadersExtraAndrewMlCourse",
+          "title": "Machine Learning Specialization — course and instructor",
+          "url": "https://www.deeplearning.ai/specializations/machine-learning",
+          "publisher": "DeepLearning.AI",
+          "access": "page"
+        },
+        {
+          "id": "enrPioneerSee",
+          "title": "Designing for the future — 100 Years of Stanford Engineering",
+          "url": "https://engineering100.stanford.edu/stories/designing-for-the-future",
+          "publisher": "Stanford Engineering",
+          "access": "page"
+        },
+        {
+          "id": "enrPioneerSeeCourse",
+          "title": "Stanford Engineering Everywhere — CS229 Machine Learning, Andrew Ng",
+          "url": "https://see.stanford.edu/Course/CS229",
+          "publisher": "Stanford Engineering",
+          "access": "page"
+        },
+        {
+          "id": "enrPioneerAiEveryone",
+          "title": "The Year of AI: End of Year Round-Up 2019",
+          "url": "https://blog.coursera.org/the-year-of-ai-end-of-year-round-up-2019/",
+          "publisher": "Coursera",
+          "access": "page"
         }
       ]
     },
@@ -1231,11 +1360,20 @@
           }
         },
         {
+          "id": "jia-tsinghua-bachelor",
+          "date": "2006",
+          "title": "贾扬清从清华大学本科毕业",
+          "sourceIds": [
+            "reviewJiaTsinghua"
+          ]
+        },
+        {
           "id": "jia-tsinghua-entry",
           "date": "2002-09",
           "title": "贾扬清考入清华大学自动化系",
           "sourceIds": [
-            "reviewJiaTsinghua"
+            "reviewJiaTsinghua",
+            "jiaEducation"
           ],
           "dateEvidence": {
             "kind": "inferred",
@@ -1246,14 +1384,6 @@
             ],
             "reviewedOn": "2026-11-24"
           }
-        },
-        {
-          "id": "jia-tsinghua-bachelor",
-          "date": "2006",
-          "title": "贾扬清从清华大学本科毕业",
-          "sourceIds": [
-            "reviewJiaTsinghua"
-          ]
         }
       ],
       "estimatedEducation": [
@@ -1352,17 +1482,6 @@
           "reviewedOn": "2026-11-24"
         },
         {
-          "id": "jia-tsinghua",
-          "date": "2002-09",
-          "kind": "inferred",
-          "originalDate": "2002",
-          "basis": "原始履历确认 2002 年入学；按国内高校常见秋季入学季约定位到 9 月，实际报到月份未公开，可能为 8 月或 9 月。",
-          "sourceIds": [
-            "jiaEducation"
-          ],
-          "reviewedOn": "2026-11-24"
-        },
-        {
           "id": "jia-tsinghua-entry",
           "date": "2002-09",
           "kind": "inferred",
@@ -1376,7 +1495,6 @@
       ],
       "undatedEducation": [],
       "newEventIds": [
-        "jia-tsinghua-entry",
         "jia-tsinghua-bachelor"
       ],
       "correctedEventIds": [
@@ -3007,14 +3125,6 @@
       },
       "education": [
         {
-          "id": "shaoqing-ustc-entry",
-          "date": "2007-09",
-          "title": "任少卿入读中国科学技术大学信息安全专业",
-          "sourceIds": [
-            "shaoqingUSTC"
-          ]
-        },
-        {
           "id": "shaoqing-ustc-bachelor",
           "date": "2011-06",
           "title": "任少卿获中国科学技术大学信息安全学士学位",
@@ -3036,6 +3146,23 @@
           "title": "任少卿完成中国科大与微软亚研联合培养博士阶段",
           "sourceIds": [
             "shaoqingUSTC"
+          ]
+        },
+        {
+          "id": "shaoqing-ustc-entry",
+          "date": "2007-09",
+          "title": "任少卿入读中国科学技术大学信息安全专业",
+          "sourceIds": [
+            "shaoqingUSTC",
+            "shaoqingEarly"
+          ]
+        },
+        {
+          "id": "enr-research-ren-prize-donation",
+          "date": "2024-07-06",
+          "title": "任少卿将未来科学大奖所得奖金捐赠中国科大",
+          "sourceIds": [
+            "enrResearchRenPrizeDonation"
           ]
         }
       ],
@@ -3114,7 +3241,6 @@
       "dateRefinements": [],
       "undatedEducation": [],
       "newEventIds": [
-        "shaoqing-ustc-entry",
         "shaoqing-ustc-bachelor",
         "shaoqing-ustc-phd-entry",
         "shaoqing-ustc-phd-degree"
@@ -3136,6 +3262,13 @@
           "title": "Shaoqing Ren — education and professional history",
           "url": "https://faculty.ustc.edu.cn/sqren/en/index/1023334/list/index.htm",
           "publisher": "任少卿 / 中国科学技术大学",
+          "access": "page"
+        },
+        {
+          "id": "enrResearchRenPrizeDonation",
+          "title": "任少卿将未来科学大奖所得奖金捐赠中国科大",
+          "url": "https://news.ustc.edu.cn/dsscddh/info/1005/1882.htm",
+          "publisher": "原始作者 / 机构官方资料",
           "access": "page"
         }
       ]
@@ -3585,6 +3718,14 @@
           "sourceIds": [
             "reviewGregCampus"
           ]
+        },
+        {
+          "id": "enr-western-greg-recurse-center",
+          "date": "2015-05-19",
+          "title": "赴 Recurse Center 参加编程驻留",
+          "sourceIds": [
+            "enrWesternGregRecurseCenter"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -3614,6 +3755,13 @@
           "title": "Greg Brockman — contribution to MIT campus software in December 2009",
           "url": "https://scripts.mit.edu/~scripts/trac/trac.fcgi/changeset/1396",
           "publisher": "MIT Scripts",
+          "access": "page"
+        },
+        {
+          "id": "enrWesternGregRecurseCenter",
+          "title": "赴 Recurse Center 参加编程驻留 — 原始公告或本人记录",
+          "url": "https://blog.gregbrockman.com/recurse-center",
+          "publisher": "本人官网",
           "access": "page"
         },
         {
@@ -3857,6 +4005,14 @@
           "sourceIds": [
             "muratiDartmouth"
           ]
+        },
+        {
+          "id": "enr-llmwest-mira-pearson",
+          "date": "2007",
+          "title": "完成 Pearson College UWC 学习阶段",
+          "sourceIds": [
+            "enrLlmWestMiraPearson"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -3881,6 +4037,13 @@
           "title": "Mira Murati, Thayer ’12",
           "url": "https://ai.dartmouth.edu/people/mira-murati-thayer-12",
           "publisher": "Dartmouth",
+          "access": "page"
+        },
+        {
+          "id": "enrLlmWestMiraPearson",
+          "title": "Pearson College UWC Alumni — Mira Murati, Year32/2007",
+          "url": "https://www.pearsoncollege.ca/alumni/",
+          "publisher": "Pearson College UWC",
           "access": "page"
         }
       ]
@@ -4969,7 +5132,8 @@
           "title": "姚顺雨赴普林斯顿攻读计算机博士",
           "sourceIds": [
             "yaoAgentTencent",
-            "yaoAgentDefense"
+            "yaoAgentDefense",
+            "enrLlmChinaYaoRainInterview"
           ]
         },
         {
@@ -4978,6 +5142,14 @@
           "title": "姚顺雨完成语言智能体博士答辩",
           "sourceIds": [
             "yaoAgentDefense"
+          ]
+        },
+        {
+          "id": "enr-llmchina-yao-rain-dl-course",
+          "date": "2016",
+          "title": "姚顺雨在清华课程中接触语义表示演示，开始关注深度学习",
+          "sourceIds": [
+            "enrLlmChinaYaoRainInterview"
           ]
         }
       ],
@@ -5106,6 +5278,13 @@
           "title": "Shunyu Yao FPO: Language Agents, 2 May 2024",
           "url": "https://www.cs.princeton.edu/events/26645",
           "publisher": "普林斯顿大学",
+          "access": "page"
+        },
+        {
+          "id": "enrLlmChinaYaoRainInterview",
+          "title": "独家对话OpenAI姚顺雨：生成新世界的系统（原始对谈，录于2025年5月）",
+          "url": "https://finance.sina.com.cn/roll/2025-09-11/doc-infqfhch2370372.shtml",
+          "publisher": "语言即世界 / 张小珺、李广密、姚顺雨，新浪存档",
           "access": "page"
         }
       ]
@@ -6182,11 +6361,36 @@
           "sourceIds": [
             "silverUCL"
           ]
+        },
+        {
+          "id": "enr-llmresearch-silver-research-return",
+          "date": "2004",
+          "title": "David Silver 离开 Elixir，赴阿尔伯塔大学研究强化学习",
+          "sourceIds": [
+            "enrLlmResearchSilverCareer"
+          ]
         }
       ],
       "estimatedEducation": [],
       "birthReviewNote": "本轮检索尚未取得可靠、可归属的直接出生年份依据。",
-      "dateRefinements": [],
+      "dateRefinements": [
+        {
+          "id": "silver-elixir",
+          "date": "1998",
+          "kind": "verified",
+          "originalDate": "1997",
+          "correction": {
+            "from": "1997",
+            "to": "1998"
+          },
+          "basis": "Royal Society职业案例明确共同创办Elixir为1998；Hassabis官方履历交叉确认。1997是毕业后Lionhead阶段，非Elixir成立年。",
+          "sourceIds": [
+            "enrLlmResearchSilverCareer",
+            "enrLlmResearchHassabisInterview"
+          ],
+          "reviewedOn": "2026-11-27"
+        }
+      ],
       "undatedEducation": [],
       "newEventIds": [
         "silver-cambridge-ma"
@@ -6210,6 +6414,13 @@
           "title": "Reinforcement Learning and Simulation-Based Search in Computer Go",
           "url": "https://ics.uci.edu/~dechter/courses/ics-295/fall-2019/papers/2009-silver-paper_thesis.pdf",
           "publisher": "原始论文",
+          "access": "paper"
+        },
+        {
+          "id": "enrLlmResearchSilverCareer",
+          "title": "Career pathway tracker 2024 — David Silver case study, University Research Fellow 2011–2016",
+          "url": "https://royalsociety.org/-/media/grants/career-pathway-tracker/career-pathway-tracker-2024.pdf",
+          "publisher": "The Royal Society",
           "access": "paper"
         }
       ]
@@ -6248,15 +6459,28 @@
         {
           "id": "jumper-cambridge-mphil",
           "date": "2008",
-          "title": "John Jumper 获剑桥大学理论凝聚态物理 MPhil 学位",
+          "title": "John Jumper 离开剑桥物理博士项目，转以 MPhil 结束这段训练",
           "sourceIds": [
-            "jumperCV"
+            "jumperCV",
+            "enrLlmResearchJumperPodcast"
           ]
         }
       ],
       "estimatedEducation": [],
       "birthReviewNote": "",
-      "dateRefinements": [],
+      "dateRefinements": [
+        {
+          "id": "enr-western-jumper-lead",
+          "date": "2018-12",
+          "kind": "verified",
+          "originalDate": "2018",
+          "basis": "Nobel Prize Conversations原始逐字稿由Jumper定位为2018年CASP会议、约December 5；采用月精度，不采用不确定的具体日。",
+          "sourceIds": [
+            "enrLlmResearchJumperPodcast"
+          ],
+          "reviewedOn": "2026-11-27"
+        }
+      ],
       "undatedEducation": [],
       "newEventIds": [
         "jumper-cambridge-mphil"
@@ -6292,6 +6516,13 @@
           "title": "John Jumper’s education and career",
           "url": "https://news.uchicago.edu/story/how-accidental-chemist-honed-his-approach-uchicago-way-nobel-prize",
           "publisher": "芝加哥大学",
+          "access": "page"
+        },
+        {
+          "id": "enrLlmResearchJumperPodcast",
+          "title": "John Jumper — Nobel Prize Conversations (original transcript, 2025-06-19)",
+          "url": "https://www.nobelprize.org/prizes/chemistry/2024/jumper/podcast/",
+          "publisher": "Nobel Prize Outreach / John Jumper",
           "access": "page"
         }
       ]

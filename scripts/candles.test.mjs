@@ -8,19 +8,20 @@ import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {candleConfig} from '../data/candles.mjs';
+import {readBuiltData} from './lib/built-data.mjs';
 const project=fileURLToPath(new URL('..',import.meta.url));
 const folder=mkdtempSync(join(tmpdir(),'aimap-candles-'));
 after(()=>rmSync(folder,{recursive:true,force:true}));
 execFileSync(process.execPath,['scripts/build.mjs','--page',join(folder,'index.html')],{cwd:project});
 const html=readFileSync(join(folder,'index.html'),'utf8');
-const data=JSON.parse(html.match(/<script[^>]*id="aa-data"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const data=readBuiltData(folder)['aa-data'];
 const {events,sources,meta}=data;
 
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8');
 const helpers=source.slice(0,source.indexOf('(() => {'));
 const shared=['event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
-const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects}=
-  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects});');
+const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects}=
+  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects});');
 const story=makeStory(data,candleConfig);
 const series=build(story);
 
@@ -48,12 +49,17 @@ test('constrained callouts never grow an inverted or off-screen arrow',()=>{
 });
 
 test('standalone bundles the lazy export module beside its local media assets',()=>{
+  assert.match(html,/<script src="\.\/assets\/almanac-data.js"><\/script>/);
+  assert(html.indexOf('src="./assets/almanac-data.js"')<html.indexOf('src="./assets/river-runtime.js"'));
   assert(readFileSync(join(folder,'assets/candles-export.mjs')).equals(readFileSync(join(project,'src/candles-export.mjs'))));
   assert(readFileSync(join(folder,'assets/river-beat.mjs')).equals(readFileSync(join(project,'src/river/beat.mjs'))));
   const runtime=readFileSync(join(folder,'assets/candles-runtime.js'),'utf8');
   assert(runtime.includes(source));
   assert.match(html,/<script src="\.\/assets\/candles-runtime.js"><\/script>/);
-  assert.match(html,/initializeCandleView\(\{timeline,assets,/);
+  assert.match(html,/<script src="\.\/assets\/river-runtime.js"><\/script>/);
+  const riverRuntime=readFileSync(join(folder,'assets/river-runtime.js'),'utf8');
+  assert.match(riverRuntime,/initializeCandleView\(\{timeline,assets,/);
+  new vm.Script(riverRuntime);
   assert.equal(typeof vm.runInNewContext(runtime+';initializeCandleView'),'function');
 });
 
@@ -93,7 +99,42 @@ test('each event has one key candle, with continuous consolidation candles betwe
   }
   for(const bar of series.filter(bar=>!bar.key)){
     assert(story.chapters.some(chapter=>chapter.eventId===bar.eventId));
-    assert(Math.abs(bar.close-bar.open)<=4.5+1e-7,'Consolidation must not invent another major reversal');
+    assert(Math.abs(bar.close-bar.open)<=6.5+1e-7,'Consolidation must not invent another major reversal');
+  }
+});
+
+test('only the newest candle moves and every previous candle freezes at its successor',()=>{
+  const variants=[story,makeStory(data,{...candleConfig,subject:'hinton'})];
+  for(const selected of variants){
+    const candles=build(selected);
+    for(const [index,bar] of candles.entries()){
+      assert.equal(bar.end,candles[index+1]?.start??selected.duration);
+      const at=time=>frame(selected,candles,time).bars.find(item=>item.index===index);
+      const snapshots=[];
+      for(const fraction of [.35,.5,.65,.8,.9]){
+        const time=bar.start+(bar.end-bar.start)*fraction,state=frame(selected,candles,time);
+        assert.equal(state.bars.filter(item=>item.progress<1).length,1);
+        assert.equal(state.liveBar,state.bars.at(-1));
+        assert.equal(state.liveBar.index,index);
+        snapshots.push(state.liveBar);
+      }
+      const closes=snapshots.map(item=>item.close);
+      assert(Math.max(...closes)-Math.min(...closes)>.05,bar.eventId+' stopped moving before its successor');
+      const settled=at(bar.end);
+      assert.equal(settled.progress,1);assert.equal(settled.close,bar.close);
+      assert.deepEqual(at(Math.min(selected.duration,bar.end+2)),settled);
+      assert.deepEqual(at(bar.start+(bar.end-bar.start)*.65),snapshots[2]);
+    }
+  }
+});
+
+test('halo rings remain complete inside the plot at every edge and expansion stage',()=>{
+  const bounds={left:8,right:280,top:22,bottom:200};
+  for(const x of [8,18,40,140,250,280])for(const y of [22,30,90,180,200])for(const progress of [0,.25,.6,1]){
+    const halo=candleHaloLayout({...bounds,x,y,progress});
+    assert(halo.outer>=halo.inner&&halo.inner>=0);
+    assert(x-halo.outer>=bounds.left&&x+halo.outer<=bounds.right);
+    assert(y-halo.outer>=bounds.top&&y+halo.outer<=bounds.bottom);
   }
 });
 
@@ -125,24 +166,29 @@ test('the final overview includes every candle, while chart bounds remain finite
   assert(b.start>a.start,'The camera should advance within a candle, not only on event boundaries');
 });
 
-test('forming candles have valid bodies and wicks and finish inside the chart bounds',()=>{
+test('forming candles have valid bodies and wicks within their planned motion bounds',()=>{
   for(let time=0;time<story.duration;time+=.137){
     for(const bar of frame(story,series,time).bars){
       assert(bar.high>=Math.max(bar.open,bar.close));
       assert(bar.low<=Math.min(bar.open,bar.close));
-      assert(bar.low>=0&&bar.high<150);
+      const authored=series[bar.index];
+      assert(Number.isFinite(bar.low)&&Number.isFinite(bar.high)&&bar.low>=0);
+      // Intrabar ticks may exceed the final wick by the configured motion amplitude.
+      assert(bar.high<=authored.high+authored.motion+1e-7&&bar.low>=authored.low-authored.motion-1e-7,
+        bar.eventId+' must stay within its authored motion range');
       assert(bar.progress>=0&&bar.progress<=1);
     }
   }
 });
 
 test('all chapters reference sourced chronological river events',()=>{
-  let previous='';
+  let previous=-Infinity;
   for(const chapter of story.chapters){
     const record=events.find(event=>event.id===chapter.eventId);
-    assert(record&&record.date>=previous&&record.date<=meta.asOf);
+    // Mixed year/month/day precision follows the shared river's calendar position.
+    assert(record&&chapter.calendarTime>=previous&&record.date<=meta.asOf,chapter.eventId);
     assert(record.sourceIds.every(id=>sources[id]?.url.startsWith('https://')));
-    previous=record.date;
+    previous=chapter.calendarTime;
   }
   assert(story.chapters.some(chapter=>chapter.eventId==='jensen-amd'));
   assert(story.chapters.some(chapter=>chapter.eventId==='jensen-lsi'));
@@ -227,14 +273,69 @@ test('ordinary candles vary reproducibly in bodies and wicks without adding hist
   assert(new Set(supports.map(bar=>(bar.high-Math.max(bar.open,bar.close)).toFixed(2))).size>20);
   assert(supports.some(bar=>bar.close<bar.open)&&supports.some(bar=>bar.close>bar.open));
   assert.deepEqual(build(story),series);
+  assert(supports.filter(bar=>Math.abs(bar.close-bar.open)>=1.5).length/supports.length>.85,'Most ordinary candles need legible bodies');
+  assert(supports.every(bar=>Math.abs(bar.close-story.chapters[bar.chapterIndex].value)<=4.6+1e-7),'Larger bodies must stay around the sourced event target');
 });
 
-test('shared defaults use structured event types, and explicit emotions override them',()=>{
-  const record={type:'award',title:'任意标题'};
-  assert.equal(eventEmotion(record).polarity,'positive');
-  assert.deepEqual(eventEmotion(record),eventEmotion({...record,title:'完全不同的标题'}));
-  assert.equal(eventEmotion({type:'work'}).polarity,'neutral');
-  assert.equal(eventEmotion({...record,dateEvidence:{kind:'estimated'}}).polarity,'neutral');
+test('historical candles pulse on the beat at lower brightness without changing settled prices',()=>{
+  const beat=frame(story,series,story.beatTimes[11]),between=frame(story,series,story.beatTimes[11]+.23);
+  const old=beat.bars.find(bar=>bar.progress===1);
+  assert.deepEqual(between.bars.find(bar=>bar.index===old.index),old);
+  const bright=candleLightAt(beat,old),dim=candleLightAt(between,old),active=candleLightAt(beat,beat.liveBar);
+  assert(bright.strokeAlpha>dim.strokeAlpha&&bright.glow>dim.glow);
+  for(const field of ['strokeAlpha','bodyAlpha','hollowAlpha','glow'])assert(active[field]>bright[field]);
+  assert.equal(candleLightAt(beat,old,true).glow,0);
+  assert.deepEqual(candleLightAt(beat,old,true),candleLightAt(between,old,true));
+});
+
+test('major event headlines appear on their own cue, use source precision and fade before the next event',()=>{
+  const index=story.chapters.findIndex(chapter=>chapter.eventId==='jensen-nvidia');
+  const chapter=story.chapters[index],at=age=>candleSpotlightAt(story,frame(story,series,chapter.at+age));
+  assert.equal(at(.24).title,'联合创办 NVIDIA');assert.equal(at(.24).date,'1993-04');
+  assert.equal(at(0).alpha,0);assert.equal(at(.24).alpha,1);
+  assert(at(1.5).alpha>0&&at(1.5).alpha<1);assert.equal(at(1.86).alpha,0);
+  const replay=at(.24);at(2.5);assert.deepEqual(at(.24),replay);
+  const ordinary=story.chapters.find(chapter=>chapter.eventId==='jensen-amd');
+  assert.equal(candleSpotlightAt(story,frame(story,series,ordinary.at+.24)).alpha,0);
+  const exit=story.chapters.find(chapter=>chapter.eventId==='jensen-nvidia-exit');
+  assert.notEqual(candleSpotlightAt(story,frame(story,series,exit.at+.24)).color,replay.color);
+  const reduced=candleSpotlightAt(story,frame(story,series,chapter.at+.1),true);
+  assert.equal(reduced.alpha,1);assert.equal(reduced.scale,1);
+});
+
+test('major-event decisions are independent of emotion and preserve the shared dates',()=>{
+  const research=makeStory(data,{...candleConfig,subject:'hinton'});
+  const alexnet=research.chapters.find(chapter=>chapter.eventId==='alexnet');
+  assert.equal(alexnet.spotlight,'共同发表 AlexNet');assert.deepEqual(alexnet.emotion,eventEmotion(alexnet.record));
+  const organization=makeStory(data,{...candleConfig,subject:'spacex'});
+  assert.equal(organization.chapters[0].spotlight,'创办 SpaceX');
+  assert.equal(organization.chapters[0].emotion.intensity,2);
+  const muted=makeStory({...data,events:events.map(event=>event.id==='jensen-nvidia'?{...event,spotlight:false}:event)},candleConfig);
+  const chapter=muted.chapters.find(chapter=>chapter.eventId==='jensen-nvidia');
+  assert.equal(chapter.spotlight,'');assert.equal(chapter.date,'1993-04');assert.equal(chapter.emotion.intensity,2);
+  const ordinary=research.chapters.find(chapter=>chapter.eventId==='hinton-vinfuture');
+  assert.equal(ordinary.emotion.intensity,2);assert.equal(ordinary.spotlight,'');
+  const neutral=research.chapters.find(chapter=>chapter.eventId==='hinton-google-end');
+  assert.equal(neutral.emotion.intensity,0);assert(neutral.spotlight);
+});
+
+test('large headlines wrap inside mobile, desktop and video chart bounds',()=>{
+  const measure=(text,size)=>Array.from(text).reduce((sum,char)=>sum+(/[\u0000-\u007f]/.test(char)?.6:1)*size,0);
+  for(const [width,height] of [[240,150],[315,166],[370,201],[488,323]]){
+    for(const title of ['联合创办 NVIDIA','回任 NVIDIA CEO','获诺贝尔物理学奖','共同发表 Transformer 论文','黄仁勋、Hinton 等五人共同获 2024 VinFuture 大奖']){
+      const layout=candleSpotlightLayout(title,width,height,measure);
+      assert(layout.font>12&&layout.lines.length<=3);
+      assert(layout.lines.every(line=>measure(line,layout.font)<=width*.82+1e-6));
+      assert(layout.lines.length*layout.lineHeight+48<=height*.95);
+    }
+  }
+});
+
+test('unreviewed events cannot silently acquire emotion or major-event defaults',()=>{
+  const record={id:'unreviewed',type:'award',title:'任意标题'};
+  assert.throws(()=>eventEmotion(record),/Missing explicit event emotion/);
   const emotion={polarity:'negative',intensity:3,reason:'单独解读'};
   assert.equal(eventEmotion({...record,emotion}),emotion);
+  const unreviewed={...data,events:events.map(event=>event.id==='jensen-nvidia'?{...event,spotlight:undefined}:event)};
+  assert.throws(()=>makeStory(unreviewed,candleConfig),/Missing explicit event importance/);
 });

@@ -26,6 +26,12 @@ function careerRangeLabel(role,year) {
 function careerIndex({groups,positions,careerChanges}) {
   const orgs=new Map(groups.map(org=>[org.id,org]));
   const branches=new Map(careerChanges.map(change=>[change.id,change]));
+  const eventBranches=new Map();
+  for(const change of careerChanges)if(change.eventId){
+    if(!eventBranches.has(change.eventId))eventBranches.set(change.eventId,[]);
+    eventBranches.get(change.eventId).push(change);
+  }
+  branches.forEvent=id=>eventBranches.get(id)||[];
   const rolesByOwner=new Map();
   for(const role of positions) {
     for(const owner of [role.person,role.org]) {
@@ -65,11 +71,15 @@ function careerIndex({groups,positions,careerChanges}) {
   return {orgs,branches,rolesFor,spansFor,touchesYear};
 }
 
+function eventCareerChanges(record,branches,subjectId) {
+  const linked=branches.forEvent?branches.forEvent(record.id):[...branches.values()].filter(change=>change.eventId===record.id);
+  return [...new Set([branches.get(record.branch),...linked])].filter(change=>change&&(!subjectId||change.person===subjectId));
+}
+
 function recordsForOwner(records,id,branches) {
   return records.filter(record=>{
-    const change=branches.get(record.branch);
     return record.lane===id || record.people?.includes(id) || record.participants?.some(member=>member.person===id) ||
-      record.relatedOrganizations?.includes(id) || change?.to===id || change?.from===id;
+      record.relatedOrganizations?.includes(id) || eventCareerChanges(record,branches).some(change=>change.to===id||change.from===id);
   });
 }
 
@@ -130,11 +140,8 @@ function eventDisplayTitle(record,people) {
 }
 
 function eventEmotion(record){
-  if(record.emotion)return record.emotion;
-  // Shared editorial defaults depend on structured types, never title wording.
-  const intensity=record.dateEvidence?.kind==='estimated'?0:({education:1,research:1,product:1,award:2,founding:2}[record.type]??0);
-  return {polarity:intensity?'positive':'neutral',intensity,
-    reason:intensity?'按事件类型默认解读为正面进展；单独标注可覆盖。':'未单独标注的事件按中性呈现，不推断成败。'};
+  if(!record.emotion)throw new Error('Missing explicit event emotion: '+record.id);
+  return record.emotion;
 }
 
 function displayParticipants(record,people) {
@@ -193,11 +200,10 @@ function eventParticipantsHTML(record,people) {
   return `<div class="event-people"><div>${label}</div><ul aria-label="${label}">${names.join('')}</ul></div>`;
 }
 
-// Matching paper and biography entries describe the same milestone in a subject's timeline.
+// The source catalog stores each event once with all its participants.
+// Sharing a date or source alone does not make two records the same event.
 function distinctRecords(records) {
-  const papers=records.filter(record=>record.paper);
-  return records.filter(record=>record.paper || record.type!=='research' || !papers.some(paper=>
-    paper.date===record.date && record.sourceIds.some(source=>paper.sourceIds.includes(source))));
+  return [...new Map(records.map(record=>[record.id,record])).values()];
 }
 
 function directoryInstitutions({groups,positions,events,careerChanges}) {

@@ -65,20 +65,31 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
     const background=ctx.createLinearGradient(0,0,540,960);
     background.addColorStop(0,'#15191e');background.addColorStop(.65,'#080d12');background.addColorStop(1,'#11181a');
     ctx.fillStyle=background;ctx.fillRect(0,0,540,960);
-    const chapter=story.chapters[frame.index],last=frame.bars.at(-1);
+    const chapter=story.chapters[frame.index],last=frame.liveBar??frame.bars.at(-1);
     const rising=!last||last.close>=last.open,color=rising?'#fa796c':'#61c7a9';
     text('同一时代  /  经历 K 线',32,27,12,'#b4b1a7');text('VOL. 001',508,29,10,'#92918b',400,'right');rule(54);
     image(images.get(portrait),32,75,49,true);
     lines(story.subjectRecord.label,96,76,310,24,27,1,'#ece7db',650);
     lines(story.subjectRecord.name.split(' · ').at(-1).toUpperCase(),96,107,310,10,14,1,'#979a97');
     text(story.kind==='person'?'人物走势':'机构走势',508,88,11,'#b4b1a7',400,'right');
-    text('当前事件日期',32,145,11,'#9c9d96');text(chapter.dateLabel.text,32,166,28,'#e7c78e',600);
-    lines(chapter.label,32,204,300,12,17,2,'#b7b9ae');
-    text((last?.close??12).toFixed(2),508,166,36,color,500,'right');rule(240);
-    text('经历 K 线',32,253,11,'#d3ccb9');text(`${String(frame.index+1).padStart(2,'0')} / ${story.chapters.length}`,508,253,11,'#969a94',400,'right');
-    paintChart(frame,{canvas:chart,width:488,height:370,ratio:scale});ctx.drawImage(chart,26,274,488,370);
-    const age=frame.time-chapter.at,impact=chapter.stamp?Math.max(0,Math.min(1,age/.06,1-(age-.25)/.6)):0;
-    if(impact){ctx.save();ctx.globalAlpha=impact;text(chapter.stamp,270,407,52,color,750,'center');ctx.restore();}
+    const affiliation=chapter.affiliation,dateSize=chapter.date.length===10?28:40;
+    text(chapter.dateLabel.text,32,145,dateSize,'#efd29b',650);
+    ctx.font=`650 ${dateSize}px ${font}`;
+    const affiliationX=32+ctx.measureText(chapter.dateLabel.text).width+20;
+    if(affiliation){
+      text(affiliation.label,affiliationX,145,10,'#92978f');
+      lines(affiliation.text,affiliationX,161,508-affiliationX,17,20,2,'#ded3b7',600);
+    }
+    lines(chapter.label,32,207,360,12,17,1,'#a3a69d');
+    text((last?.close??12).toFixed(2),508,204,20,color,500,'right');
+    rule(230);ctx.fillStyle='#d8bb79';ctx.fillRect(32,229,105,2);
+    ctx.strokeStyle='#b8a16c';ctx.beginPath();ctx.moveTo(32,252);ctx.lineTo(32,240);ctx.lineTo(45,240);ctx.stroke();
+    text('经历 K 线',40,244,11,'#d3ccb9');
+    for(const [i,line] of (frame.movingAverages||[]).entries())
+      text(`MA${line.period} ${line.value===null?'—':line.value.toFixed(2)}`,122+i*112,244,10,line.color);
+    text(`${String(frame.index+1).padStart(2,'0')} / ${story.chapters.length}`,508,244,11,'#969a94',400,'right');
+    const chartTop=266,chartHeight=378;
+    paintChart(frame,{canvas:chart,width:488,height:chartHeight,ratio:scale});ctx.drawImage(chart,26,chartTop,488,chartHeight);
     const first=story.chapters[0],final=story.chapters.at(-1),next=story.chapters[frame.index+1];
     const calendar=chapter.calendarTime+((next?.calendarTime??chapter.calendarTime)-chapter.calendarTime)*frame.chapterProgress;
     const progress=Math.max(0,Math.min(1,(calendar-first.calendarTime)/Math.max(1,final.calendarTime-first.calendarTime)));

@@ -1,0 +1,172 @@
+[
+  {
+    "removed": "enr-china-paper-1603-04467",
+    "retained": "enr-research-arxiv-1603-04467",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-1706-02677",
+    "retained": "enr-research-arxiv-1706-02677",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-1602-02410",
+    "retained": "enr-research-arxiv-1602-02410",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2105-04663",
+    "retained": "enr-research-arxiv-2105-04663",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2109-13226",
+    "retained": "enr-research-arxiv-2109-13226",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2112-06905",
+    "retained": "enr-research-arxiv-2112-06905",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2203-12533",
+    "retained": "enr-research-arxiv-2203-12533",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2305-10403",
+    "retained": "enr-research-arxiv-2305-10403",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2312-11805",
+    "retained": "enr-research-arxiv-2312-11805",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-china-paper-2403-05530",
+    "retained": "enr-research-arxiv-2403-05530",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1312.6199",
+    "retained": "enr-research-arxiv-1312-6199",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1603.04467",
+    "retained": "enr-research-arxiv-1603-04467",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2303.08774",
+    "retained": "enr-china-paper-2303-08774",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2410.21276",
+    "retained": "enr-china-paper-2410-21276",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2412.16720",
+    "retained": "enr-china-paper-2412-16720",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1906.05433",
+    "retained": "enr-research-arxiv-1906-05433",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2312.11805",
+    "retained": "enr-research-arxiv-2312-11805",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2403.05530",
+    "retained": "enr-research-arxiv-2403-05530",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2403.08295",
+    "retained": "enr-research-arxiv-2403-08295",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2408.00118",
+    "retained": "enr-research-arxiv-2408-00118",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2503.19786",
+    "retained": "enr-research-arxiv-2503-19786",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2507.06261",
+    "retained": "enr-china-paper-2507-06261",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2508.10925",
+    "retained": "enr-china-paper-2508-10925",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1605.02688",
+    "retained": "enr-research-arxiv-1605-02688",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1606.03498",
+    "retained": "enr-research-arxiv-1606-03498",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-1610.00768",
+    "retained": "enr-research-arxiv-1610-00768",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2203.11171",
+    "retained": "enr-research-arxiv-2203-11171",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2205.10625",
+    "retained": "enr-research-arxiv-2205-10625",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2206.07682",
+    "retained": "enr-research-arxiv-2206-07682",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2207.00747",
+    "retained": "enr-research-arxiv-2207-00747",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2210.09261",
+    "retained": "enr-research-arxiv-2210-09261",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2210.11399",
+    "retained": "enr-research-arxiv-2210-11399",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2210.11416",
+    "retained": "enr-research-arxiv-2210-11416",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  },
+  {
+    "removed": "enr-western-paper-2211.02011",
+    "retained": "enr-research-arxiv-2211-02011",
+    "reason": "同一论文按正式标题或arXiv编号合并，保留真实人物和机构关联"
+  }
+]

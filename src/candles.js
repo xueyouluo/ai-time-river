@@ -1,3 +1,37 @@
+function candleAffiliationAt(data,subjectId,record){
+  if(!data.people.some(person=>person.id===subjectId))return null;
+  // The date on screen is the event date. A year/month describes a range,
+  // not an invented instant at the middle of that range.
+  const date=record.date,start=careerDate(date,'start'),end=careerDate(date,'end');
+  const organizations=new Map(data.groups.filter(org=>org.kind!=='publication').map(org=>[org.id,org]));
+  const changes=data.careerChanges.filter(change=>change.person===subjectId&&
+    (change.id===record.branch||change.eventId===record.id));
+  const departed=new Set(changes.filter(change=>change.kind==='move'||change.kind==='resume').map(change=>change.from));
+  const rows=data.positions.filter(role=>role.person===subjectId&&organizations.has(role.org)&&!departed.has(role.org)&&
+    careerDate(role.start,'start')<=end&&careerDate(role.end,'end')>=start);
+  const entries=new Map();
+  for(const role of rows){
+    if(!entries.has(role.org))entries.set(role.org,{org:organizations.get(role.org),roles:[],certain:false});
+    const entry=entries.get(role.org);entry.roles.push(role);
+    entry.certain ||= careerDate(role.start,'end')<=start&&careerDate(role.end,'start')>=end;
+  }
+  // A documented arrival can identify the node institution even if the source
+  // has no continuous interval. Other event-related institutions cannot do so.
+  for(const change of changes){
+    if(!entries.has(change.to)&&organizations.has(change.to))
+      entries.set(change.to,{org:organizations.get(change.to),roles:[],certain:false});
+  }
+  const entities=[...entries.values()].map(({org,roles,certain})=>({id:org.id,name:org.name,label:org.label||org.name,certain,
+    detail:roles.length?roles.map(role=>`${role.start} 至 ${role.end}：${role.role}`).join('；'):'职业流转记录中的到达机构'}));
+  const uncertain=record.dateEvidence?.kind==='estimated'||record.dateEvidence?.kind==='inferred'||entities.some(entity=>!entity.certain);
+  const label=date.length===4?'该年机构':uncertain?'该阶段机构':'当时所在';
+  const text=entities.map(entity=>entity.label).join(' · ')||'机构／学校未记录';
+  const note=!entities.length?'该事件日期没有覆盖的机构或学校履历，不根据共同作者或事件关联推断任职。':
+    uncertain||date.length===4?'按已记录的履历时间范围展示；日期较粗时可能为同年或同月先后经历，不表示同时任职。':'';
+  const title=[`事件日期：${date}`,note,...entities.map(entity=>`${entity.name} · ${entity.detail}`)].filter(Boolean).join('\n');
+  return {label,text,title,entities};
+}
+
 function candleSubjects(data){
   const index=careerIndex(data),people=new Map(data.people.map(person=>[person.id,person]));
   return [...data.people.map(record=>({record,kind:'person'})),...directoryInstitutions(data).map(record=>({record,kind:'organization'}))]
@@ -32,11 +66,14 @@ function buildRiverCandleStory(data,config){
     const delta=[0,6,16,36][emotion.intensity];
     value+=direction*(direction<0?Math.min(value*.68,delta):delta);
     const artwork=eventArtwork(record,node.change,node.change?index.rolesFor(node.change.person):[]);
-    const stamp=emotion.intensity<2?'':/回任/.test(record.short)?'回任':/卸任|离任/.test(record.short)?'离任':artwork==='founding'?'创办':'转折';
+    const label=eventActionLabel(record,people,subjectId);
+    if(record.spotlight!==false&&!(typeof record.spotlight==='string'&&record.spotlight.trim()))throw new Error('Missing explicit event importance: '+record.id);
+    const spotlight=record.spotlight===false?'':record.spotlight;
     const chapter={eventId:record.id,record,date:record.date,dateLabel:eventDateLabel(record),calendarTime:node.time,
-      title:eventDisplayTitle(record,people),label:eventActionLabel(record,people,subjectId),caption:record.summary,emotion,artwork,
+      title:eventDisplayTitle(record,people),label,caption:record.summary,emotion,artwork,
       relations:eventRelations(record,{subjectId,people,...index}),
-      beat,at:beatTimes[beat],value,stamp};
+      affiliation:candleAffiliationAt(data,subjectId,record),
+      beat,at:beatTimes[beat],value,spotlight};
     beat+=units[i]*quantum;
     return chapter;
   });
@@ -50,7 +87,7 @@ function candleChapterAt(story,time){
 
 function buildCandleSeries(story){
   const bars=[];
-  // A two-beat candle keeps the market moving between the sourced key events.
+  // Exactly one candle forms at a time; its successor locks in its OHLC.
   // Small consolidation closes are editorial values, never extra historical events.
   for(let beat=0;beat<story.beatTimes.length-1;beat+=2){
     const start=story.beatTimes[beat];
@@ -59,16 +96,33 @@ function buildCandleSeries(story){
     const offset=(beat-chapter.beat)/2;
     const seed=[...chapter.eventId].reduce((n,char)=>(n*31+char.charCodeAt(0))>>>0,7);
     const noise=n=>{const wave=Math.sin(seed*.017+n*12.9898)*43758.5453;return (wave-Math.floor(wave))*2-1;};
-    const volatility=1.15+chapter.emotion.intensity*.52;
+    const volatility=2+chapter.emotion.intensity*.68;
     const drift=Math.sin(offset*1.7+seed)*volatility+noise(offset)*volatility*.8;
     const open=bars.at(-1)?.close??12;
-    const close=key?chapter.value:Math.max(chapter.value*.45,Math.max(open-4.5,Math.min(open+4.5,chapter.value+drift)));
+    const suggested=chapter.value+drift*1.3;
+    const direction=open>chapter.value+3?-1:open<chapter.value-3?1:Math.sign(suggested-open)||(noise(offset+19)>=0?1:-1);
+    const body=Math.min(6.5,Math.max(Math.abs(suggested-open),1.8+Math.abs(noise(offset+29))*2.4));
+    const close=key?chapter.value:Math.max(.01,chapter.value*.45,Math.max(chapter.value-4.6,Math.min(chapter.value+4.6,open+direction*body)));
     const wick=.35+Math.abs(noise(offset+73))*volatility*1.5+Math.abs(close-open)*.08;
+    const motion=key?1.2+chapter.emotion.intensity*.7+Math.min(2.5,Math.abs(close-open)*.06):.65+chapter.emotion.intensity*.25;
     bars.push({index:bars.length,chapterIndex,eventId:chapter.eventId,key,
       start,end:beat+2>=story.beatTimes.length-1?story.duration:story.beatTimes[beat+2],
-      open,close,high:Math.max(open,close)+wick,low:Math.max(.01,Math.min(open,close)-wick*(.3+Math.abs(noise(offset+137))))});
+      motion,phase:noise(offset+173)*Math.PI,
+      open,close,high:Math.max(open,close)+wick+motion,low:Math.max(.01,Math.min(open,close)-wick*(.3+Math.abs(noise(offset+137)))-motion)});
   }
   return bars;
+}
+
+function candleMovingAverages(bars){
+  return [[5,'#e4c678'],[10,'#78bdc9'],[20,'#ad94d6']].map(([period,color])=>{
+    let total=0;const points=[];
+    for(let i=0;i<bars.length;i++){
+      total+=bars[i].close;
+      if(i>=period)total-=bars[i-period].close;
+      if(i+1>=period)points.push({index:bars[i].index,value:total/period});
+    }
+    return {period,color,points,value:points.at(-1)?.value??null};
+  });
 }
 
 function candleFrameAt(story,series,time){
@@ -76,22 +130,84 @@ function candleFrameAt(story,series,time){
   const index=candleChapterAt(story,clamped);
   const bars=series.filter(bar=>bar.start<=clamped).map(bar=>{
     const progress=clamped+1e-7>=bar.end?1:Math.max(0,(clamped-bar.start)/(bar.end-bar.start));
-    const attack=bar.key?1-(1-Math.min(1,progress/.19))**3:progress;
+    if(progress===1)return {...bar,progress};
+    const age=Math.max(0,clamped-bar.start);
+    // The beat gives an immediate attack, followed by visible live price ticks.
+    const attack=bar.key?1-(1-Math.min(1,age/.18))**3:progress;
     // Live quotes continue between beats, returning exactly to the authored close.
-    const envelope=4*progress*(1-progress);
-    const tick=envelope*(Math.sin(progress*Math.PI*6)*.48+Math.sin(progress*Math.PI*14)*.19);
-    const close=bar.open+(bar.close-bar.open)*attack+tick;
-    const wickProgress=bar.key?Math.min(1,progress/.22):progress;
-    return {...bar,close,high:Math.max(bar.open,close)+(bar.high-Math.max(bar.open,bar.close))*wickProgress,
-      low:Math.min(bar.open,close)-(Math.min(bar.open,bar.close)-bar.low)*wickProgress,progress};
+    const envelope=Math.max(0,Math.min(1,(age-(bar.key ? .18 : 0))/.12,(bar.end-clamped)/.12));
+    const tick=envelope*bar.motion*(Math.sin(age*7.7+bar.phase)*.65+Math.sin(age*15.1+bar.phase*.7)*.25);
+    const close=Math.max(.01,bar.open+(bar.close-bar.open)*attack+tick);
+    const wickProgress=bar.key?Math.min(1,age/.22):progress;
+    const high=bar.key?Math.max(bar.open,close,bar.open+(bar.high-bar.open)*wickProgress):
+      Math.max(bar.open,close)+(bar.high-Math.max(bar.open,bar.close))*wickProgress;
+    const low=bar.key?Math.min(bar.open,close,bar.open+(bar.low-bar.open)*wickProgress):
+      Math.min(bar.open,close)-(Math.min(bar.open,bar.close)-bar.low)*wickProgress;
+    return {...bar,close,high,low,progress};
   });
   const chapter=story.chapters[index],next=story.chapters[index+1],end=next?.at??story.duration;
   const beatIndex=story.beatTimes.findLastIndex(at=>at<=clamped);
   const beatAt=story.beatTimes[beatIndex]??0,nextBeat=story.beatTimes[beatIndex+1]??story.duration;
-  return {time:clamped,index,bars,chapterProgress:Math.max(0,Math.min(1,(clamped-chapter.at)/(end-chapter.at))),
+  const light=Math.max(0,1-(clamped-beatAt)/.22);
+  return {time:clamped,index,bars,liveBar:bars.at(-1),movingAverages:candleMovingAverages(bars),
+    chapterProgress:Math.max(0,Math.min(1,(clamped-chapter.at)/(end-chapter.at))),
     beat:Math.max(0,beatIndex+(clamped-beatAt)/Math.max(.001,nextBeat-beatAt)),
     pulse:beatIndex<0?0:Math.max(0,1-(clamped-beatAt)/.1),
+    lightPulse:beatIndex<0?0:light*light*(3-2*light)*(beatIndex%4===0?1:.65),
     impact:Math.max(0,1-(clamped-chapter.at)/.28)};
+}
+
+function candleLightAt(frame,bar,reduced=false){
+  const live=bar.index===frame.liveBar?.index&&bar.progress<1;
+  const pulse=reduced?0:frame.lightPulse,impact=reduced?0:frame.impact;
+  return {strokeAlpha:live ? .88+pulse*.12:.62+pulse*.26,
+    bodyAlpha:live ? .83+pulse*.17:.55+pulse*.23,
+    hollowAlpha:live ? .2+pulse*.38+impact*.2:.07+pulse*.13,
+    glow:reduced?0:live?3+pulse*9+impact*8:1+pulse*4};
+}
+
+function candleSpotlightAt(story,frame,reduced=false){
+  const chapter=story.chapters[frame.index],age=frame.time-chapter.at;
+  const duration=Math.min(1.85,(story.chapters[frame.index+1]?.at??story.duration)-chapter.at-.12);
+  if(!chapter.spotlight||age<0||age>=duration)return {alpha:0,scale:1};
+  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  return {title:chapter.spotlight,date:chapter.dateLabel.text,
+    color:chapter.emotion.polarity==='negative'?'#6dd8b7':chapter.emotion.polarity==='positive'?'#ff806b':'#ead09c',
+    alpha:reduced?1:smooth(age/.075)*(1-smooth((age-(duration-.65))/.65)),
+    scale:reduced?1:1+.13*(1-smooth(age/.28))};
+}
+
+function candleTextLines(text,measure,width,limit=Infinity){
+  const lines=[];let line='';
+  const words=text.match(/[A-Za-z0-9][A-Za-z0-9._/+’-]*|./gu)||[];
+  for(const word of words.flatMap(word=>measure(word)>width?Array.from(word):[word])){
+    if(line&&measure((line+word).trimEnd())>width){lines.push(line.trimEnd());line=word.trimStart();}
+    else line+=word;
+  }
+  if(line)lines.push(line);
+  if(lines.length>limit){
+    lines.length=limit;
+    while(lines.at(-1)&&measure(lines.at(-1)+'…')>width)lines[limit-1]=Array.from(lines.at(-1)).slice(0,-1).join('');
+    lines[limit-1]+='…';
+  }
+  return lines;
+}
+
+function candleSpotlightLayout(title,width,height,measure){
+  const maxWidth=width*.82,minFont=Math.min(22,width*.065);
+  let font=Math.min(64,width*.14,height*.26),lines;
+  for(;;font--){
+    lines=candleTextLines(title,text=>measure(text,font),maxWidth);
+    if(font<=minFont||lines.length<=2&&lines.length*font*1.18+40<height*.82)break;
+  }
+  lines=candleTextLines(title,text=>measure(text,font),maxWidth,3);
+  return {font,lines,lineHeight:font*1.18};
+}
+
+function candleHaloLayout({left,right,top,bottom,x,y,progress}){
+  const room=Math.max(0,Math.min(x-left,right-x,y-top,bottom-y)-3);
+  const outer=Math.min(62,room)*(.22+.78*Math.max(0,Math.min(1,progress)));
+  return {x,y,inner:outer*.76,outer};
 }
 
 function candleCalloutLayout({left,right,top,bottom,width,height,x,high,low,preferAbove}){
@@ -115,8 +231,9 @@ function candleViewportAt(story,series,frame){
   const latest=frame.bars.at(-1),index=latest?.index??0;
   function bounds(last){
     const first=Math.max(0,last-9),visible=series.slice(first,last+1);
-    const low=Math.min(...visible.map(bar=>bar.low)),high=Math.max(...visible.map(bar=>bar.high));
-    const span=Math.max(25,high-low),padding=span*.18;
+    const averages=(frame.movingAverages||[]).flatMap(line=>line.points.filter(point=>point.index>=first&&point.index<=last).map(point=>point.value));
+    const low=Math.min(...visible.map(bar=>bar.low),...averages),high=Math.max(...visible.map(bar=>bar.high),...averages);
+    const span=Math.max(18,high-low),padding=span*.12;
     return {low:low-padding,high:low+span+padding};
   }
   const previous=bounds(Math.max(0,index-1)),target=bounds(index);
@@ -128,7 +245,7 @@ function candleViewportAt(story,series,frame){
   const overview=Math.max(0,Math.min(1,(frame.time-(story.duration-1.4))/1.1));
   view.start*=1-overview;
   view.end+=(series.length-view.end)*overview;
-  const low=Math.min(...series.map(bar=>bar.low)),high=Math.max(...series.map(bar=>bar.high)),padding=(high-low)*.18;
+  const low=Math.min(...series.map(bar=>bar.low)),high=Math.max(...series.map(bar=>bar.high)),padding=(high-low)*.12;
   view.low+=(low-padding-view.low)*overview;view.high+=(high+padding-view.high)*overview;
   return view;
 }
@@ -223,42 +340,43 @@ function candlePriceTicks(low,high){
     const axisWidth=Math.ceil(Math.max(...[view.low,view.high].map(value=>ctx.measureText(value.toFixed(2)).width)))+16;
     const left=8,right=width-axisWidth,top=22,bottom=height-25;
     const priceTicks=candlePriceTicks(view.low,view.high);
+    const spotlight=candleSpotlightAt(story,frame,reduced);
     const x=i=>left+(i-view.start+.5)/(view.end-view.start+1)*(right-left);
     const y=value=>bottom-(value-view.low)/(view.high-view.low)*(bottom-top);
     ctx.lineWidth=.6;ctx.strokeStyle='#d7d7bd16';
     for(const value of priceTicks){const yy=y(value);ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();}
     for(let i=Math.ceil(view.start);i<=Math.ceil(view.end);i++){const xx=x(i);if(xx>right)continue;ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();}
     const latest=frame.bars.at(-1);if(!latest)return;
+    const live=frame.liveBar??latest;
     const barWidth=Math.min(48,(right-left)/(view.end-view.start+1)*.64);
-    const up=latest.close>=latest.open;
+    const up=live.close>=live.open;
     const color=up?'#fa796c':'#61c7a9',tone=up?'250,121,108':'97,199,169';
     const impact=reduced?0:frame.impact;
     ctx.save();ctx.beginPath();ctx.rect(left,top-12,right-left,bottom-top+13);ctx.clip();
     const glow=ctx.createLinearGradient(0,top,0,bottom);
     glow.addColorStop(0,`rgba(${tone},${.012+impact*.05})`);glow.addColorStop(.5,`rgba(${tone},${.025+impact*.13+frame.pulse*.025})`);glow.addColorStop(1,`rgba(${tone},${.012+impact*.035})`);
-    ctx.fillStyle=glow;ctx.fillRect(x(latest.index)-barWidth*1.1,top,barWidth*2.2,bottom-top);
-    for(const [window,color] of [[3,'#c5b585'],[7,'#708dab']]){
-      ctx.beginPath();let begun=false;ctx.strokeStyle=color;ctx.lineWidth=.9;
-      for(const bar of frame.bars){
-        if(bar.index<window-1||bar.index<view.start-1)continue;
-        const recent=frame.bars.slice(Math.max(0,bar.index-window+1),bar.index+1);
-        const mean=recent.reduce((sum,item)=>sum+item.close,0)/recent.length;
-        if(!begun){ctx.moveTo(x(bar.index),y(mean));begun=true;}else ctx.lineTo(x(bar.index),y(mean));
+    ctx.fillStyle=glow;ctx.fillRect(x(live.index)-barWidth*1.1,top,barWidth*2.2,bottom-top);
+    for(const line of frame.movingAverages){
+      ctx.beginPath();let begun=false;ctx.strokeStyle=line.color;ctx.lineWidth=1.1;
+      for(const point of line.points){
+        if(point.index<view.start-1)continue;
+        if(!begun){ctx.moveTo(x(point.index),y(point.value));begun=true;}else ctx.lineTo(x(point.index),y(point.value));
       }
       ctx.globalAlpha=.75;ctx.stroke();ctx.globalAlpha=1;
     }
     for(const bar of frame.bars){
       if(bar.index<view.start-1)continue;
       const xx=x(bar.index),rising=bar.close>=bar.open,c=rising?'#fa796c':'#61c7a9';
+      const light=candleLightAt(frame,bar,reduced);
       ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=Math.max(1,barWidth*.045);
-      ctx.shadowColor=c;ctx.shadowBlur=bar.index===latest.index?impact*10+(reduced?0:frame.pulse*3):0;
+      ctx.shadowColor=c;ctx.shadowBlur=light.glow;ctx.globalAlpha=light.strokeAlpha;
       ctx.beginPath();ctx.moveTo(xx,y(bar.high));ctx.lineTo(xx,y(bar.low));ctx.stroke();
       const high=Math.min(y(bar.open),y(bar.close)),h=Math.max(1.5,Math.abs(y(bar.open)-y(bar.close)));
-      if(rising){ctx.globalAlpha=.13+(bar.index===latest.index?impact*.55:0);ctx.fillRect(xx-barWidth/2,high,barWidth,h);ctx.globalAlpha=1;ctx.strokeRect(xx-barWidth/2,high,barWidth,h);}
-      else ctx.fillRect(xx-barWidth/2,high,barWidth,h);
+      if(rising){ctx.globalAlpha=light.hollowAlpha;ctx.fillRect(xx-barWidth/2,high,barWidth,h);ctx.globalAlpha=light.strokeAlpha;ctx.strokeRect(xx-barWidth/2,high,barWidth,h);}
+      else{ctx.globalAlpha=light.bodyAlpha;ctx.fillRect(xx-barWidth/2,high,barWidth,h);}
     }
     ctx.shadowBlur=0;ctx.restore();
-    const xx=x(latest.index),yy=y(latest.close);
+    const xx=x(live.index),yy=y(live.close);
     ctx.strokeStyle=`rgba(${tone},.55)`;ctx.setLineDash([3,4]);ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=color;ctx.beginPath();ctx.arc(xx,yy,2+(reduced?0:frame.pulse),0,Math.PI*2);ctx.fill();
     // An event label belongs to the candle that the beat has just triggered.
@@ -269,22 +387,26 @@ function candlePriceTicks(low,high){
     const keyColor=cardDown?'#61c7a9':'#fa796c';
     const keyX=x(keyBar.index),keyTone=cardDown?'97,199,169':'250,121,108';
     const relation=chapter.relations,relationAge=frame.time-chapter.at;
-    // A separate overlay identifies explicit connections without recoloring sentiment.
-    if(relation.kind&&!reduced&&relationAge>=0&&relationAge<.8){
-      const progress=relationAge/.8,cy=y(keyBar.close),radius=12+progress*43;
+    // Draw over the callout background, but under its text, so no half-ring is hidden.
+    function paintRelationHalo(){
+      if(!relation.kind||reduced||relationAge<0||relationAge>=.8)return;
+      const progress=relationAge/.8,cy=y((keyBar.open+keyBar.close)/2);
+      const halo=candleHaloLayout({left,right,top,bottom,x:keyX,y:cy,progress});
       ctx.save();ctx.beginPath();ctx.rect(left,5,right-left,bottom-5);ctx.clip();
-      ctx.globalAlpha=(1-progress)*.85;ctx.lineWidth=1.4;
+      ctx.globalAlpha=(1-progress)*.75;ctx.lineWidth=1.4;
       const colors=relation.kind==='mixed'?['#c5a2ff','#6fd6dd']:[relation.color,relation.color];
       for(const [i,side] of [-1,1].entries()){
-        ctx.strokeStyle=colors[i];ctx.shadowColor=colors[i];ctx.shadowBlur=9;
+        ctx.strokeStyle=colors[i];ctx.shadowColor=colors[i];ctx.shadowBlur=7;
         const start=keyX+side*(20+(1-progress)*75);
-        ctx.beginPath();ctx.moveTo(start,cy-26);ctx.quadraticCurveTo(start,cy,keyX,cy);ctx.stroke();
-        const r=radius+i*7;ctx.beginPath();
+        if(relation.kind!=='people'){
+          ctx.beginPath();ctx.moveTo(start,cy-18);ctx.lineTo(keyX,cy);ctx.stroke();
+          ctx.fillStyle=colors[i];ctx.fillRect(start-2,cy-20,4,4);
+        }
+        const r=i?halo.outer:halo.inner;ctx.beginPath();
         if(relation.kind==='organization'||relation.kind==='mixed'&&i){
           ctx.moveTo(keyX,cy-r);ctx.lineTo(keyX+r,cy);ctx.lineTo(keyX,cy+r);ctx.lineTo(keyX-r,cy);ctx.closePath();
         }else ctx.arc(keyX,cy,r,0,Math.PI*2);
         ctx.stroke();
-        ctx.fillStyle=colors[i];ctx.fillRect(start-2,cy-28,4,4);
       }
       ctx.restore();
     }
@@ -292,20 +414,9 @@ function candlePriceTicks(low,high){
     const padding=9,iconSize=font*1.4,gap=7,lineHeight=Math.ceil(font*1.35),dateHeight=Math.ceil(dateFont*1.4);
     ctx.font=`600 ${font}px 'PingFang SC',sans-serif`;
     const textLimit=Math.max(60,(right-left)*.88-padding*2-iconSize-gap);
-    const lines=[];let line='';
-    const words=chapter.label.match(/[A-Za-z0-9][A-Za-z0-9._/+’-]*|./gu)||[];
-    for(const word of words.flatMap(word=>ctx.measureText(word).width>textLimit?Array.from(word):[word])){
-      if(line&&ctx.measureText((line+word).trimEnd()).width>textLimit){lines.push(line.trimEnd());line=word.trimStart();}
-      else line+=word;
-    }
-    if(line)lines.push(line);
     const relationHeight=relation.kind?dateHeight+5:0;
     const maxLines=Math.max(1,Math.min(3,Math.floor((bottom-9-padding*2-4-dateHeight-relationHeight)/lineHeight)));
-    if(lines.length>maxLines){
-      lines.length=maxLines;
-      while(lines.at(-1)&&ctx.measureText(lines.at(-1)+'…').width>textLimit)lines[maxLines-1]=lines.at(-1).slice(0,-1);
-      lines[maxLines-1]+='…';
-    }
+    const lines=candleTextLines(chapter.label,text=>ctx.measureText(text).width,textLimit,maxLines);
     const titleWidth=Math.max(...lines.map(text=>ctx.measureText(text).width));
     ctx.font=`${dateFont}px Menlo,monospace`;
     const contentWidth=Math.max(titleWidth,ctx.measureText(record.date).width);
@@ -314,10 +425,11 @@ function candlePriceTicks(low,high){
     const placement=candleCalloutLayout({left,right,top:5,bottom:bottom-4,width:boxWidth,height:boxHeight,
       x:keyX,high:y(keyBar.high),low:y(keyBar.low),preferAbove:keyUp});
     const {boxX,boxY,above,pointerX,baseY,tipY}=placement;
-    ctx.save();ctx.textBaseline='top';ctx.textAlign='left';
+    ctx.save();ctx.globalAlpha=1-spotlight.alpha;ctx.textBaseline='top';ctx.textAlign='left';
     ctx.fillStyle='#0a1018ee';ctx.fillRect(boxX,boxY,boxWidth,boxHeight);
     ctx.strokeStyle=`rgba(${keyTone},.6)`;ctx.strokeRect(boxX,boxY,boxWidth,boxHeight);
     ctx.fillStyle=keyColor;ctx.fillRect(boxX,above?boxY+boxHeight-2:boxY,boxWidth,2);
+    paintRelationHalo();
     const [symbol]=riverEventIcons[chapter.artwork]||riverEventIcons.research;
     ctx.font=`${iconSize}px 'Apple Color Emoji','Segoe UI Emoji',sans-serif`;
     ctx.fillText(symbol,boxX+padding,boxY+padding+(lines.length*lineHeight+4+dateHeight-iconSize)/2);
@@ -336,6 +448,28 @@ function candlePriceTicks(low,high){
       ctx.lineTo(pointerX,tipY);ctx.closePath();ctx.fill();
     }
     ctx.restore();
+    if(spotlight.alpha>0){
+      const centerX=(left+right)/2,centerY=top+(bottom-top)*.49;
+      const family="'Songti SC','Noto Serif SC','STSong',serif";
+      const title=candleSpotlightLayout(spotlight.title,right-left,bottom-top,(text,size)=>{
+        ctx.font=`900 ${size}px ${family}`;return ctx.measureText(text).width;
+      });
+      ctx.save();ctx.globalAlpha=spotlight.alpha;
+      const veil=ctx.createRadialGradient(centerX,centerY,5,centerX,centerY,width*.7);
+      veil.addColorStop(0,'#060b10c9');veil.addColorStop(1,'#060b1040');
+      ctx.fillStyle=veil;ctx.fillRect(left,top,right-left,bottom-top);
+      ctx.translate(centerX,centerY);ctx.scale(spotlight.scale,spotlight.scale);
+      ctx.textAlign='center';ctx.textBaseline='top';
+      const titleTop=-title.lines.length*title.lineHeight/2;
+      ctx.fillStyle='#ded4bb';ctx.font=`500 ${Math.max(9,width*.025)}px 'PingFang SC',sans-serif`;
+      ctx.fillText('重大事件',0,titleTop-24);
+      ctx.font=`900 ${title.font}px ${family}`;ctx.fillStyle=spotlight.color;
+      ctx.shadowColor=spotlight.color;ctx.shadowBlur=width*.045;
+      title.lines.forEach((text,i)=>ctx.fillText(text,0,titleTop+i*title.lineHeight));
+      ctx.shadowBlur=0;ctx.fillStyle='#eee9df';ctx.font=`${Math.max(10,width*.029)}px Menlo,'PingFang SC',sans-serif`;
+      ctx.fillText(spotlight.date,0,titleTop+title.lines.length*title.lineHeight+14);
+      ctx.restore();
+    }
     // Keep quotes above event overlays, with the same value and color as the header.
     const quoteHeight=quoteFont+10,quoteY=Math.max(top+quoteHeight/2,Math.min(bottom-quoteHeight/2,yy));
     ctx.save();ctx.textBaseline='middle';ctx.textAlign='right';
@@ -346,7 +480,7 @@ function candlePriceTicks(low,high){
     }
     ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(right,quoteY);ctx.lineTo(right+4,quoteY-4);ctx.lineTo(right+4,quoteY+4);ctx.closePath();ctx.fill();
     ctx.fillRect(right+4,quoteY-quoteHeight/2,axisWidth-4,quoteHeight);
-    ctx.fillStyle='#081014';ctx.font=`600 ${quoteFont}px Menlo,monospace`;ctx.fillText(latest.close.toFixed(2),width-5,quoteY);
+    ctx.fillStyle='#081014';ctx.font=`600 ${quoteFont}px Menlo,monospace`;ctx.fillText(live.close.toFixed(2),width-5,quoteY);
     ctx.restore();
     ctx.font=`${Math.max(8,width*.023)}px Menlo,monospace`;ctx.textAlign='center';ctx.fillStyle='#8c908f';
     let labelX=-Infinity,lastYear='';
@@ -355,7 +489,7 @@ function candlePriceTicks(low,high){
       const year=records.get(bar.eventId).date.slice(0,4),xx=x(bar.index);
       if(year!==lastYear&&xx-labelX>ctx.measureText(year).width+7){ctx.fillText(year,xx,height-6);labelX=xx;lastYear=year;}
     }
-    if(!surface)canvas.setAttribute('aria-label',`${chapter.label}，${record.date}。当前示意值 ${latest.close.toFixed(2)}，数轴范围 ${view.low.toFixed(2)} 至 ${view.high.toFixed(2)}。走势为叙事示意。`);
+    if(!surface)canvas.setAttribute('aria-label',`${spotlight.alpha>0?'重大事件：'+spotlight.title+'。':''}${chapter.label}，${record.date}。当前示意值 ${live.close.toFixed(2)}，数轴范围 ${view.low.toFixed(2)} 至 ${view.high.toFixed(2)}。走势为叙事示意。`);
   }
 
   function render(){
@@ -368,9 +502,14 @@ function candlePriceTicks(low,high){
       find('.kc-event-icon').textContent=symbol;find('.kc-event-icon').title=kind;
       const artwork=find('.kc-event-artwork');artwork.src=assets[chapter.artwork];artwork.dataset.artwork=chapter.artwork;
       find('.kc-year').textContent=chapter.dateLabel.text;
+      find('.kc-year').dataset.precision=record.precision;
+      const affiliation=find('.kc-affiliation');affiliation.hidden=!chapter.affiliation;
+      if(chapter.affiliation){
+        affiliation.querySelector('span').textContent=chapter.affiliation.label;
+        affiliation.querySelector('strong').textContent=chapter.affiliation.text;
+        affiliation.title=chapter.affiliation.title;
+      }
       find('.kc-phase').textContent=chapter.label;
-      const hit=find('.kc-hit');hit.textContent=chapter.stamp||'';
-      hit.style.color=chapter.value>=(story.chapters[frame.index-1]?.value??12)?'#fa796c':'#61c7a9';
       find('.kc-river-link').href='#river-event/'+record.id;
       find('.kc-position').textContent=`${String(current+1).padStart(2,'0')} / ${String(story.chapters.length).padStart(2,'0')}`;
       find('.kc-current h3').textContent=chapter.label;
@@ -402,16 +541,19 @@ function candlePriceTicks(low,high){
       }).join('');
     }
     find('.kc-current-line').style.transform=`scaleX(${1-frame.chapterProgress})`;
-    const last=frame.bars.at(-1),quote=find('.kc-quote');
+    const last=frame.liveBar??frame.bars.at(-1),quote=find('.kc-quote');
     quote.textContent=(last?.close??12).toFixed(2);
     quote.style.color=!last||last.close>=last.open?'#fa796c':'#61c7a9';
+    for(const line of frame.movingAverages){
+      const label=find(`.kc-ma-values [data-ma="${line.period}"]`);
+      label.style.color=line.color;
+      label.querySelector('b').textContent=line.value===null?'—':line.value.toFixed(2);
+      label.title=`最近 ${line.period} 根示意 K 线收盘值的简单平均，含当前柱；不足 ${line.period} 根时暂不显示。`;
+    }
     const first=story.chapters[0].calendarTime,lastTime=story.chapters.at(-1).calendarTime;
     const nextTime=story.chapters[frame.index+1]?.calendarTime??chapter.calendarTime;
     const calendar=chapter.calendarTime+(nextTime-chapter.calendarTime)*frame.chapterProgress;
     find('.kc-calendar-track i').style.width=`${Math.max(0,Math.min(1,(calendar-first)/Math.max(1,lastTime-first)))*100}%`;
-    const age=frame.time-chapter.at,hit=find('.kc-hit');
-    hit.style.opacity=String(reduced||!chapter.stamp?0:Math.max(0,Math.min(1,age/.06,1-(age-.25)/.6)));
-    hit.style.transform=`translate(-50%,-50%) scale(${1+Math.max(0,1-age/.25)*.12})`;
     find('.kc-clock').textContent=`${clock(frame.time>=story.duration?Math.ceil(story.duration):frame.time)} / ${clock(Math.ceil(story.duration))}`;
     seek.value=String(frame.time);
     seek.setAttribute('aria-valuetext',`${clock(frame.time)}，${chapter.label}`);

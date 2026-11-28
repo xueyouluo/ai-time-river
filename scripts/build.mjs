@@ -3,11 +3,15 @@ import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {meta,people,groups,sources,events,resources,positions,careerChanges} from '../data/catalog.mjs';
+import * as catalog from '../data/catalog.mjs';
+import {curateCatalog} from '../data/person-selection.mjs';
 import {candleConfig} from '../data/candles.mjs';
+import {projectCatalogViews} from './lib/view-data.mjs';
+import {validateReviewedDateChange} from './lib/date-provenance.mjs';
 
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const data={meta,groups,people,sources,events,positions,careerChanges,resources};
+const data=curateCatalog(catalog);
+const {meta,people,groups,sources,events,resources,positions,careerChanges}=data;
 assert(Number.isInteger(meta.displayStart) && meta.displayStart>=meta.coverageStart && meta.displayStart<meta.coverageEnd);
 const ids=new Set(), lanes=new Set([...groups,...people].map(x=>x.id));
 const organizationIds=new Set(groups.map(org=>org.id));
@@ -30,6 +34,8 @@ for (const event of events) {
   const expected=event.date.length===4?'year':event.date.length===7?'month':'day';
   assert.equal(event.precision,expected,`Precision mismatch: ${event.id}`);
   checkSources(event.sourceIds);
+  assert(event.spotlight===false||typeof event.spotlight==='string'&&event.spotlight.trim()&&event.spotlight.length<=60,`Missing or invalid explicit event headline: ${event.id}`);
+  assert(event.emotion,`Missing explicit event emotion: ${event.id}`);
   if(event.emotion){
     const {polarity,intensity,reason}=event.emotion;
     assert(['positive','neutral','negative'].includes(polarity),`Invalid event polarity: ${event.id}`);
@@ -57,7 +63,7 @@ for (const event of events) {
       }
     }else{
       checkDate(evidence.originalDate);
-      assert.equal(evidence.originalDate.slice(0,4),event.date.slice(0,4),`Changed year without review: ${event.id}`);
+      validateReviewedDateChange(event);
     }
     assert(evidence.basis?.trim()&&/^\d{4}-\d{2}-\d{2}$/.test(evidence.reviewedOn),`Missing date provenance: ${event.id}`);
     assert(evidence.sourceIds.every(id=>event.sourceIds.includes(id)),`Detached date source: ${event.id}`);
@@ -86,8 +92,10 @@ for(const role of positions) {
 for(const change of careerChanges) {
   assert(personIds.has(change.person) && organizationIds.has(change.from) && organizationIds.has(change.to));
   assert(change.from!==change.to && ['move','parallel','resume','join'].includes(change.kind));
-  assert(events.some(event=>event.branch===change.id && event.lane===change.person),`Missing branch event: ${change.id}`);
-  assert.equal(events.find(event=>event.branch===change.id).date,change.date,`Branch date mismatch: ${change.id}`);
+  const event=events.find(event=>change.eventId?event.id===change.eventId:event.branch===change.id);
+  assert(event&&(event.lane===change.person||event.people?.includes(change.person)),`Missing branch event: ${change.id}`);
+  if(change.eventId)assert(event.date.startsWith(change.date)||change.date.startsWith(event.date),`Shared branch date mismatch: ${change.id}`);
+  else assert.equal(event.date,change.date,`Branch date mismatch: ${change.id}`);
   if(change.left) {
     checkDate(change.left);
     assert(change.left<=change.date || change.left.startsWith(change.date+'-'));
@@ -103,43 +111,27 @@ for (const person of people) {
   for(const note of person.educationNotes||[]){assert(note.text?.trim());checkSources(note.sourceIds);}
 }
 const firstYear=String(meta.displayStart);
-const inView=date=>date>=firstYear;
-const visibleChanges=careerChanges.filter(change=>inView(change.date) && (!change.left || inView(change.left)));
-const visibleBranchIds=new Set(visibleChanges.map(change=>change.id));
-const visibleEvent=event=>inView(event.date)&&(!event.bioOnly||event.type==='life'&&event.short==='出生');
-const directoryHistory={
-  events:events.filter(event=>!visibleEvent(event)||event.branch&&!visibleBranchIds.has(event.branch)),
-  positions:positions.filter(role=>!inView(role.start)),
-  careerChanges:careerChanges.filter(change=>!visibleBranchIds.has(change.id)),
-};
-const viewData={
-  ...data,
-  meta:{...meta,coverageStart:meta.displayStart},
-  events:events.filter(visibleEvent).map(event=>{
-    if (!event.branch || visibleBranchIds.has(event.branch)) return event;
-    const {branch,...record}=event;
-    return record;
-  }),
-  positions:positions.filter(role=>inView(role.end)).map(role=>
-    inView(role.start)?role:{...role,start:firstYear,continuesAtStart:true}),
-  careerChanges:visibleChanges,
-};
+const {viewData,directoryHistory}=projectCatalogViews(data);
 const template=await readFile(resolve(project,'src/ai-almanac.template.html'),'utf8');
 assert.equal((template.match(/__ALMANAC_DATA__/g)||[]).length,1);
 const [styles,almanacApp,almanacLabels,sharedVisuals,navigation,eventDates,playback,ages]=await Promise.all(['almanac.css','almanac.js','almanac-labels.js','visuals.js','navigation.js','event-dates.js','playback.js','ages.js'].map(file=>readFile(resolve(project,'src',file),'utf8')));
 const scriptJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
-const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__',()=>scriptJSON(viewData))
+const almanac=template.replace('__ALMANAC_STYLES__',()=>styles).replace('__ALMANAC_DATA__','{}')
   .replace('__ALMANAC_RANGE__',()=>`${firstYear} — ${meta.asOf.slice(0,7)}`);
 const [directoryTemplate,directoryStyles,directoryApp]=await Promise.all(
   ['directory.html','directory.css','directory.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directoryStyles)
-  .replace('__DIRECTORY_HISTORY__',()=>scriptJSON(directoryHistory));
+  .replace('__DIRECTORY_HISTORY__','{}');
+// A synchronous local script hydrates the existing JSON nodes before UI startup.
+// Keeping data beside media supports a growing catalog without a large HTML fragment.
+const dataRuntime=`for(const [id,value] of Object.entries(${scriptJSON({'aa-data':viewData,'ad-history':directoryHistory})})){\nconst node=document.getElementById(id);if(!node)throw new Error('Missing catalog data node: '+id);node.textContent=JSON.stringify(value);\n}\n`;
 const riverDir=resolve(project,'src/river');
 const [riverTemplate,riverStyles,riverRoutes,riverScene,riverLibrary,riverPicker,riverApp]=await Promise.all(
   ['river.html','river.css','routes.js','scene.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
-const portraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
+const allPortraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
+const portraitCredits=Object.fromEntries(Object.entries(allPortraitCredits).filter(([id])=>personIds.has(id)));
 const logoCredits=JSON.parse(await readFile(resolve(riverDir,'assets/organizations.json'),'utf8'));
 const artworkThemes=['birth','study','graduation','joining','leaving','appointment','founding','collaboration',
   'merger','finance','publication','research','release','preview','open-release','award','remembrance'];
@@ -163,13 +155,9 @@ const [candleTemplate,candleStyles,candleApp]=await Promise.all(
   ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
-const candleDependencies='timeline,assets,careerIndex,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel';
+const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel';
 const candleRuntime=`function initializeCandleView({${candleDependencies}}){\n${candleApp}\n}`;
-const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
-  .replace('__CANDLE_VIEW__',()=>candleView)
-  .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
-<script src="./assets/candles-runtime.js"></script>
-<script>{
+const riverRuntime=`{
 const assets=${scriptJSON(images)};
 const credits=${scriptJSON({...portraitCredits,...logoCredits})};
 ${eventDates}
@@ -186,7 +174,14 @@ ${riverLibrary}
 ${riverPicker}
 ${riverApp}
 initializeCandleView({${candleDependencies}});
-}</script>`.replace(/^[ \t]+/gm,'');
+}`;
+// Data, application code and media are same-origin assets; the DOM remains small.
+const fragment=`${riverTemplate.replace('__RIVER_STYLE__',()=>riverStyles).replace('__DIRECTORY_VIEW__',()=>directory)
+  .replace('__CANDLE_VIEW__',()=>candleView)
+  .replace('__PARALLEL_VIEW__',()=>`<section class="rv-archive" id="parallel" aria-labelledby="parallel-title">${almanac}</section>`)}
+<script src="./assets/almanac-data.js"></script>
+<script src="./assets/candles-runtime.js"></script>
+<script src="./assets/river-runtime.js"></script>`.replace(/^[ \t]+/gm,'');
 assert(Buffer.byteLength(fragment)<1_000_000);
 assert(!/<(?:html|body|head)(?:\s|>)/i.test(fragment));
 const standalone=process.argv[2]==='--page';
@@ -212,7 +207,9 @@ await copyFile(resolve(project,'src/assets',candleConfig.track),resolve(assetDir
 await copyFile(resolve(project,'src/assets',candleConfig.clip),resolve(assetDir,candleConfig.clip));
 await copyFile(resolve(project,'src/candles-export.mjs'),resolve(assetDir,'candles-export.mjs'));
 await writeFile(resolve(assetDir,'candles-runtime.js'),candleRuntime);
+await writeFile(resolve(assetDir,'almanac-data.js'),dataRuntime);
+await writeFile(resolve(assetDir,'river-runtime.js'),riverRuntime);
 await copyFile(resolve(project,'src/river/beat.mjs'),resolve(assetDir,'river-beat.mjs'));
 await writeFile(target,document);
 await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
-console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),output:target}));
+console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),dataBytes:Buffer.byteLength(dataRuntime),output:target}));

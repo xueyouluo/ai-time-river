@@ -104,10 +104,8 @@ export const chinaEvents=[
   ['xiaomi-llm-team','2023-04','xiaomi','work','组建大模型团队','小米组建大模型团队','小米集团中期报告记载 AI 实验室组建专门的大模型团队。',['xiaomi2023']],
   ['xiaomi-mimo-first','2025-04','xiaomi','product','MiMo','小米开放首款推理大模型 MiMo','小米一季度公告记载 4 月首发开放推理模型。',['xiaomi2025'],{model:{name:'MiMo',stage:'推理模型开放'}}],
   ['xiaomi-mimo-v2-flash','2025-12-16','xiaomi','product','MiMo-V2-Flash','小米发布 MiMo-V2-Flash','正式发布与后续技术报告首次上传分列。',['mimoFlash'],{model:{name:'MiMo-V2-Flash',stage:'首次发布'}}],
-  ['xiaomi-mimo-v2-flash-report','2026-01-06','xiaomi','research','MiMo-V2-Flash 技术报告','MiMo-V2-Flash 技术报告首次公开','以 arXiv 首次提交作日期，后续版本附录明确列出核心贡献者与通讯作者。',['mimoFlashArxiv','mimoFlashReport'],{model:{name:'MiMo-V2-Flash',stage:'技术报告公开'},people:['luofuli'],participants:[participant('罗福莉','核心贡献者、通讯作者','luofuli')]}],
   ['luofuli-pku','2020','luofuli','education','北大硕士阶段','罗福莉在北京大学攻读硕士','北大当年优秀毕业生初评名单以及研究组资料记录了她的硕士阶段。',['luoPku2020','luoPku','pkuLanco'],{relatedOrganizations:['pku']}],
   ['luofuli-veco','2021-08','luofuli','research','VECO','罗福莉共同发表 VECO 论文','ACL-IJCNLP 原始论文将 Fuli Luo 和 Wei Wang 标为同等贡献，作者单位为阿里巴巴。',['vecoPaper','vecoPdf'],{relatedOrganizations:['alibaba'],participants:[participant('罗福莉','共同第一作者','luofuli'),participant('Wei Wang','共同第一作者')]}],
-  ['luofuli-deepseek-v2','2024-05-07','deepseek','research','DeepSeek-V2 报告','DeepSeek-V2 技术论文公开','罗福莉列在原始论文的贡献名单中。',['deepseekV2Luo'],{people:['luofuli'],participants:[participant('罗福莉','报告列名贡献者','luofuli')]}],
   ['luofuli-deepseek-v3','2024-12-27','deepseek','research','DeepSeek-V3 报告','DeepSeek-V3 技术报告公开','报告附录的贡献名单列有罗福莉。',['deepseekV3Luo'],{people:['luofuli'],participants:[participant('罗福莉','报告列名贡献者','luofuli')]}],
   ['jensen-birth','1963','jensen','life','出生','黄仁勋出生','计算机历史博物馆的获奖者传记记载出生年份。',['huangBirth'],{bioOnly:true}],
   ['elon-birth','1971-06-28','elon','life','出生','Elon Musk 出生','EBSCO 的人物传记记载出生日期。',['muskBirth'],{bioOnly:true}],
@@ -115,7 +113,5 @@ export const chinaEvents=[
 ];
 
 export const chinaEventUpdates={
-  'zhipu-start':{date:'2019-06-11',title:'智谱成立',summary:'智谱招股书载明成立日与联合创办人，清华大学公开记录提供研究成果转化背景。',sourceIds:['zhipuFiling'],people:['tangjie','zhangpeng'],participants:[participant('唐杰','联合创办人','tangjie'),participant('张鹏','联合创办人','zhangpeng'),participant('刘德兵','联合创办人'),participant('李涓子','联合创办人'),participant('许斌','联合创办人')]},
-  glm:{relatedOrganizations:['zhipu'],sourceIds:['zhipuResearch'],participants:[participant('Zhengxiao Du','原论文署名首位'),participant('唐杰','论文共同作者','tangjie'),participant('杨植麟','论文共同作者','yang')]},
-  moonshot:{sourceIds:['yangForumBirth'],participants:[participant('杨植麟','创始人、CEO','yang')]},
+
 };

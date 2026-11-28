@@ -154,7 +154,7 @@ export const platformPositions=[
 export const platformChanges=[
   ['robin-idd','robinli','buffalo','idd','1994','move','加入 IDD','李彦宏在布法罗大学毕业后加入 IDD','在道琼斯旗下的金融信息服务部门从事信息检索。',['robinBuffalo','baiduFounderFiling']],
   ['robin-infoseek','robinli','idd','infoseek','1997','move','加入 Infoseek','李彦宏加入 Infoseek','从金融信息服务转向互联网搜索。',['baiduFounderFiling']],
-  ['robin-baidu','robinli','infoseek','baidu','2000-01','move','联创百度','李彦宏与徐勇联合创办百度','在搜索行业工作数年后回国创业，起初为门户网站提供搜索服务。',['robinBuffalo','baiduFounderFiling'],'1999'],
+  ["robin-baidu","robinli","infoseek","baidu","2000-01","move","联创百度","李彦宏与徐勇联合创办百度","在搜索行业工作数年后回国创业，起初为门户网站提供搜索服务。",["robinBuffalo","baiduFounderFiling"],"1999","baidu-founded"],
   ['haifeng-microsoft','wanghaifeng','hit','microsoft','1999-03','move','加入微软研究院','王海峰博士毕业后加入微软中国研究院','任副研究员。',['haifengEarly']],
   ['haifeng-isilk','wanghaifeng','microsoft','isilk','2000-08','move','加入 iSilk.com','王海峰加入 iSilk.com','担任研究科学家。',['haifengEarly'],'2000-06'],
   ['haifeng-toshiba','wanghaifeng','isilk','toshiba','2002-03','move','加入东芝研发','王海峰加入东芝中国研发中心','从事自然语言处理、机器翻译研究，后来担任首席研究员等职务。',['haifengEarly','haifengCTO'],'2002-02'],
@@ -164,7 +164,7 @@ export const platformChanges=[
   ['zhang-microsoft','zhangyiming','kuxun','microsoft','2008','move','加入微软','张一鸣短暂任职微软','离开酷讯后加入微软，随后转到饭否。',['zhangCareer']],
   ['zhang-fanfou','zhangyiming','microsoft','fanfou','2008-09','move','加入饭否','张一鸣加入饭否担任技术合伙人','负责产品的技术工作。',['zhangCaixin','zhangCareer']],
   ['zhang-99fang','zhangyiming','fanfou','99fang','2009-10','move','创办九九房','张一鸣创办九九房','在房产搜索创业项目中担任 CEO。',['zhangCaixin','zhangCareer']],
-  ['zhang-bytedance','zhangyiming','99fang','bytedance','2012-03','move','联创字节跳动','张一鸣与梁汝波等联合创办字节跳动','早期产品包括今日头条。',['bytedanceAbout','zhangCEO','zhangCareer']],
+  ["zhang-bytedance","zhangyiming","99fang","bytedance","2012-03","move","联创字节跳动","张一鸣与梁汝波等联合创办字节跳动","早期产品包括今日头条。",["bytedanceAbout","zhangCEO","zhangCareer"],null,"bytedance-founded"],
   ['wu-microsoft','wuyonghui','nju','microsoft','2001','move','加入微软','吴永辉从南京大学毕业后加入微软','在微软上海工作约三年。',['wuEarly']],
   ['wu-ucr','wuyonghui','microsoft','ucriverside','2004','move','赴美攻读博士','吴永辉赴加州大学河滨分校深造','时间依据本科毕业后任职三年的作者简介推算。',['wuEarly','wuPhD']],
   ['wu-google','wuyonghui','ucriverside','google','2008','move','加入 Google','吴永辉博士毕业后加入 Google','从搜索排序工程做起，随后转向深度学习研究。',['wuPhD','wuByteMove']],
@@ -177,8 +177,8 @@ export const platformChanges=[
   ['leili-bytedance','leili','baidu','bytedance','2016-03','move','创立字节 AI Lab','李磊加入字节跳动，建立 AI Lab','从百度研究院转至字节后，负责 AI Lab 研究及工程团队。',['leiliCV','leiliCMU']],
   ['leili-ucsb','leili','bytedance','ucsb','2021-07','move','赴 UC Santa Barbara 任教','李磊离开字节跳动，到加州大学圣巴巴拉分校任教','在计算机系担任助理教授，之后获终身教职。',['leiliCV','leiliCMU']],
   ['leili-cmu','leili','ucsb','cmu','2023-08','parallel','任教卡内基梅隆','李磊到卡内基梅隆大学语言技术研究所任教','个人履历记载同期兼任加州大学圣巴巴拉分校教职。',['leiliCV','leiliCMU']],
-].map(([id,person,from,to,date,kind,short,title,summary,sourceIds,left])=>({
-  id,person,from,to,date,kind,short,title,summary,sourceIds,...(left?{left}:{}),
+].map(([id,person,from,to,date,kind,short,title,summary,sourceIds,left,eventId])=>({
+  id,person,from,to,date,kind,short,title,summary,sourceIds,...(eventId?{eventId}:{}),...(left?{left}:{}),
 }));
 
 const related=(id,date,lane,type,short,title,summary,org,sourceIds)=>
@@ -203,7 +203,6 @@ export const platformEvents=[
   related('robin-pku','1991','robinli','education','毕业于北大','李彦宏获得北京大学学士学位','毕业后赴布法罗大学继续学习。','pku',['robinPKU','robinBuffalo']),
   related('robin-buffalo','1991','robinli','education','赴布法罗求学','李彦宏到布法罗大学读计算机科学','于 1994 年获得硕士学位。','buffalo',['robinBuffalo','robinPKU']),
   related('robin-rankdex','1999-07-06','robinli','research','取得搜索专利','李彦宏的超文本检索专利获授权','专利说明如何利用网页之间的超链接辅助排序。','infoseek',['rankdexPatent','baiduFounderFiling']),
-  ['baidu-founded','2000-01','baidu','founding','创办百度','李彦宏与徐勇联合创办百度','早期向网站提供中文检索服务。',['baiduFounderFiling','robinBuffalo'],{people:['robinli'],participants:[member('robinli','李彦宏','联合创办人'),{name:'徐勇',role:'联合创办人'}]}],
   related('haifeng-hit-entrance','1989','wanghaifeng','education','入读哈工大','王海峰入读哈工大计算机系','在本科毕业设计中接触机器翻译研究。','hit',['haifengSchoolYears','haifengHIT']),
   related('haifeng-hit-phd','1999-03','wanghaifeng','education','博士毕业','王海峰在哈工大取得计算机专业博士学位','此前在同一所学校获得学士和硕士学位，求学阶段连在一条线上。','hit',['haifengHIT','haifengEarly']),
   related('haifeng-svp','2018-05-18','wanghaifeng','work','出任百度高级副总裁','王海峰出任百度高级副总裁、AI 技术平台体系负责人','管理机器学习、自然语言处理、知识图谱等技术方向。','baidu',['haifengSVP']),
@@ -231,7 +230,6 @@ export const platformEvents=[
   release('ernie-55-flash-preview','2026-11-11','baidu','文心 ERNIE 5.5 Flash Preview','开放预览','百度公布面向助手场景的后训练版本，通过百度智能云千帆提供预览调用。',['ernie55Preview','ernie55Index','baidu2026Q3']),
 
   related('zhang-nankai','2001','zhangyiming','education','入读南开','张一鸣入读南开大学','先学习微电子，后转入软件工程。','nankai',['zhangNankai','zhangCaixin']),
-  ['bytedance-founded','2012-03','bytedance','founding','创办字节跳动','张一鸣与梁汝波等联合创办字节跳动','今日头条在同年推出。',['bytedanceAbout','zhangCEO','zhangCareer'],{people:['zhangyiming'],participants:[member('zhangyiming','张一鸣','联合创办人'),{name:'梁汝波',role:'联合创办人'}]}],
   related('zhang-ceo-handover','2021-05-20','zhangyiming','work','宣布卸任 CEO','张一鸣宣布将卸任字节跳动 CEO','公开信宣布由联合创办人梁汝波接任，双方随后交接。','bytedance',['zhangCEO']),
   related('zhang-nankai-gift','2024-08-20','zhangyiming','education','支持南开数学研究','张一鸣与梁汝波支持南开大学数学研究','南开大学公布两位校友的联合捐赠，用于科研和人才培养。','nankai',['zhangNankaiGift']),
   related('wu-nju','2001-07','wuyonghui','education','毕业于南京大学','吴永辉获南京大学计算机科学与工程学士学位','毕业后在微软上海从事技术工作。','nju',['wuEarly']),

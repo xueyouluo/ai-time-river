@@ -260,7 +260,7 @@ export const notableChanges=[
   ['brown-openai','tombrown','grouper','openai','2016','move','加入 OpenAI','Tom Brown 加入 OpenAI','早年在 MIT 学习计算认知科学，后任职 MoPub，联合创办 Grouper 并任 CTO。加入 OpenAI 后参与人类反馈强化学习研究。',['brownEarly','brownTeam','brownRLHF','brownReturn'],'2014-06'],
   ['brown-google','tombrown','openai','google','2017-12','move','任职 Google Brain','Tom Brown 转入 Google Brain','Google Research 记录其署名研究。节点月份按可核对的论文首次公开时间。',['brownGoogle','brownReturn']],
   ['brown-openai-return','tombrown','google','openai','2018','resume','回到 OpenAI','Tom Brown 回到 OpenAI','回归后领导 GPT-3 的工程开发。',['brownReturn','brownIPO']],
-  ['brown-anthropic','tombrown','openai','anthropic','2021-01','move','联创 Anthropic','Tom Brown 联合创办 Anthropic','与 Dario、Daniela Amodei 等创办 Anthropic，之后负责算力组织。',['brownIPO','brownLeadership']],
+  ["brown-anthropic","tombrown","openai","anthropic","2021-01","move","联创 Anthropic","Tom Brown 联合创办 Anthropic","与 Dario、Daniela Amodei 等创办 Anthropic，之后负责算力组织。",["brownIPO","brownLeadership"],null,"anthropic-start"],
   ['silver-deepmind','dsilver','ucl','deepmind','2013','parallel','加入 DeepMind','David Silver 加入 DeepMind','在 UCL 任教期间加入 DeepMind，后来领导强化学习团队。',['silverBio','silverCareer']],
   ['silver-ineffable','dsilver','deepmind','ineffable','2026-01-16','move','出任 Ineffable 董事','David Silver 出任 Ineffable Intelligence 董事','英国公司注册文件记载其董事就任日。公司随后公开亮相，Silver 担任创办人兼 CEO。',['silverRegistry','silverLaunch','silverBio']],
   ['jumper-deshaw','jumper','cambridge','deshawresearch','2008','move','加入 D. E. Shaw','John Jumper 转向计算蛋白质研究','从剑桥理论物理硕士毕业后，在 D. E. Shaw Research 从事计算模拟。',['jumperCV','jumperChicago']],
@@ -270,10 +270,10 @@ export const notableChanges=[
   ['linjunyang-pragmatik','linjunyang','alibaba','pragmatik','2026-08-12','move','公布 Pragmatik Labs','林俊旸公开宣布创办 Pragmatik Labs','2026 年 3 月卸任 Qwen 团队职务，8 月公布新公司，方向为数字和物理智能体。',['linPragmatik','linPragmatikAnnouncement'],'2026-03'],
   ['luo-damo','luofuli','pku','alibaba','2020','move','加入达摩院','罗福莉从北大毕业后加入阿里达摩院','从计算语言学研究转向预训练语言模型，后合作发表 VECO。',['luoPku2020','luoDeepseekCareer','vecoPaper']],
   ['luo-highflyer','luofuli','alibaba','highflyer','2022','move','加入幻方量化','罗福莉加入幻方量化','在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。',['luoDeepseekCareer']],
-  ['luo-deepseek','luofuli','highflyer','deepseek','2024-05-07','join','参与 DeepSeek-V2','罗福莉列入 DeepSeek-V2 贡献名单','此前在 DeepSeek 母公司幻方量化任职。节点日期为首次可核对的 DeepSeek-V2 技术报告公开日期。',['luoDeepseekCareer','deepseekV2Luo']],
-  ['luo-xiaomi','luofuli','deepseek','xiaomi','2026-01-06','move','参与小米 MiMo','罗福莉列为小米 MiMo-V2-Flash 核心贡献者','日期取报告首次公开日，后续报告版本及北大资料确认署名与 MiMo 团队经历。',['mimoFlashArxiv','mimoFlashReport','luoXiaomiLead']],
-].map(([id,person,from,to,date,kind,short,title,summary,sourceIds,left])=>({
-  id,person,from,to,date,kind,short,title,summary,sourceIds,...(left?{left}:{}),
+  ["luo-deepseek","luofuli","highflyer","deepseek","2024-05-07","join","参与 DeepSeek-V2","罗福莉列入 DeepSeek-V2 贡献名单","此前在 DeepSeek 母公司幻方量化任职。节点日期为首次可核对的 DeepSeek-V2 技术报告公开日期。",["luoDeepseekCareer","deepseekV2Luo"],null,"deepseek2"],
+  ["luo-xiaomi","luofuli","deepseek","xiaomi","2026-01-06","move","共同公开MiMo-V2-Flash报告","罗福莉参与的MiMo-V2-Flash技术报告公开","罗福莉已于2025年12月17日作为MiMo负责人登台演讲；2026年1月6日是其参与模型的技术报告首次公开日，后续报告版本列出核心贡献者及通讯作者。此节点不表示她当天才加入小米。",["mimoFlashArxiv","mimoFlashReport","luoXiaomiLead","enrLlmChinaLuoFirstSpeech"],null,"xiaomi-mimo-v2-flash-report"],
+].map(([id,person,from,to,date,kind,short,title,summary,sourceIds,left,eventId])=>({
+  id,person,from,to,date,kind,short,title,summary,sourceIds,...(eventId?{eventId}:{}),...(left?{left}:{}),
 }));
 
 const education=(id,date,lane,short,title,summary,org,sourceIds)=>

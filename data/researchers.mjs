@@ -192,8 +192,8 @@ export const researchPositions = [
 ].map(([person,org,start,end,role,sourceIds])=>({person,org,start,end,role,sourceIds}));
 
 export const researchChanges = [
-  ['alex-dnn','2012','alex','toronto','dnnresearch','parallel','联合创办 DNNresearch','多伦多大学项目成员联合创立公司。',['alexToronto','alexCHM']],
-  ['alex-google','2013-03','alex','dnnresearch','google','move','DNNresearch 被收购后进入 Google','本人履历列出 2013 年 3 月开始在 Google 工作。',['alexBio','alexToronto']],
+  ["alex-dnn","2012","alex","toronto","dnnresearch","parallel","联合创办 DNNresearch","多伦多大学项目成员联合创立公司。",["alexToronto","alexCHM"],null,"hinton-dnnresearch"],
+  ["alex-google","2013-03","alex","dnnresearch","google","move","DNNresearch 被收购后进入 Google","本人履历列出 2013 年 3 月开始在 Google 工作。",["alexBio","alexToronto"],null,"hinton-google"],
   ['alex-dessa','2018-06-11','alex','google','dessa','move','离开 Google 后担任 Dessa 技术顾问','Google 任职结束于 2017 年 9 月，Dessa 在 2018 年 6 月宣布其加入。',['alexBio','alexDessa']],
   ['jiadeng-stanford','2012-07','jiadeng','princeton','stanford','move','在斯坦福做博士后','在普林斯顿完成博士学业后，加入斯坦福视觉实验室。',['jiaDengCV','jiaDengAlumni']],
   ['jiadeng-google','2013-10','jiadeng','stanford','google','move','转入 Google 做博士后咨询研究','本人履历记载 2013 年 10 月转入 Google。',['jiaDengCV']],
@@ -216,7 +216,7 @@ export const researchChanges = [
   ['jiansun-megvii','2016-07','jiansun','msra','megvii','move','转任旷视首席科学家','离开微软亚洲研究院，加入旷视并领导研究院。',['jiansunXJTU','jiansunPrize']],
   ['xiangyu-megvii','2017','xiangyu','xjtu','megvii','move','博士毕业后加入旷视','进入旷视研究院，从事视觉基础模型研发。',['xiangyuXJTU','xiangyuXJTU2023']],
   ['shaoqing-msra','2014','shaoqing','ustc','msra','parallel','在博士阶段参与微软亚研工作','中国科大与微软亚研联合培养博士生，在微软参与视觉研究。',['shaoqingUSTC','msraTeam']],
-  ['shaoqing-ustc-undergrad','2007-09','shaoqing','bengbu2','ustc','move','从蚌埠二中进入中国科大','2007 年高中毕业，9 月进入中国科大攻读信息安全本科。',['shaoqingEarly','shaoqingUSTC']],
+  ["shaoqing-ustc-undergrad","2007-09","shaoqing","bengbu2","ustc","move","从蚌埠二中进入中国科大","2007 年高中毕业，9 月进入中国科大攻读信息安全本科。",["shaoqingEarly","shaoqingUSTC"],null,"shaoqing-ustc-entry"],
   ['shaoqing-momenta','2016-09','shaoqing','msra','momenta','move','博士毕业后联合创办 Momenta','结束联合培养博士阶段后开始自动驾驶创业。',['shaoqingUSTC']],
   ['shaoqing-nio','2020-08','shaoqing','momenta','nio','move','从 Momenta 转入蔚来','本人履历列出 2020 年 7 月结束 Momenta 阶段、8 月加入蔚来。',['shaoqingUSTC']],
   ['shaoqing-ustc','2025-09','shaoqing','nio','ustc','parallel','在中国科大任讲席教授','中国科大主页同时列出蔚来和大学两段经历。',['shaoqingUSTC']],
@@ -231,7 +231,7 @@ export const researchChanges = [
   ['devlin-microsoft','2014','devlin','bbn','microsoft','move','从 BBN 加入微软研究院','在微软研究院继续研究机器翻译。',['devlinUMD','devlinStanford']],
   ['devlin-google','2017','devlin','microsoft','google','move','从微软研究院加入 Google','随后在 Google 参与 BERT 等研究。',['devlinStanford','googleBert']],
   ['karen-microsoft','2024-03-19','karen','inflection','microsoft','move','从 Inflection 加入 Microsoft AI','微软宣布其担任 Microsoft AI 首席科学家。',['karenMicrosoft']],
-].map(([id,date,person,from,to,kind,title,summary,sourceIds,left])=>({id,date,person,from,to,kind,short:title,title,summary,sourceIds,...(left?{left}:{})}));
+].map(([id,date,person,from,to,kind,title,summary,sourceIds,left,eventId])=>({id,date,person,from,to,kind,short:title,title,summary,sourceIds,...(eventId?{eventId}:{}),...(left?{left}:{})}));
 
 export const researchBioEvents = [
   ['jiansun-birth','1976-10','jiansun','life','出生','孙剑出生','旷视公开招股材料记载其出生年月为 1976 年 10 月。',['jiansunFiling','jiansunBirth']],

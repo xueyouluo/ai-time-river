@@ -5,6 +5,8 @@
   const {people,groups,sources,meta}=data;
   const events=data.events;
   const recordsById=new Map(events.map(record=>[record.id,record]));
+  for(const change of data.careerChanges)if(change.eventId&&recordsById.has(change.eventId))
+    recordsById.set(change.id,recordsById.get(change.eventId));
   const alexnet=recordsById.get('alexnet-ilsvrc-win');
   const peopleById=new Map(people.map(person=>[person.id,person]));
   const history=JSON.parse(document.getElementById('ad-history').textContent);
@@ -228,8 +230,7 @@
       find('.rv-detail-meta').append(ageLabel);
     }
     find('#river-detail-title').textContent=eventDisplayTitle(record,peopleById);
-    const branch=branches.get(record.branch);
-    find('.rv-detail-branch').innerHTML=branch?branchDiagram(branch,orgs):'';
+    find('.rv-detail-branch').innerHTML=eventCareerChanges(record,branches).map(branch=>branchDiagram(branch,orgs)).join('');
     find('.rv-detail-body p').textContent=record.summary+(record.place?'　地点：'+record.place:'')+
       (record.dateEvidence?'　'+eventDateEvidenceText(record):'')+(age?.note?'　'+age.note:'');
     const creditBlock=find('.rv-record-credit');

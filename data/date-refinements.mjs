@@ -24,11 +24,7 @@ export const dateEventUpdates = {
   'andrew-mit-master':verified('1998-09','MIT 硕士学位论文封面标注 September 1998；8 月 20 日是论文提交日，不作为学位授予日。',['dateNgThesis']),
   'shane-usi-phd':verified('2008-06','博士论文封面为 June 2008，签署页载论文于 2008 年 6 月 17 日获接受；保留到月，不将接受日等同于授予日。',['reviewShaneThesis']),
   'tang-mit-phd':estimated('1996-05','MIT / WHOI 博士论文封面标注 May 1996、提交日为 5 月 28 日；用论文完成月份约定位博士毕业阶段，学位实际授予月份未确认。',['dateTangThesis']),
-  'lenet':verified('1998-11','IEEE 期刊官网明确列出论文发表于 November 1998。',['dateLeNet']),
-  'lecun-lenet':verified('1998-11','与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。',['dateLeNet']),
-  'bengio-lenet':verified('1998-11','与机构节点相同的 LeNet 论文，采用 IEEE 所列 November 1998 发表月份。',['dateLeNet']),
-  'nlm':verified('2003-02','JMLR 原始论文目录标注 3(Feb):1137–1155, 2003。',['nlm']),
-  'bengio-nlm':verified('2003-02','与机构节点相同的论文，JMLR 原始目录标注 2003 年 2 月。',['nlm']),
+
   'adaptive-moe':verified('1991-03','出版方期刊记录为 Neural Computation 3(1), March 1991。',['dateMoE']),
   'jia-caffe':verified('2014-06-20','arXiv 原始记录的 v1 提交日期为 20 Jun 2014；此处是论文公开日期，不是框架首次开源日期。',['caffe'],{summary:'Caffe 论文于 2014 年 6 月 20 日提交 arXiv；本节点记录论文公开，不是框架最早开源日期。'}),
   'zhou-apollo':verified('2014-10','USENIX 出版引文明确为 October 2014，页面另载论文 10 月 6 日开放；不用页面上与会期冲突的 8 月录入时间。',['zhouOSDI']),
@@ -40,8 +36,7 @@ export const dateEventUpdates = {
   // unsourced job changes and missing academic years are not filled by this rule.
   'wang-tsinghua':autumn(1996),
   'wang-master':autumn(2000),
-  'jia-tsinghua':autumn(2002),
-  'jia-tsinghua-entry':autumn(2002),
+
   'liang-zju':autumn(2002),
   'yang-tsinghua':autumn(2011),
   'tangjie-tsinghua':autumn(2002),

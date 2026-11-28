@@ -57,10 +57,12 @@ function environment({failFetch=false,empty=false,failMp4=false}={}){
   replace('fetch',async()=>({ok:!failFetch,arrayBuffer:async()=>new ArrayBuffer(1)}));
   replace('requestAnimationFrame',callback=>{const id=++state.nextFrame;state.frames.set(id,callback);return id;});
   replace('cancelAnimationFrame',id=>state.frames.delete(id));
-  const chapter={artwork:'study',label:'学习',title:'共同事件',caption:'共享摘要',date:'2020',dateLabel:{text:'2020'},calendarTime:1,at:0,emotion:{polarity:'positive',intensity:1}};
+  const chapter={artwork:'study',label:'学习',title:'共同事件',caption:'共享摘要',date:'2020',dateLabel:{text:'2020'},calendarTime:1,at:0,emotion:{polarity:'positive',intensity:1},
+    affiliation:{label:'当时所在',text:'测试大学'}};
   const story={subjectRecord:{label:'测试人物',name:'测试人物'},kind:'person',chapters:[chapter],duration:2,loops:2,loopStart:.015,loopEnd:37.3876};
   const controller=new AbortController();
-  const options={story,frameAt:time=>({time,index:0,bars:[],beat:time*2,chapterProgress:time/2}),paintChart(){},
+  const options={story,frameAt:time=>({time,index:0,bars:[],beat:time*2,chapterProgress:time/2,
+    movingAverages:[{period:5,color:'#e4c678',value:12.34},{period:10,color:'#78bdc9',value:11.23},{period:20,color:'#ad94d6',value:null}]}),paintChart(){},
     assets:{study:'memory:study'},icons:{study:['📚','求学'],research:['🔬','研究']},portrait:'memory:portrait',audioURL:'memory:audio',
     signal:controller.signal,audioContext:audio,monitor:false};
   return {state,audio,options,controller,restore(){for(const [name,descriptor] of original){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}};
@@ -76,6 +78,8 @@ test('complete export contains audio and video and waits for the final recorder 
     assert.equal(env.state.source.loop,true);assert.equal(env.state.source.loopStart,.015);
     assert.equal(env.state.start[2],2);
     assert(env.state.texts.includes('学习'));
+    assert(env.state.texts.includes('当时所在'));assert(env.state.texts.includes('测试大学'));
+    for(const value of ['MA5 12.34','MA10 11.23','MA20 —'])assert(env.state.texts.includes(value));
     assert(!env.state.texts.some(text=>/正面|负面|中性/.test(text)),'Editorial sentiment stays in data, not on the video');
     env.state.source.onended();
     const result=await work;

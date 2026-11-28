@@ -66,8 +66,8 @@
   }
 
   function eventEntry(subject,record) {
-    const change=branches.get(record.branch);
-    const path=change?branchDiagram(change,orgs):'';
+    const path=eventCareerChanges(record,branches,peopleById.has(subject.id)?subject.id:undefined)
+      .map(change=>branchDiagram(change,orgs)).join('');
     const confluence=visibleEvents.has(record.id)&&confluencePeople(record,peopleById).length?
       `<a class="ad-confluence-link" href="#river-event/${record.id}" data-almanac-link>在时间之河看交汇 ↗</a>`:'';
     const related=[...new Set([record.lane,...(record.relatedOrganizations||[])])].filter(id=>

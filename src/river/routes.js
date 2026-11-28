@@ -30,6 +30,7 @@ function riverScale(start,end,baseRate,windows) {
 }
 
 function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor,meta}) {
+  if(anchor)anchor=events.find(record=>record.id===(branches.get(anchor.id)?.eventId||anchor.id))||anchor;
   const members=record=>displayParticipants(record,people).map(member=>member.person).filter(person=>people.has(person));
   const related=new Map(events.map(record=>[record.id,members(record)]));
   const organizations=subjectIds.filter(id=>orgs.has(id));
@@ -57,9 +58,8 @@ function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor
   }).filter(({record,time})=>time>=start&&time<=end)
     .sort((a,b)=>a.time-b.time||Number(people.has(a.record.lane))-Number(people.has(b.record.lane)))
     .filter(node=>{
-      const {record,time,persons,change}=node;
-      const key=!change&&persons.length>1?JSON.stringify([time,record.type,[...record.sourceIds].sort(),[...persons].sort()]):record.id;
-      if(seen.has(key) && record!==anchor) return false;
+      const key=node.record.id;
+      if(seen.has(key)) return false;
       seen.add(key);
       return true;
     });

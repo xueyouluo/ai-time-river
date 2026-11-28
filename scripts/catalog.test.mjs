@@ -9,6 +9,8 @@ import vm from 'node:vm';
 import {events,positions,meta,groups,people,careerChanges,sources} from '../data/catalog.mjs';
 import {dateEventUpdates,datePositionUpdates,refineEventDate} from '../data/date-refinements.mjs';
 import {completionEvents} from '../data/profile-completion.mjs';
+import {curateCatalog} from '../data/person-selection.mjs';
+import {readBuiltData} from './lib/built-data.mjs';
 
 const project=fileURLToPath(new URL('..',import.meta.url));
 const folder=mkdtempSync(join(tmpdir(),'aimap-catalog-'));
@@ -16,8 +18,10 @@ after(()=>rmSync(folder,{recursive:true,force:true}));
 execFileSync(process.execPath,['scripts/build.mjs','--page',join(folder,'index.html')],{cwd:project});
 execFileSync(process.execPath,['scripts/review-profiles.mjs'],{cwd:project});
 const html=readFileSync(join(folder,'index.html'),'utf8');
-const embedded=id=>JSON.parse(html.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)</script>'))[1]);
+const runtime=readFileSync(join(folder,'assets/river-runtime.js'),'utf8');
+const payload=readBuiltData(folder),embedded=id=>payload[id];
 const main=embedded('aa-data'),history=embedded('ad-history');
+const curated=curateCatalog({events,positions,meta,groups,people,careerChanges,sources});
 const birth=record=>record.type==='life'&&record.short==='出生';
 const educationLabel=vm.runInNewContext(readFileSync(join(project,'src/almanac-labels.js'),'utf8')+'\nalmanacRecordLabel;');
 const schools=new Map(groups.map(org=>[org.id,org]));
@@ -62,7 +66,7 @@ test('every person has a credited local photo bundled into the preview',()=>{
     const credit=credits[person.id];
     assert(credit?.author?.trim(),`Missing portrait author: ${person.name}`);
     assert.equal(new URL(credit.url).protocol,'https:');
-    assert(html.includes(`"${person.id}":"./assets/people/${person.id}.webp"`),`Fallback portrait: ${person.name}`);
+    assert(runtime.includes(`"${person.id}":"./assets/people/${person.id}.webp"`),`Fallback portrait: ${person.name}`);
     const photo=readFileSync(join(folder,'assets/people',person.id+'.webp'));
     assert.equal(photo.subarray(0,4).toString(),'RIFF',`Invalid photo: ${person.name}`);
     assert.equal(photo.subarray(8,12).toString(),'WEBP',`Invalid photo: ${person.name}`);
@@ -71,7 +75,7 @@ test('every person has a credited local photo bundled into the preview',()=>{
 });
 
 test('every sourced birth within the main date range survives the standalone build',()=>{
-  const expected=events.filter(record=>birth(record)&&record.date>=String(meta.displayStart));
+  const expected=curated.events.filter(record=>birth(record)&&record.date>=String(meta.displayStart));
   assert(expected.length>=11);
   for(const record of expected) assert(main.events.some(item=>item.id===record.id),record.id+' was hidden');
   // A legacy biography-only flag must not hide an in-range birth.
@@ -79,7 +83,7 @@ test('every sourced birth within the main date range survives the standalone bui
 });
 
 test('births before 1980 stay available in profiles with their original dates',()=>{
-  for(const record of events.filter(record=>birth(record)&&record.date<String(meta.displayStart))){
+  for(const record of curated.events.filter(record=>birth(record)&&record.date<String(meta.displayStart))){
     assert(!main.events.some(item=>item.id===record.id));
     assert(history.events.some(item=>item.id===record.id&&item.date===record.date));
   }
@@ -89,7 +93,7 @@ test('estimated admissions remain qualified in timeline and profile data, separa
   const review=JSON.parse(readFileSync(join(project,'data/profile-review.json'),'utf8'));
   const estimates=events.filter(record=>record.dateEvidence?.kind==='estimated');
   assert.equal(review.biographyReview.estimatedAdmissionEvents,estimates.length);
-  for(const record of estimates){
+  for(const record of estimates.filter(record=>curated.people.some(person=>person.id===record.lane))){
     const pool=record.date<String(meta.displayStart)?history.events:main.events;
     const built=pool.find(item=>item.id===record.id);
     assert(built,record.id+' missing from page');
@@ -178,8 +182,9 @@ test('refined dates retain original precision, provenance and their published so
     for(const ref of record.dateEvidence.sourceIds){
       assert(record.sourceIds.includes(ref),id);assert(sources[ref]?.url.startsWith('https://'),id);
     }
-    const built=main.events.find(item=>item.id===id)||history.events.find(item=>item.id===id);
-    assert.deepEqual(built.dateEvidence,record.dateEvidence,id+' dropped provenance during build');
+    const built=[...main.events,...history.events].find(item=>item.id===id);
+    if(curated.events.some(record=>record.id===id))assert.deepEqual(built.dateEvidence,record.dateEvidence,id+' dropped provenance during build');
+    else assert.equal(built,undefined,id+' should stay outside the curated view');
     if(patch.kind==='inferred') assert.equal(record.precision,'month',id+' invented an exact day');
   }
   assert.equal(events.find(record=>record.id==='jia-deng-phd').date,'2012-06');
@@ -188,7 +193,7 @@ test('refined dates retain original precision, provenance and their published so
 
 test('reviewed branch dates and source-confirmed career endpoints stay synchronized',()=>{
   for(const change of careerChanges.filter(change=>change.dateEvidence)){
-    const event=events.find(record=>record.branch===change.id);
+    const event=events.find(record=>change.eventId?record.id===change.eventId:record.branch===change.id);
     assert.equal(change.date,event.date,change.id);
     assert.deepEqual(change.dateEvidence,event.dateEvidence,change.id);
   }
@@ -215,7 +220,7 @@ test('short research visits do not falsely imply an earlier doctoral degree',()=
   const branch=careerChanges.find(change=>change.id==='ilya-stanford');
   const event=events.find(record=>record.id===branch.id);
   assert.equal(event.title,branch.title);assert(!event.title.includes('毕业'));
-  assert(!events.find(record=>record.id==='ilya-dnn').summary.includes('博士后'));
+  assert(!careerChanges.find(change=>change.id==='ilya-dnn').summary.includes('博士后'));
 });
 
 test('undated academic facts remain visible in profiles without a synthetic year',()=>{
