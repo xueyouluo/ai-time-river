@@ -60,6 +60,17 @@ test('the timeline defaults to beat playback and has no separate background musi
   assert(readFileSync(join(folder,'assets/two-note-drive.mp3')).equals(readFileSync(join(project,'src/assets/two-note-drive.mp3'))));
 });
 
+test('the bundled river loads its beat module from the page assets at root and nested paths',()=>{
+  const [,specifier]=runtime.match(/import\((.+?)\),ready/);
+  for(const baseURI of ['https://example.test/','https://example.test/preview/index.html']){
+    const scriptURL=new URL('./assets/river-runtime.js',baseURI);
+    const requested=vm.runInNewContext(specifier,{URL,document:{baseURI}});
+    const moduleURL=new URL(requested,scriptURL);
+    assert.equal(moduleURL.href,new URL('./assets/river-beat.mjs',baseURI).href);
+    assert(readFileSync(join(folder,'assets/river-beat.mjs')).length>0);
+  }
+});
+
 test('every person has a credited local photo bundled into the preview',()=>{
   const credits=JSON.parse(readFileSync(join(project,'src/river/assets/portraits.json'),'utf8'));
   for(const person of main.people){

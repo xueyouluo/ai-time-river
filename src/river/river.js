@@ -84,7 +84,7 @@
     let audio;
     try{
       audio=new AudioContext();beatContext=audio;const ready=audio.resume();
-      const [module]=await Promise.all([import('./assets/river-beat.mjs'),ready]);
+      const [module]=await Promise.all([import(new URL('./assets/river-beat.mjs',document.baseURI)),ready]);
       if(attempt!==beatBoot)return;
       beatPlayer=module.createRiverBeatPlayer({timeline,getScope:()=>scope,timing:JSON.parse(document.getElementById('kc-data').textContent),
         onProjection:value=>{beatProjection=value;timeline.flowOffset=null;updateTime(position,true,active);},
