@@ -815,7 +815,7 @@ export const events = [
 
 // Merge people/source/participant arrays when integrating updates.
 export const updates = {
-  
+
   "karpathy-return": {
     "sourceIds": [
       "enrLlmWestKarpathyAutobio"

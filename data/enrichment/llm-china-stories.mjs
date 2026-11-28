@@ -69,8 +69,8 @@ export const events=[
 
 // Apply to the existing occurrence: actual dates and career choices, not clones.
 export const updates={
- 
- 
+
+
  'yao-universe-anthropic':{date:'2024-10-01',precision:'day',summary:'姚顺宇在本人转行长文中明确，2024年10月1日从物理研究转入Anthropic，先担任驻留研究员，再于2025年3月转为研究科学家。本人CV交叉确认任职阶段。',sourceIds:['enrLlmChinaYaoUniverseEssay','enrLlmChinaYaoUniverseCv'],emotion:{polarity:'neutral',intensity:0,reason:'从理论物理转向AI是主动且重要的职业选择，实际成果另列；不把更换领域直接视为成败。'},spotlight:'从理论物理转向AI研究'},
  'yao-universe-deepmind':{date:'2025-09-29',precision:'day',short:'从Anthropic转入DeepMind',title:'姚顺宇从Anthropic转入Google DeepMind',summary:'姚顺宇本人长文明确9月19日结束Anthropic任职、9月29日加入Google DeepMind；10月6日是反思文章发表日。用实际入职日替代原来公开宣布的月份，不把转职猜测为被辞退。',sourceIds:['enrLlmChinaYaoUniverseEssay','enrLlmChinaYaoUniverseCv'],emotion:{polarity:'neutral',intensity:0,reason:'本人支持的自主职业转换；未采纳对离职原因或剩余保密理由的猜测。'},spotlight:false},
  'yao-rain-princeton':{summary:'姚顺雨于2019年赴普林斯顿攻读博士。本人长访谈回忆，虽最初以视觉方向录取，但已对语言更感兴趣，主动与Karthik Narasimhan交流并转向语言智能体研究。学习起点与同阶段研究转向合在原事件，不另造一次入学。',sourceIds:['enrLlmChinaYaoRainInterview']},

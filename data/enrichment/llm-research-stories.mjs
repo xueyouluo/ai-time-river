@@ -534,7 +534,7 @@ export const updates = {
       "reviewedOn": "2026-11-27"
     }
   },
-  
+
   "jumper-cambridge-mphil": {
     "title": "John Jumper 离开剑桥物理博士项目，转以 MPhil 结束这段训练",
     "short": "离开物理博士轨道",
