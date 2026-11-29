@@ -9,9 +9,12 @@ import {candleConfig} from '../data/candles.mjs';
 import {projectCatalogViews} from './lib/view-data.mjs';
 import {validateReviewedDateChange} from './lib/date-provenance.mjs';
 import {writeResumeBrowserAssets} from './lib/resume-browser-assets.mjs';
+import {validateSubjectEventReviews} from '../data/subject-event-review-schema.mjs';
+import {subjectEventReviewRows} from '../data/subject-event-reviews.mjs';
 
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const data=curateCatalog(catalog);
+validateSubjectEventReviews(data,subjectEventReviewRows);
 const {meta,people,groups,sources,events,resources,positions,careerChanges}=data;
 assert(Number.isInteger(meta.displayStart) && meta.displayStart>=meta.coverageStart && meta.displayStart<meta.coverageEnd);
 const ids=new Set(), lanes=new Set([...groups,...people].map(x=>x.id));
@@ -156,7 +159,7 @@ const [candleTemplate,candleStyles,candleApp]=await Promise.all(
   ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
-const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,createTimelineMilestoneFilter,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,sourceLinkHTML,subjectMonogram,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel,buildPersonLifeIndex,personAgeLabel,isBirthRecord';
+const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,createTimelineMilestoneFilter,eventEmotion,eventSubjectPerspective,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,sourceLinkHTML,subjectMonogram,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel,buildPersonLifeIndex,personAgeLabel,isBirthRecord';
 const candleRuntime=`function initializeCandleView({${candleDependencies}}){\n${candleApp}\n}`;
 const riverRuntime=`{
 const assets=${scriptJSON(images)};

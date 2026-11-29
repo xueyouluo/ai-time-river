@@ -68,16 +68,16 @@ function buildRiverCandleStory(data,config,historyEvents=[]){
   for(let i=0;spare>0;i++,spare--)units[gaps[i%gaps.length].i]++;
   let beat=0,value=12;
   const chapters=nodes.map((node,i)=>{
-    const record=node.record,emotion=eventEmotion(record);
+    const record=node.record,perspective=eventSubjectPerspective(record,{subjectId,people,meta:data.meta}),emotion=perspective.emotion;
     const direction={positive:1,negative:-1,neutral:0}[emotion.polarity];
     const delta=[0,6,16,36][emotion.intensity];
     value+=direction*(direction<0?Math.min(value*.68,delta):delta);
     const artwork=eventArtwork(record,node.change,node.change?index.rolesFor(node.change.person):[]);
-    const label=eventActionLabel(record,people,subjectId);
+    const label=perspective.label;
     if(record.spotlight!==false&&!(typeof record.spotlight==='string'&&record.spotlight.trim()))throw new Error('Missing explicit event importance: '+record.id);
-    const spotlight=record.spotlight===false?'':record.spotlight;
+    const spotlight=record.spotlight===false?'':record.lane===subjectId?record.spotlight:perspective.title;
     const chapter={eventId:record.id,record,date:record.date,dateLabel:eventDateLabel(record),calendarTime:node.time,
-      title:eventDisplayTitle(record,people),label,caption:record.summary,emotion,artwork,
+      title:perspective.title,label,caption:record.summary,emotion,perspective,artwork,
       relations:eventRelations(record,{subjectId,people,...index}),
       affiliation:candleAffiliationAt(data,subjectId,record),
       age:people.has(subjectId)?personAgeLabel(lives.get(subjectId),record,{birthEvent:isBirthRecord(record)&&record.lane===subjectId}):null,
@@ -106,7 +106,9 @@ function buildCandleSeries(story){
     const noise=n=>{const wave=Math.sin(seed*.017+n*12.9898)*43758.5453;return (wave-Math.floor(wave))*2-1;};
     const volatility=2+chapter.emotion.intensity*.68;
     const drift=Math.sin(offset*1.7+seed)*volatility+noise(offset)*volatility*.8;
-    const open=bars.at(-1)?.close??12;
+    // Event bodies show the assessed change. Decorative consolidation cannot
+    // reverse the direction of a positive, negative or neutral event candle.
+    const open=key?(story.chapters[chapterIndex-1]?.value??12):(bars.at(-1)?.close??12);
     const suggested=chapter.value+drift*1.3;
     const direction=open>chapter.value+3?-1:open<chapter.value-3?1:Math.sign(suggested-open)||(noise(offset+19)>=0?1:-1);
     const body=Math.min(6.5,Math.max(Math.abs(suggested-open),1.8+Math.abs(noise(offset+29))*2.4));
@@ -314,7 +316,7 @@ function candlePriceTicks(low,high){
     find('.kc-person-tag').textContent=kind+'走势';
     find('.kc-screen').setAttribute('aria-label',person.label+'经历 K 线演示');
     find('.kc-chart-watermark').textContent=subjectMonogram(person);
-    find('.kc-source-count').textContent=`与时光之河共用 ${story.chapters.length} 条${kind}事件 · 原始日期与情绪共用`;
+    find('.kc-source-count').textContent=`与时光之河共用 ${story.chapters.length} 条${kind}事件 · 日期与来源共用，涨跌按当前主体判断`;
     find('.kc-profile-link').href='#directory/'+person.id;
     find('.kc-profile-link').textContent='查看'+person.label+'完整档案 ↗';
     find('.kc-river-profile').href='#time-river/'+person.id;
@@ -358,8 +360,8 @@ function candlePriceTicks(low,high){
     const latest=frame.bars.at(-1);if(!latest)return;
     const live=frame.liveBar??latest;
     const barWidth=Math.min(48,(right-left)/(view.end-view.start+1)*.64);
-    const up=live.close>=live.open;
-    const color=up?'#fa796c':'#61c7a9',tone=up?'250,121,108':'97,199,169';
+    const up=live.close>=live.open,liveNeutral=live.key&&story.chapters[live.chapterIndex].emotion.intensity===0;
+    const color=liveNeutral?'#d9c48f':up?'#fa796c':'#61c7a9',tone=liveNeutral?'217,196,143':up?'250,121,108':'97,199,169';
     const impact=reduced?0:frame.impact;
     ctx.save();ctx.beginPath();ctx.rect(left,top-12,right-left,bottom-top+13);ctx.clip();
     const glow=ctx.createLinearGradient(0,top,0,bottom);
@@ -375,7 +377,7 @@ function candlePriceTicks(low,high){
     }
     for(const bar of frame.bars){
       if(bar.index<view.start-1)continue;
-      const xx=x(bar.index),rising=bar.close>=bar.open,c=rising?'#fa796c':'#61c7a9';
+      const xx=x(bar.index),rising=bar.close>=bar.open,neutral=bar.key&&story.chapters[bar.chapterIndex].emotion.intensity===0,c=neutral?'#d9c48f':rising?'#fa796c':'#61c7a9';
       const light=candleLightAt(frame,bar,reduced);
       ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=Math.max(1,barWidth*.045);
       ctx.shadowColor=c;ctx.shadowBlur=light.glow;ctx.globalAlpha=light.strokeAlpha;
@@ -391,10 +393,9 @@ function candlePriceTicks(low,high){
     // An event label belongs to the candle that the beat has just triggered.
     const chapter=story.chapters[frame.index],record=records.get(chapter.eventId);
     const keyBar=frame.bars.find(bar=>bar.key&&bar.chapterIndex===frame.index)||latest;
-    const keyUp=series[keyBar.index].close>=keyBar.open;
-    const cardDown=chapter.emotion.polarity==='negative'||!keyUp;
-    const keyColor=cardDown?'#61c7a9':'#fa796c';
-    const keyX=x(keyBar.index),keyTone=cardDown?'97,199,169':'250,121,108';
+    const keyUp=chapter.emotion.polarity!=='negative',cardDown=!keyUp,neutral=chapter.emotion.polarity==='neutral';
+    const keyColor=neutral?'#d9c48f':cardDown?'#61c7a9':'#fa796c';
+    const keyX=x(keyBar.index),keyTone=neutral?'217,196,143':cardDown?'97,199,169':'250,121,108';
     const relation=chapter.relations,relationAge=frame.time-chapter.at;
     // Draw over the callout background, but under its text, so no half-ring is hidden.
     function paintRelationHalo(){
@@ -547,6 +548,10 @@ function candlePriceTicks(low,high){
       find('.kc-event-type').textContent=record.lane===person.id?(story.kind==='person'?'人物事件':'机构事件'):'关联事件';
       find('.kc-evidence h3').textContent=chapter.title;
       find('.kc-evidence p').textContent=record.summary+(chapter.age?.note?'　'+chapter.age.note:'');
+      const perspective=find('.kc-perspective'),score=chapter.perspective.score;
+      perspective.dataset.tone=chapter.emotion.polarity;
+      perspective.querySelector('strong').textContent=(story.kind==='person'?'人物':'机构')+'视角 · '+person.label+' · '+(score>0?'正向':score<0?'负向':'中性')+(score?' · '+['','轻度','中度','显著'][Math.abs(score)]:'');
+      perspective.querySelector('p').textContent=chapter.perspective.reason;
       for(const selector of ['.kc-current-relations','.kc-evidence-relations']){
         const strip=find(selector);strip.innerHTML=eventRelationsHTML(chapter.relations);
         strip.dataset.kind=chapter.relations.kind;strip.hidden=!chapter.relations.kind;

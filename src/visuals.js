@@ -184,6 +184,17 @@ function eventEmotion(record){
   return record.emotion;
 }
 
+function eventSubjectPerspective(record,{subjectId,people,meta={}}){
+  const decision=meta.subjectEventReviews?.[record.id]?.[subjectId];
+  const own=record.lane===subjectId,canonical=eventEmotion(record);
+  const score=decision?.score??(own?(canonical.polarity==='negative'?-1:1)*canonical.intensity:0);
+  const reason=decision?.reason||(own?canonical.reason:'这条事实与当前主体有关，但尚无针对本主体的涨跌判断，暂按中性展示。');
+  return {score,reason,reviewed:Boolean(decision)||own,
+    emotion:decision||!own?{polarity:score>0?'positive':score<0?'negative':'neutral',intensity:Math.abs(score),reason}:canonical,
+    title:decision?.title||eventDisplayTitle(record,people),label:decision?.title||eventActionLabel(record,people,subjectId),
+    kind:people.has(subjectId)?'person':'organization'};
+}
+
 function displayParticipants(record,people) {
   const participants=new Map();
   function add({name,person,role}) {

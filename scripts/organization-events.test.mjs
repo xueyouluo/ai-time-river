@@ -25,9 +25,9 @@ test('other company founding and product facts never become former employer even
     ['att','openai',['enr-western-att-ask-launch']],
   ])for(const id of events){assert(eventIds(owner).includes(id),owner+'/'+id);assert(!eventIds(excluded).includes(id),excluded+'/'+id);}
 });
-test('career arrivals belong to the new institution and retain the full personal record',()=>{
+test('a confirmed same-period transfer can reach both institutions while the full personal fact stays intact',()=>{
   const original=data.events.find(e=>e.id==='schulman-anthropic');
-  assert(eventIds('schulman').includes(original.id));assert(eventIds('anthropic').includes(original.id));assert(!eventIds('openai').includes(original.id));
+  assert(eventIds('schulman').includes(original.id));assert(eventIds('anthropic').includes(original.id));assert(eventIds('openai').includes(original.id));
   assert.equal(original.title,'离开 OpenAI，加入 Anthropic');
   for(const change of data.careerChanges){
     const event=data.events.find(e=>e.id===(change.eventId||change.id));if(!event)continue;

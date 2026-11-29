@@ -20,8 +20,8 @@ const {events,sources,meta}=data;
 const source=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8');
 const helpers=source.slice(0,source.indexOf('(() => {'));
 const shared=['ages.js','event-dates.js','visuals.js','river/routes.js'].map(file=>readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
-const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects}=
-  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,candleSubjects});');
+const {buildRiverCandleStory:makeStory,buildCandleSeries:build,candleFrameAt:frame,candleChapterAt:chapterAt,candleViewportAt:viewport,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,eventSubjectPerspective,candleSubjects}=
+  vm.runInNewContext(shared+'\n'+helpers+'\n({buildRiverCandleStory,buildCandleSeries,candleFrameAt,candleChapterAt,candleViewportAt,candleCalloutLayout,candleHaloLayout,candleLightAt,candleSpotlightAt,candleSpotlightLayout,careerIndex,buildRiverScope,eventDisplayTitle,eventActionLabel,eventRelations,eventDateLabel,eventEmotion,eventSubjectPerspective,candleSubjects});');
 const story=makeStory(data,candleConfig);
 const series=build(story);
 
@@ -205,12 +205,13 @@ test('K-line events, ordering, dates, precision and titles exactly match the sha
     const chapter=story.chapters[i],record=node.record;
     assert.equal(chapter.record,record);
     assert.equal(chapter.date,record.date);
-    assert.equal(chapter.title,eventDisplayTitle(record,people));
-    assert.equal(chapter.label,eventActionLabel(record,people,story.subject));
+    const perspective=eventSubjectPerspective(record,{subjectId:story.subject,people,meta:data.meta});
+    assert.equal(chapter.title,perspective.title);
+    assert.equal(chapter.label,perspective.label);
     assert.deepEqual(chapter.relations,eventRelations(record,{subjectId:story.subject,people,...index}));
     assert.equal(chapter.caption,record.summary);
     assert.equal(chapter.dateLabel.text,eventDateLabel(record).text);
-    assert.deepEqual(chapter.emotion,eventEmotion(record));
+    assert.deepEqual(chapter.emotion,perspective.emotion);
   }
   const sameYear=story.chapters.filter(chapter=>chapter.date==='1984');
   assert.equal(sameYear.length,2);
@@ -307,9 +308,9 @@ test('major event headlines appear on their own cue, use source precision and fa
 test('major-event decisions are independent of emotion and preserve the shared dates',()=>{
   const research=makeStory(data,{...candleConfig,subject:'hinton'});
   const alexnet=research.chapters.find(chapter=>chapter.eventId==='alexnet');
-  assert.equal(alexnet.spotlight,'共同发表 AlexNet');assert.deepEqual(alexnet.emotion,eventEmotion(alexnet.record));
+  assert.equal(alexnet.record.spotlight,'共同发表 AlexNet');assert.equal(alexnet.spotlight,alexnet.perspective.title);assert.deepEqual(alexnet.emotion,alexnet.perspective.emotion);
   const organization=makeStory(data,{...candleConfig,subject:'spacex'});
-  assert.equal(organization.chapters[0].spotlight,'创办 SpaceX');
+  assert.equal(organization.chapters[0].record.spotlight,'创办 SpaceX');assert.equal(organization.chapters[0].spotlight,organization.chapters[0].perspective.title);
   assert.equal(organization.chapters[0].emotion.intensity,2);
   const muted=makeStory({...data,events:events.map(event=>event.id==='jensen-nvidia'?{...event,spotlight:false}:event)},candleConfig);
   const chapter=muted.chapters.find(chapter=>chapter.eventId==='jensen-nvidia');

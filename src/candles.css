@@ -40,3 +40,4 @@
 .kc-paper-toggle {display:flex;align-items:center;gap:7px;min-height:34px;margin-bottom:8px;color:var(--rv-muted);font-size:12px;cursor:pointer}
 .kc-paper-toggle[hidden] {display:none}
 .kc-paper-toggle input {margin:0;accent-color:var(--kc-gold)}
+.kc-perspective{margin-top:14px;padding:11px 12px;border:1px solid #b39d6740;border-radius:7px;background:#b39d6708}.kc-perspective strong{display:block;font-size:11px;font-weight:550;line-height:1.7;color:#d9c48f}.kc-perspective p{margin-top:5px!important;font-size:11px!important;line-height:1.8;color:#a5b6c5}.kc-perspective[data-tone=positive] strong{color:#f28b7e}.kc-perspective[data-tone=negative] strong{color:#79cdb1}

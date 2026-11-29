@@ -117,7 +117,10 @@ function createVideoPainter({canvas,chart,story,images,icons,portrait,paintChart
       ctx.font=`10px ${mono}`;ctx.fillStyle='#938974';ctx.textAlign='left';ctx.fillText(item.dateLabel.text,32,858+i*23);
       lines(item.label,132,856+i*23,376,11,16,1,i?'#9a9e9c':'#dfd8cb');
     });
-    rule(934);text('一次转折，下一段历程。',32,946,10,'#8a8f90');
+    rule(934);
+    const perspective=chapter.perspective;
+    const footer=!ending&&perspective?(story.kind==='person'?'人物':'机构')+'视角 · '+story.subjectRecord.label+' · '+(perspective.score>0?'正向':perspective.score<0?'负向':'中性')+' · 叙事示意':'一次转折，下一段历程。';
+    lines(footer,32,946,390,9,12,1,'#8a8f90');
     for(let i=0;i<4;i++){ctx.fillStyle=i===Math.floor(frame.beat)%4?'#e7c78e':'#62645f';ctx.fillRect(447+i*8,949,4,i===Math.floor(frame.beat)%4?8:4);}
     text('BEAT',508,948,8,'#93968b',400,'right');
   };
