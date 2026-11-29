@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {validateResumeDate,mergeResumeCatalog} from './resume-catalog.mjs';
 import {eventReviewFingerprint,validateEventReviews} from '../../data/event-review-schema.mjs';
 import {addResumeEarlyLife} from './resume-early-life.mjs';
+import {validateResumeSubjectReviews,refreshResumeSubjectReviews} from './resume-subject-reviews.mjs';
 
 const types=new Set(['life','education','work','research','product','founding','award','finance']);
 const trim=value=>String(value??'').trim();
@@ -65,6 +66,7 @@ function synchronizeBoundaries(pack,old,event){
 // One user action validates a complete private package before any file changes.
 export function applyResumeOperation(original,operation,base){
   validateEventReviews(original.facts.events,original.eventReviewRows);
+  validateResumeSubjectReviews(base,original);
   const pack=structuredClone(original),date=today(),person=pack.facts.people[0].id;
   pack.undatedRecords=pack.undatedRecords.map((row,i)=>({...row,id:row.id||pack.namespace+'-pending-'+i}));
   const records=editableResume(pack),old=records.find(r=>r.id===operation.id);
@@ -125,7 +127,7 @@ export function applyResumeOperation(original,operation,base){
       if(old)suppress(old);detach(id);
       pack.undatedRecords.push({id,title,summary,short:trim(data.short)||title,type:data.type,reason:'本人保留事件，时间待补充',sourceIds:[src],...(organizations[0]?{org:organizations[0]}:{}),...provenance});
     }else{
-      const record={id,date:when,precision:precision(when),lane:person,type:data.type,short:trim(data.short)||title,
+      const record={id,date:when,precision:precision(when),lane:person,type:data.type,short:trim(data.short)||(old?.title===title?old.short:title),
         title,summary,people:[person],relatedOrganizations:organizations,sourceIds:[src],...provenance};
       if(oldDerived&&!estimated)record.short=record.short.replace(/（估计）|\(估计\)/g,'').trim();
       if(data.type==='life'&&(old?.short==='出生'||/出生/.test(title)))record.short='出生';
@@ -210,7 +212,7 @@ export function applyResumeOperation(original,operation,base){
   for(const position of pack.facts.positions){
     validateResumeDate(position.start);if(position.end!==null){validateResumeDate(position.end);assert(position.start<=position.end||position.start.startsWith(position.end+'-'),'开始时间不能晚于结束时间，请同时检查关联履历');}
   }
-  const result=refreshResumeEarlyLife(pack);
+  const result=refreshResumeSubjectReviews(original,refreshResumeEarlyLife(pack),base);
   for(const change of result.facts.careerChanges){
     assert(change.from!==change.to,'职业转向前后的机构相同，请改为普通调岗事件');
     const event=result.facts.events.find(e=>e.id===change.eventId);assert(event,'职业流转缺少对应事件');

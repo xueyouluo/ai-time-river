@@ -24,5 +24,9 @@
     {"eventId": "college-end", "score": 1, "spotlight": false, "reason": "完成学习阶段为正面叙事建议，普通展示。"},
     {"eventId": "personal-project", "score": 1, "spotlight": "开始自己的生活记录项目", "reason": "主动探索个人项目，建议正面并突出起点，不声称已经成功上线。"}
   ],
+  "subjectReviews": [
+    {"eventId": "college-start", "subjectId": "example-college", "score": 0, "title": "示例大学接收林晓为本科生", "reason": "只记录一名学生入学，没有学校整体获得显著收益的依据，机构视角保持中性。"},
+    {"eventId": "college-end", "subjectId": "example-college", "score": 0, "title": "林晓结束在示例大学的本科学习", "reason": "本人完成学习阶段不代表学校的经营或学术表现出现可判断的变化，机构视角保持中性。"}
+  ],
   "warnings": []
 }

@@ -14,6 +14,7 @@ export function resumeExtractionPrompt(organizations){
  "careerChanges":[{"id":"career-change","eventId":"对应 events 中的 id","date":"2017-04","from":"旧机构id","to":"新机构id","kind":"move","left":"2017-04","sourceIds":["对应来源id"]}],
  "undatedRecords":[{"title":"无独立日期的项目名称","org":"对应机构id","summary":"项目内容","reason":"原文未列项目日期，不能继承任职区间","sourceIds":["对应来源id"]}],
  "reviews":[{"eventId":"study-start","score":0,"spotlight":false,"reason":"根据这条事实解释情绪和是否突出；仅为AI叙事建议，不是本人的主观感受或人生评分"}],
+ "subjectReviews":[{"eventId":"study-start","subjectId":"school-a","score":0,"title":"学校接收一名新生","reason":"本人入学不能直接推断学校的整体收益，机构视角保持中性"}],
  "warnings":[]
 }
 规则：
@@ -24,7 +25,7 @@ export function resumeExtractionPrompt(organizations){
 5. positions 是教育和任职区间；projects 完整保留每个项目自己的起止时间、目标与成果。无日期项目同时进入 undatedRecords，有开始时间的项目可以产生开始事件，不能因同公司多个项目制造多份任职。项目期间处在任职区间内是正常关系，不应报日期冲突。确实无法确定任职边界的阶段保留待确认。
 6. 论文只有会议年份时用年精度，不推测发表月日、作者顺序或完整作者列表；不用 paper 字段制造未列出的署名。比赛周期不等于颁奖日期，可以按原文支持的赛事年份记录参赛/成绩，明确年份含义。
 7. 事件 type 只允许 education/work/founding/research/product/award/life/finance。标题写谁做了什么。项目开始不能写成成果上线，未列上线日期则只在摘要说明成果。
-8. reviews 与 events 一一对应，不能缺省。score 整数 -3 到 3；正数为正面，0 中性，负数负面，绝对值为强度。spotlight 必须是 <=60字的具体动作标题或 false，不能按强度自动生成。每条 reason 分别说明依据和展示决定；不得按事件类型默认赋分，不得为制造跌势编造挫折。结束任职不自动是失败。
+8. reviews 与 events 一一对应，只评价本人，不能缺省。score 整数 -3 到 3；正数为正面，0 中性，负数负面，绝对值为强度。spotlight 必须是 <=60字的具体动作标题或 false，不能按强度自动生成。每条 reason 分别说明依据和展示决定；不得按事件类型默认赋分，不得为制造跌势编造挫折。结束任职不自动是失败。subjectReviews 为每个实际关联机构单独填写 {eventId,subjectId,score,title,reason}；subjectId 引用 organizations.id，组合唯一，title 为1—160字、reason 为1—800字，分值同为 -3 到 3。无机构时写 []。不能把本人的评分照搬给学校、原公司、新公司；只知道个人入学、捐赠或受挫而无法判断机构影响时，机构用0并解释证据边界。普通人员流动不自动是机构失败，关键人员离任也不代表已测量的经营损失。事实不拆成多条，各机构使用自己的事实标题与理由。relatedOrganizations 只包含实际参与方；careerChanges.left 只按原文填写，明确早于新事件日期的旧雇主不得放在新事件的机构视角里。
 9. 出生和估计经历不能编造。如果原文明确记载出生日期，可以填写 person.birthDate，并必须同时提供同日期、short为出生、type为life且有原文来源的事件；该事件采用中性0和普通展示。没有记载就留 null，推算由独立的标注估计层完成。原文称研究生就保留研究生，不擅自变成硕士学位。微软工程院不能改成微软亚洲研究院。目标要求、完成的成果和技术方法要分开叙述；不能把准确率门槛当成达成指标。
 10. 以下为当前公共库的机构名与 id，仅全名/明确简称完全匹配时可以 existingId 复用；不是同名机构就新建，不要只因同一母公司合并研究所或部门：${JSON.stringify(organizations.map(o=>({id:o.id,name:o.name,label:o.label})))}
 11. 不要为补足节点或 K 线涨跌而重复事实。无日期项目应保留在 undatedRecords，不能硬造事件。描述忠实、简短，事实与叙事判断分开。

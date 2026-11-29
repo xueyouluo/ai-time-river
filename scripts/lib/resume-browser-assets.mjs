@@ -12,12 +12,15 @@ export async function writeResumeBrowserAssets(assetDir){
     'resume-early-life.mjs':'scripts/lib/resume-early-life.mjs',
     'resume-runtime.mjs':'scripts/lib/resume-runtime.mjs',
     'event-review-schema.mjs':'data/event-review-schema.mjs',
+    'subject-event-review-schema.mjs':'data/subject-event-review-schema.mjs',
+    'resume-subject-reviews.mjs':'scripts/lib/resume-subject-reviews.mjs',
   };
   for(const [name,path] of Object.entries(modules)){
     const source=(await readFile(resolve(project,path),'utf8'))
       .replaceAll("'node:assert/strict'","'./resume-platform.mjs'")
       .replaceAll("'node:crypto'","'./resume-platform.mjs'")
-      .replaceAll("'../../data/event-review-schema.mjs'","'./event-review-schema.mjs'");
+      .replaceAll("'../../data/event-review-schema.mjs'","'./event-review-schema.mjs'")
+      .replaceAll("'../../data/subject-event-review-schema.mjs'","'./subject-event-review-schema.mjs'");
     await writeFile(resolve(assetDir,name),source);
   }
   const portable=(await readFile(resolve(project,'src/resume-portable.mjs'),'utf8')).replaceAll('../scripts/lib/','./');

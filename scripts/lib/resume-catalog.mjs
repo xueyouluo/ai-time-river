@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {eventReviewFingerprint,validateEventReviews} from '../../data/event-review-schema.mjs';
+import {subjectReviewFingerprint} from '../../data/subject-event-review-schema.mjs';
+import {resumeSubjectReviewData,validateResumeSubjectReviews} from './resume-subject-reviews.mjs';
 
 export const resumeSchemaVersion=2;
 const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -9,8 +11,13 @@ const types=new Set(['education','work','founding','research','product','award',
 export function resumePublicSnapshot(snapshot){
   const privatePeople=new Set(snapshot.people.filter(row=>row.visibility==='private').map(row=>row.id));
   const privateGroups=new Set(snapshot.groups.filter(row=>row.visibility==='private').map(row=>row.id));
-  const {privateResume,publicDataAsOf,...meta}=snapshot.meta;
-  return {...snapshot,meta:{...meta,asOf:publicDataAsOf||meta.asOf},
+  const {privateResume,publicDataAsOf,subjectEventReviews,organizationEventScopes,...meta}=snapshot.meta;
+  const publicEventIds=new Set(snapshot.events.filter(row=>!privatePeople.has(row.lane)&&!privateGroups.has(row.lane)).map(row=>row.id));
+  const publicMap=map=>Object.fromEntries(Object.entries(map||{}).filter(([id])=>publicEventIds.has(id)));
+  const reviews=publicMap(subjectEventReviews),scopes=publicMap(organizationEventScopes);
+  return {...snapshot,meta:{...meta,asOf:publicDataAsOf||meta.asOf,
+    ...(Object.keys(reviews).length?{subjectEventReviews:reviews}:{}),
+    ...(Object.keys(scopes).length?{organizationEventScopes:scopes}:{})},
     people:snapshot.people.filter(row=>!privatePeople.has(row.id)),groups:snapshot.groups.filter(row=>!privateGroups.has(row.id)),
     sources:Object.fromEntries(Object.entries(snapshot.sources).filter(([,row])=>row.visibility!=='private')),
     events:snapshot.events.filter(row=>!privatePeople.has(row.lane)&&!privateGroups.has(row.lane)),
@@ -128,9 +135,18 @@ export function createResumePackage(extraction,{namespace,pageCount,baseCatalog,
     return {id:namespace+'-'+row.id,title:row.title,org:org(row.org),start:row.start??null,end:row.end??null,ongoing:row.ongoing,
       requirements:row.requirements||[],achievements:row.achievements||[],sourceIds:refs(row)};
   });
-  return {schemaVersion:resumeSchemaVersion,visibility:'private',reviewStatus:'ai_suggested',namespace,
+  const pack={schemaVersion:resumeSchemaVersion,visibility:'private',reviewStatus:'ai_suggested',namespace,
     document:{title:extraction.document?.title||'本人上传简历',contentAsOf,pageCount,sha256:documentHash},
     facts,projects:projectFacts,eventReviewRows:rows,undatedRecords:pending,warnings:extraction.warnings||[]};
+  assert(extraction.subjectReviews===undefined||Array.isArray(extraction.subjectReviews),'subjectReviews 需要是数组');
+  const reviewData=resumeSubjectReviewData(baseCatalog,pack),subjects=new Map(reviewData.groups.map(g=>[g.id,g]));
+  pack.subjectReviewRows=(extraction.subjectReviews||[]).map(row=>{
+    assert(eventIds.has(row.eventId),'机构判断引用了未知事件：'+row.eventId);
+    const subjectId=org(row.subjectId),event=facts.events.find(e=>e.id===namespace+'-'+row.eventId);
+    return [event.id,subjectId,row.score,row.reason,row.title,subjectReviewFingerprint(event,subjects.get(subjectId),reviewData)];
+  });
+  validateResumeSubjectReviews(baseCatalog,pack);
+  return pack;
 }
 
 export function mergeResumeCatalog(base,pack){
@@ -138,6 +154,7 @@ export function mergeResumeCatalog(base,pack){
   assert(['ai_suggested','user_confirmed'].includes(pack.reviewStatus),'Invalid private review status');
   validateEventReviews(pack.facts.events,pack.eventReviewRows);
   const facts=pack.facts,derived=pack.earlyLife?.enabled?pack.earlyLife.events:[],derivedReviews=pack.earlyLife?.enabled?pack.earlyLife.eventReviewRows:[];
+  const subjectViews=validateResumeSubjectReviews(base,pack);
   const allEvents=[...facts.events,...derived],allReviews=[...pack.eventReviewRows,...derivedReviews];
   const births=allEvents.filter(event=>event.type==='life'&&event.short==='出生');
   const confirmedBirths=births.filter(event=>event.dateEvidence?.kind!=='estimated');
@@ -206,7 +223,8 @@ export function mergeResumeCatalog(base,pack){
         endLabel:event.date+'（仅此事件的时间范围）'});
     }
   }
-  return {...base,meta:{...displayMeta,privateResume:{personIds:facts.people.map(p=>p.id),reviewStatus:pack.reviewStatus,
+  return {...base,meta:{...displayMeta,organizationEventScopes:subjectViews.scopes,
+    subjectEventReviews:{...base.meta.subjectEventReviews,...subjectViews.reviews},privateResume:{personIds:facts.people.map(p=>p.id),reviewStatus:pack.reviewStatus,
     timelineStart,
     contentAsOf:pack.document.contentAsOf,estimatedEarlyLifeCount:derived.length,notice:pack.reviewStatus==='user_confirmed'?'私人简历预览 · 本人已确认加入；涨跌为叙事示意':'私人简历预览 · AI 叙事建议尚待本人确认；涨跌为叙事示意'}},
     people:[...base.people,...facts.people],groups:[...base.groups,...facts.groups],sources:{...base.sources,...facts.sources},

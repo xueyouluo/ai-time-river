@@ -44,6 +44,10 @@
 
 公共构建拒绝缺少关联主体判断、缺少机构自身判断、重复、孤立或过期的审阅。新导入的私人记录优先使用本人明确填写的本人评分；未知关联机构影响暂为中性并说明尚未评估，不继承个人的正负分。
 
+私人导入的 Agent 说明使用 `reviews` 保存本人判断，`subjectReviews` 保存 `{eventId, subjectId, score, title, reason}` 形式的机构判断。`subjectId` 使用输入的 `organizations.id`，导入时统一映射到复用的公共机构或带私人命名空间的新机构；事实与任职指纹由网页生成，不由 Agent 填写。私人的独立审阅只合并到本次浏览器视图，不修改公共库。转职旧机构仅在事实确属同一时期离任时出现；已知更早的离任不会移到后来入职或创办的日期。
+
+备份保留独立判断。网页只修改本人评分时，机构判断保持原值；事实、机构或职责上下文变化后，仅清除受影响的机构审阅，转为明确的待评估中性。旧版导入和备份缺少这些判断仍可使用。可将修改后的备份交给 Agent，按最新说明重新整理为导入 JSON；不需要也不允许依赖 Agent 编造内部指纹。
+
 关键事件柱的开盘基准使用上一个事件的示意值，最终实体方向严格对应当前主体评分；中性为持平及金色。整理柱和影线仍只是装饰性示意，不代表新事实或额外判断。
 
 检查：`node scripts/review-subject-events.mjs`。查看不同于原事件判断的条目：`node scripts/review-subject-events.mjs --differences`。回归：`node --test scripts/subject-event-reviews.test.mjs scripts/candles.test.mjs scripts/candles-export.test.mjs scripts/organization-events.test.mjs`。发布前仍需全量测试、构建和实际页面核对。

@@ -21,6 +21,13 @@ test('Agent JSON imports as a private editable draft without changing public dat
   assert.equal(pack.earlyLife.events.length,3);assert(pack.earlyLife.events.every(e=>e.dateEvidence.kind==='estimated'));
   assert.equal(JSON.stringify(base),before);assert.equal(JSON.stringify(input),original);
 });
+test('the copyable Agent instructions contain a schema example accepted by the real importer',async()=>{
+  const skill=await readFile(new URL('../skills/time-river-life/SKILL.md',import.meta.url),'utf8');
+  const input=JSON.parse(skill.match(/```json\n([\s\S]*?)\n```/)[1]);
+  const pack=importPortableResume(input,base,options),event=pack.facts.events[0],group=pack.facts.groups[0];
+  assert.equal(pack.subjectReviewRows.length,1);assert.equal(pack.subjectReviewRows[0][0],event.id);
+  assert.equal(pack.subjectReviewRows[0][1],group.id);assert.equal(pack.subjectReviewRows[0][2],0);
+});
 test('Agent output must have real dates, source references, page count and a review per event',()=>{
   for(const [edit,message] of [
     [e=>{e.events[0].date='1995-02-29';e.events[0].precision='day';},/Invalid resume date/],

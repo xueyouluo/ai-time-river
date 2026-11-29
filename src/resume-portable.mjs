@@ -25,6 +25,7 @@ function packageShape(pack){
   const f=pack.facts;array(f.people,'人物',1);check(f.people.length===1,'每份文件需包含一位本人');
   array(f.groups,'机构',500);array(f.events,'事件');array(f.positions,'区间',500);array(f.careerChanges,'职业转向');
   array(pack.projects,'项目');array(pack.undatedRecords,'待补时间');array(pack.eventReviewRows,'展示建议');
+  if(pack.subjectReviewRows!==undefined)array(pack.subjectReviewRows,'机构视角判断',5000);
   check(f.events.length||pack.earlyLife?.events?.length,'请先提供至少一条有日期的事件');
   check(typeof f.sources==='object'&&f.sources&&!Array.isArray(f.sources),'缺少来源');
   check(Object.keys(f.sources).length<=2000,'来源过多');
@@ -73,6 +74,7 @@ export function importPortableResume(input,base,{namespace,estimateEarlyLife=fal
     check(input.schemaVersion===2,'需要 schemaVersion: 2 的人生数据，请使用网页提供的 Agent 说明重新整理');
     check(typeof input.person?.name==='string'&&input.person.name.trim()&&input.person.name.length<=100,'请填写 person.name（姓名）');
     for(const name of ['events','organizations','positions','projects','careerChanges','undatedRecords','reviews'])array(input[name]||[],name);
+    if(input.subjectReviews!==undefined)array(input.subjectReviews,'subjectReviews',5000);
     check(input.events?.length,'需要至少一条有日期的事件；没有时间的内容放入 undatedRecords');
     const extraction={...input};
     for(const name of ['organizations','positions','projects','careerChanges','undatedRecords','reviews'])extraction[name]||=[];

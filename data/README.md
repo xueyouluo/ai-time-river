@@ -2,7 +2,7 @@
 
 本文说明**当前代码实际使用的格式**，以及新增、修订资料时的编辑要求。时间之河、年表、人物与机构档案、K 线演示共用同一份事件；不要为了卡点效果另建一套人物经历或日期。
 
-事件事实与主体的涨跌解释分开。`event-reviews.mjs` 保留事件原主体的明确审阅；`subject-event-reviews.json` 另存人物／机构各自的 `[eventId, subjectId, score, reason, title, fingerprint]`，机构自身视角也独立检查。公开构建要求每个机构及关联主体都有有效判断，事实或相关任职上下文改变时必须复核，不允许静默复制原事件分数。用户导入履历中的 `reviews.score` 只影响本人，未知关联机构影响先中性处理。命令、覆盖范围和案例见[主体视角审阅](../docs/subject-event-reviews.md)。
+事件事实与主体的涨跌解释分开。`event-reviews.mjs` 保留事件原主体的明确审阅；`subject-event-reviews.json` 另存人物／机构各自的 `[eventId, subjectId, score, reason, title, fingerprint]`，机构自身视角也独立检查。公开构建要求每个机构及关联主体都有有效判断，事实或相关任职上下文改变时必须复核，不允许静默复制原事件分数。用户导入履历中的 `reviews.score` 只影响本人，`subjectReviews` 单独提供机构判断，未知关联机构影响先中性处理。命令、覆盖范围和案例见[主体视角审阅](../docs/subject-event-reviews.md)。
 
 ## 1. 现在标注到什么程度
 
@@ -354,6 +354,8 @@ NODE
 
 Agent JSON 必须包含 `document.pageCount`（PDF 实际页数，文字或口述为 1），有效日期、完整来源引用及逐事件 `reviews`。说明内有完整格式和事实／估计边界，不要求 Agent 生成内部指纹。导入文件最多 3 MiB，每份一位本人。校验未通过不会覆盖已有记录；成功后生成独立本地草稿，编辑并确认才可进入 `my-life.html?local=<uuid>`。时间之河中本人常驻，默认从出生或最早经历开始，K 线共用事件与叙事设置。
 
+`reviews` 只评价本人；`subjectReviews` 是 `{eventId, subjectId, score, title, reason}` 数组，`subjectId` 引用输入的 `organizations.id`，同一事件与机构组合唯一。机构分值为 -3 到 3 的整数，标题 1—160 字、理由 1—800 字；只允许评价本人的真实事件及实际关联机构，不可覆盖公共事件。旧文件可省略，缺少的机构判断明确按待评估中性展示。导入器生成内部 `subjectReviewRows` 和事实／任职指纹，合并到当前浏览器的 `meta.subjectEventReviews`；静态构建不包含个人评分。备份保留独立判断；仅编辑本人分数不改变机构分数，修改事件事实、关联机构或相关职责后清除受影响的判断。转职同一日期的原单位离任和新单位加入可以共用事实、分别判断，明确较早离开的旧雇主不会出现在后续入职事件的机构视角。
+
 `src/resume-portable.mjs` 负责提取文件／备份的导入与私人数据信息投影；`src/resume-local.js` 使用 IndexedDB `time-river-personal` 数据库保存，写操作在同一事务中检查版本、应用操作、保存最近 20 次历史。浏览器构建复用既有 `resume-catalog`、`resume-edit`、`resume-early-life` 和审阅校验，仅通过 `scripts/lib/resume-browser-assets.mjs` 替换平台依赖；浏览器与 Node 的事实指纹一致。公共资料只读，私人数据不写入公共库。
 
 入口可以管理本浏览器记录；编辑页及图表提供 JSON 导出备份。备份为 `{format:"time-river-backup",version:1,package:...}`，保留事实、本人修改、来源、推算依据和展示设置，重新导入仍需本人核对确认。清除网站数据会删除本地记录，换设备需导出后再导入；暂不提供云同步或分享个人图表链接。`local` URL 中的 UUID 只指向当前浏览器的记录，不能用于其他浏览器访问。
@@ -370,6 +372,7 @@ Agent JSON 必须包含 `document.pageCount`（PDF 实际页数，文字或口�
 - `projects`：单独保存项目的起止、`ongoing`、`requirements` 和 `achievements`，不能把目标当成果，也不能将项目结束时间改成任职结束时间。
 - `undatedRecords`：保留无日期项目及待补原因，不制造时间轴或 K 线节点。可在“编辑我的履历”补时间，保存后进入两张图；也可将已有事件时间留空，移回待补充列表。
 - `reviews`：模型逐条返回 `{eventId, score, spotlight, reason}`；`score` 为 -3 到 3，`spotlight` 为具体动作标题或 `false`，不按类型或强度默认赋值。这是待本人确认的叙事建议，不是个人价值或主观情绪评分。
+- `subjectReviews`：按每个实际关联机构分别返回 `{eventId, subjectId, score, title, reason}`，无关联机构写 `[]`；来源不足时给机构中性并说明边界，不沿用本人分值。网站可复制的 Agent 说明和本机提取提示词使用同一契约。
 - 保存包包含 `facts`、`projects`、`eventReviewRows`、`undatedRecords`、`document` 与 `reviewStatus`。转换器基于最终事实生成五项审阅行，复用现有 `validateEventReviews`；修改事件事实后旧指纹失效，不能直接预览。重新核对事实与叙事建议后才能重新生成包，不能只刷新指纹。
 - `至今` 的原始 `end` 保持 `null`。预览投影生成 `endIsDisplayBoundary`、`sourceEnd: null` 和清楚的 `endLabel`，只为现有图表计算截止边界，不生成离职事件。资料更新时间未知时，K 线机构信息标为“该阶段机构”，不声称目前仍在职。不能用 PDF 元数据或执行日期冒充正文资料截止时间。
 - 私人履历人物在时间之河中常驻，占用五个可见主体中的一个位置；其他主体继续轮换。无本人事件、全选超过五人、筛选其他人物或机构、前后拖动时均保留，并显示“我的人生 · 常驻”。不把本人添加成其他人的事件参与者。K 线仍只展示选中主体的真实关联事件。
