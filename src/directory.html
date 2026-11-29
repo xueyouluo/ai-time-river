@@ -8,6 +8,7 @@
           <button type="button" data-directory-kind="people" aria-pressed="true">人物 <span></span></button>
           <button type="button" data-directory-kind="institutions" aria-pressed="false">机构 <span></span></button>
         </div>
+        <select id="directory-type" aria-label="按类型筛选名单"></select>
         <input type="search" id="directory-search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构">
       </div>
       <div class="ad-scope" hidden>
@@ -21,11 +22,17 @@
       <a class="ad-back" data-almanac-link href="#directory">← 返回名单</a>
       <header class="ad-profile-head">
         <div class="ad-identity"></div>
-        <div><h1 id="directory-profile-title" tabindex="-1"></h1><p class="ad-profile-description"></p><p class="ad-data-status" hidden></p></div>
+        <div><h1 id="directory-profile-title" tabindex="-1"></h1><p class="ad-types ad-profile-types" hidden></p><p class="ad-profile-description"></p><p class="ad-data-status" hidden></p></div>
         <div class="ad-profile-actions"><a class="ad-candle-link" data-almanac-link href="#candles">观看经历 K 线 ↗</a><a class="ad-river-link" data-almanac-link href="#time-river">在时间之河查看 →</a></div>
       </header>
+      <section class="ad-turning-points" aria-labelledby="ad-turning-points-title" hidden>
+        <h2 id="ad-turning-points-title">人生经历与转折</h2>
+        <ol></ol>
+      </section>
       <aside class="ad-education-notes" aria-label="补充求学资料" hidden></aside>
       <ol class="ad-timeline" aria-label="按时间排列的经历与事件"></ol>
+      <details class="ad-representative-papers" hidden><summary></summary><ol class="ad-timeline" aria-label="按时间排列的代表论文与报告"></ol></details>
+      <details class="ad-publications" hidden><summary></summary><ol class="ad-timeline" aria-label="按时间排列的其他论文与技术报告"></ol></details>
     </article>
   </div>
 </section>

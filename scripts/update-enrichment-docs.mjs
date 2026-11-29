@@ -24,15 +24,15 @@ const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const write=(path,text)=>writeFileSync(new URL('../'+path,import.meta.url),text);
 let text=read('README.md');
 text=text.replace(/源档案全量 \d+ 条事件都已显式配置情绪与重大展示：\d+ 条突出、\d+ 条普通/,`源档案全量 ${full} 条事件都已显式配置情绪与重大展示：${major} 条突出、${ordinary} 条普通`);
-text=text.replace(/^人物范围由 .*$/m,`人物范围由 \`data/person-selection.mjs\` 统一控制：两轮已确认移出20个独立人物入口，保留 **${selected.people.length}人、${selected.events.length}条源记录**；主时间轴直接展示 **${shown}件事件**，一件事件对应一条源记录，另有${selected.events.length-rawMain}条早年档案。人物符合不超过50人的已确认范围，无待筛人物。见[最终名单与统计](./docs/person-selection-review.md)。源档案保留${catalog.people.length}人、${full}条记录用于追溯。`);
+text=text.replace(/^人物范围由 .*$/m,`人物范围由 \`data/person-selection.mjs\` 统一控制：两轮已确认移出20个独立人物入口，保留 **${selected.people.length}人、${selected.events.length}条源记录**；全量时间轴有 **${shown}件事件**，一件事件对应一条源记录，另有${selected.events.length-rawMain}条早年档案。人物符合不超过50人的已确认范围，无待筛人物。见[最终名单与统计](./docs/person-selection-review.md)。源档案保留${catalog.people.length}人、${full}条记录用于追溯。`);
 text=text.replace(/^本轮联网补充(?:后|和重要漏项续查后)，.*$/m,`本轮联网补充和重要漏项续查后，${result}；${leaders}。数量排除求学估计和已知重复叙述。Alex Krizhevsky有${byPerson.get('alex').uniqueSourced}条，DNNresearch只有2个独立创办/收购事实，不以重复叙述或公司所有产品凑数。见 **[逐主体覆盖与来源审阅表](./docs/event-enrichment-review.md)** 和[补录维护说明](./data/enrichment/README.md)。`);
 write('README.md',text);
 text=read('data/README.md');
-const start=text.indexOf('以下为2026-11-27'),end=text.indexOf('情绪与重大程度独立判断：',start);
+const start=text.search(/^以下为\d{4}-\d{2}-\d{2}资料补充/m),end=text.indexOf('情绪与重大程度独立判断：',start);
 if(start<0||end<0)throw Error('Data guide snapshot boundaries changed.');
-const snapshot=`以下为2026-11-27资料补充与重要漏项续查后的快照；历史事实截止日 \`meta.asOf\` 仍为 **${catalog.meta.asOf}**，\`researchedOn\` 为实际核读日${catalog.meta.researchedOn}。
+const snapshot=`以下为${catalog.meta.researchedOn}资料补充与重要漏项续查后的快照。历史事实截止日 \`meta.asOf\` 为 **${catalog.meta.asOf}**。
 
-当前选集保留 **${selected.people.length}人、${selected.events.length}条源记录**。主时间轴直接展示 **${shown}件事件**，源数据已整理为一事一条、关联多人；另有${selected.events.length-rawMain}条早年档案。完整源档案有${catalog.people.length}人，不能把源档案人数当作界面人数。
+当前选集保留 **${selected.people.length}人、${selected.events.length}条源记录**。全量时间轴有 **${shown}件事件**，源数据已整理为一事一条、关联多人。另有${selected.events.length-rawMain}条早年档案。完整源档案有${catalog.people.length}人。
 
 清理后的基础记录有${baseEvents.length}条，补录记录保留${newRecords}条；论文导入仍按正式标识和题名检查重复（本轮${enrichmentDuplicates.length}项合并），共享事实已直接整理到源数据，不使用展示层去重分组。${result}，${leaders}。目标统计排除求学估计和已知重复叙述。Alex Krizhevsky${byPerson.get('alex').uniqueSourced}条、DNNresearch2条为有检索说明的例外。完整表见[补充审阅报告](../docs/event-enrichment-review.md)，维护见[补录说明](./enrichment/README.md)。
 
@@ -41,7 +41,7 @@ const snapshot=`以下为2026-11-27资料补充与重要漏项续查后的快照
 | 源档案人物 | ${catalog.people.length} | 界面选集${selected.people.length}人，无新增人物入口 |
 | 机构及出版出处分组 | ${catalog.groups.length} | 含期刊、出版社，不能全算机构选择项 |
 | 全量事件记录 | ${full} | 基础${baseEvents.length}条加补录${newRecords}条，一件事件一条数据，含早年档案 |
-| 源档案中1980年起的记录 | ${count(inTimeline)} | 选集过滤后直接展示${shown}件，与源记录一一对应 |
+| 源档案中1980年起的记录 | ${count(inTimeline)} | 选集过滤后的全量时间轴有${shown}件，与源记录一一对应 |
 | 显式配置 \`emotion\` | ${full} | 正面${polarity('positive')}、中性${polarity('neutral')}、负面${polarity('negative')}，每条有理由 |
 | 显式重大标题 \`spotlight\` | ${major} | 单独指定字符串，不按情绪强度自动触发 |
 | 显式普通 \`spotlight: false\` | ${ordinary} | 普通事件也有明确决定 |
@@ -55,7 +55,7 @@ const snapshot=`以下为2026-11-27资料补充与重要漏项续查后的快照
 write('data/README.md',text.slice(0,start)+snapshot+text.slice(end));
 text=read('data/enrichment/README.md');
 text=text.replace(/^(?:首轮补录|本轮补录及).*$/m,`本轮补录及不设条数上限的重要漏项续查已合入，静态审阅和事实指纹同步。核读日${catalog.meta.researchedOn}，历史事实截止${catalog.meta.asOf}。来源、逐条编辑决定、指纹、生成JSON和审阅表须一起维护。当前保留${selected.people.length}个人物入口，完整源档案${catalog.people.length}人。`);
-text=text.replace(/^(?:补录后共|源档案共).*$/m,`源档案共${full}条，选集${selected.events.length}条；主时间轴直接展示${shown}件事件，一事一条并关联全部参与者。相对清理后的基础记录保留补录${newRecords}条，其中主时间轴补录${report.summary.newRetainedRecords}件（${report.summary.newPapers}篇论文、${report.summary.newNonPaperRecords}件其他事件）；跨批次${enrichmentDuplicates.length}组重复论文已合并。`);
+text=text.replace(/^(?:补录后共|源档案共).*$/m,`源档案共${full}条，选集${selected.events.length}条。全量时间轴有${shown}件事件，一事一条并关联全部参与者。相对清理后的基础记录保留补录${newRecords}条，其中全量时间轴补录${report.summary.newRetainedRecords}件（${report.summary.newPapers}篇论文、${report.summary.newNonPaperRecords}件其他事件）。跨批次${enrichmentDuplicates.length}组重复论文已合并。`);
 text=text.replace(/^- (?:48／49人、29／30机构达到30条|\d+／\d+位人物及补充前固定top30中的\d+家机构达到最低30条参考)。.*$/m,`- ${result}。${leaders}；梁文锋${byPerson.get('liang').uniqueSourced}条、任少卿${byPerson.get('shaoqing').uniqueSourced}条。`);
 const marker='| `associations.mjs` |';
 if(!text.includes('`*-continuation.mjs`')){

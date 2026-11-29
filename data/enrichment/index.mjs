@@ -1,4 +1,5 @@
 import * as researchStories from './llm-research-stories.mjs';
+import * as careerTurningPoints from './career-turning-points.mjs';
 import * as westernStories from './llm-western-stories.mjs';
 import * as chinaStories from './llm-china-stories.mjs';
 import * as pioneerStories from './llm-pioneer-stories.mjs';
@@ -14,7 +15,7 @@ import * as research from './research.mjs';
 import * as china from './china.mjs';
 import * as western from './western.mjs';
 import * as supplement from './supplement.mjs';
-export const sources={...associations.sources,...cambridge.sources,...mira.sources,...research.sources,...china.sources,...western.sources,...supplement.sources,...leadersExtra.sources,...jensenExtra.sources,...leiExtra.sources,...muskExtra.sources,...muskVentures.sources,...pioneerStories.sources,...chinaStories.sources,...westernStories.sources,...researchStories.sources};
-export const events=[...cambridge.events,...mira.events,...research.events,...china.events,...western.events,...supplement.events,...leadersExtra.events,...jensenExtra.events,...leiExtra.events,...muskExtra.events,...muskVentures.events,...pioneerStories.events,...chinaStories.events,...westernStories.events,...researchStories.events];
-export const updates={...mira.updates,...associations.updates,...jensenExtra.eventUpdates,...leiExtra.updates,...muskExtra.updates,...muskVentures.eventUpdates,...pioneerStories.updates,...chinaStories.updates,...westernStories.updates,...researchStories.updates};
+export const sources={...associations.sources,...cambridge.sources,...mira.sources,...research.sources,...china.sources,...western.sources,...supplement.sources,...leadersExtra.sources,...jensenExtra.sources,...leiExtra.sources,...muskExtra.sources,...muskVentures.sources,...pioneerStories.sources,...chinaStories.sources,...westernStories.sources,...researchStories.sources,...careerTurningPoints.sources};
+export const events=[...cambridge.events,...mira.events,...research.events,...china.events,...western.events,...supplement.events,...leadersExtra.events,...jensenExtra.events,...leiExtra.events,...muskExtra.events,...muskVentures.events,...pioneerStories.events,...chinaStories.events,...westernStories.events,...researchStories.events,...careerTurningPoints.events];
+export const updates={...mira.updates,...associations.updates,...jensenExtra.eventUpdates,...leiExtra.updates,...muskExtra.updates,...muskVentures.eventUpdates,...pioneerStories.updates,...chinaStories.updates,...westernStories.updates,...researchStories.updates,...careerTurningPoints.updates};
 export const positionUpdates=[...muskExtra.positionUpdates,...chinaStories.positionUpdates,...westernStories.positionUpdates,...researchStories.positionUpdates];

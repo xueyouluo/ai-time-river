@@ -21,7 +21,7 @@ const rows=kind=>baseline[kind].map(subject=>{
 const people=rows('people'),organizations=rows('organizations');
 const baseIds=new Set(baseEvents.map(event=>event.id));
 const added=data.events.filter(event=>!baseIds.has(event.id));
-const report={reviewedOn:'2026-11-27',asOf:data.meta.asOf,target:baseline.target,targetIsMinimum:true,maximumPerSubject:null,
+const report={reviewedOn:data.meta.researchedOn,asOf:data.meta.asOf,target:baseline.target,targetIsMinimum:true,maximumPerSubject:null,
  ranking:baseline.ranking,summary:{people:people.length,organizations:organizations.length,
   peopleMeetingTarget:people.filter(p=>p.meetsTarget).length,organizationsMeetingTarget:organizations.filter(p=>p.meetsTarget).length,
   selectedRecords:data.events.length,newRetainedRecords:added.length,

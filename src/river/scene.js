@@ -144,13 +144,16 @@ function riverEventArrow(caption,point) {
 
 function riverActorsForEvent(node,scope,people,owners,capacity=5) {
   const selected=new Set(scope.selectedActors||[]);
+  const persistent=new Set(scope.persistentActors||[]);
   if(scope.actorCategory==='organizations') {
-    return [...new Set([node.record.lane,...(node.record.relatedOrganizations||[]),node.change?.from,node.change?.to])]
-      .filter(id=>selected.has(id)).slice(0,capacity);
+    const personal=displayParticipants(node.record,people).map(member=>member.person).filter(id=>persistent.has(id));
+    const organizations=[...new Set([node.record.lane,...(node.record.relatedOrganizations||[]),node.change?.from,node.change?.to])]
+      .filter(id=>selected.has(id));
+    return [...new Set([...personal,...organizations])].slice(0,capacity);
   }
   let ids=node.change?.person?[node.change.person]:
     displayParticipants(node.record,people).map(member=>member.person).filter(id=>people.has(id));
-  if(scope.actorCategory==='people') ids=ids.filter(id=>selected.has(id));
+  if(scope.actorCategory==='people') ids=ids.filter(id=>selected.has(id)||persistent.has(id));
   if(scope.focus&&ids.includes(scope.focus)) ids.unshift(...ids.splice(ids.indexOf(scope.focus),1));
   const lane=node.record.lane;
   if(!ids.length&&scope.actorCategory!=='people'&&owners.get(lane)?.kind!=='publication') ids.push(lane);
@@ -242,10 +245,28 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
     link.title=label;
     link.innerHTML=(profile?`<img alt="" src="${profile}">`:`<i aria-hidden="true">${safeText(label.slice(0,2))}</i>`)+
       `<span><b>${safeText(label)}</b><span class="rv-scene-age" hidden></span><small></small><em class="rv-parallel-label" hidden>并行任职</em></span>`;
+    if(scope.persistentActors?.includes(id)){
+      link.setAttribute('data-persistent','');link.title=label+' · 我的简历（常驻）';
+      const badge=document.createElement('span');badge.className='rv-personal-label';badge.textContent='我的人生 · 常驻';
+      link.querySelector('b').after(badge);
+    }
     actorList.append(link);
     const actor={link,color,y:null,alpha:1,target:1,transition:null,seed:actorColors.size*.71,shapeBlend:1};
     actors.set(id,actor);
     return actor;
+  }
+  function refreshActorAges(){
+    if(!Number.isFinite(time))return;
+    const date=new Date(time).toISOString().slice(0,10);
+    // Departing actors remain visible during their animation too. Keep every
+    // visible label on the same date as the playhead, even before the next RAF.
+    for(const [id,actor] of actors){
+      const age=people.has(id)?personAgeLabel(lives.get(id),date):null;
+      const label=actor.link.querySelector('.rv-scene-age');
+      label.hidden=!age;
+      if(label.textContent!==(age?.text||''))label.textContent=age?.text||'';
+      if(label.title!==(age?.title||''))label.title=age?.title||'';
+    }
   }
   function setActors(represented){
     const {actorTop,rowGap}=layout;
@@ -257,13 +278,6 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
     for(const [id,actor] of actors) actor.target=Number(represented.has(id));
     roster.forEach((id,index)=>{
       const actor=actorFor(id);
-      const age=people.has(id)?personAgeLabel(lives.get(id),new Date(time).toISOString().slice(0,10)):null;
-      const ageLabel=actor.link.querySelector('.rv-scene-age');
-      ageLabel.hidden=!age;
-      if(age){
-        if(ageLabel.textContent!==age.text) ageLabel.textContent=age.text;
-        if(ageLabel.title!==age.title) ageLabel.title=age.title;
-      }
       const node=represented.get(id);
       if(!continuing.has(id)){
         if(usedColors.has(actor.color)){
@@ -300,6 +314,7 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
       actor.link.classList.add('rv-scene-active');
       actor.link.removeAttribute('inert');
     });
+    refreshActorAges();
     for(const actor of actors.values()){
       if(actor.target) continue;
       if(actor.transition?.kind!=='exit') {
@@ -758,6 +773,7 @@ function createRiverScene({root,people,owners,orgs,lives,artworkFor,onSelect,onS
       actors.clear();roster=[];actorHistory=null;
     }
     scope=nextScope;time=date;current=node;zoom=scale;
+    refreshActorAges();
     projection=nextProjection;flowOffset=offset;
     if(frame) pendingScene=true;
     else update();

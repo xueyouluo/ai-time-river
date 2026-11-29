@@ -13,7 +13,7 @@ function candleAffiliationAt(data,subjectId,record){
   for(const role of rows){
     if(!entries.has(role.org))entries.set(role.org,{org:organizations.get(role.org),roles:[],certain:false});
     const entry=entries.get(role.org);entry.roles.push(role);
-    entry.certain ||= careerDate(role.start,'end')<=start&&careerDate(role.end,'start')>=end;
+    entry.certain ||= !role.endIsDisplayBoundary&&careerDate(role.start,'end')<=start&&careerDate(role.end,'start')>=end;
   }
   // A documented arrival can identify the node institution even if the source
   // has no continuous interval. Other event-related institutions cannot do so.
@@ -22,7 +22,7 @@ function candleAffiliationAt(data,subjectId,record){
       entries.set(change.to,{org:organizations.get(change.to),roles:[],certain:false});
   }
   const entities=[...entries.values()].map(({org,roles,certain})=>({id:org.id,name:org.name,label:org.label||org.name,certain,
-    detail:roles.length?roles.map(role=>`${role.start} 至 ${role.end}：${role.role}`).join('；'):'职业流转记录中的到达机构'}));
+    detail:roles.length?roles.map(role=>`${role.start} 至 ${role.endLabel||role.end}：${role.role}`).join('；'):'职业流转记录中的到达机构'}));
   const uncertain=record.dateEvidence?.kind==='estimated'||record.dateEvidence?.kind==='inferred'||entities.some(entity=>!entity.certain);
   const label=date.length===4?'该年机构':uncertain?'该阶段机构':'当时所在';
   const text=entities.map(entity=>entity.label).join(' · ')||'机构／学校未记录';
@@ -48,7 +48,12 @@ function buildRiverCandleStory(data,config,historyEvents=[]){
   if(!subjectRecord)throw new Error('Unknown river subject');
   const scope=buildRiverScope({subjectIds:[subjectId],events:data.events,people,
     orgs:index.orgs,branches:index.branches,spansFor:index.spansFor,meta:data.meta});
-  const nodes=scope.nodes;
+  let nodes=scope.nodes;
+  if(config.includeAllPapers===false&&people.has(subjectId)){
+    const isMilestone=createTimelineMilestoneFilter(data)([subjectId]);
+    const main=nodes.filter(node=>isMilestone(node.record));
+    if(main.length)nodes=main;
+  }
   if(!nodes.length)throw new Error('This subject has no visible river events');
   const cycleBeats=config.beatTimes.length-1,loopStart=config.beatTimes[0],loopEnd=config.beatTimes.at(-1);
   const totalBeats=Math.ceil(nodes.length*8/16)*16;
@@ -277,12 +282,14 @@ function candlePriceTicks(low,high){
   const historyEvents=JSON.parse(document.getElementById('ad-history').textContent).events;
   const subjects=candleSubjects(data);
   const initial=almanacRoute().id;
-  let story=buildRiverCandleStory(data,{...config,subject:subjects.some(s=>s.record.id===initial)?initial:config.person},historyEvents);
+  const storyFor=subject=>buildRiverCandleStory(data,{...config,subject,includeAllPapers:timeline.includeAllPapers},historyEvents);
+  let story=storyFor(subjects.some(s=>s.record.id===initial)?initial:config.person);
   const records=new Map(data.events.map(record=>[record.id,record]));
   let series=buildCandleSeries(story);
   const find=selector=>root.querySelector(selector);
   const media=find('.kc-audio'),canvas=find('canvas');
   const play=find('.kc-play'),seek=find('.kc-seek'),status=find('.kc-player-status');
+  const paperToggle=find('#kc-all-papers');
   seek.max=String(story.duration);
   media.src='./assets/'+story.clip;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -298,13 +305,15 @@ function candlePriceTicks(low,high){
   function updateSubject(){
     person=story.subjectRecord;
     const kind=story.kind==='person'?'人物':'机构';
+    paperToggle.checked=timeline.includeAllPapers;
+    paperToggle.closest('label').hidden=story.kind!=='person';
     seek.max=String(story.duration);
     find('.kc-person h2').textContent=person.label;
     find('.kc-person p').textContent=person.name.split(' · ').at(-1).toUpperCase();
     find('.kc-person img').src=portraitURL(person);find('.kc-person img').alt=person.label;
     find('.kc-person-tag').textContent=kind+'走势';
     find('.kc-screen').setAttribute('aria-label',person.label+'经历 K 线演示');
-    find('.kc-chart-watermark').textContent=person.label.slice(0,2);
+    find('.kc-chart-watermark').textContent=subjectMonogram(person);
     find('.kc-source-count').textContent=`与时光之河共用 ${story.chapters.length} 条${kind}事件 · 原始日期与情绪共用`;
     find('.kc-profile-link').href='#directory/'+person.id;
     find('.kc-profile-link').textContent='查看'+person.label+'完整档案 ↗';
@@ -318,11 +327,11 @@ function candlePriceTicks(low,high){
     if(!exportJob)exportStatus.textContent=exportSupported?`1080 × 1920 竖屏 · 含配乐 · 完整导出约 ${clock(Math.ceil(story.duration))}`:'当前浏览器暂不支持视频导出，请使用新版浏览器。';
     exportButton.disabled=!exportSupported;
   }
-  function selectSubject(id){
-    if(id===story.subject||!subjects.some(s=>s.record.id===id))return;
+  function selectSubject(id,force=false){
+    if((!force&&id===story.subject)||!subjects.some(s=>s.record.id===id))return;
     exportJob?.abort(new DOMException('已切换观看对象，导出已停止。','AbortError'));exportTime=null;clearExportResult();
-    pause();offset=0;story=buildRiverCandleStory(data,{...config,subject:id},historyEvents);series=buildCandleSeries(story);
-    updateSubject();sync();status.textContent='已切换至'+person.label+' · 点击播放开始。';
+    pause();offset=0;story=storyFor(id);series=buildCandleSeries(story);
+    updateSubject();sync();status.textContent=force?'已切换论文显示范围，点击播放开始。':'已切换至'+person.label+' · 点击播放开始。';
   }
   function paintChart(frame,surface){
     const target=surface?.canvas??canvas,ctx=target.getContext('2d');
@@ -545,7 +554,7 @@ function candlePriceTicks(low,high){
       find('.kc-source-links').innerHTML=[...new Set([...record.sourceIds,...chapter.age?.sourceIds||[]])].map(id=>{
         const source=data.sources[id];
         const prefix=chapter.age?.sourceIds?.includes(id)?'年龄估算依据 · ':'';
-        return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(prefix+source.publisher)}${source.access==='index'?'（索引核对）':''} ↗</a>`;
+        return sourceLinkHTML(source,prefix);
       }).join('');
       root.querySelectorAll('[data-chapter]').forEach((button,i)=>button.setAttribute('aria-current',String(i===current)));
       const list=find('.kc-chapters'),button=list.querySelector(`[data-chapter="${current}"]`);
@@ -644,6 +653,8 @@ function candlePriceTicks(low,high){
   find('.kc-restart').addEventListener('click',()=>{pause();offset=0;start();});
   find('.kc-mute').addEventListener('click',()=>{muted=!muted;if(gain)gain.gain.value=muted?0:.65;find('.kc-mute').textContent=muted?'开启声音':'静音';find('.kc-mute').setAttribute('aria-pressed',String(muted));});
   seek.addEventListener('input',()=>seekTo(Number(seek.value)));
+  paperToggle.addEventListener('change',()=>timeline.emit('set-paper-visibility',paperToggle.checked));
+  timeline.on('paper-visibility',()=>{if(story.kind==='person')selectSubject(story.subject,true);});
   find('.kc-chapters').addEventListener('click',event=>{
     const button=event.target.closest('[data-chapter]');if(!button)return;
     seekTo(story.chapters[Number(button.dataset.chapter)].at+(playing ? .001 : .24));
@@ -654,7 +665,7 @@ function candlePriceTicks(low,high){
     if(videoURL){URL.revokeObjectURL(videoURL);videoURL=null;}
   }
   function setExportBusy(busy){
-    root.querySelectorAll('.kc-play,.kc-launch,.kc-restart,.kc-mute,.kc-seek,[data-chapter]').forEach(control=>{control.disabled=busy;});
+    root.querySelectorAll('.kc-play,.kc-launch,.kc-restart,.kc-mute,.kc-seek,#kc-all-papers,[data-chapter]').forEach(control=>{control.disabled=busy;});
     exportButton.disabled=busy||!exportSupported;find('.kc-export-cancel').hidden=!busy;
     exportProgress.hidden=!busy;exportButton.textContent=busy?'正在导出…':'导出视频';
   }

@@ -2,7 +2,7 @@
   "meta": {
     "title": "同一时代 · AI 人物年鉴",
     "version": 2,
-    "researchedOn": "2026-11-27",
+    "researchedOn": "2026-11-29",
     "coverageStart": 1947,
     "displayStart": 1980,
     "coverageEnd": 2026,
@@ -119,13 +119,13 @@
       "id": "jeff",
       "name": "Jeff Dean",
       "label": "Jeff Dean",
-      "description": "Google 早期工程师，研究大规模深度学习系统，DistBelief 论文第一作者。"
+      "description": "Google 早期工程师，参与建设大规模深度学习系统，后联合创办 Discovery Loop。"
     },
     {
       "id": "quoc",
       "name": "Quoc V. Le",
       "label": "Quoc Le",
-      "description": "Google 深度学习研究者，参与 DistBelief、Seq2Seq 和 PaLM。",
+      "description": "曾在 Google 研究深度学习、机器翻译与 AutoML，后联合创办 Discovery Loop。",
       "educationNotes": [
         {
           "text": "在澳大利亚国立大学获得软件工程本科学位，在斯坦福大学获得计算机科学博士学位；本轮核对的学校简介未列授予年份。",
@@ -1127,6 +1127,12 @@
       "name": "蔚来",
       "series": 2,
       "label": "蔚来"
+    },
+    {
+      "id": "discoveryloop",
+      "name": "Discovery Loop",
+      "series": 4,
+      "label": "Discovery Loop"
     },
     {
       "id": "queens",
@@ -14780,6 +14786,120 @@
       "publisher": "Nobel Prize Outreach / John Jumper",
       "access": "page"
     },
+    "turningQuocInterview": {
+      "title": "Meet Le Viet Quoc, a Vietnamese talent at Google",
+      "url": "https://news.tuoitre.vn/meet-le-viet-quoc-a-vietnamese-talent-at-google-10348939.htm",
+      "publisher": "Tuổi Trẻ News / Quoc Le",
+      "access": "page"
+    },
+    "turningAutoML": {
+      "title": "Cloud AutoML: Making AI accessible to every business",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-automl-making-ai-accessible-every-business/",
+      "publisher": "Google Cloud",
+      "access": "page"
+    },
+    "turningDiscovery": {
+      "title": "Announcing Discovery Loop",
+      "url": "https://www.discoveryloop.com/blog/announcing-discovery-loop/",
+      "publisher": "Discovery Loop / Jeff Dean",
+      "access": "page"
+    },
+    "turningGoogleDeparture": {
+      "title": "The next chapter of our AI momentum",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/",
+      "publisher": "Google / Sundar Pichai",
+      "access": "page"
+    },
+    "turningTranslator": {
+      "title": "Microsoft Translator accelerates use of Neural Networks across its offerings",
+      "url": "https://www.microsoft.com/en-us/translator/blog/2017/11/15/microsoft-translator-accelerates-use-of-neural-networks-across-its-offerings/",
+      "publisher": "Microsoft Translator",
+      "access": "page"
+    },
+    "turningYanPodcast": {
+      "title": "MiniMax 创始人闫俊杰×罗永浩：大山并非无法翻越",
+      "url": "https://www.xiaoyuzhoufm.com/episode/69392768281939cce65925d3",
+      "publisher": "罗永浩的十字路口 / 闫俊杰",
+      "access": "page"
+    },
+    "turningYanYunqi": {
+      "title": "闫俊杰对话罗永浩：驱动闫俊杰创业的关键时刻",
+      "url": "https://elsewhere.news/zh/yunqipartners/minimax-4",
+      "publisher": "云启资本 / 对谈节录",
+      "access": "page"
+    },
+    "turningYanFoundingStage": {
+      "title": "中国大模型突围：MiniMax 创业初期",
+      "url": "https://paper.people.com.cn/zgjjzk/pc/content/202607/01/content_30170357.html",
+      "publisher": "中国经济周刊 / 对 MiniMax 副总裁的采访",
+      "access": "page"
+    },
+    "turningYanLateTalk": {
+      "title": "MiniMax 创始人闫俊杰：做大模型，千万别套用移动互联网的逻辑",
+      "url": "https://podcasts.apple.com/tw/podcast/minimax-%E5%88%9B%E5%A7%8B%E4%BA%BA%E9%97%AB%E4%BF%8A%E6%9D%B0-%E5%81%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B-%E5%8D%83%E4%B8%87%E5%88%AB%E5%A5%97%E7%94%A8%E7%A7%BB%E5%8A%A8%E4%BA%92%E8%81%94%E7%BD%91%E7%9A%84%E9%80%BB%E8%BE%91/id1564877433?i=1000684630187",
+      "publisher": "晚点聊 LateTalk / 闫俊杰",
+      "access": "page"
+    },
+    "turningYanLateText": {
+      "title": "晚点对话 MiniMax 闫俊杰：千万别套用移动互联网的逻辑来做 AI",
+      "url": "https://www.aitntnews.com/newDetail.html?newId=10725",
+      "publisher": "晚点 LatePost / 访谈全文转载",
+      "access": "page"
+    },
+    "turningZhaoStanford": {
+      "title": "Shengjia Zhao and Jiaming Song win the 2018 Qualcomm Innovation Fellowship",
+      "url": "https://cs.stanford.edu/~ermon/website/press.html",
+      "publisher": "Stanford / Stefano Ermon Group",
+      "access": "page"
+    },
+    "turningLinModelScope": {
+      "title": "通义千问一周年，开源狂飙路上的抉择与思考",
+      "url": "https://www.sohu.com/a/771834587_384789",
+      "publisher": "魔搭社区 / 阿里研究院 / 林俊旸",
+      "access": "page"
+    },
+    "turningIanInterview": {
+      "title": "Ian Goodfellow Interview: Inventing GANs",
+      "url": "https://www.lerandom.art/episodes/ian-goodfellow-on-inventing-gans",
+      "publisher": "Le Random / Ian Goodfellow",
+      "access": "page"
+    },
+    "turningIanPremed": {
+      "title": "Ian Goodfellow: A Man, A Plan, A GAN",
+      "url": "https://www.deeplearning.ai/the-batch/ian-goodfellow-a-man-a-plan-a-gan",
+      "publisher": "DeepLearning.AI / Ian Goodfellow",
+      "access": "page"
+    },
+    "turningLuoAlumni": {
+      "title": "拒绝“天才少女”标签，北大校友罗福莉的“破题”之路",
+      "url": "https://m.bjnews.com.cn/detail/1768358734019583.html",
+      "publisher": "北京大学 / 罗福莉",
+      "access": "page"
+    },
+    "turningLuoInterview": {
+      "title": "罗福莉：天才AI少女“祛魅”记",
+      "url": "https://www.techbeat.net/article-info?id=3521",
+      "publisher": "TechBeat / 罗福莉",
+      "access": "page"
+    },
+    "turningWeiNeukom": {
+      "title": "2020 Neukom Research Prize Winners",
+      "url": "https://neukom.quat1.dartmouth.edu/research/neukom-research-prizes/2020-neukom-research-prize-winners",
+      "publisher": "Dartmouth / Neukom Institute",
+      "access": "page"
+    },
+    "turningWeiStatement": {
+      "title": "Personal Statement — Jason Wei",
+      "url": "https://jasonwei20.github.io/files/2020_stanford_SOP.pdf",
+      "publisher": "Jason Wei",
+      "access": "page"
+    },
+    "turningSchulmanRobot": {
+      "title": "A Case Study of Trajectory Transfer Through Non-Rigid Registration for a Simplified Suturing Scenario",
+      "url": "https://rll.berkeley.edu/iros2013suturing/",
+      "publisher": "UC Berkeley Robot Learning Lab / John Schulman 等",
+      "access": "page"
+    },
     "dateDengThesis": {
       "title": "Large Scale Visual Recognition — Jia Deng, thesis cover: June 2012",
       "url": "https://www.cs.princeton.edu/techreports/2012/923.pdf",
@@ -21464,11 +21584,13 @@
       "type": "education",
       "short": "获得博士学位",
       "title": "John Schulman 完成伯克利计算机科学博士学位",
-      "summary": "导师是 Pieter Abbeel，研究方向包括强化学习。",
+      "summary": "导师是 Pieter Abbeel。他回忆，最初做机器人研究，读博中途开始关注强化学习，希望让机器人从经验中改进行为。博士阶段最终形成了围绕策略优化的研究方向。",
       "sourceIds": [
         "schulmanBerkeley",
         "schulmanTranscript"
       ],
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -22572,15 +22694,18 @@
       "type": "education",
       "short": "北大硕士阶段",
       "title": "罗福莉在北京大学攻读硕士",
-      "summary": "北大当年优秀毕业生初评名单以及研究组资料记录了她的硕士阶段。",
+      "summary": "2020 年北京大学优秀毕业生初评名单与研究组资料记录了罗福莉的硕士阶段。她入读北大的时间另由校友访谈确认为 2017 年。",
       "sourceIds": [
         "luoPku2020",
         "luoPku",
-        "pkuLanco"
+        "pkuLanco",
+        "turningLuoAlumni"
       ],
       "relatedOrganizations": [
         "pku"
       ],
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -23321,14 +23446,18 @@
       "type": "work",
       "short": "加入商汤",
       "title": "闫俊杰进入商汤的视觉研究团队",
-      "summary": "之后担任商汤副总裁、研究院副院长。任职起点年份见商汤公开资料。",
+      "summary": "之后担任商汤副总裁、研究院副院长。他回忆，负责面部识别技术时，一度因人员和资源有限而尝试让同一个模型适配多个场景。这段经验促使他把注意力转向更通用的模型。",
       "sourceIds": [
         "minimaxYan",
-        "yanSenseTime"
+        "yanSenseTime",
+        "turningYanPodcast",
+        "turningYanYunqi"
       ],
       "relatedOrganizations": [
         "sensetime"
       ],
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -25164,13 +25293,16 @@
       "type": "education",
       "short": "在北师大求学",
       "title": "罗福莉在北京师范大学信息科学与技术学院求学",
-      "summary": "学校学生表彰公告记录了其姓名、院系及年份。",
+      "summary": "北师大的学生表彰公告记录了她的姓名和院系；北大校友访谈也回顾了她由北师大求学到保研北大的经历。此条是 2016 年已有院系记录，入学与保研分别见相应事件。",
       "sourceIds": [
-        "luoBNU"
+        "luoBNU",
+        "turningLuoAlumni"
       ],
       "relatedOrganizations": [
         "bnu"
       ],
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -27573,12 +27705,14 @@
       "type": "work",
       "short": "离开 Apple 后加入 DeepMind",
       "title": "离开 Apple 后加入 DeepMind",
-      "summary": "转向包括聚变控制在内的科学研究应用。",
+      "summary": "Ian Goodfellow 回忆，自己长期关注气候问题，希望能参与相关研究。看到 DeepMind 将强化学习用于聚变装置控制的工作后，他决定加入团队，后来继续研究聚变相关机器学习和大模型事实性。",
       "sourceIds": [
         "ianDeepMind",
         "ianMila"
       ],
       "branch": "ian-deepmind",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -27934,12 +28068,14 @@
       "type": "work",
       "short": "从 BBN 加入微软研究院",
       "title": "从 BBN 加入微软研究院",
-      "summary": "在微软研究院继续研究机器翻译。",
+      "summary": "从 BBN 的自然语言处理研究岗位转入微软研究院。他随后领导微软翻译从基于短语的系统迁移到神经机器翻译。",
       "sourceIds": [
         "devlinUMD",
         "devlinStanford"
       ],
       "branch": "devlin-microsoft",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -27955,12 +28091,14 @@
       "type": "work",
       "short": "从微软研究院加入 Google",
       "title": "从微软研究院加入 Google",
-      "summary": "随后在 Google 参与 BERT 等研究。",
+      "summary": "此前在微软将神经机器翻译用于产品。到 Google 后，研究范围扩展到信息检索、问答和通用语言理解，随后参与 BERT。",
       "sourceIds": [
         "devlinStanford",
         "googleBert"
       ],
       "branch": "devlin-google",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -28548,15 +28686,19 @@
       "precision": "year",
       "lane": "yanjunjie",
       "type": "work",
-      "short": "创办 MiniMax",
-      "title": "闫俊杰创办 MiniMax",
-      "summary": "在商汤从事视觉研究、担任管理职务后，参与创办通用多模态模型公司 MiniMax。",
+      "short": "在上海启动 MiniMax 创业",
+      "title": "闫俊杰在上海启动 MiniMax 创业",
+      "summary": "闫俊杰回忆，在商汤带视觉团队时曾把多个场景合并到相对通用的模型上，这成为他后来做基础模型创业的原因之一。招股书列有 2021 年底的早期融资，公开报道也将 2022 年初记作在上海正式开展创业的阶段。",
       "sourceIds": [
         "minimaxYan",
         "minimaxHistory",
-        "minimaxFiling"
+        "minimaxFiling",
+        "turningYanYunqi",
+        "turningYanFoundingStage"
       ],
       "branch": "yan-minimax",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 2,
@@ -28809,7 +28951,7 @@
       "type": "work",
       "short": "加入 OpenAI",
       "title": "Tom Brown 加入 OpenAI",
-      "summary": "早年在 MIT 学习计算认知科学，后任职 MoPub，联合创办 Grouper 并任 CTO。加入 OpenAI 后参与人类反馈强化学习研究。",
+      "summary": "在创业和工程岗位之后，Brown 自学了一段时间。他回忆，在 OpenAI 宣布成立后主动联系 Greg Brockman，希望参与研究；2016 年加入团队后参与早期人类反馈强化学习工作。",
       "sourceIds": [
         "brownEarly",
         "brownTeam",
@@ -28817,6 +28959,8 @@
         "brownReturn"
       ],
       "branch": "brown-openai",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -29051,11 +29195,14 @@
       "type": "work",
       "short": "加入幻方量化",
       "title": "罗福莉加入幻方量化",
-      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。",
+      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。她在转入量化后的采访中把它描述为一个自己还需重新积累经验的新领域。",
       "sourceIds": [
-        "luoDeepseekCareer"
+        "luoDeepseekCareer",
+        "turningLuoInterview"
       ],
       "branch": "luo-highflyer",
+      "people": [],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 1,
@@ -29616,14 +29763,19 @@
       "type": "product",
       "short": "Qwen-7B",
       "title": "Qwen-7B 权重公开",
-      "summary": "通义千问官方回顾将 Qwen-7B 的公开日期列为 8 月 3 日。",
+      "summary": "通义千问官方回顾将 Qwen-7B 的公开日期列为 8 月 3 日。林俊旸在魔搭访谈中回忆，用户发现了模型质量、服务和部分环境无法运行的问题，团队据此调整下一版本。",
       "sourceIds": [
-        "release-qwen7b"
+        "release-qwen7b",
+        "turningLinModelScope"
       ],
       "model": {
         "name": "Qwen-7B",
         "stage": "权重公开"
       },
+      "people": [
+        "linjunyang"
+      ],
+      "participants": [],
       "emotion": {
         "polarity": "positive",
         "intensity": 2,
@@ -107773,9 +107925,10 @@
       "type": "work",
       "short": "转任 Google 研究科学家",
       "title": "Quoc Le 在斯坦福研究后成为 Google 研究科学家",
-      "summary": "其Stanford托管的本人主页明确列出Current (2013–Present): Research Scientist, Google，过去身份为Andrew Ng指导的博士生。这里记录正式研究职务起始年，不推定此前实习开始日，也不据此重写学位授予年份。",
+      "summary": "Quoc Le 的斯坦福主页把 Google 研究科学家任职起点记为 2013 年，之前在吴恩达指导下从事博士研究。他回忆在斯坦福花了四五年才做出令自己满意的进展，强调研究中反复失败是常态，选择 Google 时看重合作伙伴与研究环境。",
       "sourceIds": [
-        "enrLlmResearchQuocHomepage"
+        "enrLlmResearchQuocHomepage",
+        "turningQuocInterview"
       ],
       "emotion": {
         "polarity": "positive",
@@ -107785,7 +107938,9 @@
       "spotlight": false,
       "relatedOrganizations": [
         "google"
-      ]
+      ],
+      "people": [],
+      "participants": []
     },
     {
       "id": "enr-llmresearch-demis-lionhead",
@@ -107865,6 +108020,372 @@
         "reason": "在原先物理研究志向上获得重要海外研究机会。"
       },
       "spotlight": "获得赴英研究机会"
+    },
+    {
+      "id": "enr-turning-quoc-anu",
+      "date": "2004",
+      "precision": "year",
+      "lane": "quoc",
+      "type": "education",
+      "short": "主动联系老师进入 AI 研究组",
+      "title": "Quoc Le 在澳大利亚国立大学主动联系老师，进入 AI 研究组",
+      "summary": "他回忆，2004 年在澳大利亚国立大学接触人工智能后，主动给当地一位研究者发邮件，对方约他见面、给了练习任务，并让他加入研究组。他的个人主页另记载，本科阶段在澳大利亚国立大学和 NICTA 学习，受 Alex Smola 指导。",
+      "sourceIds": [
+        "turningQuocInterview",
+        "quocBio"
+      ],
+      "relatedOrganizations": [
+        "anu"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "从课堂兴趣迈入研究实践，是本人明确回顾的职业起点。"
+      },
+      "spotlight": "主动联系老师，进入 AI 研究组"
+    },
+    {
+      "id": "enr-turning-google-automl-vision",
+      "date": "2018-01-17",
+      "precision": "day",
+      "lane": "google",
+      "type": "product",
+      "short": "AutoML 研究进入云服务",
+      "title": "Google 将自动化机器学习研究用于 Cloud AutoML Vision",
+      "summary": "Google Cloud 公布 Cloud AutoML，首项服务为 AutoML Vision。官方公告列出 Quoc Le 与同事在自动寻找网络结构方面的研究作为技术背景，这些研究由 Google Brain 等团队与 Google Cloud 合作转入云服务。",
+      "sourceIds": [
+        "turningAutoML"
+      ],
+      "people": [
+        "quoc"
+      ],
+      "participants": [
+        {
+          "person": "quoc",
+          "name": "Quoc V. Le",
+          "role": "相关自动化机器学习研究共同作者"
+        }
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "早期研究进入实际服务，个人角色有公告列出的相关研究作依据。"
+      },
+      "spotlight": false
+    },
+    {
+      "id": "enr-turning-discovery-loop",
+      "date": "2026-08-05",
+      "precision": "day",
+      "lane": "discoveryloop",
+      "type": "founding",
+      "short": "联合创办 Discovery Loop",
+      "title": "Quoc Le 与 Jeff Dean 等人宣布联合创办 Discovery Loop",
+      "summary": "Jeff Dean 宣布与 Quoc Le、Sanjay Ghemawat、Oriol Vinyals 联合创办公益型企业 Discovery Loop。团队拟先用 AI 自动化机器学习研究的实验流程，再拓展到其他科研与工程问题。Google 同日确认将作为早期投资方和云合作伙伴。",
+      "sourceIds": [
+        "turningDiscovery",
+        "turningGoogleDeparture"
+      ],
+      "people": [
+        "quoc",
+        "jeff"
+      ],
+      "relatedOrganizations": [
+        "google"
+      ],
+      "participants": [
+        {
+          "person": "quoc",
+          "name": "Quoc V. Le",
+          "role": "联合创办人"
+        },
+        {
+          "person": "jeff",
+          "name": "Jeff Dean",
+          "role": "联合创办人兼 CEO"
+        },
+        {
+          "name": "Sanjay Ghemawat",
+          "role": "联合创办人"
+        },
+        {
+          "name": "Oriol Vinyals",
+          "role": "联合创办人"
+        }
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "长期合作的研究者组建独立机构，转向用 AI 自动化科研实验。"
+      },
+      "spotlight": "联合创办 Discovery Loop"
+    },
+    {
+      "id": "enr-turning-devlin-translator",
+      "date": "2016-11-15",
+      "precision": "day",
+      "lane": "microsoft",
+      "type": "product",
+      "short": "推动微软翻译转向神经机器翻译",
+      "title": "Jacob Devlin 参与领导的神经机器翻译转型在微软翻译上线",
+      "summary": "斯坦福研讨会讲者介绍记载 Devlin 在微软研究院期间领导微软翻译从基于短语的系统切换到神经机器翻译。微软团队在一周年回顾中确认，2016 年 11 月 15 日开始向公众提供该技术。",
+      "sourceIds": [
+        "devlinStanford",
+        "turningTranslator"
+      ],
+      "people": [
+        "devlin"
+      ],
+      "participants": [
+        {
+          "person": "devlin",
+          "name": "Jacob Devlin",
+          "role": "领导神经机器翻译转型"
+        }
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "早期机器翻译研究由研发转为真实服务，个人在迁移中的职责有公开机构记录。"
+      },
+      "spotlight": "推动微软翻译转向神经网络"
+    },
+    {
+      "id": "enr-turning-yan-baidu",
+      "date": "2014",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "work",
+      "short": "在百度实习，用 GPU 做深度学习实验",
+      "title": "闫俊杰在百度研究院实习，通过 GPU 实验看到深度学习的实际用途",
+      "summary": "闫俊杰在与罗永浩的对谈中说，读博时曾设想毕业后任教。2014 年在百度研究院实习时，他用当地的 GPU 集群做深度学习实验，由此开始相信这些方法能产生实际价值。",
+      "sourceIds": [
+        "turningYanPodcast",
+        "turningYanYunqi"
+      ],
+      "relatedOrganizations": [
+        "baidu"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "第一次接触工业研发资源，改变了本人对研究用途和去向的判断。"
+      },
+      "spotlight": "百度实习，看到深度学习的实际价值"
+    },
+    {
+      "id": "enr-turning-yan-growth-reset",
+      "date": "2024",
+      "precision": "year",
+      "lane": "yanjunjie",
+      "type": "work",
+      "short": "增长未达目标，重新判断模型与应用的关系",
+      "title": "MiniMax 2024 年应用增长未达目标后，闫俊杰回顾早期增长判断",
+      "summary": "闫俊杰在次年接受《晚点》采访时说，年初用移动互联网的增长逻辑制定目标，后来发现应用用户增长与模型能力进步没有简单的正向关系。他重新强调研发进展和应用能否由模型能力支撑。",
+      "sourceIds": [
+        "turningYanLateTalk",
+        "turningYanLateText"
+      ],
+      "relatedOrganizations": [
+        "minimax"
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 1,
+        "reason": "当年未达到原定目标，并有当事人对原因和后续调整的复盘。"
+      },
+      "spotlight": false
+    },
+    {
+      "id": "enr-turning-zhao-fellowship",
+      "date": "2018-06-08",
+      "precision": "day",
+      "lane": "zhaoshengjia",
+      "type": "award",
+      "short": "与宋佳铭获高通创新奖学金",
+      "title": "斯坦福研究组公布赵晟佳与宋佳铭获得 2018 年高通创新奖学金",
+      "summary": "在斯坦福读博早期，赵晟佳与同样毕业于清华的宋佳铭共同获得 2018 年 Qualcomm Innovation Fellowship。斯坦福研究组于 6 月 8 日记录此事。",
+      "sourceIds": [
+        "turningZhaoStanford",
+        "zhaoTsinghua"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ],
+      "participants": [
+        {
+          "person": "zhaoshengjia",
+          "name": "赵晟佳",
+          "role": "共同获奖人"
+        },
+        {
+          "name": "宋佳铭",
+          "role": "共同获奖人"
+        }
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "在读博早期得到合作研究资助，补足本科与博士毕业之间的经历。"
+      },
+      "spotlight": false
+    },
+    {
+      "id": "enr-turning-lin-chat-model",
+      "date": "2023-01",
+      "precision": "month",
+      "lane": "linjunyang",
+      "type": "work",
+      "short": "与团队开始研发对话大模型",
+      "title": "林俊旸与团队在看到 ChatGPT 后开始研发对话大模型",
+      "summary": "林俊旸回忆，2022 年底看到 ChatGPT 时，它的表现超出了团队对大语言模型的预期。团队于次年 1 月开始尝试自己的对话模型，随后围绕预训练与对齐开展研发。",
+      "sourceIds": [
+        "turningLinModelScope"
+      ],
+      "relatedOrganizations": [
+        "alibaba"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "本人明确了项目转向的原因与月份，说明发布之前团队如何进入对话模型研发。"
+      },
+      "spotlight": "开始研发通义对话大模型"
+    },
+    {
+      "id": "enr-turning-ian-nih",
+      "date": "2006",
+      "precision": "year",
+      "lane": "ian",
+      "type": "education",
+      "short": "从医学预科转向计算机科学",
+      "title": "Ian Goodfellow 在 NIH 实习接触机器学习，随后转读计算机科学",
+      "summary": "他回忆，2006 年在美国国立卫生研究院实习时，第一次看到机器学习模型用于自动识别脑电数据中的事件。回到斯坦福后他与导师讨论，转读计算机科学，并开始跟随吴恩达学习和参与机器人研究。后来，同学 Ethan Dreyfuss 又邀请他把原来写游戏时学到的 GPU 编程用到深度学习实验。",
+      "sourceIds": [
+        "ianMila",
+        "turningIanInterview",
+        "turningIanPremed"
+      ],
+      "relatedOrganizations": [
+        "stanford"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "实习中的具体问题引发了学科转换，后续课程和实践都有本人回顾。"
+      },
+      "spotlight": "从医学预科转向计算机科学"
+    },
+    {
+      "id": "enr-turning-luo-pku-entry",
+      "date": "2017",
+      "precision": "year",
+      "lane": "luofuli",
+      "type": "education",
+      "short": "保研进入北京大学，开始计算语言学研究",
+      "title": "罗福莉从北师大保研进入北京大学，开始计算语言学研究",
+      "summary": "北京大学的校友访谈确认她是信息科学技术学院 2017 级校友。她回顾自己从北师大保研到北大，在实验室经历代码调试和反复试验，也见到同学分别承担算力和算法工作，体会到协作在研究中的作用。",
+      "sourceIds": [
+        "turningLuoAlumni",
+        "luoPku2020"
+      ],
+      "relatedOrganizations": [
+        "bnu",
+        "pku"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "从本科探索走到计算语言学研究，校方与当事人的公开回顾可以核对。"
+      },
+      "spotlight": "进入北大，开始计算语言学研究"
+    },
+    {
+      "id": "enr-turning-brown-grouper-exit",
+      "date": "2014-06",
+      "precision": "month",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "离开 Grouper，暂停后重新考虑方向",
+      "title": "Tom Brown 离开 Grouper，创业疲惫后重新考虑职业方向",
+      "summary": "Brown 在 Y Combinator 访谈中把离开 Grouper 的时间记为 2014 年 6 月。他回忆自己当时已感到疲惫，先暂停工作，后来在继续创业和转做 AI 研究之间犹豫，尤其担心自己的数学基础和研究经验不足。",
+      "sourceIds": [
+        "brownEarly"
+      ],
+      "relatedOrganizations": [
+        "grouper"
+      ],
+      "emotion": {
+        "polarity": "negative",
+        "intensity": 1,
+        "reason": "一次明确的离开和职业低谷，为之后的自学与转行提供背景。"
+      },
+      "spotlight": false
+    },
+    {
+      "id": "enr-turning-brown-self-study",
+      "date": "2015",
+      "precision": "year",
+      "lane": "tombrown",
+      "type": "work",
+      "short": "接工程项目，攒出时间自学机器学习",
+      "title": "Tom Brown 接工程项目为自学筹钱，转向机器学习",
+      "summary": "Brown 回忆，个人储蓄用完后，他先接了约三个月的 Twitch 工程合同，留出约半年的自学时间。2015 年，他通过 Coursera、Kaggle 和教材练习统计、线性代数和图像分类，之后主动联系 Greg Brockman，争取参与新成立的 OpenAI。",
+      "sourceIds": [
+        "brownEarly"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 2,
+        "reason": "以接项目、自学和主动联系的方式从软件创业跨入 AI 研究，转行路径有本人说明。"
+      },
+      "spotlight": "靠接项目攒出时间自学 AI"
+    },
+    {
+      "id": "enr-turning-wei-medical-imaging",
+      "date": "2020",
+      "precision": "year",
+      "lane": "jasonwei",
+      "type": "award",
+      "short": "凭医学影像研究获本科研究奖",
+      "title": "Jason Wei 凭医学影像项目获 Dartmouth 本科计算研究奖",
+      "summary": "在 Saeed Hassanpour 指导下，他和团队用数字化病理切片研究结直肠息肉的图像分类，项目获当年 Neukom 本科计算研究奖三等奖。他在个人陈述中说，医学影像研究里用过的数据增强方法，后来启发他研究如何增强文本训练数据。",
+      "sourceIds": [
+        "turningWeiNeukom",
+        "turningWeiStatement"
+      ],
+      "relatedOrganizations": [
+        "dartmouth"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "展示本科阶段的具体研究与后来转向 NLP 的联系，奖项以学校公告为准。"
+      },
+      "spotlight": false
+    },
+    {
+      "id": "enr-turning-schulman-robotics",
+      "date": "2013",
+      "precision": "year",
+      "lane": "schulman",
+      "type": "research",
+      "short": "与团队让机器人从示范中学习缝合动作",
+      "title": "John Schulman 在伯克利与团队验证机器人从示范中学习缝合动作",
+      "summary": "伯克利实验室展示了团队在 Raven II 仿真与 PR2 模拟缝合装置中的实验。Schulman 后来回忆，这一时期他在想怎么把深度学习用于机器人，读博中途逐步转向强化学习。",
+      "sourceIds": [
+        "turningSchulmanRobot",
+        "schulmanTranscript"
+      ],
+      "relatedOrganizations": [
+        "berkeley"
+      ],
+      "emotion": {
+        "polarity": "positive",
+        "intensity": 1,
+        "reason": "记录早期机器人实践，有助于理解后来为何转向强化学习。"
+      },
+      "spotlight": false
     }
   ],
   "positions": [
@@ -109316,11 +109837,12 @@
       "person": "jeff",
       "org": "google",
       "start": "1999",
-      "end": "2026-11",
-      "role": "从早期基础设施工程转向大规模机器学习与研究领导工作",
+      "end": "2026-08",
+      "role": "从早期基础设施工程转向大规模机器学习与研究领导工作；Google 于 2026 年 8 月公布他的新创业计划",
       "sourceIds": [
         "jeffBio",
-        "jeff2026"
+        "jeff2026",
+        "turningGoogleDeparture"
       ]
     },
     {
@@ -112306,7 +112828,7 @@
       "kind": "move",
       "short": "离开 Apple 后加入 DeepMind",
       "title": "离开 Apple 后加入 DeepMind",
-      "summary": "转向包括聚变控制在内的科学研究应用。",
+      "summary": "Ian Goodfellow 回忆，自己长期关注气候问题，希望能参与相关研究。看到 DeepMind 将强化学习用于聚变装置控制的工作后，他决定加入团队，后来继续研究聚变相关机器学习和大模型事实性。",
       "sourceIds": [
         "ianDeepMind",
         "ianMila"
@@ -112548,7 +113070,7 @@
       "kind": "move",
       "short": "从 BBN 加入微软研究院",
       "title": "从 BBN 加入微软研究院",
-      "summary": "在微软研究院继续研究机器翻译。",
+      "summary": "从 BBN 的自然语言处理研究岗位转入微软研究院。他随后领导微软翻译从基于短语的系统迁移到神经机器翻译。",
       "sourceIds": [
         "devlinUMD",
         "devlinStanford"
@@ -112563,7 +113085,7 @@
       "kind": "move",
       "short": "从微软研究院加入 Google",
       "title": "从微软研究院加入 Google",
-      "summary": "随后在 Google 参与 BERT 等研究。",
+      "summary": "此前在微软将神经机器翻译用于产品。到 Google 后，研究范围扩展到信息检索、问答和通用语言理解，随后参与 BERT。",
       "sourceIds": [
         "devlinStanford",
         "googleBert"
@@ -113029,13 +113551,15 @@
       "to": "minimax",
       "date": "2022",
       "kind": "move",
-      "short": "创办 MiniMax",
-      "title": "闫俊杰创办 MiniMax",
-      "summary": "在商汤从事视觉研究、担任管理职务后，参与创办通用多模态模型公司 MiniMax。",
+      "short": "在上海启动 MiniMax 创业",
+      "title": "闫俊杰在上海启动 MiniMax 创业",
+      "summary": "闫俊杰回忆，在商汤带视觉团队时曾把多个场景合并到相对通用的模型上，这成为他后来做基础模型创业的原因之一。招股书列有 2021 年底的早期融资，公开报道也将 2022 年初记作在上海正式开展创业的阶段。",
       "sourceIds": [
         "minimaxYan",
         "minimaxHistory",
-        "minimaxFiling"
+        "minimaxFiling",
+        "turningYanYunqi",
+        "turningYanFoundingStage"
       ]
     },
     {
@@ -113216,7 +113740,7 @@
       "kind": "move",
       "short": "加入 OpenAI",
       "title": "Tom Brown 加入 OpenAI",
-      "summary": "早年在 MIT 学习计算认知科学，后任职 MoPub，联合创办 Grouper 并任 CTO。加入 OpenAI 后参与人类反馈强化学习研究。",
+      "summary": "在创业和工程岗位之后，Brown 自学了一段时间。他回忆，在 OpenAI 宣布成立后主动联系 Greg Brockman，希望参与研究；2016 年加入团队后参与早期人类反馈强化学习工作。",
       "sourceIds": [
         "brownEarly",
         "brownTeam",
@@ -113406,9 +113930,10 @@
       "kind": "move",
       "short": "加入幻方量化",
       "title": "罗福莉加入幻方量化",
-      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。",
+      "summary": "在达摩院工作后加入幻方量化，之后成为 DeepSeek 大模型项目成员。她在转入量化后的采访中把它描述为一个自己还需重新积累经验的新领域。",
       "sourceIds": [
-        "luoDeepseekCareer"
+        "luoDeepseekCareer",
+        "turningLuoInterview"
       ]
     },
     {

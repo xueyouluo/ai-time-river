@@ -4,11 +4,18 @@ import {stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const root=fileURLToPath(new URL('../output/',import.meta.url));
+const rootFlag=process.argv.indexOf('--root');
+if(rootFlag>=0&&!process.argv[rootFlag+1])throw new Error('Missing --root directory');
+const root=rootFlag<0?fileURLToPath(new URL('../output/',import.meta.url)):resolve(process.argv[rootFlag+1]);
 const port=Number(process.argv[2]||4173);
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.m4a':'audio/mp4','.webp':'image/webp','.svg':'image/svg+xml'};
+const resumeEditor=process.argv.includes('--resume-editor')?await(await import('./lib/resume-editor-server.mjs')).createResumeEditor(root,{port}):null;
+if(resumeEditor)await resumeEditor.refresh();
+const resumeUpload=resumeEditor||process.argv.includes('--resume-upload')?await(await import('./lib/resume-upload-server.mjs')).createResumeUpload(root,{port}):null;
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.mp3':'audio/mpeg','.m4a':'audio/mp4','.webp':'image/webp','.svg':'image/svg+xml'};
 createServer(async(req,res)=>{
   try{
+    if(resumeUpload&&await resumeUpload(req,res))return;
+    if(resumeEditor&&await resumeEditor(req,res))return;
     if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return;}
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const path=resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));

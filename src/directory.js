@@ -26,7 +26,18 @@
   const buttons=[...root.querySelectorAll('[data-directory-kind]')];
   const title=find('#directory-profile-title');
   const scope=find('.ad-scope'), showAll=find('#directory-all');
+  const typeFilter=find('#directory-type'), subjectTypes=indexSubjectTypes(data);
+  const milestonesFor=createTimelineMilestoneFilter(data);
+  const turningPoints=find('.ad-turning-points');
+  const representativePapers=find('.ad-representative-papers');
+  const publicationArchive=find('.ad-publications');
   let kind='people', activeId, allInstitutions=false;
+
+  function updateTypeOptions(){
+    const isPeople=kind==='people';
+    const options=subjectTypes.options(isPeople?subjectTypes.people:subjectTypes.organizations);
+    typeFilter.innerHTML=`<option value="">${isPeople?'全部人物类型':'全部机构类型'}</option>`+options;
+  }
 
   function identity(subject) {
     if(peopleById.has(subject.id)) return `<img class="ad-avatar" src="${portraitURL(subject)}" alt="">`;
@@ -36,25 +47,25 @@
 
   function renderList() {
     const terms=search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    const browsingInstitutions=kind==='institutions' && !terms.length;
+    const browsingInstitutions=kind==='institutions' && !terms.length&&!typeFilter.value;
     const list=browsingInstitutions&&!allInstitutions?primaryInstitutions:entries[kind];
     scope.hidden=!browsingInstitutions;
     scope.querySelector('span').textContent=allInstitutions?`全部机构 · ${institutions.length} 家`:`主要机构 · ${primaryInstitutions.length} 家`;
     showAll.textContent=allInstitutions?'收起，只看主要机构':`查看全部 ${institutions.length} 家`;
     showAll.setAttribute('aria-expanded',String(allInstitutions));
     const matches=list.filter(item=>{
-      const text=[item.id,item.name,item.label,item.description].filter(Boolean).join(' ').toLocaleLowerCase();
-      return terms.every(term=>text.includes(term));
+      const text=[item.id,item.name,item.label,item.description,...subjectTypes.labelsFor(item.id)].filter(Boolean).join(' ').toLocaleLowerCase();
+      return subjectTypes.matches(item.id,typeFilter.value)&&terms.every(term=>text.includes(term));
     });
     find('.ad-empty').hidden=matches.length>0;
     find('.ad-list').innerHTML=matches.map(subject=>`<li><a class="ad-subject-link" href="#directory/${subject.id}" data-almanac-link>
-      ${identity(subject)}<b>${safeText(subject.name)}</b></a>${candleSubjects.has(subject.id)?`<a class="ad-candle-link" href="#candles/${subject.id}" data-almanac-link aria-label="观看${safeText(subject.label)}的经历 K 线">K 线 ↗</a>`:''}</li>`).join('');
+      ${identity(subject)}<span><b>${safeText(subject.name)}</b><small class="ad-types">${safeText(subjectTypes.labelsFor(subject.id).join(' · '))}</small></span></a>${candleSubjects.has(subject.id)?`<a class="ad-candle-link" href="#candles/${subject.id}" data-almanac-link aria-label="观看${safeText(subject.label)}的经历 K 线">K 线 ↗</a>`:''}</li>`).join('');
   }
 
   function sourceList(ids) {
     const links=ids.map(id=>{
       const source=data.sources[id];
-      return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(source.publisher)} ↗</a>`;
+      return sourceLinkHTML(source);
     });
     return `<div class="ad-sources">${links.join('')}</div>`;
   }
@@ -62,7 +73,7 @@
   function roleEntry(subject,span) {
     const related=subjects.get(subject.id===span.person?span.org:span.person);
     const date=safeText(span.start)+(span.continuesAtStart?'（展示起点）':'');
-    const range=span.start===span.end?date:`${date} <span>至</span> ${safeText(span.end)}`;
+    const range=span.start===span.end&&!span.endLabel?date:`${date} <span>至</span> ${safeText(span.endLabel||span.end)}`;
     const sourceIds=[...new Set(span.roles.flatMap(role=>role.sourceIds))];
     return `<li class="ad-span"><div class="ad-date">${range}</div><h2><a href="#directory/${related.id}" data-almanac-link>${safeText(related.name)} ↗</a></h2>
       ${span.roles.map(role=>`<p>${safeText(role.role)}</p>`).join('')}${sourceList(sourceIds)}</li>`;
@@ -78,13 +89,33 @@
     const institutions=related.length?`<div class="ad-related"><span>相关机构</span>${related.map(id=>
       `<a href="#directory/${id}" data-almanac-link>${safeText(orgs.get(id).name)} ↗</a>`).join('')}</div>`:'';
     const dateLabel=eventDateLabel(record);
-    return `<li class="ad-event" data-event="${record.id}"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(dateLabel.text)}</time>${dateLabel.note?' · '+dateLabel.note:''}</div>
+    return `<li class="ad-event" id="ad-event-${safeText(record.id)}" data-event="${safeText(record.id)}" tabindex="-1"><div class="ad-date"><time datetime="${safeText(record.date)}">${safeText(dateLabel.text)}</time>${dateLabel.note?' · '+dateLabel.note:''}</div>
       <h2>${safeText(eventDisplayTitle(record,peopleById))}</h2>${path}<p>${safeText(record.summary)}</p>${record.dateEvidence?`<p>${safeText(eventDateEvidenceText(record))}</p>`:''}${eventParticipantsHTML(record,peopleById)}${institutions}${confluence}${sourceList(record.sourceIds)}</li>`;
+  }
+
+  function renderTurningPoints(subject,records) {
+    const ids=new Set(data.lifeTurningPoints?.[subject.id]);
+    const selected=records.filter(record=>ids.has(record.id)).sort((a,b)=>a.date.localeCompare(b.date));
+    turningPoints.hidden=!selected.length;
+    turningPoints.querySelector('ol').innerHTML=selected.map(record=>{
+      const dateLabel=eventDateLabel(record);
+      return `<li><button type="button" data-turning-point="${safeText(record.id)}"><time datetime="${safeText(record.date)}">${safeText(dateLabel.text)}</time><span>${safeText(eventActionLabel(record,peopleById,subject.id))}</span></button></li>`;
+    }).join('');
+  }
+
+  function renderPapers(container,subject,records,label) {
+    container.open=false;
+    container.hidden=!records.length;
+    container.querySelector('summary').textContent=`${label} · ${records.length} 条`;
+    container.querySelector('ol').innerHTML=records.sort((a,b)=>a.date.localeCompare(b.date)).map(record=>eventEntry(subject,record)).join('');
   }
 
   function renderProfile(subject) {
     title.textContent=subject.name;
     find('.ad-identity').innerHTML=identity(subject);
+    const types=find('.ad-profile-types');
+    types.textContent=subjectTypes.labelsFor(subject.id).join(' · ');
+    types.hidden=!types.textContent;
     const description=find('.ad-profile-description');
     description.textContent=subject.description||'';
     description.hidden=!subject.description;
@@ -95,8 +126,10 @@
     candleLink.href='#candles/'+subject.id;
     candleLink.hidden=!candleSubjects.has(subject.id);
     const records=distinctRecords(recordsForOwner(data.events,subject.id,branches));
+    const personal=peopleById.has(subject.id);
+    renderTurningPoints(subject,records);
     const pending=[];
-    if(peopleById.has(subject.id)) {
+    if(personal) {
       if(!records.some(record=>record.lane===subject.id&&isBirthRecord(record))) pending.push('出生日期');
       if(!records.some(record=>record.lane===subject.id&&record.type==='education'&&record.dateEvidence?.kind!=='estimated'&&!record.branch?.includes('education'))) pending.push('求学日期');
     }
@@ -109,9 +142,14 @@
     educationNotes.hidden=!subject.educationNotes?.length;
     educationNotes.innerHTML=(subject.educationNotes||[]).map(note=>`<p>${safeText(note.text)}</p>${sourceList(note.sourceIds)}`).join('');
     const spans=spansFor(subject.id);
-    const timeline=[...records.map(record=>({date:record.date,record})),...spans.map(span=>({date:span.start,span}))];
+    const isMilestone=milestonesFor([subject.id]);
+    const mainRecords=records.filter(record=>personal?!isPaperEvent(record):isMilestone(record));
+    const timeline=[...mainRecords.map(record=>({date:record.date,record})),...spans.map(span=>({date:span.start,span}))];
     timeline.sort((a,b)=>a.date.localeCompare(b.date));
-    find('.ad-timeline').innerHTML=timeline.map(({record,span})=>record?eventEntry(subject,record):roleEntry(subject,span)).join('');
+    find('.ad-profile > .ad-timeline').innerHTML=timeline.map(({record,span})=>record?eventEntry(subject,record):roleEntry(subject,span)).join('');
+    renderPapers(representativePapers,subject,personal?records.filter(record=>isPaperEvent(record)&&isMilestone(record)):[],
+      '代表论文与报告');
+    renderPapers(publicationArchive,subject,records.filter(record=>!isMilestone(record)),'其他论文与技术报告');
   }
 
   function routeChanged({page,id,focus}) {
@@ -127,13 +165,24 @@
     const count=button.querySelector('span');
     if(count) count.textContent=entries[button.dataset.directoryKind].length;
     button.addEventListener('click',()=>{
+      if(kind===button.dataset.directoryKind)return;
       kind=button.dataset.directoryKind;
       for(const choice of buttons) choice.setAttribute('aria-pressed',String(choice===button));
+      updateTypeOptions();
       renderList();
     });
   }
   showAll.addEventListener('click',()=>{allInstitutions=!allInstitutions;renderList();});
+  turningPoints.addEventListener('click',event=>{
+    const id=event.target.closest('button[data-turning-point]')?.dataset.turningPoint;
+    if(!id)return;
+    const record=document.getElementById('ad-event-'+id);
+    record?.focus({preventScroll:true});
+    record?.scrollIntoView({block:'start'});
+  });
   search.addEventListener('input',renderList);
+  typeFilter.addEventListener('change',renderList);
+  updateTypeOptions();
   renderList();
   root.closest('.rv-app').addEventListener('almanac:view',event=>routeChanged(event.detail));
   routeChanged(almanacRoute());

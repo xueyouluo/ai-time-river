@@ -10,13 +10,14 @@ export const researchOrganizations = [
   ['adept','Adept',4],['essential','Essential AI',2],['characterai','Character.AI',3],
   ['inceptive','Inceptive',4],['cohere','Cohere',3],
   ['inflection','Inflection AI',2],['momenta','Momenta',4],['nio','蔚来',2],
+  ['discoveryloop','Discovery Loop',4],
 ].map(([id,name,series,label=name])=>({id,name,series,label}));
 
 export const researchPeople = [
   ['alex','Alex Krizhevsky','Krizhevsky','AlexNet 第一作者，参与创建 CIFAR-10/100，后在 Google 从事研究。'],
   ['jiadeng','Jia Deng','Jia Deng','ImageNet 论文第一作者，研究视觉识别与机器学习。'],
-  ['jeff','Jeff Dean','Jeff Dean','Google 早期工程师，研究大规模深度学习系统，DistBelief 论文第一作者。'],
-  ['quoc','Quoc V. Le','Quoc Le','Google 深度学习研究者，参与 DistBelief、Seq2Seq 和 PaLM。'],
+  ['jeff','Jeff Dean','Jeff Dean','Google 早期工程师，参与建设大规模深度学习系统，后联合创办 Discovery Loop。'],
+  ['quoc','Quoc V. Le','Quoc Le','曾在 Google 研究深度学习、机器翻译与 AutoML，后联合创办 Discovery Loop。'],
   ['oriol','Oriol Vinyals','Vinyals','Seq2Seq 共同作者，参与领导 Gemini 研究。'],
   ['ian','Ian Goodfellow','Goodfellow','生成对抗网络（GAN）论文第一作者。'],
   ['karen','Karen Simonyan','Simonyan','VGG 第一作者，曾在 Google DeepMind 和微软从事 AI 研究。'],
@@ -127,8 +128,8 @@ export const researchPositions = [
   ['jeff','umn','1990','1990','从明尼苏达大学毕业',['jeffUMN']],
   ['jeff','washington','1996','1996','获计算机科学博士学位，研究程序性能分析和编译系统',['jeffUW','jeffCareer']],
   ['jeff','dec','1996','1999','博士毕业后在 DEC／Compaq 西部研究实验室研究工具、体系结构及信息检索',['jeffCareer','jeffBio']],
-  ['jeff','google','1999','2026-11','从早期基础设施工程转向大规模机器学习与研究领导工作',['jeffBio','jeff2026']],
-  ['quoc','anu','2007','2007','在澳大利亚国立大学和 NICTA 完成本科阶段，师从 Alex Smola',['quocBio','quocEducation']],
+  ['jeff','google','1999','2026-08','从早期基础设施工程转向大规模机器学习与研究领导工作；Google 于 2026 年 8 月公布他的新创业计划',['jeffBio','jeff2026','turningGoogleDeparture']],
+  ['quoc','anu','2004','2007','至少自 2004 年已在澳大利亚国立大学学习人工智能；本科阶段曾在 NICTA 学习，师从 Alex Smola',['quocBio','quocEducation','turningQuocInterview']],
   ['quoc','stanford','2009','2012','至少自 2009 年已在斯坦福开展博士研究，在吴恩达团队研究深度学习',['quocBio','quocPubs','paper-distbelief']],
   ['quoc','google','2013','2022','在 Google 研究深度学习，共同发表 Seq2Seq、MoE 和 PaLM 等论文',['quocBio','seq','paper-palm-paper']],
   ['oriol','upc','2006','2006','在 UPC 学习数学和电信工程，2006 年赴美国完成论文',['oriolHonorary','oriolUPC']],

@@ -12,6 +12,7 @@ const timeline = {
   app:document.querySelector('.rv-app'),
   time:null,
   subjects:[],
+  includeAllPapers:false,
   recordId:null,
   recordIsManual:false,
   reading:false,

@@ -1,10 +1,37 @@
 const branchLabels={move:'转入',parallel:'并行',resume:'回归',join:'加入'};
 const safeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+function indexSubjectTypes(data) {
+  const {people=[],organizations=[]}=data.subjectTypes||{};
+  const byId=new Map(),labels=new Map();
+  for(const {id,label,subjects} of [...people,...organizations]) {
+    byId.set(id,new Set(subjects));
+    for(const subject of subjects) labels.set(subject,[...(labels.get(subject)||[]),label]);
+  }
+  const options=types=>types.map(({id,label})=>`<option value="${safeText(id)}">${safeText(label)}</option>`).join('');
+  return {people,organizations,options,matches:(id,type)=>!type||byId.get(type)?.has(id),
+    labelsFor:id=>labels.get(id)||[]};
+}
+
+function sourceLinkHTML(source,prefix='') {
+  if(source.access==='user_input')return `<span title="${safeText(source.title+'：'+source.quote)}">${safeText(prefix+source.publisher+'（私人资料）')}</span>`;
+  if(source.access==='user_document')return `<span title="${safeText(source.title+'：'+source.quote)}">${safeText(prefix+source.publisher+' · 第 '+source.page+' 页（私人资料）')}</span>`;
+  return `<a href="${safeText(source.url)}" title="${safeText(source.title)}" target="_blank" rel="noopener noreferrer">${safeText(prefix+source.publisher)}${source.access==='index'?'（索引核对）':''} ↗</a>`;
+}
+
+function subjectMonogram(person) {
+  const label=(person.label||person.name.split(' · ')[0]).trim();
+  if(/^\p{Script=Han}/u.test(label)){
+    const compound=['欧阳','司马','上官','诸葛','夏侯','东方','皇甫','尉迟','公孙','慕容','司徒','司空'];
+    return compound.find(surname=>label.startsWith(surname))||Array.from(label)[0];
+  }
+  const words=person.name.split(' · ').at(-1).trim().split(/\s+/);
+  return (words.length>1?words[0][0]+words.at(-1)[0]:Array.from(words[0]).slice(0,2).join('')).toUpperCase();
+}
+
 function portraitURL(person) {
   if(assets[person.id])return assets[person.id];
-  const words=person.name.split(' · ').at(-1).trim().split(/\s+/);
-  const initials=(words.length>1?words[0][0]+words.at(-1)[0]:words[0].slice(0,2)).toUpperCase();
+  const initials=subjectMonogram(person);
   const mark=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" fill="#162e4e"/><circle cx="40" cy="40" r="33" fill="none" stroke="#547ca9"/><text x="40" y="48" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#b7daff">${safeText(initials)}</text></svg>`;
   return 'data:image/svg+xml,'+encodeURIComponent(mark);
 }
@@ -20,7 +47,7 @@ function careerDate(value,edge='point') {
 function careerRangeLabel(role,year) {
   const start=Number(role.start.slice(0,4));
   const inferred=(year>start || role.continuesAtStart && year===start) && year<Number(role.end.slice(0,4));
-  return `${role.continuesAtStart?role.start+'（展示起点）':role.start} 至 ${role.end}${inferred?' · 区间推断':''}`;
+  return `${role.continuesAtStart?role.start+'（展示起点）':role.start} 至 ${role.endLabel||role.end}${inferred?' · 区间推断':''}`;
 }
 
 function careerIndex({groups,positions,careerChanges}) {
@@ -243,13 +270,41 @@ function roleArtwork(role) {
   return 'joining';
 }
 
+function isPaperEvent(record) {
+  return !['life','education','award'].includes(record.type)&&!/逝世|去世/.test(record.title)&&
+    Boolean(record.paper||/论文|预印本|技术报告/.test(record.model?.stage||record.title));
+}
+
+function createTimelineMilestoneFilter(data) {
+  const people=new Set(data.people.map(person=>person.id));
+  const privatePeople=new Set(data.meta?.privateResume?.personIds);
+  const landmarks=new Set(data.paperTimeline?.landmarks);
+  const verifiedLeads=new Map(Object.entries(data.paperTimeline?.verifiedLeads||{}));
+  return (subjectIds=[])=>{
+    const selectedPeople=new Set(subjectIds.filter(id=>people.has(id)));
+    const selectedOrganizations=subjectIds.filter(id=>!people.has(id));
+    return record=>{
+      if(!isPaperEvent(record)||record.branch||privatePeople.has(record.lane))return true;
+      const organizationMatch=selectedOrganizations.some(id=>id===record.lane||record.relatedOrganizations?.includes(id));
+      const personScope=selectedPeople.size>0&&!organizationMatch;
+      if(landmarks.has(record.id)){
+        return !personScope||Boolean(record.paper?.authors.some(author=>selectedPeople.has(author.person)));
+      }
+      if(!record.spotlight)return false;
+      const leads=verifiedLeads.get(record.id)??(!record.paper?.selected?record.paper?.authors.slice(0,2).map(author=>author.person):null);
+      const authorScope=personScope?selectedPeople:people;
+      return Boolean(leads?.some(id=>authorScope.has(id)));
+    };
+  };
+}
+
 function eventArtwork(record,change,roles=[]) {
   const title=record.title;
   if(record.type==='life' && /出生/.test(title)) return 'birth';
   if(/逝世|去世/.test(title)) return 'remembrance';
   if(record.type==='award') return 'award';
   if(record.type==='education') return graduationWording.test(title)?'graduation':'study';
-  if(record.paper || /论文|预印本|技术报告/.test(record.model?.stage||title)) return 'publication';
+  if(isPaperEvent(record)) return 'publication';
   if(record.model || record.type==='product') {
     const stage=record.model?.stage||title;
     if(/权重|开源|代码公开/.test(stage)) return 'open-release';

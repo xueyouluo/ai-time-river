@@ -79,7 +79,11 @@
 .aa-subject-actions {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
 #time-river .aa-subject-actions button {min-height:36px;padding:5px 10px;border:1px solid #759bb054;border-radius:7px;background:#142943;color:#d3e6f9;font:inherit;font-size:12px;cursor:pointer}
 #time-river .aa-subject-actions button:is(:hover,[aria-pressed=true]) {border-color:#85ccff80;background:#193a55;color:#d6f3ff}
-#aa-subject-search {width:100%;min-height:35px;padding:6px 10px;border:1px solid #6488ac68;border-radius:6px;background:#111f34;color:var(--rv-paper);font:inherit;font-size:13px;color-scheme:dark}
+.aa-subject-tools {display:flex;flex-wrap:wrap;gap:6px}
+#aa-subject-search,#aa-subject-type,#time-river #aa-subject-select-type {min-width:0;min-height:35px;padding:6px 10px;border:1px solid #6488ac68;border-radius:6px;background:#111f34;color:var(--rv-paper);font:inherit;font-size:13px;color-scheme:dark}
+#aa-subject-search {flex:1 1 210px}
+#aa-subject-type {flex:0 1 145px}
+#time-river #aa-subject-select-type {color:var(--rv-ice)}
 #aa-subject-search::placeholder {color:var(--rv-muted)}
 #aa-subject-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,106px),1fr));gap:10px;margin-top:6px}
 .aa-subject-group {min-width:0;max-height:min(230px,36vh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -177,7 +181,9 @@
 #aa-selection,.aa-section-label,.aa-owner,.aa-meta,.aa-sources {font-size:12px}
 #aa-selection:not(:empty) {padding-block:5px 10px;color:#bccee7}
 .aa-section-label {padding:7px 0;color:#b0c5e5;border-bottom:1px solid var(--aa-border)}
-.aa-continuing summary {padding:9px 0;color:#b0c5e5;font-size:12px;cursor:pointer}
+.aa-continuing summary,.aa-publications summary {padding:9px 0;color:#b0c5e5;font-size:12px;cursor:pointer}
+.aa-publications {margin-top:6px;border-top:1px solid var(--aa-border)}
+.aa-publications summary {color:var(--rv-ice)}
 .aa-positions {display:grid;gap:0;margin:0;padding:0;list-style:none}
 .aa-positions li {display:grid;gap:3px;padding:9px 0;border-bottom:1px solid var(--aa-border)}
 .aa-positions li:last-child {border-bottom:0;margin-bottom:8px}

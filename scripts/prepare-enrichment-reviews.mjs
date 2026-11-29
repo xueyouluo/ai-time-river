@@ -31,7 +31,7 @@ const rows=facts.events.filter(event=>!base.has(event.id)).map(event=>{
 });
 writeFileSync(new URL('../data/event-reviews.mjs',import.meta.url),reviewText);
 writeFileSync(new URL('../data/enrichment/reviews.mjs',import.meta.url),
- '// Explicit source-backed decisions, reviewed 2026-11-27. Not generated during build.\n'+
+ `// Explicit source-backed decisions, reviewed ${facts.meta.researchedOn}. Not generated during build.\n`+
  '// [event id, signed emotion, major headline or false, editorial reason, fact fingerprint]\n'+
  'export const enrichmentReviewRows=[\n'+rows.map(row=>'  '+JSON.stringify(row)+',').join('\n')+'\n];\n');
 writeFileSync(new URL('../data/enrichment/deduplication.json',import.meta.url),JSON.stringify(facts.enrichmentDuplicates,null,2)+'\n');

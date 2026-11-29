@@ -13,7 +13,7 @@
     "refinedEvents": 33,
     "verified": 16,
     "inferred": 17,
-    "remainingYearOnly": 434
+    "remainingYearOnly": 442
   },
   "summary": {
     "people": 69,
@@ -21,10 +21,10 @@
     "peopleWithNewEvents": 32,
     "newBirthEvents": 5,
     "profilesWithBirth": 44,
-    "profilesWithDatedEducation": 65,
+    "profilesWithDatedEducation": 66,
     "profilesWithUndatedEducation": 3,
     "birthDatesPending": 25,
-    "datedEducationPending": 4,
+    "datedEducationPending": 3,
     "duplicateSamePersonEvents": 0
   },
   "profiles": [
@@ -2569,7 +2569,17 @@
           "birthQuocProfile"
         ]
       },
-      "education": [],
+      "education": [
+        {
+          "id": "enr-turning-quoc-anu",
+          "date": "2004",
+          "title": "Quoc Le 在澳大利亚国立大学主动联系老师，进入 AI 研究组",
+          "sourceIds": [
+            "turningQuocInterview",
+            "quocBio"
+          ]
+        }
+      ],
       "estimatedEducation": [],
       "birthReviewNote": "",
       "dateRefinements": [],
@@ -2585,9 +2595,7 @@
       "newEventIds": [],
       "correctedEventIds": [],
       "reviewNote": "移除来源无法支持的 ANU 2007 年区间点，已确认的学历改作无日期档案说明；继续核对学位年份。",
-      "pending": [
-        "学历可确认，授予年份待核实"
-      ],
+      "pending": [],
       "careerIntervalCount": 2,
       "sources": [
         {
@@ -2598,10 +2606,10 @@
           "access": "page"
         },
         {
-          "id": "reviewQuocDegrees",
-          "title": "Quoc Le — Stanford PhD and ANU software engineering degree",
-          "url": "https://fulbright.edu.vn/our-team/le-viet-quoc",
-          "publisher": "Fulbright University Vietnam",
+          "id": "turningQuocInterview",
+          "title": "Meet Le Viet Quoc, a Vietnamese talent at Google",
+          "url": "https://news.tuoitre.vn/meet-le-viet-quoc-a-vietnamese-talent-at-google-10348939.htm",
+          "publisher": "Tuổi Trẻ News / Quoc Le",
           "access": "page"
         },
         {
@@ -2609,6 +2617,13 @@
           "title": "Quoc Viet Le — academic and professional history",
           "url": "https://ai.stanford.edu/~quocle/",
           "publisher": "Quoc V. Le",
+          "access": "page"
+        },
+        {
+          "id": "reviewQuocDegrees",
+          "title": "Quoc Le — Stanford PhD and ANU software engineering degree",
+          "url": "https://fulbright.edu.vn/our-team/le-viet-quoc",
+          "publisher": "Fulbright University Vietnam",
           "access": "page"
         }
       ]
@@ -2685,6 +2700,16 @@
             "reviewIanAlumni",
             "ianMila"
           ]
+        },
+        {
+          "id": "enr-turning-ian-nih",
+          "date": "2006",
+          "title": "Ian Goodfellow 在 NIH 实习接触机器学习，随后转读计算机科学",
+          "sourceIds": [
+            "ianMila",
+            "turningIanInterview",
+            "turningIanPremed"
+          ]
         }
       ],
       "estimatedEducation": [],
@@ -2713,6 +2738,20 @@
           "title": "Spotlight on our Alumni: Ian Goodfellow",
           "url": "https://mila.quebec/en/news/spotlight-on-our-alumni-ian-goodfellow",
           "publisher": "Mila / Ian Goodfellow",
+          "access": "page"
+        },
+        {
+          "id": "turningIanInterview",
+          "title": "Ian Goodfellow Interview: Inventing GANs",
+          "url": "https://www.lerandom.art/episodes/ian-goodfellow-on-inventing-gans",
+          "publisher": "Le Random / Ian Goodfellow",
+          "access": "page"
+        },
+        {
+          "id": "turningIanPremed",
+          "title": "Ian Goodfellow: A Man, A Plan, A GAN",
+          "url": "https://www.deeplearning.ai/the-batch/ian-goodfellow-a-man-a-plan-a-gan",
+          "publisher": "DeepLearning.AI / Ian Goodfellow",
           "access": "page"
         }
       ]
@@ -4963,7 +5002,8 @@
           "sourceIds": [
             "luoPku2020",
             "luoPku",
-            "pkuLanco"
+            "pkuLanco",
+            "turningLuoAlumni"
           ]
         },
         {
@@ -4971,7 +5011,8 @@
           "date": "2016",
           "title": "罗福莉在北京师范大学信息科学与技术学院求学",
           "sourceIds": [
-            "luoBNU"
+            "luoBNU",
+            "turningLuoAlumni"
           ]
         },
         {
@@ -4980,6 +5021,15 @@
           "title": "罗福莉入读北京师范大学",
           "sourceIds": [
             "birthFuli2025"
+          ]
+        },
+        {
+          "id": "enr-turning-luo-pku-entry",
+          "date": "2017",
+          "title": "罗福莉从北师大保研进入北京大学，开始计算语言学研究",
+          "sourceIds": [
+            "turningLuoAlumni",
+            "luoPku2020"
           ]
         }
       ],
@@ -5083,6 +5133,13 @@
           "title": "语言计算与机器学习组 · 校友名单",
           "url": "https://lancopku.github.io/team/",
           "publisher": "北京大学研究组",
+          "access": "page"
+        },
+        {
+          "id": "turningLuoAlumni",
+          "title": "拒绝“天才少女”标签，北大校友罗福莉的“破题”之路",
+          "url": "https://m.bjnews.com.cn/detail/1768358734019583.html",
+          "publisher": "北京大学 / 罗福莉",
           "access": "page"
         },
         {

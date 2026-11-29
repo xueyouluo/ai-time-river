@@ -29,30 +29,34 @@ function riverScale(start,end,baseRate,windows) {
   };
 }
 
-function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor,meta}) {
+function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor,meta,persistentActors=[]}) {
+  const persistent=[...new Set(persistentActors)].filter(id=>people.has(id));
+  const queryIds=subjectIds.length?[...new Set([...subjectIds,...persistent])]:[];
   if(anchor)anchor=events.find(record=>record.id===(branches.get(anchor.id)?.eventId||anchor.id))||anchor;
   const members=record=>displayParticipants(record,people).map(member=>member.person).filter(person=>people.has(person));
   const related=new Map(events.map(record=>[record.id,members(record)]));
   const organizations=subjectIds.filter(id=>orgs.has(id));
   const org=organizations.length===1?organizations[0]:null;
   const subjects=[...new Set([
+    ...persistent,
     ...subjectIds.filter(id=>people.has(id)),
     ...organizations.flatMap(id=>[...new Set(spansFor(id).map(span=>span.person))].slice(0,3))
   ])];
   const ids=new Set(subjects);
-  const raw=distinctRecords(subjectIds.length?
-    [...new Set(subjectIds.flatMap(id=>recordsForOwner(events,id,branches)))]:events);
+  const raw=distinctRecords(queryIds.length?
+    [...new Set(queryIds.flatMap(id=>recordsForOwner(events,id,branches)))]:events);
   if(anchor&&!raw.includes(anchor)) raw.push(anchor);
   const foundingRecord=org?raw.find(record=>record.lane===org&&record.type==='founding'):null;
   const foundedOn=foundingRecord?careerDate(foundingRecord.date,'start'):-Infinity;
   const spans=subjects.flatMap(person=>spansFor(person));
-  const startYear=!subjectIds.length?meta.coverageStart:
+  let startYear=!subjectIds.length?meta.coverageStart:
     Math.min(...[...raw.map(record=>record.date),...spans.map(span=>span.start)].map(value=>Number(value.slice(0,4))));
+  if(meta.privateResume?.timelineMode==='life')startYear=Math.max(meta.coverageStart,startYear);
   const start=Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
   const end=careerDate(meta.asOf);
   const seen=new Set();
   const nodes=raw.map(record=>{
-    const persons=related.get(record.id).filter(person=>ids.has(person));
+    const persons=(related.get(record.id)||members(record)).filter(person=>ids.has(person));
     const time=careerDate(record.date), change=branches.get(record.branch);
     return {record,persons,time,change};
   }).filter(({record,time})=>time>=start&&time<=end)
@@ -94,10 +98,12 @@ function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor
       last:Math.min(end,Math.max(...range))};
   });
   const founding=nodes.find(({record})=>record===foundingRecord);
-  const actorCategory=subjectIds.length>5?(subjectIds.every(id=>people.has(id))?'people':
+  const actorCategory=subjectIds.length&&queryIds.length>5?(subjectIds.every(id=>people.has(id))?'people':
     subjectIds.every(id=>orgs.has(id))?'organizations':null):null;
+  const requestedPins=[...new Set([...persistent,...subjectIds])];
   return {start,end,nodes,tracks,org,organizations,founding,actorCategory,selectedActors:subjectIds,
-    pinnedActors:subjectIds.length<=5?subjectIds:[],focus:subjectIds.length===1?subjectIds[0]:null};
+    persistentActors:persistent,pinnedActors:requestedPins.length<=5?requestedPins:persistent,
+    focus:subjectIds.length===1?subjectIds[0]:null};
 }
 
 function createContinuousRiver({root,people,orgs,onSelect,onSeek}) {

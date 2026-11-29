@@ -19,7 +19,7 @@ import {sharedEvents,sharedEventSources} from './shared-events.mjs';
 // Dates retain source precision; individually reviewed estimates carry provenance.
 export const meta = {
   title: '同一时代 · AI 人物年鉴', version: 2,
-  researchedOn: '2026-11-27', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-26',
+  researchedOn: '2026-11-29', coverageStart: 1947, displayStart: 1980, coverageEnd: 2026, asOf: '2026-11-26',
   scope: '主时间轴展示 1980 年至 2026 年 11 月 26 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。',
   geographyPolicy: '地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。',
   chronologyPolicy: '事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。',

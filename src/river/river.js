@@ -4,6 +4,7 @@
   const data=JSON.parse(document.getElementById('aa-data').textContent);
   const {people,groups,sources,meta}=data;
   const events=data.events;
+  const milestonesFor=createTimelineMilestoneFilter(data);
   const recordsById=new Map(events.map(record=>[record.id,record]));
   for(const change of data.careerChanges)if(change.eventId&&recordsById.has(change.eventId))
     recordsById.set(change.id,recordsById.get(change.eventId));
@@ -112,7 +113,9 @@
 
   function setScope(ids,selected=null){
     stopBeat();
-    scope=buildRiverScope({subjectIds:ids,anchor:selected,events,people:peopleById,orgs,branches,spansFor,meta});
+    const timelineEvents=timeline.includeAllPapers?events:events.filter(milestonesFor(ids));
+    scope=buildRiverScope({subjectIds:ids,anchor:selected,events:timelineEvents,people:peopleById,orgs,branches,spansFor,meta,
+      persistentActors:meta.privateResume?.personIds||[]});
     const legend=find('.rv-route-key');
     legend.hidden=!scope.tracks.length&&!scope.organizations.length;
     legend.querySelector('[data-focus]').hidden=!scope.focus;
@@ -120,7 +123,8 @@
     const profile=find('#river-subject-profile');
     profile.hidden=!scope.focus;
     if(scope.focus) profile.href='#directory/'+scope.focus;
-    const label=scope.focus?ownerName(owners.get(scope.focus)):ids.length?`已选 ${ids.length} 个主体`:'全部事件';
+    const label=scope.focus?ownerName(owners.get(scope.focus)):ids.length?`已选 ${ids.length} 个主体`:
+      timeline.includeAllPapers?'全部事件':'主线事件';
     find('#river-route-title').textContent=label;
     const avatar=find('#river-scope-avatar');
     avatar.hidden=!assets[scope.focus];
@@ -153,7 +157,8 @@
     }));
     active=undefined;
     route.setScope(scope);
-    const startingRecord=selected?scope.nodes.find(node=>node.record.id===selected.id):null;
+    const startingRecord=scope.nodes.find(node=>node.record.id===(selected?.id||timeline.initialRecordId));
+    timeline.initialRecordId=null;
     status.textContent=`${new Date(scope.start).getUTCFullYear()}—${new Date(scope.end).getUTCFullYear()} · ${scope.nodes.length} 个节点`;
     if(startingRecord) seek(startingRecord.time,true,startingRecord);
     else if(timeline.time===null) seek(scope.start);
@@ -281,6 +286,11 @@
     for(const id of new Set([...record.sourceIds,...age?.sourceIds||[]])){
       const s=sources[id];
       if(!s)continue;
+      if(['user_document','user_input'].includes(s.access)){
+        const label=document.createElement('span');
+        label.textContent=s.publisher+(s.access==='user_document'?' · 第 '+s.page+' 页':'')+'（私人资料）';label.title=s.title+'：'+s.quote;
+        links.append(label);continue;
+      }
       const prefix=age?.sourceIds?.includes(id)?'年龄估算依据 · ':'';
       links.append(linkTo(prefix+s.publisher+' · '+s.title+(s.access==='index'?'（索引核对）':'')+' ↗',s.url));
     }
@@ -303,7 +313,7 @@
   function openRecord(record) {
     const existing=scope.nodes.find(node=>node.record.id===record.id);
     if(existing){selectNode(existing,true);return;}
-    followRecord(record);
+    if(timeline.includeAllPapers||milestonesFor(timeline.subjects)(record))followRecord(record);
     showDetail(record);
   }
 
@@ -338,6 +348,7 @@
   }
   timeline.on('river-projection',projection=>{flowProjection=projection;});
   timeline.on('subjects',ids=>setScope(ids));
+  timeline.on('paper-visibility',()=>setScope(timeline.subjects));
   timeline.on('playback',playing=>root.classList.toggle('rv-playing',playing));
   timeline.on('position',({time,recordId,follow=true})=>{
     if(!scope) return;

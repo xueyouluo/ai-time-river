@@ -27,33 +27,33 @@
 | 梁文锋 · Wenfeng Liang | 36 | 29 |
 | 杨植麟 · Zhilin Yang | 65 | 57 |
 | Alex Krizhevsky | 20 | 18 |
-| Jeff Dean | 44 | 42 |
-| Quoc V. Le | 62 | 61 |
-| Ian Goodfellow | 43 | 40 |
+| Jeff Dean | 45 | 43 |
+| Quoc V. Le | 65 | 63 |
+| Ian Goodfellow | 44 | 40 |
 | 何恺明 · Kaiming He | 76 | 69 |
 | 任少卿 · Shaoqing Ren | 33 | 24 |
 | 孙剑 · Jian Sun | 70 | 65 |
 | Ashish Vaswani | 33 | 29 |
 | Noam Shazeer | 45 | 44 |
-| Jacob Devlin | 38 | 37 |
+| Jacob Devlin | 39 | 38 |
 | Greg Brockman | 35 | 31 |
 | Elon Musk | 76 | 73 |
-| John Schulman | 54 | 51 |
+| John Schulman | 55 | 52 |
 | 黄仁勋 · Jensen Huang | 65 | 61 |
 | Mira Murati | 35 | 32 |
 | 苏姿丰 · Lisa Su | 34 | 29 |
-| 林俊旸 · Junyang Lin | 57 | 50 |
+| 林俊旸 · Junyang Lin | 59 | 52 |
 | 雷军 · Lei Jun | 65 | 61 |
-| 罗福莉 · Fuli Luo | 45 | 38 |
+| 罗福莉 · Fuli Luo | 46 | 38 |
 | 姚顺雨 · Shunyu Yao | 44 | 36 |
 | 姚顺宇 · Shunyu Yao | 36 | 28 |
-| 闫俊杰 · Junjie Yan | 54 | 47 |
+| 闫俊杰 · Junjie Yan | 56 | 49 |
 | 谢赛宁 · Saining Xie | 51 | 42 |
-| 赵晟佳 · Shengjia Zhao | 42 | 36 |
-| Jason Wei | 49 | 48 |
+| 赵晟佳 · Shengjia Zhao | 43 | 37 |
+| Jason Wei | 50 | 49 |
 | 李沐 · Mu Li | 44 | 36 |
 | Alec Radford | 34 | 32 |
-| Tom Brown | 31 | 30 |
+| Tom Brown | 33 | 32 |
 | David Silver | 81 | 77 |
 | John Jumper | 32 | 27 |
 | 李彦宏 · Robin Li | 33 | 27 |

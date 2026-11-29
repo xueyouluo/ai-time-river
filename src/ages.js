@@ -2,7 +2,7 @@ function buildPersonLifeIndex(records,people) {
   const lives=new Map();
   for(const record of records){
     if(!people.has(record.lane)) continue;
-    const key=isBirthRecord(record)?'birth':record.short==='逝世'?'death':null;
+    const key=isBirthRecord(record)?(record.dateEvidence?.kind==='estimated'?'birthEstimate':'birth'):record.short==='逝世'?'death':null;
     if(!key) continue;
     if(!lives.has(record.lane)) lives.set(record.lane,{});
     const life=lives.get(record.lane),previous=life[key];
@@ -36,7 +36,12 @@ function buildPersonLifeIndex(records,people) {
 function personAgeLabel(life,target,{birthEvent=false}={}) {
   if(!life||!target) return null;
   if(!life.birth){
-    if(!life.ageEstimate||birthEvent) return null;
+    if(birthEvent){
+      if(!life.birthEstimate)return null;
+      const evidence=life.birthEstimate.dateEvidence,note='＊出生年份为估计：'+evidence.basis;
+      return {text:'约 0 岁＊',title:note,note,sourceIds:evidence.sourceIds||[]};
+    }
+    if(!life.ageEstimate)return null;
     const date=typeof target==='string'?target:target.date;
     const deceased=life.death&&date>life.death.date;
     const when=deceased?life.death.date:date;

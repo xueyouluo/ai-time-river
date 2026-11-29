@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "document": {"title": "虚构示例 · 林晓的人生笔记", "pageCount": 1, "contentAsOf": null},
+  "person": {"name": "林晓", "label": "林", "description": "仅用于演示导入的虚构人物。", "birthDate": "1995"},
+  "organizations": [{"id": "example-college", "name": "示例大学", "label": "示例大学", "existingId": null}],
+  "sources": {
+    "birth-note": {"page": 1, "quote": "虚构示例：林晓出生于1995年。"},
+    "college-note": {"page": 1, "quote": "虚构示例：2013年至2017年，在示例大学完成本科学习。"},
+    "project-note": {"page": 1, "quote": "虚构示例：2020年3月开始独立制作一款记录生活的工具。"}
+  },
+  "positions": [{"id": "college-period", "org": "example-college", "start": "2013", "end": "2017", "ongoing": false, "role": "本科", "sourceIds": ["college-note"]}],
+  "projects": [],
+  "events": [
+    {"id": "birth", "date": "1995", "precision": "year", "type": "life", "short": "出生", "title": "林晓出生", "summary": "虚构示例人物于1995年出生，月份和日期未记载。", "sourceIds": ["birth-note"]},
+    {"id": "college-start", "date": "2013", "precision": "year", "type": "education", "short": "开始本科学习", "title": "进入示例大学学习", "summary": "在示例大学开始本科学习。", "relatedOrganizations": ["example-college"], "sourceIds": ["college-note"]},
+    {"id": "college-end", "date": "2017", "precision": "year", "type": "education", "short": "完成本科学习", "title": "完成示例大学本科学习", "summary": "虚构示例记录的本科学习结束年份。", "relatedOrganizations": ["example-college"], "sourceIds": ["college-note"]},
+    {"id": "personal-project", "date": "2020-03", "precision": "month", "type": "product", "short": "开始个人项目", "title": "开始制作生活记录工具", "summary": "记录项目的开始，未提供完成或上线时间。", "sourceIds": ["project-note"]}
+  ],
+  "careerChanges": [],
+  "undatedRecords": [],
+  "reviews": [
+    {"eventId": "birth", "score": 0, "spotlight": false, "reason": "出生为中性事实，普通展示。"},
+    {"eventId": "college-start", "score": 0, "spotlight": false, "reason": "求学起点为中性事实，普通展示。"},
+    {"eventId": "college-end", "score": 1, "spotlight": false, "reason": "完成学习阶段为正面叙事建议，普通展示。"},
+    {"eventId": "personal-project", "score": 1, "spotlight": "开始自己的生活记录项目", "reason": "主动探索个人项目，建议正面并突出起点，不声称已经成功上线。"}
+  ],
+  "warnings": []
+}

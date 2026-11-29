@@ -2,6 +2,12 @@
   const root = document.getElementById('ai-almanac');
   const data = JSON.parse(document.getElementById('aa-data').textContent);
   const $ = selector => root.querySelector(selector);
+  const milestonesFor=createTimelineMilestoneFilter(data),globalMilestone=milestonesFor();
+  const filtersBySubject=new Map();
+  function subjectMilestone(id){
+    if(!filtersBySubject.has(id))filtersBySubject.set(id,milestonesFor([id]));
+    return filtersBySubject.get(id);
+  }
   const peopleById = new Map(data.people.map(person=>[person.id,person]));
   const byId = new Map([...data.people, ...data.groups].map(item => [item.id,item]));
   const {orgs:groupById,branches,rolesFor,spansFor,touchesYear} = careerIndex(data);
@@ -9,7 +15,9 @@
   const kinds = {life:'早年经历',education:'求学 / 教育',work:'机构 / 职业节点',research:'研究成果',founding:'创办机构',product:'产品 / 模型',award:'奖项',finance:'融资 / 上市'};
   const lastMonth=Number(data.meta.asOf.slice(5,7));
   const monthsIn=y=>y===max?lastMonth:12;
-  const firstRecord=[...data.events].sort((a,b)=>careerDate(a.date)-careerDate(b.date))[0];
+  const personalStart=data.meta.privateResume?.timelineMode==='life'?data.meta.privateResume.timelineStart:null;
+  const firstRecord=(personalStart&&data.events.find(record=>record.id===personalStart.eventId))||
+    [...data.events].filter(record=>Number(record.date.slice(0,4))>=min).sort((a,b)=>careerDate(a.date)-careerDate(b.date))[0];
   const firstDate=new Date(firstRecord?careerDate(firstRecord.date):Date.UTC(min,0,1));
   let year = firstDate.getUTCFullYear(), month = firstDate.getUTCMonth()+1, mode = 'year', selectedLane = null, chartScale = 'year';
   const pickedSubjects=new Set();
@@ -18,12 +26,17 @@
   const sort = rows => [...rows].sort((a,b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   const name = lane => byId.get(lane).name;
   const canSelect = lane => byId.has(lane) && byId.get(lane).kind!=='publication';
+  const selectionKey=data.meta.privateResume?
+    'ai-almanac-selection:resume:'+data.meta.privateResume.personIds.join(',')+':'+location.pathname+':'+
+      (data.meta.privateResume.timelineMode||'life')+':'+(data.meta.privateResume.timelineStart?.date||''):'ai-almanac-selection';
   const restored = () => {
     let state=window.openai?.widgetState;
     if (!window.openai && !state) {
-      try { state=JSON.parse(localStorage.getItem('ai-almanac-selection')); } catch {}
+      try { state=JSON.parse(localStorage.getItem(selectionKey)); } catch {}
     }
     const publicState=state?.modelContent || {};
+    if(personalStart&&(!Number.isInteger(publicState.year)||publicState.year<min||publicState.year>max))timeline.initialRecordId=personalStart.eventId;
+    timeline.includeAllPapers=publicState.includeAllPapers===true;
     if (['people','organizations','all'].includes(publicState.rowKind)) rowKind=publicState.rowKind;
     if (Array.isArray(publicState.subjects)) for(const id of publicState.subjects) {
       if(pickable.has(id)) pickedSubjects.add(id);
@@ -38,9 +51,10 @@
     if (mode!=='year' && !selectedLane) mode='year';
   };
   const save = () => {
-    const modelContent={year,month,mode,lane:selectedLane,chartScale,scaleVersion:2,rowKind,subjects:[...pickedSubjects]};
+    const modelContent={year,month,mode,lane:selectedLane,chartScale,scaleVersion:2,rowKind,subjects:[...pickedSubjects],
+      includeAllPapers:timeline.includeAllPapers};
     if (!window.openai) {
-      try { localStorage.setItem('ai-almanac-selection',JSON.stringify({modelContent})); } catch {}
+      try { localStorage.setItem(selectionKey,JSON.stringify({modelContent})); } catch {}
       return;
     }
     if (typeof window.openai.setWidgetState!=='function') return;
@@ -69,18 +83,22 @@
     timeline.publish(Math.min(calendarEnd,time),{recordId,reading,flowOffset});
   }
   const clamp = value => Math.min(max, Math.max(min, value));
-  const milestonesByYear=new Map();
+  const allEventsByYear=new Map(), milestonesByYear=new Map();
   for(const record of data.events) {
     const y=yearOf(record);
-    if(!milestonesByYear.has(y)) milestonesByYear.set(y,[]);
-    milestonesByYear.get(y).push(record);
+    if(!allEventsByYear.has(y)) allEventsByYear.set(y,[]);
+    allEventsByYear.get(y).push(record);
   }
   const subjectRecords=(lane,records)=>recordsForOwner(records,lane,branches);
   const recordsByYearAndSubject=new Map();
-  function recordsFor(lane,y){
+  function recordsFor(lane,y,full=false){
+    if(full)return subjectRecords(lane,allEventsByYear.get(y)||[]);
     if(!recordsByYearAndSubject.has(y)) recordsByYearAndSubject.set(y,new Map());
     const records=recordsByYearAndSubject.get(y);
-    if(!records.has(lane)) records.set(lane,subjectRecords(lane,milestonesByYear.get(y)||[]));
+    if(!records.has(lane)){
+      const matched=subjectRecords(lane,milestonesByYear.get(y)||[]);
+      records.set(lane,timeline.includeAllPapers?matched:matched.filter(subjectMilestone(lane)));
+    }
     return records.get(lane);
   }
   const institutions=directoryInstitutions(data);
@@ -94,31 +112,41 @@
   const subjectSearch=sharedFilter('#aa-subject-search'), subjectResults=sharedFilter('#aa-subject-results');
   const subjectTags=sharedFilter('#aa-subject-tags'), subjectClear=sharedFilter('#aa-subject-clear');
   const categorySelections=[...subjectPanel.querySelectorAll('[data-select-category]')];
-  const subjectOptions=allRows.map(row=>({row,keywords:[row.name,row.label,row.id].filter(Boolean).join(' ').toLowerCase()}));
+  const subjectType=sharedFilter('#aa-subject-type'), selectSubjectType=sharedFilter('#aa-subject-select-type');
+  const allPapers=sharedFilter('#river-all-papers'), subjectTypes=indexSubjectTypes(data);
+  subjectType.innerHTML+=`<optgroup label="人物">${subjectTypes.options(subjectTypes.people)}</optgroup>`+
+    `<optgroup label="机构">${subjectTypes.options(subjectTypes.organizations)}</optgroup>`;
+  const subjectOptions=allRows.map(row=>({row,keywords:[row.name,row.label,row.id,...subjectTypes.labelsFor(row.id)].filter(Boolean).join(' ').toLowerCase()}));
   const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
   const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
   let rowKind='people', rowPage=0, rowsPerPage=8, rowRoster=[];
   const monthlyRowLimit=5;
   const rosterRecordsByYear=new Map();
   let monthlyRosters=null;
-  const rowYears=new Map(allRows.map(row=>{
+  const activityByYear=new Map(), yearsBySubject=new Map();
+  function rebuildMilestones(){
+    recordsByYearAndSubject.clear();
+    yearsBySubject.clear();
+    milestonesByYear.clear();
+    activityByYear.clear();
+    for(const [y,records] of allEventsByYear){
+      const milestones=timeline.includeAllPapers?records:records.filter(globalMilestone);
+      milestonesByYear.set(y,milestones);
+      activityByYear.set(y,new Set(milestones.flatMap(record=>{
+        const change=branches.get(record.branch);
+        return [record.lane,...(record.relatedOrganizations||[]),...displayParticipants(record,peopleById).map(member=>member.person),
+          change?.from,change?.to].filter(id=>id&&(timeline.includeAllPapers||subjectMilestone(id)(record)));
+      })));
+    }
+  }
+  function yearsFor(id) {
+    if(yearsBySubject.has(id))return yearsBySubject.get(id);
     const years=new Set();
     for(let y=min;y<=max;y++) {
-      const hasRole=rolesFor(row.id,y).length;
-      if(hasRole || subjectRecords(row.id,milestonesByYear.get(y)||[]).length) years.add(y);
+      if(rolesFor(id,y).length||recordsFor(id,y).length) years.add(y);
     }
-    return [row.id,years];
-  }));
-  const activityByYear=new Map([...milestonesByYear].map(([y,records])=>[y,new Set(records.flatMap(record=>{
-    const change=branches.get(record.branch);
-    return [record.lane,...(record.relatedOrganizations||[]),...displayParticipants(record,peopleById).map(member=>member.person),
-      change?.from,change?.to].filter(Boolean);
-  }))]));
-  const pickedYears=new Map();
-  function yearsFor(id) {
-    if(!pickedSubjects.size) return rowYears.get(id);
-    if(!pickedYears.has(id)) pickedYears.set(id,new Set([...rowYears.get(id),...recordsForOwner(data.events,id,branches).map(yearOf)]));
-    return pickedYears.get(id);
+    yearsBySubject.set(id,years);
+    return years;
   }
   const rowHeight=44, head=42, tail=30;
   let width=0, slots=8, cell=1, labelWidth=0;
@@ -134,8 +162,8 @@
   const rowAllowed = row => pickedSubjects.size?pickedSubjects.has(row.id):categoryAllows(row.id)&&
     (categoryOf(row.id)==='people'||moreInstitutions.checked||primaryIds.has(row.id));
   const isPublication = record => byId.get(record.lane).kind==='publication';
-  const yearRecords = value => pickedSubjects.size?[...new Set(rowRoster.flatMap(row=>recordsFor(row.id,value)))]:
-    (milestonesByYear.get(value)||[]).filter(record=>{
+  const yearRecords = (value,full=false) => pickedSubjects.size?rosterRecords(value,full):
+    ((full?allEventsByYear:milestonesByYear).get(value)||[]).filter(record=>{
       if(isPublication(record)) return rowKind==='all' || (rowKind==='people' && record.people?.length);
       return rowAllowed(byId.get(record.lane)) || (rowKind==='people' && record.people?.length);
     });
@@ -555,14 +583,15 @@
   const eventReadTime=3300;
   let monthAxisStart=0, monthAxisEnd=0, visibleMonthYear=null, lastRenderedMonth=null, monthPosition=null, lastMonthTicks='';
   let monthGesture, monthWheelTimer=0;
-  function rosterRecords(y){
+  function rosterRecords(y,full=false){
+    if(full)return distinctRecords([...new Set(rowRoster.flatMap(row=>recordsFor(row.id,y,true)))]);
     if(!rosterRecordsByYear.has(y)){
       const records=[...new Set(rowRoster.flatMap(row=>recordsFor(row.id,y)))];
       rosterRecordsByYear.set(y,distinctRecords(records));
     }
     return rosterRecordsByYear.get(y);
   }
-  const monthRecords=()=>sort(rosterRecords(year).filter(record=>monthOf(record)===month));
+  const monthRecords=(full=false)=>sort(rosterRecords(year,full).filter(record=>monthOf(record)===month));
   const monthLimit=index=>Math.max(min*12,Math.min(finalMonth,index));
   const monthCellIndex=()=>year*12+Math.max(1,month)-1;
   function monthCoordinate(time) {
@@ -904,6 +933,7 @@
   function sourceLinks(sourceIds) {
     return sourceIds.map(id=>{
       const source=data.sources[id];
+      if(['user_document','user_input'].includes(source.access))return sourceLinkHTML(source);
       return `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer" data-tooltip="${escape(source.title)}">${escape(source.publisher)} ↗${source.access==='index'?'（索引核对）':''}</a>`;
     }).join('');
   }
@@ -925,6 +955,24 @@
     }).join('');
     return `${heading?`<div class="aa-section-label">${heading}</div>`:''}<ul class="aa-positions">${list}</ul>`;
   }
+  function archivedPapersHTML(rows,isMilestone){
+    const papers=rows.filter(record=>!isMilestone(record));
+    return papers.length?`<details class="aa-publications"${timeline.includeAllPapers?' open':''}><summary>其他论文与技术报告 · ${papers.length} 条</summary>${papers.map(eventHTML).join('')}</details>`:'';
+  }
+  function eventSection(label,rows){
+    return rows.length?`<div class="aa-section-label">${label}</div>${rows.map(eventHTML).join('')}`:'';
+  }
+  function representativePapersHTML(rows,isMilestone){
+    return eventSection('代表论文与报告',rows.filter(record=>isPaperEvent(record)&&isMilestone(record)));
+  }
+  function subjectDetailsHTML(rows,lane,positions){
+    const ids=new Set(data.lifeTurningPoints?.[lane]);
+    const turningPoints=rows.filter(record=>ids.has(record.id));
+    const otherEvents=rows.filter(record=>!ids.has(record.id)&&!isPaperEvent(record));
+    const isMilestone=subjectMilestone(lane);
+    return eventSection('人生转折',turningPoints)+otherEvents.map(eventHTML).join('')+
+      positions+representativePapersHTML(rows,isMilestone)+archivedPapersHTML(rows,isMilestone);
+  }
   function renderDetails(expand=true) {
     const detail=$('#aa-detail'), title=$('#aa-detail-title');
     $('#aa-note-heading').textContent=mode==='person'?'履历档案':mode==='node'?'节点详情':monthScale()?'月度切片':'年度切片';
@@ -935,25 +983,25 @@
       title.textContent=`${name(selectedLane)} · ${roles.length} 个阶段 · ${rows.length} 条事件`;
       lead=byId.get(selectedLane).description || '';
       html=`<div class="aa-sources"><a href="#directory/${selectedLane}" data-almanac-link>查看单独时间线 ↗</a></div>`+
-        positionsHTML(roles,selectedLane)+rows.map(eventHTML).join('');
+        subjectDetailsHTML(rows,selectedLane,positionsHTML(roles,selectedLane));
     } else if(mode==='node' && selectedLane) {
-      rows=sort(distinctRecords(recordsFor(selectedLane,year)));
+      rows=sort(distinctRecords(recordsFor(selectedLane,year,true)));
       if(monthScale()) rows=rows.filter(record=>monthOf(record)===month);
       title.textContent=`${name(selectedLane)} · ${monthScale()?monthLabel():year+' 年'}`;
-      html=rows.map(eventHTML).join('')+(monthScale()?'':positionsHTML(rolesFor(selectedLane,year),selectedLane,year));
+      html=subjectDetailsHTML(rows,selectedLane,monthScale()?'':positionsHTML(rolesFor(selectedLane,year),selectedLane,year));
     } else {
-      rows=monthScale()?monthRecords():sort(yearRecords(year));
+      rows=monthScale()?monthRecords(true):sort(yearRecords(year,true));
       title.textContent=monthScale()?`${monthLabel()} · ${rows.length} 条记录`:
         `${year} 年 · 同年对照 · ${rows.length} 条记录`;
-      const changes=rows.filter(e=>e.branch);
-      const industry=rowKind==='people'?[]:rows.filter(e=>groupById.has(e.lane)&&!isPublication(e));
-      const personal=rows.filter(e=>!e.branch&&!isPublication(e)&&(rowKind==='people'||!groupById.has(e.lane)));
-      const publications=rows.filter(isPublication);
-      if (changes.length) html+='<div class="aa-section-label">组织流动</div>'+changes.map(eventHTML).join('');
-      if (industry.length) html+='<div class="aa-section-label">组织事件</div>'+industry.map(eventHTML).join('');
-      if (personal.length) html+='<div class="aa-section-label">人物事件</div>'+personal.map(eventHTML).join('');
-      if (publications.length) html+='<div class="aa-section-label">研究论文</div>'+publications.map(eventHTML).join('');
-      const eventPeople=new Set(rows.flatMap(record=>[record.lane,...(record.people||[]),...(record.participants||[]).map(member=>member.person)]));
+      const people=pickedSubjects.size?[...pickedSubjects]:[...peopleById.keys()];
+      const turningIds=new Set(rowKind==='organizations'?[]:people.flatMap(id=>data.lifeTurningPoints?.[id]||[]));
+      const turningPoints=rows.filter(e=>turningIds.has(e.id));
+      const changes=rows.filter(e=>e.branch&&!turningIds.has(e.id));
+      const otherEvents=rows.filter(e=>!e.branch&&!turningIds.has(e.id)&&!isPaperEvent(e));
+      const industry=rowKind==='people'?[]:otherEvents.filter(e=>groupById.has(e.lane));
+      const personal=otherEvents.filter(e=>rowKind==='people'||!groupById.has(e.lane));
+      html+=eventSection('人生转折',turningPoints)+eventSection('人物经历',personal)+eventSection('组织流动',changes);
+      const eventPeople=new Set(rows.filter(record=>!isPaperEvent(record)).flatMap(record=>[record.lane,...(record.people||[]),...(record.participants||[]).map(member=>member.person)]));
       const positions=[], continuing=[];
       const roleOwners=monthScale()?[]:pickedSubjects.size?rowRoster:rowKind==='organizations'?[]:data.people;
       const annualRoles=new Set(roleOwners.flatMap(row=>rolesFor(row.id,year)));
@@ -963,6 +1011,8 @@
       }
       html+=positionsHTML(positions,null,year);
       if (continuing.length) html+=`<details class="aa-continuing"${rows.length || positions.length?'':' open'}><summary>延续中的履历 · ${continuing.length} 项</summary>${positionsHTML(continuing,null,year,'')}</details>`;
+      const isMilestone=pickedSubjects.size?milestonesFor([...pickedSubjects]):globalMilestone;
+      html+=eventSection('组织事件',industry)+representativePapersHTML(rows.filter(e=>!e.branch),isMilestone)+archivedPapersHTML(rows,isMilestone);
       if (!rows.length && !positions.length && !continuing.length) lead=monthScale()?'这个时间段暂无此类记录。':'这一年暂无此类记录。';
     }
     $('#aa-selection').textContent=lead;
@@ -1344,7 +1394,8 @@
   });
   function renderSubjectResults() {
     const terms=subjectSearch.value.trim().toLowerCase().split(/\s+/);
-    const matches=subjectOptions.filter(({keywords})=>terms.every(term=>keywords.includes(term)));
+    const matches=subjectOptions.filter(({row,keywords})=>subjectTypes.matches(row.id,subjectType.value)&&terms.every(term=>keywords.includes(term)));
+    selectSubjectType.hidden=!subjectType.value;
     subjectResults.innerHTML=[['people','人物'],['organizations','机构']].map(([category,title])=>{
       const items=matches.filter(({row})=>categoryOf(row.id)===category);
       if(!items.length) return '';
@@ -1434,14 +1485,30 @@
     $('.aa-row-kind button[aria-pressed=true]').focus({preventScroll:true});
   });
   subjectSearch.addEventListener('input',renderSubjectResults);
-  for(const button of categorySelections) button.addEventListener('click',()=>{
+  subjectType.addEventListener('change',renderSubjectResults);
+  function applySubjectSelection(matches){
     stopMotion();
     pickedSubjects.clear();
-    const category=button.dataset.selectCategory;
-    for(const row of allRows) if(category==='all'||categoryOf(row.id)===category) pickedSubjects.add(row.id);
+    for(const row of allRows) if(matches(row)) pickedSubjects.add(row.id);
     subjectSearch.value='';
     renderSubjectResults();
     updateRows();
+    save();
+  }
+  selectSubjectType.addEventListener('click',()=>applySubjectSelection(row=>subjectTypes.matches(row.id,subjectType.value)));
+  for(const button of categorySelections) button.addEventListener('click',()=>{
+    subjectType.value='';
+    const category=button.dataset.selectCategory;
+    applySubjectSelection(row=>category==='all'||categoryOf(row.id)===category);
+  });
+  allPapers.addEventListener('change',()=>timeline.emit('set-paper-visibility',allPapers.checked));
+  timeline.on('set-paper-visibility',includeAll=>{
+    if(timeline.includeAllPapers===includeAll)return;
+    stopMotion();
+    timeline.includeAllPapers=allPapers.checked=includeAll;
+    rebuildMilestones();
+    updateRows();
+    timeline.emit('paper-visibility');
     save();
   });
   subjectPanel.addEventListener('keydown',event=>{
@@ -1526,6 +1593,8 @@
     yearScale.append(label);
   }
   restored();
+  allPapers.checked=timeline.includeAllPapers;
+  rebuildMilestones();
   publishSubjects();
   const params=new URLSearchParams(location.search);
   const initialYear=Number(params.get('year'));

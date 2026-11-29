@@ -8,6 +8,7 @@ import {curateCatalog} from '../data/person-selection.mjs';
 import {candleConfig} from '../data/candles.mjs';
 import {projectCatalogViews} from './lib/view-data.mjs';
 import {validateReviewedDateChange} from './lib/date-provenance.mjs';
+import {writeResumeBrowserAssets} from './lib/resume-browser-assets.mjs';
 
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const data=curateCatalog(catalog);
@@ -155,7 +156,7 @@ const [candleTemplate,candleStyles,candleApp]=await Promise.all(
   ['candles.html','candles.css','candles.js'].map(file=>readFile(resolve(project,'src',file),'utf8'))
 );
 const candleView=candleTemplate.replace('__CANDLE_STYLES__',()=>candleStyles).replace('__CANDLE_DATA__',()=>scriptJSON(candleConfig));
-const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel,buildPersonLifeIndex,personAgeLabel,isBirthRecord';
+const candleDependencies='timeline,assets,careerIndex,careerDate,directoryInstitutions,buildRiverScope,createTimelineMilestoneFilter,eventEmotion,eventArtwork,eventDateLabel,eventDisplayTitle,eventActionLabel,eventRelations,eventRelationsHTML,safeText,sourceLinkHTML,subjectMonogram,portraitURL,almanacRoute,riverEventIcons,eventDatePrecisionLabel,buildPersonLifeIndex,personAgeLabel,isBirthRecord';
 const candleRuntime=`function initializeCandleView({${candleDependencies}}){\n${candleApp}\n}`;
 const riverRuntime=`{
 const assets=${scriptJSON(images)};
@@ -210,6 +211,15 @@ await writeFile(resolve(assetDir,'candles-runtime.js'),candleRuntime);
 await writeFile(resolve(assetDir,'almanac-data.js'),dataRuntime);
 await writeFile(resolve(assetDir,'river-runtime.js'),riverRuntime);
 await copyFile(resolve(project,'src/river/beat.mjs'),resolve(assetDir,'river-beat.mjs'));
+await copyFile(resolve(project,'src/resume-upload.html'),resolve(dirname(target),'resume-upload.html'));
+await copyFile(resolve(project,'src/resume-editor.html'),resolve(dirname(target),'resume-editor.html'));
+for(const file of ['resume-upload.css','resume-upload.js','resume-editor.css','resume-editor.js','resume-editor-controls.js','resume-editor-timeline.js'])await copyFile(resolve(project,'src',file),resolve(assetDir,file));
+await writeResumeBrowserAssets(assetDir);
+await writeFile(resolve(assetDir,'resume-public-data.json'),scriptJSON({viewData,directoryHistory}));
+await copyFile(resolve(project,'src/resume-example.json'),resolve(assetDir,'resume-example.json'));
+await mkdir(resolve(assetDir,'time-river-life'),{recursive:true});
+await copyFile(resolve(project,'skills/time-river-life/SKILL.md'),resolve(assetDir,'time-river-life/SKILL.md'));
+await writeFile(resolve(dirname(target),'my-life.html'),document.replace('<script src="./assets/almanac-data.js"></script>','').replace('<script src="./assets/river-runtime.js"></script>','<script type="module" src="./assets/resume-view.js"></script>'));
 await writeFile(target,document);
-await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
+if(!process.argv.includes('--no-data-export'))await writeFile(resolve(project,'data/ai-almanac.json'),JSON.stringify(data,null,2)+'\n');
 console.log(JSON.stringify({people:people.length,organizations:groups.length,events:events.length,papers:events.filter(item=>item.paper).length,models:events.filter(item=>item.model).length,positions:positions.length,branches:careerChanges.length,sources:Object.keys(sources).length,through:meta.asOf,bytes:Buffer.byteLength(document),dataBytes:Buffer.byteLength(dataRuntime),output:target}));

@@ -7,6 +7,7 @@
       <a href="#timeline" data-view="timeline" aria-current="page">时间轴</a>
       <a href="#directory" data-view="directory">人物与机构</a>
       <a href="#candles" data-view="candles">人生 K 线</a>
+      <a href="/resume-upload.html" class="rv-upload">＋ 加入我的人生</a>
     </nav>
   </header>
 </div>
@@ -34,13 +35,18 @@
             <button type="button" data-select-category="all" aria-pressed="false">全选全部</button>
             <button type="button" data-clear-subjects>清空选择</button>
           </div>
-          <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
+          <div class="aa-subject-tools">
+            <input id="aa-subject-search" type="search" placeholder="搜索姓名、机构或简称" aria-label="搜索人物与机构" autocomplete="off">
+            <select id="aa-subject-type" aria-label="按人物或机构类型筛选"><option value="">全部类型</option></select>
+            <button id="aa-subject-select-type" type="button" hidden>全选此类型</button>
+          </div>
           <div id="aa-subject-results"></div>
           <p id="aa-subject-empty" hidden>没有找到匹配的人物或机构。</p>
         </div>
     <section class="rv-route" id="river-events" aria-labelledby="river-route-title">
       <header class="rv-route-head">
-        <div class="rv-route-heading"><img id="river-scope-avatar" alt="" hidden><div><p id="river-heading" class="rv-eyebrow">时间之河</p><h2 id="river-route-title">全部事件</h2></div><a id="river-subject-profile" data-almanac-link href="#directory" hidden>完整履历 ↗</a></div>
+        <div class="rv-route-heading"><img id="river-scope-avatar" alt="" hidden><div><p id="river-heading" class="rv-eyebrow">时间之河</p><h2 id="river-route-title">主线事件</h2></div><a id="river-subject-profile" data-almanac-link href="#directory" hidden>完整履历 ↗</a></div>
+        <label class="rv-paper-toggle"><input id="river-all-papers" type="checkbox">显示全部论文</label>
         <div class="rv-presentation" role="group" aria-label="时间之河视图">
           <button type="button" data-presentation="scene" aria-pressed="true">河面</button>
           <button type="button" data-presentation="route" aria-pressed="false">履历路线</button>
@@ -98,13 +104,14 @@
       <summary><strong>论文与模型</strong><span class="rv-library-count"></span></summary>
       <div class="rv-library-filters">
         <div role="group" aria-label="条目类型">
-          <button type="button" data-library-kind="paper" aria-pressed="true">代表论文</button>
+          <button type="button" data-library-kind="paper" aria-pressed="true">研究论文与报告</button>
           <button type="button" data-library-kind="model" aria-pressed="false">模型发布</button>
         </div>
         <input id="river-library-search" type="search" aria-label="搜索论文、模型、作者或年份" placeholder="搜索名称、作者或年份">
       </div>
       <p class="rv-library-empty" hidden>没有匹配的条目。</p>
       <ul class="rv-library-results"></ul>
+      <button class="rv-library-more" type="button" hidden></button>
     </details>
     <div class="rv-footer"><span id="river-status" aria-live="polite"></span><span>点节点看事件 · 点姓名看履历</span></div>
   </div>

@@ -1,4 +1,4 @@
-// Explicit source-backed decisions, reviewed 2026-11-27. Not generated during build.
+// Explicit source-backed decisions, reviewed 2026-11-29. Not generated during build.
 // [event id, signed emotion, major headline or false, editorial reason, fact fingerprint]
 export const enrichmentReviewRows=[
   ["enr-supplement-cambridge-2026-11-18-0",0,false,"研究指出外部治理缺口，不等于剑桥自身遭遇经营失败。","cdf751565360a3700c412b6b"],
@@ -1723,9 +1723,23 @@ export const enrichmentReviewRows=[
   ["enr-llmresearch-wei-ml-pivot",2,"从投行志向转向 AI","首次真实AI实践改变了原先的职业计划。","ac787f970901d0dac5dfc4ff"],
   ["enr-llmresearch-wei-goldwater",2,false,"本科机器学习研究获得国家级研究奖学金认可。","175896e2f41a0e45ffd3157b"],
   ["enr-llmresearch-wei-permanent-role",2,"驻留研究走向长期岗位","从限期驻留研究进入长期研究岗位，形成重要职业稳定点。","85d9953b7553c8921797f0a8"],
-  ["enr-llmresearch-quoc-google",2,false,"从博士研究进入产业研究职位，承接大规模深度学习方向。","c1dafcf28cd2b2b426b3e184"],
+  ["enr-llmresearch-quoc-google",2,false,"从博士研究进入产业研究职位，承接大规模深度学习方向。","84f7fe3c920b24a314b55aae"],
   ["enr-llmresearch-demis-lionhead",1,false,"把计算机训练与游戏智能工程结合，积累后续AI创业之前的工程经验。","8a8237394c5e23c618639c77"],
   ["enr-llmresearch-demis-neuroscience-turn",0,"从游戏创业转向脑科学","记录主动结束游戏创业并转向新的科学训练，不能仅凭行业变化判作成功或失败。","3fc9fe3f4bba9e423a789a58"],
   ["enr-llmresearch-silver-research-return",2,"从游戏开发走向强化学习","从游戏开发转向强化学习基础研究，构成AlphaGo之前的核心生涯转折。","86e9a5755cb34866a250b70e"],
   ["enr-llmresearch-jumper-marshall",2,"获得赴英研究机会","在原先物理研究志向上获得重要海外研究机会。","8f5c28fb9132da89aa363263"],
+  ["enr-turning-quoc-anu",2,"主动联系老师，进入 AI 研究组","从课堂兴趣迈入研究实践，是本人明确回顾的职业起点。","a60cf285b6188dc83df44d76"],
+  ["enr-turning-google-automl-vision",1,false,"早期研究进入实际服务，个人角色有公告列出的相关研究作依据。","d6a448eb7c788ecb5df8f08f"],
+  ["enr-turning-discovery-loop",2,"联合创办 Discovery Loop","长期合作的研究者组建独立机构，转向用 AI 自动化科研实验。","94ef04b2133f1647ed993217"],
+  ["enr-turning-devlin-translator",2,"推动微软翻译转向神经网络","早期机器翻译研究由研发转为真实服务，个人在迁移中的职责有公开机构记录。","2da3519565c208f1e481a6c8"],
+  ["enr-turning-yan-baidu",2,"百度实习，看到深度学习的实际价值","第一次接触工业研发资源，改变了本人对研究用途和去向的判断。","d2472135f5ea52e14d52d00f"],
+  ["enr-turning-yan-growth-reset",-1,false,"当年未达到原定目标，并有当事人对原因和后续调整的复盘。","a0f8ea734de38bc09862c18f"],
+  ["enr-turning-zhao-fellowship",1,false,"在读博早期得到合作研究资助，补足本科与博士毕业之间的经历。","a605ca3b616616a63e3c46c6"],
+  ["enr-turning-lin-chat-model",2,"开始研发通义对话大模型","本人明确了项目转向的原因与月份，说明发布之前团队如何进入对话模型研发。","cbca4e45a730c7dbefb0aa3a"],
+  ["enr-turning-ian-nih",2,"从医学预科转向计算机科学","实习中的具体问题引发了学科转换，后续课程和实践都有本人回顾。","9f007dfe2c48b1b60aee5ce1"],
+  ["enr-turning-luo-pku-entry",2,"进入北大，开始计算语言学研究","从本科探索走到计算语言学研究，校方与当事人的公开回顾可以核对。","017631c625d1d7fabf53b467"],
+  ["enr-turning-brown-grouper-exit",-1,false,"一次明确的离开和职业低谷，为之后的自学与转行提供背景。","7c678fdb66079f912d0dcf07"],
+  ["enr-turning-brown-self-study",2,"靠接项目攒出时间自学 AI","以接项目、自学和主动联系的方式从软件创业跨入 AI 研究，转行路径有本人说明。","d952ce43a80b98361c006ea2"],
+  ["enr-turning-wei-medical-imaging",1,false,"展示本科阶段的具体研究与后来转向 NLP 的联系，奖项以学校公告为准。","0b9eec3e252fd1b3d169c646"],
+  ["enr-turning-schulman-robotics",1,false,"记录早期机器人实践，有助于理解后来为何转向强化学习。","7730008ffa26ae4270f96faa"],
 ];
