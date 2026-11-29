@@ -58,7 +58,7 @@ test('backup tampering and active public data fields are rejected',()=>{
 test('private view begins at birth and preserves earlier public records for all-years view',()=>{
   const publicEvent={id:'old-event',date:'1984',lane:'public-person'};
   const views={viewData:{...base,events:[publicEvent]},directoryHistory:{events:[],positions:[],careerChanges:[]}};
-  const personal=personalResumeViews(views,imported());assert.equal(personal.viewData.meta.coverageStart,1995);
+  const personal=personalResumeViews(views,imported());assert.equal(personal.viewData.meta.coverageStart,1994);
   assert(!personal.viewData.events.some(e=>e.id==='old-event'));assert(personal.directoryHistory.events.some(e=>e.id==='old-event'));
   assert(personalResumeViews(views,imported(),{allYears:true}).viewData.events.some(e=>e.id==='old-event'));
   assert.equal(publicResumeBase(views).events[0].id,'old-event');

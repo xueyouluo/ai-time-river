@@ -61,6 +61,7 @@ export async function createResumeEditor(root,{port,context=null,onCommit=null}=
     const origin=req.headers.origin;
     if(origin&&origin!==`http://127.0.0.1:${port}`&&origin!==`http://localhost:${port}`){send(res,403,{error:'请从本机预览页面进行编辑'});return true;}
     let lock;
+    const unlock=async()=>{if(lock){const held=lock;lock=null;await held.close();await unlink(resolve(root,'.preview.lock'));}};
     try{
       if(req.method==='GET'){send(res,200,await state());return true;}
       if(req.method!=='PATCH'){send(res,405,{error:'不支持的请求方式'});return true;}
@@ -69,7 +70,7 @@ export async function createResumeEditor(root,{port,context=null,onCommit=null}=
       const body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
       lock=await open(resolve(root,'.preview.lock'),'wx',0o600);await lock.writeFile(JSON.stringify({pid:process.pid,task:'private-resume-edit'}));
       const before=await load();
-      if(body.baseRevision!==revision(before)){send(res,409,{error:'另一处已保存了新版本。请重新加载后再编辑，当前输入尚未覆盖已保存内容。'});return true;}
+      if(body.baseRevision!==revision(before)){await unlock();send(res,409,{error:'另一处已保存了新版本。请重新加载后再编辑，当前输入尚未覆盖已保存内容。'});return true;}
       let result;
       if(body.operation?.kind==='confirm-resume'){
         assert(context,'当前履历不需要再次导入');
@@ -81,11 +82,15 @@ export async function createResumeEditor(root,{port,context=null,onCommit=null}=
         assert.equal(pack.document.sha256,before.document.sha256,'历史版本不属于当前简历');
         result={pack,label:'恢复至版本 '+selected};
       }else result=applyResumeOperation(before,body.operation,base);
-      await commit(result.pack,before,result.label);send(res,200,{...(await state()),message:result.label+'，已保存'});
+      await commit(result.pack,before,result.label);
+      const saved={...(await state()),message:result.label+'，已保存'};
+      // A returned save/conflict must be ready for the next request. Sending
+      // before releasing the lock caused intermittent conflicts on quick edits.
+      await unlock();send(res,200,saved);
     }catch(error){
       const message=error.code==='EEXIST'?'正在保存其他更改，请稍后重试':String(error.message).replace(/^Invalid resume date: (.+)$/,'时间无效：$1。请填写真实的年、年月或年月日。');
-      send(res,error.code==='EEXIST'?409:400,{error:message});
-    }finally{if(lock){await lock.close();await unlink(resolve(root,'.preview.lock'));}}
+      await unlock();send(res,error.code==='EEXIST'?409:400,{error:message});
+    }finally{await unlock();}
     return true;
   };
   // Rebuild display projections after a renderer/data-mapping update without

@@ -29,6 +29,18 @@ function riverScale(start,end,baseRate,windows) {
   };
 }
 
+function riverPersonalOpeningNode(scope,meta,time){
+  const personal=meta.privateResume;
+  if(personal?.timelineMode!=='life')return null;
+  const node=scope.nodes.find(node=>node.record.id===personal.timelineStart?.eventId);
+  if(!node)return null;
+  if(time===null)return node;
+  // Saved navigation stores a month, losing the individual event when several
+  // share it. Keep the personal opening visible in that restored month.
+  const opening=new Date(node.time),current=new Date(time);
+  return current.getUTCFullYear()===opening.getUTCFullYear()&&current.getUTCMonth()===opening.getUTCMonth()?node:null;
+}
+
 function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor,meta,persistentActors=[]}) {
   const persistent=[...new Set(persistentActors)].filter(id=>people.has(id));
   const queryIds=subjectIds.length?[...new Set([...subjectIds,...persistent])]:[];
@@ -51,7 +63,7 @@ function buildRiverScope({subjectIds,anchor,events,people,orgs,branches,spansFor
   const spans=subjects.flatMap(person=>spansFor(person));
   let startYear=!subjectIds.length?meta.coverageStart:
     Math.min(...[...raw.map(record=>record.date),...spans.map(span=>span.start)].map(value=>Number(value.slice(0,4))));
-  if(meta.privateResume?.timelineMode==='life')startYear=Math.max(meta.coverageStart,startYear);
+  if(meta.privateResume?.timelineMode==='life')startYear=meta.coverageStart;
   const start=Date.UTC(Number.isFinite(startYear)?startYear:meta.coverageStart,0,1);
   const end=careerDate(meta.asOf);
   const seen=new Set();

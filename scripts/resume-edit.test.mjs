@@ -133,6 +133,7 @@ test('the local editor persists revisions, rejects stale writes and restores del
     const added=await(await patch(0,{kind:'save-event',data:data('保留的事件','2020')})).json();assert.equal(added.revision,1);
     const id=added.records.find(e=>e.title==='保留的事件').id;
     assert.equal((await patch(0,{kind:'delete-event',id})).status,409);
+    await assert.rejects(readFile(resolve(folder,'.preview.lock')),{code:'ENOENT'});
     assert.equal((await patch(1,{kind:'delete-event',id},{Origin:'https://unrelated.example'})).status,403);
     const deleted=await(await patch(1,{kind:'delete-event',id})).json();assert.equal(deleted.revision,2);assert(!deleted.records.some(e=>e.id===id));
     const restored=await(await patch(2,{kind:'restore',revision:1})).json();assert.equal(restored.revision,3);assert(restored.records.some(e=>e.id===id));

@@ -160,7 +160,8 @@
     }));
     active=undefined;
     route.setScope(scope);
-    const startingRecord=scope.nodes.find(node=>node.record.id===(selected?.id||timeline.initialRecordId));
+    const startingRecord=scope.nodes.find(node=>node.record.id===(selected?.id||timeline.initialRecordId))||
+      riverPersonalOpeningNode(scope,meta,timeline.time);
     timeline.initialRecordId=null;
     status.textContent=`${new Date(scope.start).getUTCFullYear()}—${new Date(scope.end).getUTCFullYear()} · ${scope.nodes.length} 个节点`;
     if(startingRecord) seek(startingRecord.time,true,startingRecord);

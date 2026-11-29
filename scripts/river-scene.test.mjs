@@ -77,10 +77,33 @@ test('caption staggering does not change while a wave rises or neighboring cards
     assert.deepEqual(together,alone);assert.equal(alone.left,220);assert.equal(alone.top,y-200);
   }
 });
-const {buildRiverScope:buildScope,riverActorsForEvent:actorsForEvent}=vm.runInNewContext(
+const {buildRiverScope:buildScope,riverActorsForEvent:actorsForEvent,riverPersonalOpeningNode:personalOpening}=vm.runInNewContext(
   readFileSync(new URL('../src/visuals.js',import.meta.url),'utf8')+'\n'+
   readFileSync(new URL('../src/river/routes.js',import.meta.url),'utf8')+'\n'+source+
-  '\n({buildRiverScope,riverActorsForEvent});');
+  '\n({buildRiverScope,riverActorsForEvent,riverPersonalOpeningNode});');
+
+test('a restored opening month focuses the personal birth rather than a public event sharing its date',()=>{
+  for(const date of ['1990','1990-01','1990-01-01','1990-06-15']){
+    const [year,month=1,day]=date.split('-').map(Number);
+    const time=day?Date.UTC(year,month-1,day):(Date.UTC(year,month-1,1)+Date.UTC(year,date.length===4?12:month,1))/2;
+    const birth={record:{id:'my-birth',date},time},other={record:{id:'public-event',date},time};
+    const scope={nodes:[birth,other]},meta={privateResume:{timelineMode:'life',timelineStart:{eventId:'my-birth'}}};
+    const restoredMonth=Date.UTC(new Date(time).getUTCFullYear(),new Date(time).getUTCMonth(),1);
+    assert.equal(personalOpening(scope,meta,null),birth);
+    assert.equal(personalOpening(scope,meta,restoredMonth),birth);
+    assert.equal(personalOpening(scope,meta,Date.UTC(new Date(time).getUTCFullYear(),new Date(time).getUTCMonth(),16)),birth);
+    assert.equal(personalOpening(scope,meta,time+32*86400000),null,'Later months must stay where the user left them');
+    assert.equal(personalOpening(scope,{privateResume:{...meta.privateResume,timelineMode:'all'}},restoredMonth),null);
+  }
+});
+
+test('a personal-only scope includes the visual year before its birth node without inventing an event',()=>{
+  const person={id:'me',name:'本人'},birth={id:'my-birth',date:'1990-01-01',type:'life',short:'出生',lane:'me'};
+  const scope=buildScope({subjectIds:['me'],persistentActors:['me'],events:[birth],people:new Map([['me',person]]),orgs:new Map(),branches:new Map(),spansFor:()=>[],
+    meta:{coverageStart:1989,asOf:'2026-11-29',privateResume:{timelineMode:'life',timelineStart:{date:birth.date,eventId:birth.id}}}});
+  assert.equal(scope.start,Date.UTC(1989,0,1));assert.equal(scope.nodes.length,1);
+  assert.equal(scope.nodes[0].time,Date.UTC(1990,0,1));assert.equal(birth.date,'1990-01-01');
+});
 
 function categoryScope(category){
   const people=new Map(Array.from({length:6},(_,i)=>['p'+i,{id:'p'+i,name:'Person '+i}]));

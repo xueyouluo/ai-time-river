@@ -4,13 +4,16 @@ export function resumeTimelineViews(viewData,directoryHistory,{allYears=false,ev
   const personal=viewData.meta.privateResume,start=personal?.timelineStart;
   if(!start)return {viewData,directoryHistory};
   const firstYear=Number(start.date.slice(0,4));
+  // Leave a short lead-in before the first personal year so its opening node
+  // can enter the river instead of sitting against the earliest boundary.
+  const openingYear=firstYear-1;
   const linked=eventId&&viewData.events.find(event=>event.id===eventId);
   const complete=allYears||Boolean(linked&&Number(linked.date.slice(0,4))<firstYear);
   const meta={...viewData.meta,privateResume:{...personal,timelineMode:complete?'all':'life',publicViewStart:viewData.meta.coverageStart}};
   if(complete)return {viewData:{...viewData,meta},directoryHistory};
-  const earlier=viewData.events.filter(event=>Number(event.date.slice(0,4))<firstYear);
-  return {viewData:{...viewData,meta:{...meta,coverageStart:firstYear,displayStart:firstYear},
-    events:viewData.events.filter(event=>Number(event.date.slice(0,4))>=firstYear)},
+  const earlier=viewData.events.filter(event=>Number(event.date.slice(0,4))<openingYear);
+  return {viewData:{...viewData,meta:{...meta,coverageStart:openingYear,displayStart:openingYear},
+    events:viewData.events.filter(event=>Number(event.date.slice(0,4))>=openingYear)},
     directoryHistory:{...directoryHistory,events:[...new Map([...directoryHistory.events,...earlier].map(event=>[event.id,event])).values()]}};
 }
 
