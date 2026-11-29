@@ -156,14 +156,26 @@
     renderPapers(publicationArchive,subject,records.filter(record=>!isMilestone(record)),'其他论文与技术报告');
   }
 
-  function routeChanged({page,id,focus}) {
+  function locateRecord(id) {
+    const record=root.querySelector('#ad-event-'+CSS.escape(id));
+    if(!record) return false;
+    const section=record.closest('details');
+    if(section) section.open=true;
+    record.focus({preventScroll:true});
+    record.scrollIntoView({block:'start'});
+    return true;
+  }
+
+  function routeChanged({page,id,profileEvent,focus}) {
     typePicker.close();
     if(page!=='directory') return;
     const subject=subjects.get(id);
     index.hidden=!!subject;
     profile.hidden=!subject;
     if(subject && activeId!==id) {renderProfile(subject);activeId=id;}
-    if(focus) (subject?title:find('#directory-title')).focus({preventScroll:true});
+    if(subject&&profileEvent){
+      requestAnimationFrame(()=>{if(!root.hidden&&almanacRoute().profileEvent===profileEvent) locateRecord(profileEvent);});
+    }else if(focus) (subject?title:find('#directory-title')).focus({preventScroll:true});
   }
 
   for(const button of buttons) {
@@ -181,9 +193,7 @@
   turningPoints.addEventListener('click',event=>{
     const id=event.target.closest('button[data-turning-point]')?.dataset.turningPoint;
     if(!id)return;
-    const record=document.getElementById('ad-event-'+id);
-    record?.focus({preventScroll:true});
-    record?.scrollIntoView({block:'start'});
+    locateRecord(id);
   });
   search.addEventListener('input',renderList);
   typeFilter.addEventListener('change',renderList);

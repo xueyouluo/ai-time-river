@@ -1,9 +1,11 @@
 function almanacRoute(hash=location.hash) {
-  const [view,id]=hash.slice(1).split('/');
-  if(view==='directory') return {page:view,id};
+  const [view,id,profileEvent]=hash.slice(1).split('/');
+  if(view==='directory') return {page:view,id,profileEvent};
   if(view==='candles') return {page:view,id};
   if(view==='time-river') return {page:'timeline',anchor:view,id};
   if(view==='river-event') return {page:'timeline',anchor:'time-river',recordId:id};
+  if(view==='river-detail') return {page:'timeline',anchor:'time-river',detailId:id};
+  if(view==='year'&&/^\d{4}$/.test(id)) return {page:'timeline',anchor:'time-river',year:Number(id)};
   if(['river-library','river-events','parallel','timeline-filters'].includes(view)) return {page:'timeline',anchor:view};
   return {page:'timeline'};
 }
@@ -71,15 +73,19 @@ function monthPositionAtTime(time){
     }
   }
 
-  app.addEventListener('click',event=>{
-    const link=event.target.closest('a[data-view],a[data-almanac-link],.rv-library-link');
-    if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const hash=link.getAttribute('href');
+  function navigate(hash) {
     if(location.hash!==hash) {
       try { window.history.pushState(null,'',hash); } catch {}
     }
     showView(hash,true);
+  }
+
+  timeline.on('navigate',navigate);
+  app.addEventListener('click',event=>{
+    const link=event.target.closest('a[data-view],a[data-almanac-link],.rv-library-link');
+    if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(link.getAttribute('href'));
   });
   window.addEventListener('hashchange',()=>showView(location.hash));
   showView(location.hash);

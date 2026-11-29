@@ -131,8 +131,8 @@ const directory=directoryTemplate.replace('__DIRECTORY_STYLES__',()=>directorySt
 // Keeping data beside media supports a growing catalog without a large HTML fragment.
 const dataRuntime=`for(const [id,value] of Object.entries(${scriptJSON({'aa-data':viewData,'ad-history':directoryHistory})})){\nconst node=document.getElementById(id);if(!node)throw new Error('Missing catalog data node: '+id);node.textContent=JSON.stringify(value);\n}\n`;
 const riverDir=resolve(project,'src/river');
-const [riverTemplate,riverStyles,riverRoutes,riverScene,riverLibrary,riverPicker,riverApp]=await Promise.all(
-  ['river.html','river.css','routes.js','scene.js','library.js','picker.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
+const [riverTemplate,riverStyles,riverRoutes,riverScene,riverLibrary,riverPicker,riverSearch,riverApp]=await Promise.all(
+  ['river.html','river.css','routes.js','scene.js','library.js','picker.js','search.js','river.js'].map(file=>readFile(resolve(riverDir,file),'utf8'))
 );
 const allPortraitCredits=JSON.parse(await readFile(resolve(riverDir,'assets/portraits.json'),'utf8'));
 const portraitCredits=Object.fromEntries(Object.entries(allPortraitCredits).filter(([id])=>personIds.has(id)));
@@ -177,6 +177,7 @@ ${riverScene}
 ${riverLibrary}
 ${riverPicker}
 ${riverApp}
+${riverSearch}
 initializeCandleView({${candleDependencies}});
 }`;
 // Data, application code and media are same-origin assets; the DOM remains small.

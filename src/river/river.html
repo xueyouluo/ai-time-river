@@ -9,12 +9,25 @@
       <a href="#candles" data-view="candles">人生 K 线</a>
       <a href="/resume-upload.html" class="rv-upload">＋ 加入我的人生</a>
     </nav>
+    <button class="rv-search-open" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+      <span>搜索</span><kbd aria-hidden="true">⌘ K</kbd>
+    </button>
   </header>
 </div>
+<dialog class="rv-search" aria-label="全站搜索">
+  <div class="rv-search-header">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input type="search" id="rv-search-query" role="combobox" aria-label="全站搜索" aria-controls="rv-search-results" aria-expanded="false" aria-autocomplete="list" placeholder="姓名、机构、事件、论文、模型或年份" autocomplete="off" spellcheck="false" autofocus>
+    <button class="rv-search-close" type="button" aria-label="关闭搜索">×</button>
+  </div>
+  <div id="rv-search-results" role="listbox" aria-label="搜索结果"></div>
+  <p class="rv-search-feedback" role="status" hidden></p>
+</dialog>
 <main id="timeline">
   <div class="rv-timeline-transport">
     <div class="rv-shell rv-head">
-      <div><h1 id="river-title">时间轴</h1></div>
+      <div><h1 id="river-title" tabindex="-1">时间轴</h1></div>
       <a class="rv-almanac-link" data-almanac-link href="#parallel">对照年表 ↓</a>
     </div>
   </div>
@@ -116,9 +129,14 @@
     <div class="rv-footer"><span id="river-status" aria-live="polite"></span><span>点节点看事件 · 点姓名看履历</span></div>
   </div>
   <dialog id="river-detail" aria-labelledby="river-detail-title">
-    <button type="button" class="rv-close" aria-label="关闭事件详情">×</button>
-    <img class="rv-detail-image" alt="">
-    <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
+    <div class="rv-detail-controls">
+      <button type="button" class="rv-detail-grip" aria-label="展开事件详情" aria-controls="rv-detail-scroll" aria-expanded="false"><span aria-hidden="true"></span></button>
+      <button type="button" class="rv-close" aria-label="关闭事件详情" autofocus>×</button>
+    </div>
+    <div class="rv-detail-scroll" id="rv-detail-scroll" tabindex="0" role="region" aria-label="事件正文与来源">
+      <img class="rv-detail-image" alt="">
+      <div class="rv-detail-body"><div class="rv-detail-meta"></div><h2 id="river-detail-title"></h2><div class="rv-detail-branch"></div><p></p><div class="rv-record-credit" hidden></div><div class="rv-source-links"></div><div class="rv-image-credit"></div></div>
+    </div>
   </dialog>
 </section>
 __PARALLEL_VIEW__

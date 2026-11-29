@@ -93,6 +93,20 @@ function candleChapterAt(story,time){
   return Math.max(0,story.chapters.findLastIndex(chapter=>chapter.at<=time+1e-7));
 }
 
+function candleSeekMarkers(story,turningPoints=[]){
+  const editorial=new Set(turningPoints);
+  const candidates=story.chapters.filter(chapter=>(chapter.spotlight||editorial.has(chapter.eventId))&&
+    chapter.at>story.duration*.02&&chapter.at<story.duration*.98);
+  const rank=chapter=>Number(editorial.has(chapter.eventId))*4+chapter.emotion.intensity;
+  candidates.sort((a,b)=>rank(b)-rank(a)||a.at-b.at);
+  const markers=[];
+  for(const chapter of candidates){
+    if(markers.every(marker=>Math.abs(marker.at-chapter.at)>=story.duration*.11)) markers.push(chapter);
+    if(markers.length===6) break;
+  }
+  return markers.sort((a,b)=>a.at-b.at);
+}
+
 function buildCandleSeries(story){
   const bars=[];
   // Exactly one candle forms at a time; its successor locks in its OHLC.
@@ -291,13 +305,14 @@ function candlePriceTicks(low,high){
   const find=selector=>root.querySelector(selector);
   const media=find('.kc-audio'),canvas=find('canvas');
   const play=find('.kc-play'),seek=find('.kc-seek'),status=find('.kc-player-status');
+  const seekControl=find('.kc-seek-control'),seekPreview=find('.kc-seek-preview'),seekMarkers=find('.kc-seek-markers');
   const paperToggle=find('#kc-all-papers');
   seek.max=String(story.duration);
   media.src='./assets/'+story.clip;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let person=story.subjectRecord;
   const clock=time=>`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')}`;
-  let frameHandle=0,current=-1,endingActive=false,attempt=0,active=false;
+  let frameHandle=0,current=-1,endingActive=false,attempt=0,active=false,scrubGesture=null;
   let context,gain,bufferPromise,source,playing=false,offset=0,startedAt=0,muted=false;
   let exportJob=null,exportTime=null,videoURL=null;
   const exportButton=find('.kc-export-start'),exportStatus=find('.kc-export-status');
@@ -324,6 +339,18 @@ function candlePriceTicks(low,high){
     find('.kc-last-date').textContent=story.chapters.at(-1).dateLabel.text;
     find('.kc-track-length').textContent=`中段鼓点 · ${clock(Math.ceil(story.duration))}${story.loops>1?' · 随事件数量循环延长':''}`;
     find('.kc-chapters').innerHTML=story.chapters.map((chapter,i)=>`<li><button type="button" data-chapter="${i}" aria-current="${i===0}"><span>${String(i+1).padStart(2,'0')}</span><div><b>${safeText(chapter.title)}</b><small>${safeText(chapter.dateLabel.text)} · ${clock(chapter.at)}</small></div></button></li>`).join('');
+    const markers=candleSeekMarkers(story,data.lifeTurningPoints?.[story.subject]);
+    seekMarkers.replaceChildren(...markers.map(chapter=>{
+      const marker=document.createElement('button');
+      const label=chapter.dateLabel.text+' · '+chapter.title;
+      marker.type='button';
+      marker.dataset.seekMarker=chapter.at;
+      marker.style.left=(chapter.at/story.duration*100)+'%';
+      marker.title=label;
+      marker.setAttribute('aria-label','跳到 '+label);
+      return marker;
+    }));
+    seekMarkers.hidden=!markers.length;
     find('.kc-selected-subject').textContent='正在观看：'+person.name;
     find('.kc-chapters').scrollTop=0;current=-1;render();
     if(!exportJob)exportStatus.textContent=exportSupported?`1080 × 1920 竖屏 · 含配乐 · 完整导出约 ${clock(Math.ceil(story.duration))}`:'当前浏览器暂不支持视频导出，请使用新版浏览器。';
@@ -332,6 +359,7 @@ function candlePriceTicks(low,high){
   function selectSubject(id,force=false){
     if((!force&&id===story.subject)||!subjects.some(s=>s.record.id===id))return;
     exportJob?.abort(new DOMException('已切换观看对象，导出已停止。','AbortError'));exportTime=null;clearExportResult();
+    clearScrub();
     pause();offset=0;story=storyFor(id);series=buildCandleSeries(story);
     updateSubject();sync();status.textContent=force?'已切换论文显示范围，点击播放开始。':'已切换至'+person.label+' · 点击播放开始。';
   }
@@ -521,6 +549,11 @@ function candlePriceTicks(low,high){
     if(current!==frame.index||endingActive!==Boolean(frame.ending)){
       current=frame.index;endingActive=Boolean(frame.ending);
       const record=records.get(chapter.eventId);
+      const previewDate=seekPreview.querySelector('time');
+      previewDate.textContent=frame.ending?.range??chapter.dateLabel.text;
+      if(frame.ending) previewDate.removeAttribute('datetime');
+      else previewDate.dateTime=record.date;
+      seekPreview.querySelector('b').textContent=frame.ending?.title??chapter.title;
       const [symbol,kind]=riverEventIcons[chapter.artwork]||riverEventIcons.research;
       find('.kc-event-icon').textContent=symbol;find('.kc-event-icon').title=kind;
       const artwork=find('.kc-event-artwork');artwork.src=assets[chapter.artwork];artwork.dataset.artwork=chapter.artwork;
@@ -601,7 +634,8 @@ function candlePriceTicks(low,high){
     find('.kc-calendar-track i').style.width=`${Math.max(0,Math.min(1,(calendar-first)/Math.max(1,lastTime-first)))*100}%`;
     find('.kc-clock').textContent=`${clock(frame.time>=story.duration?Math.ceil(story.duration):frame.time)} / ${clock(Math.ceil(story.duration))}`;
     seek.value=String(frame.time);
-    seek.setAttribute('aria-valuetext',`${clock(frame.time)}，${frame.ending?.title??chapter.label}`);
+    seekControl.style.setProperty('--kc-seek-progress',(frame.time/story.duration*100)+'%');
+    seek.setAttribute('aria-valuetext',`${clock(frame.time)}，${frame.ending?.title??chapter.dateLabel.text+' · '+chapter.title}`);
     root.querySelectorAll('.kc-beat i').forEach((dot,i)=>dot.classList.toggle('active',(playing||exportTime!==null)&&i===Math.floor(frame.beat)%4));
     paintChart(frame);
   }
@@ -632,8 +666,25 @@ function candlePriceTicks(low,high){
   }
   function seekTo(time){
     const wasPlaying=playing;pause();offset=Math.min(story.duration,Math.max(0,time));
-    render();if(wasPlaying&&offset<story.duration)start(false);
+    finishSeek(wasPlaying);
+  }
+  function finishSeek(resume){
+    render();if(resume&&offset<story.duration)start(false);
     else {sync();status.textContent='已定位 · 点击播放继续观看。';}
+  }
+  function clearScrub(){
+    scrubGesture=null;
+    seekControl.removeAttribute('data-scrubbing');
+  }
+  function endScrub(event){
+    const gesture=scrubGesture;
+    if(gesture?.pointer!==event.pointerId) return;
+    requestAnimationFrame(()=>{
+      if(scrubGesture!==gesture) return;
+      clearScrub();
+      if(event.type==='pointercancel') offset=gesture.from;
+      finishSeek(gesture.resume);
+    });
   }
   async function start(scroll=true){
     if(!active||exportJob)return;
@@ -657,7 +708,34 @@ function candlePriceTicks(low,high){
   find('.kc-launch').addEventListener('click',()=>playing?pause():start());
   find('.kc-restart').addEventListener('click',()=>{pause();offset=0;start();});
   find('.kc-mute').addEventListener('click',()=>{muted=!muted;if(gain)gain.gain.value=muted?0:.65;find('.kc-mute').textContent=muted?'开启声音':'静音';find('.kc-mute').setAttribute('aria-pressed',String(muted));});
-  seek.addEventListener('input',()=>seekTo(Number(seek.value)));
+  seek.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0||exportJob) return;
+    scrubGesture={pointer:event.pointerId,from:position(),resume:playing};
+    seekControl.setAttribute('data-scrubbing','');
+    pause();
+  });
+  window.addEventListener('pointerup',endScrub);
+  window.addEventListener('pointercancel',endScrub);
+  seek.addEventListener('input',()=>{
+    const value=Number(seek.value);
+    if(scrubGesture) {offset=value;render();}
+    else seekTo(value);
+  });
+  seek.addEventListener('keydown',event=>{
+    const index=candleChapterAt(story,Number(seek.value));
+    let target;
+    if(event.key==='Home') target=0;
+    else if(event.key==='End') target=story.duration;
+    else if(['ArrowLeft','ArrowDown'].includes(event.key)) target=story.chapters[index-1]?.at??0;
+    else if(['ArrowRight','ArrowUp'].includes(event.key)) target=story.chapters[index+1]?.at??story.duration;
+    else return;
+    event.preventDefault();
+    seekTo(target);
+  });
+  seekMarkers.addEventListener('click',event=>{
+    const marker=event.target.closest('[data-seek-marker]');
+    if(marker) seekTo(Number(marker.dataset.seekMarker));
+  });
   paperToggle.addEventListener('change',()=>timeline.emit('set-paper-visibility',paperToggle.checked));
   timeline.on('paper-visibility',()=>{if(story.kind==='person')selectSubject(story.subject,true);});
   find('.kc-chapters').addEventListener('click',event=>{
@@ -670,13 +748,13 @@ function candlePriceTicks(low,high){
     if(videoURL){URL.revokeObjectURL(videoURL);videoURL=null;}
   }
   function setExportBusy(busy){
-    root.querySelectorAll('.kc-play,.kc-launch,.kc-restart,.kc-mute,.kc-seek,#kc-all-papers,[data-chapter]').forEach(control=>{control.disabled=busy;});
+    root.querySelectorAll('.kc-play,.kc-launch,.kc-restart,.kc-mute,.kc-seek,#kc-all-papers,[data-chapter],[data-seek-marker]').forEach(control=>{control.disabled=busy;});
     exportButton.disabled=busy||!exportSupported;find('.kc-export-cancel').hidden=!busy;
     exportProgress.hidden=!busy;exportButton.textContent=busy?'正在导出…':'导出视频';
   }
   exportButton.addEventListener('click',async()=>{
     if(exportJob||!active||!exportSupported)return;
-    pause();clearExportResult();
+    clearScrub();pause();clearExportResult();
     const resumeAt=offset,recordedStory=story,recordedSeries=series;
     const job=new AbortController();exportJob=job;setExportBusy(true);exportProgress.value=0;
     exportStatus.textContent='正在准备头像、事件配图和音乐…';
@@ -714,10 +792,10 @@ function candlePriceTicks(low,high){
   exportPreview.addEventListener('play',()=>{pause();});
   timeline.app.addEventListener('almanac:view',event=>{
     active=event.detail.page==='candles';
-    if(!active){exportJob?.abort(new DOMException('已离开 K 线页面，导出已停止。','AbortError'));pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
+    if(!active){clearScrub();exportJob?.abort(new DOMException('已离开 K 线页面，导出已停止。','AbortError'));pause();if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=0;}
     else{if(event.detail.id)selectSubject(event.detail.id);queue();}
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){exportJob?.abort(new DOMException('页面已切到后台，导出已停止，请保持页面在前台重试。','AbortError'));if(playing)pause();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearScrub();exportJob?.abort(new DOMException('页面已切到后台，导出已停止，请保持页面在前台重试。','AbortError'));if(playing)pause();}});
   window.addEventListener('pagehide',()=>{exportJob?.abort(new DOMException('已离开页面。','AbortError'));if(videoURL)URL.revokeObjectURL(videoURL);});
   new ResizeObserver(()=>{if(active){current=-1;queue();}}).observe(canvas);
   active=almanacRoute().page==='candles';updateSubject();queue();

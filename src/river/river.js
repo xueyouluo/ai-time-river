@@ -18,6 +18,9 @@
   const selectable=new Set([...people.map(person=>person.id),...institutions.map(owner=>owner.id)]);
   const scrub=find('#river-scrub'), date=find('#river-date'), status=find('#river-status');
   const period=find('#river-period'), dialog=find('dialog');
+  const detailScroll=find('.rv-detail-scroll'), detailGrip=find('.rv-detail-grip');
+  const narrowDetail=matchMedia('(max-width: 640px)');
+  let detailOpener, gripStart=null, gripSwiped=false;
   const card=find('.rv-route-card'), eventList=find('#river-event-list');
   const ownerName=owner=>owner.name.split(' · ')[0];
   const titleFor=record=>eventDisplayTitle(record,peopleById);
@@ -231,8 +234,28 @@
   function linkTo(text,url) {
     const a=document.createElement('a');a.textContent=text;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
+  function setDetailExpanded(expanded) {
+    dialog.toggleAttribute('data-expanded',expanded);
+    detailGrip.setAttribute('aria-expanded',String(expanded));
+    detailGrip.setAttribute('aria-label',expanded?'收起事件详情':'展开事件详情');
+    if(!expanded) detailScroll.scrollTop=0;
+  }
+  function showDrawer() {
+    dialog.setAttribute('aria-modal',String(narrowDetail.matches));
+    if(narrowDetail.matches) dialog.showModal();
+    else dialog.show();
+  }
+  function closeDetail(restoreFocus=true) {
+    if(!dialog.open) return;
+    const focused=dialog.contains(document.activeElement);
+    dialog.close();
+    if(restoreFocus&&focused&&detailOpener?.getClientRects().length)
+      detailOpener.focus({preventScroll:true});
+  }
   function showDetail(record) {
     pause();
+    const focus=document.activeElement;
+    if(!dialog.contains(focus)&&focus!==document.body) detailOpener=focus;
     const artwork=artworkFor(record);
     find('.rv-detail-image').src=assets[artwork];
     find('.rv-detail-image').dataset.artwork=artwork;
@@ -300,10 +323,53 @@
       credit.append(peopleById.has(record.lane)?' 人物头像来源：':' 机构标志来源：',linkTo(c.author,c.url));
       if(c.license)credit.append(' · ',c.licenseUrl?linkTo(c.license,c.licenseUrl):c.license);
     }
-    dialog.showModal();
+    setDetailExpanded(false);
+    detailScroll.scrollTop=0;
+    if(!dialog.open) showDrawer();
+    else find('.rv-close').focus({preventScroll:true});
   }
-  find('.rv-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-almanac-link]'))dialog.close();});
+  find('.rv-close').addEventListener('click',()=>closeDetail());
+  dialog.addEventListener('cancel',event=>{event.preventDefault();closeDetail();});
+  dialog.addEventListener('click',event=>{
+    if(event.target===dialog) closeDetail();
+    else if(event.target.closest('[data-almanac-link]')&&!(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))
+      closeDetail(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!event.defaultPrevented&&dialog.open&&!narrowDetail.matches) {
+      event.preventDefault();
+      closeDetail();
+    }
+  });
+  narrowDetail.addEventListener('change',()=>{
+    if(!dialog.open) return;
+    const scroll=detailScroll.scrollTop;
+    dialog.close();
+    showDrawer();
+    detailScroll.scrollTop=scroll;
+  });
+  detailGrip.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0) return;
+    gripStart=event.clientY;
+    gripSwiped=false;
+    detailGrip.setPointerCapture(event.pointerId);
+  });
+  detailGrip.addEventListener('pointerup',event=>{
+    if(gripStart===null) return;
+    const distance=event.clientY-gripStart;
+    gripStart=null;
+    if(Math.abs(distance)<28) return;
+    gripSwiped=true;
+    if(distance<0) setDetailExpanded(true);
+    else if(dialog.hasAttribute('data-expanded')) setDetailExpanded(false);
+    else closeDetail();
+  });
+  detailGrip.addEventListener('pointercancel',()=>{gripStart=null;gripSwiped=false;});
+  detailGrip.addEventListener('click',event=>{
+    if(gripSwiped&&event.detail) {gripSwiped=false;return;}
+    setDetailExpanded(!dialog.hasAttribute('data-expanded'));
+  });
+  timeline.on('open-search',()=>closeDetail());
   function followRecord(record){
     const ids=displayParticipants(record,peopleById).map(member=>member.person).filter(id=>selectable.has(id));
     if(!ids.length&&selectable.has(record.lane)) ids.push(record.lane);
@@ -335,9 +401,26 @@
   find('.rv-current-open').addEventListener('click',()=>{if(active)showDetail(active.record);});
 
   let appliedRoute;
-  function applyRoute({id,recordId}) {
-    const key=recordId?'event/'+recordId:id?'subject/'+id:null;
-    if(key&&key!==appliedRoute){
+  function applyRoute({id,recordId,detailId,year,focus}) {
+    const key=detailId?'detail/'+detailId:year?'year/'+year:recordId?'event/'+recordId:id?'subject/'+id:null;
+    if(!detailId) closeDetail(false);
+    if(detailId&&(key!==appliedRoute||!dialog.open)) {
+      const record=recordsById.get(detailId);
+      if(record) {
+        if(!scope.nodes.some(node=>node.record.id===record.id)) followRecord(record);
+        const node=scope.nodes.find(item=>item.record.id===record.id);
+        if(node) seek(node.time,true,node);
+        else seek(careerDate(record.date));
+        showDetail(record);
+      }
+    }else if(year>=meta.coverageStart&&year<=meta.coverageEnd) {
+      if(key!==appliedRoute||focus) {
+        const time=Date.UTC(year,0,1);
+        if(time<scope.start||time>scope.end) timeline.emit('set-subjects',[]);
+        seek(time);
+      }
+      if(focus) riverTitle.focus({preventScroll:true});
+    }else if(key&&key!==appliedRoute){
       const record=id==='alexnet-team'?alexnet:recordsById.get(recordId);
       if(record) followRecord(record);
       else if(selectable.has(id)) timeline.emit('set-subjects',[id]);
@@ -356,10 +439,12 @@
     updateTime(time,follow,preferred);
   });
   const firstPage=almanacRoute();
+  if(!scope&&(firstPage.detailId||firstPage.year)) setScope(timeline.subjects);
   if(firstPage.page==='timeline') applyRoute(firstPage);
   if(!scope) setScope(timeline.subjects);
   root.closest('.rv-app').addEventListener('almanac:view',event=>{
     if(root.hidden){
+      closeDetail(false);
       stopBeat();
       periodPicker.close();
     }else applyRoute(event.detail);
