@@ -117,6 +117,8 @@
   subjectType.innerHTML+=`<optgroup label="人物">${subjectTypes.options(subjectTypes.people)}</optgroup>`+
     `<optgroup label="机构">${subjectTypes.options(subjectTypes.organizations)}</optgroup>`;
   const subjectOptions=allRows.map(row=>({row,keywords:[row.name,row.label,row.id,...subjectTypes.labelsFor(row.id)].filter(Boolean).join(' ').toLowerCase()}));
+  for(const option of subjectType.options)option.dataset.count=subjectOptions.filter(({row})=>subjectTypes.matches(row.id,option.value)).length;
+  const subjectTypePicker=createRiverPicker(subjectType,{variant:'type',floating:true});
   const rowPages=$('.aa-pages'), rowCount=$('#aa-row-count');
   const rowPrev=$('#aa-row-prev'), rowNext=$('#aa-row-next');
   let rowKind='people', rowPage=0, rowsPerPage=8, rowRoster=[];
@@ -1436,6 +1438,7 @@
     for(const input of subjectResults.querySelectorAll('input[data-subject]')) input.checked=pickedSubjects.has(input.dataset.subject);
   }
   function setSubjectPanel(open) {
+    if(!open)subjectTypePicker.close();
     subjectPanel.hidden=!open;
     subjectToggle.setAttribute('aria-expanded',String(open));
     if(open) {
@@ -1498,6 +1501,7 @@
   selectSubjectType.addEventListener('click',()=>applySubjectSelection(row=>subjectTypes.matches(row.id,subjectType.value)));
   for(const button of categorySelections) button.addEventListener('click',()=>{
     subjectType.value='';
+    subjectTypePicker.update();
     const category=button.dataset.selectCategory;
     applySubjectSelection(row=>category==='all'||categoryOf(row.id)===category);
   });

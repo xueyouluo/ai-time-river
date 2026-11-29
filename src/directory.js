@@ -27,6 +27,7 @@
   const title=find('#directory-profile-title');
   const scope=find('.ad-scope'), showAll=find('#directory-all');
   const typeFilter=find('#directory-type'), subjectTypes=indexSubjectTypes(data);
+  const typePicker=createRiverPicker(typeFilter,{variant:'type',floating:true});
   const milestonesFor=createTimelineMilestoneFilter(data);
   const turningPoints=find('.ad-turning-points');
   const representativePapers=find('.ad-representative-papers');
@@ -36,7 +37,10 @@
   function updateTypeOptions(){
     const isPeople=kind==='people';
     const options=subjectTypes.options(isPeople?subjectTypes.people:subjectTypes.organizations);
+    typePicker.close();
     typeFilter.innerHTML=`<option value="">${isPeople?'全部人物类型':'全部机构类型'}</option>`+options;
+    for(const option of typeFilter.options)option.dataset.count=entries[kind].filter(subject=>subjectTypes.matches(subject.id,option.value)).length;
+    typePicker.update();
   }
 
   function identity(subject) {
@@ -153,6 +157,7 @@
   }
 
   function routeChanged({page,id,focus}) {
+    typePicker.close();
     if(page!=='directory') return;
     const subject=subjects.get(id);
     index.hidden=!!subject;

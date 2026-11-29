@@ -111,6 +111,22 @@
 .rv-picker-identity {display:flex;align-items:center;gap:7px;min-width:0}
 .rv-picker-identity img {width:22px;height:22px;border-radius:5px;flex:none;object-fit:cover}
 .rv-picker-empty {padding:12px 8px;color:var(--rv-muted);font-size:13px}
+.rv-type-picker {width:180px;max-width:100%;flex-shrink:0}
+.rv-type-picker .rv-picker-button {min-height:42px;padding:8px 34px 8px 12px;font:500 14px/1.4 var(--rv-font,system-ui);cursor:pointer}
+.rv-type-picker.is-filtered .rv-picker-button {color:#b9e8ff;border-color:#75c9ed80;background:#17334b}
+.rv-type-picker .rv-picker-menu {z-index:80;padding:6px;background:#0e1c2d;border-color:#5e86a878;box-shadow:0 16px 42px #0008}
+.rv-type-picker .rv-picker-list:focus-visible {outline:none}
+.rv-type-picker .rv-picker-option {display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;min-height:42px;padding:9px 11px;font-size:13px;line-height:1.5}
+.rv-type-picker .rv-picker-option::after {content:"";grid-column:3;width:16px}
+.rv-type-picker .rv-picker-option[aria-selected=true] {background:#1a354d;color:#c2edff;border-color:#5c9abe50}
+.rv-type-picker .rv-picker-option[aria-selected=true]::after {content:"✓";color:#a5e5ff}
+.rv-type-picker .rv-picker-option[data-active] {border-color:#8edcff90}
+.rv-picker-count {font:11px/1.4 var(--rv-mono);font-variant-numeric:tabular-nums;color:#91abc4}
+.rv-type-picker .rv-picker-group {padding:10px 11px 5px;font-size:10px;letter-spacing:.08em}
+.rv-type-picker .rv-picker-button:focus-visible {outline:2px solid #8edcff;outline-offset:3px}
+.aa-subject-tools .rv-type-picker {flex:0 1 160px;width:160px}
+#time-river .rv-filters .rv-type-picker .rv-picker-button {min-height:35px;height:auto;padding:7px 30px 7px 10px;font-size:13px}
+@media(max-width:640px){.rv-type-picker .rv-picker-option{min-height:44px}.ad-toolbar .rv-type-picker{flex:1 1 150px;width:150px}}
 #time-river .rv-picker-more {display:block;width:100%;margin-top:5px;padding:6px 8px;border:1px solid #749bc950;border-radius:6px;background:#142943;color:var(--rv-ice);font-size:12px;text-align:left}
 .rv-controls .rv-picker-menu {left:auto;right:0;min-width:88px}
 #river-speed-button {font:13px var(--rv-mono)}

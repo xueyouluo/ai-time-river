@@ -1,6 +1,7 @@
-function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
+function createRiverPicker(select,{searchLabel,moreLabels,onOpen,variant='',floating=false}={}) {
   const picker=document.createElement('div');
   picker.className='rv-picker';
+  if(variant)picker.classList.add('rv-'+variant+'-picker');
   const trigger=document.createElement('button');
   trigger.type='button';
   trigger.className='rv-picker-button';
@@ -50,6 +51,19 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
   select.after(picker);
   select.hidden=true;
 
+  function place(){
+    if(!floating||menu.hidden)return;
+    const rect=trigger.getBoundingClientRect(),viewport=window.visualViewport;
+    const left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0,width=viewport?.width||innerWidth,height=viewport?.height||innerHeight;
+    const gap=8,edge=12,menuWidth=Math.min(Math.max(rect.width,230),width-edge*2);
+    const below=top+height-rect.bottom-gap-edge,above=rect.top-top-gap-edge,up=below<220&&above>below;
+    menu.style.position='fixed';menu.style.insetInline='auto';menu.style.bottom='auto';
+    menu.style.width=menuWidth+'px';menu.style.minWidth='0';
+    menu.style.left=Math.max(left+edge,Math.min(rect.left,left+width-menuWidth-edge))+'px';
+    list.style.maxHeight=Math.max(40,Math.min(320,(up?above:below)-14))+'px';
+    menu.style.top=Math.max(top+edge,up?rect.top-menu.offsetHeight-gap:rect.bottom+gap)+'px';
+  }
+
   const focusTarget=search||list;
   let choices=[],active=-1,expanded=false;
   function highlight(index) {
@@ -76,7 +90,7 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
     }
     const optionGroups=new Map();
     for(const option of select.querySelectorAll('option')) {
-      if(option.hidden) continue;
+      if(option.hidden||option.disabled||option.parentElement.disabled) continue;
       if(!expanded && !terms.length && option.parentElement.hasAttribute('data-extra') && option.value!==select.value) continue;
       const group=option.parentElement.getAttribute('label')||'';
       const text=[option.textContent,option.value,group].join(' ').toLocaleLowerCase();
@@ -110,7 +124,12 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
           avatar.alt='';
           label.append(avatar,option.textContent);
           row.append(label);
-        }else row.textContent=option.textContent;
+        }else{
+          const text=document.createElement('span');text.className='rv-picker-caption';text.textContent=option.textContent;row.append(text);
+        }
+        if(option.dataset.count!==undefined){
+          const count=document.createElement('span');count.className='rv-picker-count';count.textContent=option.dataset.count;row.append(count);
+        }
         list.append(row);
         choices.push(row);
       }
@@ -122,11 +141,14 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
       list.append(empty);
     }
     highlight(choices.findIndex(row=>row.dataset.value===select.value));
+    place();
   }
 
   function update() {
     const selected=[...select.querySelectorAll('option')].find(option=>option.value===select.value);
     trigger.textContent=selected?.dataset.label||selected?.textContent||'请选择';
+    trigger.disabled=select.disabled;
+    picker.classList.toggle('is-filtered',variant==='type'&&Boolean(select.value));
     if(!label) trigger.setAttribute('aria-label',select.getAttribute('aria-label')+'，'+trigger.textContent);
     if(!menu.hidden) renderOptions();
   }
@@ -140,6 +162,7 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
   }
 
   function open() {
+    if(select.disabled)return;
     onOpen?.();
     if(search) search.value='';
     expanded=false;
@@ -171,11 +194,12 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
     focusTarget.focus({preventScroll:true});
   });
   menu.addEventListener('keydown',event=>{
+    if(event.key==='Tab'){close(true);return;}
     if(event.target===moreButton && event.key!=='Escape') return;
     const offsets={ArrowDown:1,ArrowUp:-1};
     if(event.key in offsets) highlight(active+offsets[event.key]);
-    else if(event.key==='Enter') choose(choices[active]);
-    else if(event.key==='Escape') close(true);
+    else if(event.key==='Enter'||!search&&event.key===' ') choose(choices[active]);
+    else if(event.key==='Escape') {event.stopPropagation();close(true);}
     else if(!search && (event.key==='Home'||event.key==='End')) highlight(event.key==='Home'?0:choices.length-1);
     else return;
     event.preventDefault();
@@ -188,6 +212,10 @@ function createRiverPicker(select,{searchLabel,moreLabels,onOpen}={}) {
   document.addEventListener('pointerdown',dismissOutside);
   document.addEventListener('focusin',dismissOutside);
   select.addEventListener('change',update);
+  if(floating){
+    document.addEventListener('scroll',event=>{if(!menu.contains(event.target))place();},true);
+    window.addEventListener('resize',place);window.visualViewport?.addEventListener('resize',place);window.visualViewport?.addEventListener('scroll',place);
+  }
   update();
   return {update,close};
 }
