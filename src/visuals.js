@@ -50,9 +50,11 @@ function careerRangeLabel(role,year) {
   return `${role.continuesAtStart?role.start+'（展示起点）':role.start} 至 ${role.endLabel||role.end}${inferred?' · 区间推断':''}`;
 }
 
-function careerIndex({groups,positions,careerChanges}) {
+function careerIndex({groups,positions,careerChanges,meta}) {
   const orgs=new Map(groups.map(org=>[org.id,org]));
   const branches=new Map(careerChanges.map(change=>[change.id,change]));
+  branches.institutions=new Set(groups.filter(group=>group.kind!=='publication').map(group=>group.id));
+  branches.organizationEventScopes=meta?.organizationEventScopes||{};
   const eventBranches=new Map();
   for(const change of careerChanges)if(change.eventId){
     if(!eventBranches.has(change.eventId))eventBranches.set(change.eventId,[]);
@@ -103,10 +105,21 @@ function eventCareerChanges(record,branches,subjectId) {
   return [...new Set([branches.get(record.branch),...linked])].filter(change=>change&&(!subjectId||change.person===subjectId));
 }
 
+function eventOrganizationSubjects(record,branches){
+  const reviewed=branches.organizationEventScopes?.[record.id];
+  if(reviewed)return reviewed.subjects;
+  // A company's own announcement stays with that company. Shared institutional
+  // announcements require an explicit attribution review; links alone are context.
+  if(branches.institutions?.has(record.lane))return [record.lane];
+  const changes=eventCareerChanges(record,branches);
+  if(changes.length)return [...new Set(changes.map(change=>change.to))];
+  return record.relatedOrganizations||[];
+}
+
 function recordsForOwner(records,id,branches) {
   return records.filter(record=>{
     return record.lane===id || record.people?.includes(id) || record.participants?.some(member=>member.person===id) ||
-      record.relatedOrganizations?.includes(id) || eventCareerChanges(record,branches).some(change=>change.to===id||change.from===id);
+      eventOrganizationSubjects(record,branches).includes(id);
   });
 }
 
@@ -280,12 +293,13 @@ function createTimelineMilestoneFilter(data) {
   const privatePeople=new Set(data.meta?.privateResume?.personIds);
   const landmarks=new Set(data.paperTimeline?.landmarks);
   const verifiedLeads=new Map(Object.entries(data.paperTimeline?.verifiedLeads||{}));
+  const attribution=careerIndex(data).branches;
   return (subjectIds=[])=>{
     const selectedPeople=new Set(subjectIds.filter(id=>people.has(id)));
     const selectedOrganizations=subjectIds.filter(id=>!people.has(id));
     return record=>{
       if(!isPaperEvent(record)||record.branch||privatePeople.has(record.lane))return true;
-      const organizationMatch=selectedOrganizations.some(id=>id===record.lane||record.relatedOrganizations?.includes(id));
+      const organizationMatch=selectedOrganizations.some(id=>eventOrganizationSubjects(record,attribution).includes(id));
       const personScope=selectedPeople.size>0&&!organizationMatch;
       if(landmarks.has(record.id)){
         return !personScope||Boolean(record.paper?.authors.some(author=>selectedPeople.has(author.person)));

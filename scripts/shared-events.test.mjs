@@ -17,8 +17,8 @@ import {events as careerTurningPoints} from '../data/enrichment/career-turning-p
 const source=['ages.js','visuals.js','event-dates.js','river/routes.js'].map(file=>
   readFileSync(new URL('../src/'+file,import.meta.url),'utf8')).join('\n');
 const candles=readFileSync(new URL('../src/candles.js',import.meta.url),'utf8').split('(() => {')[0];
-const {careerIndex,buildRiverScope,recordsForOwner,eventCareerChanges,buildRiverCandleStory,distinctRecords,isPaperEvent,createTimelineMilestoneFilter}=
-  vm.runInNewContext(source+'\n'+candles+'\n({careerIndex,buildRiverScope,recordsForOwner,eventCareerChanges,buildRiverCandleStory,distinctRecords,isPaperEvent,createTimelineMilestoneFilter});');
+const {careerIndex,buildRiverScope,recordsForOwner,eventOrganizationSubjects,eventCareerChanges,buildRiverCandleStory,distinctRecords,isPaperEvent,createTimelineMilestoneFilter}=
+  vm.runInNewContext(source+'\n'+candles+'\n({careerIndex,buildRiverScope,recordsForOwner,eventOrganizationSubjects,eventCareerChanges,buildRiverCandleStory,distinctRecords,isPaperEvent,createTimelineMilestoneFilter});');
 const selected=curateCatalog(catalog),{viewData:data}=projectCatalogViews(selected);
 const people=new Map(data.people.map(person=>[person.id,person])),index=careerIndex(data);
 const scope=(subjectIds,extra={})=>buildRiverScope({subjectIds,events:data.events,people,...index,meta:data.meta,...extra});
@@ -98,7 +98,7 @@ test('shared facts exist once in the source and reach every view without display
     const record=selected.events.find(event=>event.id===fact.id);
     if(!record)continue;
     assert.equal(data.events.find(event=>event.id===fact.id),record,fact.id+' was rebuilt for display');
-    for(const id of [...record.people,...record.relatedOrganizations]){
+    for(const id of [...record.people,...eventOrganizationSubjects(record,index.branches)]){
       assert.equal(recordsForOwner(data.events,id,index.branches).filter(event=>event.id===fact.id).length,1,fact.id+' / '+id);
       assert.equal(scope([id]).nodes.filter(node=>node.record.id===fact.id).length,1,fact.id+' / '+id);
     }

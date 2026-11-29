@@ -58,7 +58,7 @@ test('the frozen pre-enrichment benchmark remains a consistent historical snapsh
  }
 });
 
-test('the requested subjects meet 30 sourced distinct events, with two documented research limits',()=>{
+test('coverage keeps honest reviewed minimums and documents gaps after institution attribution fixes',()=>{
  const current=loadCoverageContext(curateCatalog(catalog));
  assert.equal(current.data.people.length,49);
  for(const person of baseline.people){
@@ -67,7 +67,11 @@ test('the requested subjects meet 30 sourced distinct events, with two documente
  }
  for(const org of baseline.organizations){
   const count=current.measure(org.id).uniqueSourced;
-  assert(count>=(org.id==='dnnresearch'?2:30),org.id+': '+count);
+  // Removing alumni moves and former-employer context exposes genuine gaps.
+  // Keep the target at 30; do not pad it with other institutions' events.
+  // See docs/organization-event-attribution-review.md and the live coverage report.
+  const reviewedMinimum={dnnresearch:2,toronto:25,mit:29}[org.id]??30;
+  assert(count>=reviewedMinimum,org.id+': '+count);
  }
  const paperTitles=current.data.events.filter(event=>event.paper).map(event=>event.paper.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,''));
  assert.equal(new Set(paperTitles).size,paperTitles.length,'one formal paper must not be copied for each author');
@@ -84,5 +88,10 @@ test('the coverage evidence includes old events newly linked to the subject',()=
  assert(liang.addedEventIds.includes(canonical('deepseek2')));
  assert(liang.addedEventIds.includes(canonical('luofuli-deepseek-v3')));
  assert(report.people.find(person=>person.id==='shaoqing').addedEventIds.includes(canonical('jiansun-prize')));
- assert.equal(report.summary.peopleMeetingTarget,48);assert.equal(report.summary.organizationsMeetingTarget,29);
+ assert.equal(report.summary.peopleMeetingTarget,48);assert.equal(report.summary.organizationsMeetingTarget,27);
+ for(const id of ['toronto','mit']){
+  const row=report.organizations.find(org=>org.id===id);
+  assert.equal(row.uniqueSourced,current.measure(id).uniqueSourced,id);
+  assert.equal(row.remaining,30-row.uniqueSourced,id);assert.equal(row.meetsTarget,false,id);
+ }
 });

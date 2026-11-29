@@ -9,7 +9,241 @@
     "asOf": "2026-11-26",
     "scope": "主时间轴展示 1980 年至 2026 年 11 月 26 日的公开记录，以及明确标注的求学估计节点。个人档案另收录有依据的早年经历。",
     "geographyPolicy": "地点描述事件发生地或当时所属机构；机构地点不等于个人实际所在地。没有证据就不填。",
-    "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。"
+    "chronologyPolicy": "事件按来源精度记录；经复查推断的月份标注约和星标，保留原始日期与依据。阶段中间年份按公开履历区间展示；无法合理推断的月日省略。国内求学入学估计单独标明约、星标、假设及年份范围，不视为已核实履历。",
+    "organizationEventScopes": {
+      "nvidia-dgx-openai": {
+        "subjects": [
+          "nvidia",
+          "openai"
+        ],
+        "reason": "交付方与接收方共同参与 DGX-1 交付。"
+      },
+      "dgx-spark-spacex": {
+        "subjects": [
+          "nvidia",
+          "spacex"
+        ],
+        "reason": "在 SpaceX Starbase 进行设备交付，保留交付方与接收方。"
+      },
+      "alibaba-m6-paper": {
+        "subjects": [
+          "alibaba",
+          "tsinghua"
+        ],
+        "reason": "资料明确记载阿里巴巴与清华合作研究。"
+      },
+      "zhou-qwen-columbia": {
+        "subjects": [
+          "alibaba",
+          "columbia"
+        ],
+        "reason": "阿里云 CTO 在哥伦比亚大学讲座中介绍研发实践。"
+      },
+      "glm130-paper": {
+        "subjects": [
+          "zhipu",
+          "tsinghua"
+        ],
+        "reason": "智谱与清华共同研究的双语模型论文。"
+      },
+      "deep-rlhf-paper": {
+        "subjects": [
+          "openai",
+          "deepmind"
+        ],
+        "reason": "保留论文中 OpenAI 与 DeepMind 的合作研究归属。"
+      },
+      "ineffable-nvidia": {
+        "subjects": [
+          "ineffable",
+          "nvidia"
+        ],
+        "reason": "双方共同宣布基础设施合作。"
+      },
+      "deepmind-start": {
+        "subjects": [
+          "deepmind"
+        ],
+        "reason": "新机构成立；创办者的旧单位及求学单位保留为背景。"
+      },
+      "hinton-google": {
+        "subjects": [
+          "dnnresearch",
+          "google"
+        ],
+        "reason": "收购同时涉及被收购机构与收购方。"
+      },
+      "openai-start": {
+        "subjects": [
+          "openai"
+        ],
+        "reason": "成立的是 OpenAI，不是创办者、出资者或初始团队所在的其他机构。"
+      },
+      "zhipu-start": {
+        "subjects": [
+          "zhipu"
+        ],
+        "reason": "清华研究成果转化背景保留，成立事件归智谱。"
+      },
+      "anthropic-start": {
+        "subjects": [
+          "anthropic"
+        ],
+        "reason": "OpenAI 是创办者的旧单位，不是 Anthropic 成立事件的主体。"
+      },
+      "glm": {
+        "subjects": [
+          "tsinghua",
+          "zhipu"
+        ],
+        "reason": "保留 GLM 合作研究机构。"
+      },
+      "baichuan": {
+        "subjects": [
+          "baichuan"
+        ],
+        "reason": "创办者此前任职搜狗，不将百川成立计入搜狗。"
+      },
+      "deepseek-start": {
+        "subjects": [
+          "deepseek"
+        ],
+        "reason": "幻方背景保留在关联资料；成立主体为 DeepSeek。"
+      },
+      "ssi": {
+        "subjects": [
+          "ssi"
+        ],
+        "reason": "OpenAI 人才背景不构成 SSI 的机构归属。"
+      },
+      "lawzero": {
+        "subjects": [
+          "lawzero"
+        ],
+        "reason": "大学任职背景不构成独立机构成立的归属。"
+      },
+      "thinking-machines-launch": {
+        "subjects": [
+          "thinkingmachines"
+        ],
+        "reason": "联合创办者此前在 Anthropic 任职，不把新团队亮相计入旧单位。"
+      },
+      "mistral-start": {
+        "subjects": [
+          "mistral"
+        ],
+        "reason": "创办者的 DeepMind 任职背景不构成 Mistral 的机构归属。"
+      },
+      "xiaomi-mimo-v2-flash-report": {
+        "subjects": [
+          "xiaomi"
+        ],
+        "reason": "报告属于小米 MiMo；贡献者此前在 DeepSeek 任职仅为履历背景。"
+      },
+      "deepseek2": {
+        "subjects": [
+          "deepseek"
+        ],
+        "reason": "报告由 DeepSeek 发布，幻方背景不是该模型的发布主体。"
+      },
+      "baidu-founded": {
+        "subjects": [
+          "baidu"
+        ],
+        "reason": "创办者此前任职 Infoseek，不把百度成立计入旧单位。"
+      },
+      "bytedance-founded": {
+        "subjects": [
+          "bytedance"
+        ],
+        "reason": "创办者此前的九九房经历保留，字节跳动成立归新机构。"
+      },
+      "hinton-dnnresearch": {
+        "subjects": [
+          "dnnresearch"
+        ],
+        "reason": "创办者所在大学保留为背景，公司成立归 DNNresearch。"
+      },
+      "enr-supplement-cambridge-2026-06-10-8": {
+        "subjects": [
+          "cambridge",
+          "amd"
+        ],
+        "reason": "剑桥启动活动与 AMD 共同参与的计算基础设施部署。"
+      },
+      "enr-supplement-cambridge-2023-10-17-29": {
+        "subjects": [
+          "cambridge",
+          "google"
+        ],
+        "reason": "双方共同宣布多年研究协议。"
+      },
+      "enr-research-news-22": {
+        "subjects": [
+          "ustc",
+          "msra"
+        ],
+        "reason": "双方合作论文的十年影响力荣誉。"
+      },
+      "enr-research-news-32": {
+        "subjects": [
+          "ustc",
+          "msra"
+        ],
+        "reason": "双方合作研究项目获奖。"
+      },
+      "enr-western-anthropic-google-cloud": {
+        "subjects": [
+          "anthropic",
+          "google"
+        ],
+        "reason": "双方公告明确的计算基础设施合作。"
+      },
+      "enr-western-att-ask-launch": {
+        "subjects": [
+          "att",
+          "microsoft"
+        ],
+        "reason": "AT&T 原公告明确与微软合作及使用 ChatGPT；没有宣布 OpenAI 共同推出该工具。"
+      },
+      "enr-turning-discovery-loop": {
+        "subjects": [
+          "discoveryloop",
+          "google"
+        ],
+        "reason": "Google 同日明确为早期投资方与云合作伙伴，保留实际机构参与。"
+      },
+      "limu-aws": {
+        "subjects": [
+          "amazon"
+        ],
+        "reason": "Marianas Labs 是介绍中的先前职位，不是本次 AWS 工作的归属。"
+      },
+      "radford-indico": {
+        "subjects": [
+          "indico"
+        ],
+        "reason": "在 Olin 求学是时间背景，创办的是 Indico。"
+      },
+      "enr-llmchina-jia-facebook-entry": {
+        "subjects": [
+          "meta"
+        ],
+        "reason": "事件记录加入 Facebook，Google 为此前任职背景。"
+      },
+      "enr-turning-luo-pku-entry": {
+        "subjects": [
+          "pku"
+        ],
+        "reason": "事件记录进入北大研究生阶段，北师大为本科背景。"
+      },
+      "hinton-google-end": {
+        "subjects": [
+          "google"
+        ],
+        "reason": "直接确认离开 Google 的事件归 Google；保留多伦多大学荣休身份不等于当天重新入职。"
+      }
+    }
   },
   "people": [
     {
